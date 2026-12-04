@@ -14,7 +14,7 @@ User-Defined Networks (UDNs) dominated this year's program: now that per-tenant 
 
 ### Lost in the Layers - Scaling OVN-Kubernetes User-Defined Networks from K8S API to the kernel
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t27)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t27) · [Recording](https://www.youtube.com/watch?v=Avhqxn2C0vY)
 
 Patryk Diak, Red Hat, LLC.; Dumitru Ceara, Red Hat, LLC.
 
@@ -25,7 +25,7 @@ Patryk Diak, Red Hat, LLC.; Dumitru Ceara, Red Hat, LLC.
 
 ### From User Defined Networks to EVPN: Scaling OVN-Kubernetes
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t2)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t2) · [Recording](https://www.youtube.com/watch?v=GVttEEnWPaI)
 
 Mohit Sheth; Venkata Anil Kommaddi; Joe Talerico, Red Hat, LLC.
 
@@ -36,7 +36,7 @@ Mohit Sheth; Venkata Anil Kommaddi; Joe Talerico, Red Hat, LLC.
 
 ### One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t4)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t4) · [Recording](https://www.youtube.com/watch?v=EsFbcXU6tCI)
 
 Riccardo Ravaioli, NVIDIA
 
@@ -47,7 +47,7 @@ Riccardo Ravaioli, NVIDIA
 
 ### A Switch, a Load Balancer, and an ACL Walk into a Pipeline…. And Conntrack Ruins Everything
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t10)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t10) · [Recording](https://www.youtube.com/watch?v=eFuXhw6urgI)
 
 Surya Seetharaman, Red Hat, LLC.; Nadia Pinaeva, NVIDIA
 
@@ -58,7 +58,7 @@ Surya Seetharaman, Red Hat, LLC.; Nadia Pinaeva, NVIDIA
 
 ### A Unified Networking Fabric for VMs and Multi-Cluster Kubernetes workloads
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t12)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t12) · [Recording](https://www.youtube.com/watch?v=4uGTA_wEjlA)
 
 Sragdhara Datta Chaudhuri, Nutanix; Priyankar Jain, Nutanix
 
@@ -69,7 +69,7 @@ Sragdhara Datta Chaudhuri, Nutanix; Priyankar Jain, Nutanix
 
 ### How we are scaling Crusoe cloud using OVN interconnect approach
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t15)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t15) · [Recording](https://www.youtube.com/watch?v=4Z41Y8iLPgk)
 
 Numan Siddique, Crusoe; Ketan Supanekar, Crusoe
 
@@ -80,7 +80,7 @@ Numan Siddique, Crusoe; Ketan Supanekar, Crusoe
 
 ### Route scope delimitation as a control plane scalability mechanism for OVN Interconnect using route tags
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t9)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t9) · [Recording](https://www.youtube.com/watch?v=mXd0k-eRtMc)
 
 Lucas Vargas Dias, Magalu Cloud; Julio Cesar Vanti, Magalu Cloud
 
@@ -91,7 +91,7 @@ Lucas Vargas Dias, Magalu Cloud; Julio Cesar Vanti, Magalu Cloud
 
 ### One Shared Gateway, a Thousand Routers: Scaling ARP/NDP in OVN-Kubernetes
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t11)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t11) · [Recording](https://www.youtube.com/watch?v=AJynz_xjAzk)
 
 Jaime Caamano, Red Hat, LLC.; Matteo Dallaglio, Red Hat, LLC.; Tim Rozet, NVIDIA
 
@@ -102,7 +102,7 @@ Jaime Caamano, Red Hat, LLC.; Matteo Dallaglio, Red Hat, LLC.; Tim Rozet, NVIDIA
 
 ### Two OVN-Kubernetes, One DPU
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t14)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t14) · [Recording](https://www.youtube.com/watch?v=LHXE4lkpM6s)
 
 Alin Serdean, NVIDIA; Igal Tsoiref, Red Hat, LLC.
 
@@ -113,7 +113,7 @@ Alin Serdean, NVIDIA; Igal Tsoiref, Red Hat, LLC.
 
 ### ovn-local: A new proposed architecture for OVN
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t26)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t26) · [Recording](https://www.youtube.com/watch?v=HHH0On8jtk8)
 
 Mark Michelson; Ilya Maximets; Dumitru Ceara; Ales Musil, Red Hat, LLC.
 
@@ -124,7 +124,7 @@ Mark Michelson; Ilya Maximets; Dumitru Ceara; Ales Musil, Red Hat, LLC.
 
 ### Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t6)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t6) · [Recording](https://www.youtube.com/watch?v=1jyohj6dfvE)
 
 Aleksandr Ankudinov, Nebius
 
@@ -135,7 +135,7 @@ Aleksandr Ankudinov, Nebius
 
 ### Targeted Megaflow Revalidation in Open vSwitch
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t28)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t28) · [Recording](https://www.youtube.com/watch?v=2hU9Em-c0pc)
 
 Gaetan Rivet, NVIDIA
 
@@ -146,7 +146,7 @@ Gaetan Rivet, NVIDIA
 
 ### Teaching AI to Debug OVN: Layer-Aware Troubleshooting with the ovn-kubernetes MCP Server
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t8)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t8) · [Recording](https://www.youtube.com/watch?v=ilGClp_4oqA)
 
 Keshav Kabra, NVIDIA; Surya Seetharaman, Red Hat, LLC.
 
@@ -159,7 +159,7 @@ Keshav Kabra, NVIDIA; Surya Seetharaman, Red Hat, LLC.
 
 ### Stateless Load Balancing in OVN
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t24)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t24) · [Recording](https://www.youtube.com/watch?v=McyIStcTexI)
 
 Alexandra Rukomoinikova, K2 Cloud
 
@@ -170,7 +170,7 @@ Alexandra Rukomoinikova, K2 Cloud
 
 ### Death by Kernel locks: Hyperscalers road to DPDK
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t18)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t18) · [Recording](https://www.youtube.com/watch?v=cB6hQSuaiVc)
 
 Florian Werner, Schwarz Digits; Felix Huettner, Schwarz Digits
 
@@ -181,7 +181,7 @@ Florian Werner, Schwarz Digits; Felix Huettner, Schwarz Digits
 
 ### Ovens, freezers, and radiofrequency cavities: The ongoing migration of the CERN Cloud to OVN
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t25)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t25) · [Recording](https://www.youtube.com/watch?v=QpxEnAsjBlo)
 
 Christopher Barnes, CERN; Richard Bachmann, CERN
 
@@ -192,7 +192,7 @@ Christopher Barnes, CERN; Richard Bachmann, CERN
 
 ### One API to Rule Them All: Reworking the OVS Hardware Offload Layers
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t22)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t22) · [Recording](https://www.youtube.com/watch?v=ksGpM-7Pnyo)
 
 Eelco Chaudron, Red Hat, LLC.
 
@@ -203,7 +203,7 @@ Eelco Chaudron, Red Hat, LLC.
 
 ### Conntrack: Semantics and Scale
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t23)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t23) · [Recording](https://www.youtube.com/watch?v=8EOa7boBU9w)
 
 Aaron Conole, Red Hat, LLC.
 
@@ -216,7 +216,7 @@ Aaron Conole, Red Hat, LLC.
 
 ### Rebuilding an OpenFlow Controller in Rust
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t17)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t17) · [Recording](https://www.youtube.com/watch?v=H-4662nG2oM)
 
 Or Mazza, NVIDIA; Quentin Barrand, NVIDIA; Alin Serdean, NVIDIA
 
@@ -227,7 +227,7 @@ Or Mazza, NVIDIA; Quentin Barrand, NVIDIA; Alin Serdean, NVIDIA
 
 ### 99 Patches, but Reviews Ain't One
 
-**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t16)
+**Links:** [Abstract](https://www.openvswitch.org/support/ovscon2026/#t16) · [Recording](https://www.youtube.com/watch?v=Wbw5L6nE95o)
 
 Eelco Chaudron, Red Hat, LLC.
 

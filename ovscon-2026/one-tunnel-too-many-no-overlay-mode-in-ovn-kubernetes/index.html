@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t4">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t4">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=EsFbcXU6tCI">Recording</a></p>
 </div>
 <p>Riccardo Ravaioli, <a href="../../companies/nvidia/">NVIDIA</a></p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="EsFbcXU6tCI" data-start="0" href="https://www.youtube.com/watch?v=EsFbcXU6tCI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EsFbcXU6tCI/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/EsFbcXU6tCI/maxresdefault.jpg" alt="Play the recording: One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: Directly hits the PM's BGP + datapath interests. When the fabric already provides an overlay, stacking Geneve on top wastes MTU and adds encapsulation cost — this is OVN-Kubernetes learning to be fabric-aware.</li>
 <li><strong>What</strong>: A new no-overlay mode letting the cluster default network and primary L3 ClusterUserDefinedNetworks route inter-node traffic via BGP-learned routes with no Geneve encapsulation, while OVN still handles local networking, policy, and Services. Per-network choice, so Geneve and no-overlay networks coexist in one cluster. (from abstract only)</li>

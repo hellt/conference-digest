@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t14">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t14">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=LHXE4lkpM6s">Recording</a></p>
 </div>
 <p>Alin Serdean, <a href="../../companies/nvidia/">NVIDIA</a>; Igal Tsoiref, <a href="../../companies/red-hat/">Red Hat</a>, LLC.</p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="LHXE4lkpM6s" data-start="0" href="https://www.youtube.com/watch?v=LHXE4lkpM6s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/LHXE4lkpM6s/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/LHXE4lkpM6s/maxresdefault.jpg" alt="Play the recording: Two OVN-Kubernetes, One DPU" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: DPU-mode ovn-kubernetes today serves only the host cluster — pods scheduled on the DPU's own node get nothing. Running two full ovn-k instances on one card, sharing only what must be shared, is a concrete step toward DPUs as first-class compute, which matters for accelerator-adjacent infrastructure.</li>
 <li><strong>What</strong>: A proposal and working prototype for a second, full-mode ovn-kubernetes instance on the same DPU, each instance keeping its own OVN databases and Kubernetes API, with the genuinely shared resources carefully partitioned. Built on co-hosted ovn-controller (experimental since 23.03, untagged in 26.09.0). (from abstract only)</li>

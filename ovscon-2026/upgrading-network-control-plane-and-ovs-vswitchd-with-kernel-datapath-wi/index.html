@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t6">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t6">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=1jyohj6dfvE">Recording</a></p>
 </div>
 <p>Aleksandr Ankudinov, <a href="../../companies/nebius/">Nebius</a></p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="1jyohj6dfvE" data-start="0" href="https://www.youtube.com/watch?v=1jyohj6dfvE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/1jyohj6dfvE/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/1jyohj6dfvE/maxresdefault.jpg" alt="Play the recording: Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: Live-upgrading the network data plane of a large public cloud without user-visible impact is one of the hardest ops problems in the field. Nebius shares the actual tricks — including running two ovs-vswitchd in parallel, "doing the forbidden" — which is gold for anyone operating OVS-based infrastructure in Kubernetes.</li>
 <li><strong>What</strong>: Techniques for restarting/replacing the three components (vpc-agent, ovs-vswitchd, OVS kernel module) while existing flows keep traffic flowing: flow cookies as version tags for cleanup, OpenFlow <code>note</code> actions as cross-restart storage, disciplined group-ID allocation, and the parallel-vswitchd upgrade dance with <code>flow-restore-wait</code> — including how to make two daemons fight and how to make them stop. Plus the Kubernetes-specific oddities, and a theoretical scheme for loading two OVS kernel modules at once. (from abstract only)</li>

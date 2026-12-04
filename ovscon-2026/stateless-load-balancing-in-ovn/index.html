@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-adjacent">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t24">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t24">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=McyIStcTexI">Recording</a></p>
 </div>
 <p>Alexandra Rukomoinikova, K2 Cloud</p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="McyIStcTexI" data-start="0" href="https://www.youtube.com/watch?v=McyIStcTexI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/McyIStcTexI/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/McyIStcTexI/maxresdefault.jpg" alt="Play the recording: Stateless Load Balancing in OVN" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: Horizontal gateway scaling is blocked by conntrack pinning every connection to one gateway chassis. Rather than sync conntrack (the usual answer), this moves the NAT to the backend's hypervisor — a different architectural point in the design space, in production at a cloud provider.</li>
 <li><strong>What</strong>: The story of the new "deferred-nat" load balancer option: backend selected statelessly per packet on the router, packet delivered by MAC, DNAT and conntrack state created on the backend's own hypervisor; established sessions survive backend changes via incremental select-group updates instead of rebuilds. Includes why conntrack synchronization, extending <code>use_stateless_nat</code>, and cross-AZ backends were rejected. (from abstract only)</li>

@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t9">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t9">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mXd0k-eRtMc">Recording</a></p>
 </div>
 <p>Lucas Vargas Dias, Magalu Cloud; Julio Cesar Vanti, Magalu Cloud</p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="mXd0k-eRtMc" data-start="0" href="https://www.youtube.com/watch?v=mXd0k-eRtMc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mXd0k-eRtMc/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mXd0k-eRtMc/maxresdefault.jpg" alt="Play the recording: Route scope delimitation as a control plane scalability mechanism for OVN Interconnect using route tags" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: One of the few talks with a hard quantified result: topological isolation (per-peering transit switch) costs <strong>2.56x</strong> the Southbound logical flows of tag-based route scoping for identical connectivity. That's a real, transferable design trade-off for anyone building multi-AZ VPC peering on OVN-IC.</li>
 <li><strong>What</strong>: A comparison of two ways to bound route exchange between peered VPCs in OVN Interconnect: a transit switch per peering (data-plane isolation, expensive) vs. one shared transit switch with declarative scoping via <code>ic-route-tag</code> / <code>ic-route-learn-tag-rules</code> / <code>ic-route-filter-tag</code> (control-plane isolation, substantially cheaper in memory, in northd full-recompute latency, in flow installation after reconnect, and in every unrelated NB write). The trade-off is stated plainly: tag scoping constrains route learning only; a manual static route can still cross the shared L2 domain, so per-pair topology remains necessary where data-plane isolation must hold. (from abstract only)</li>

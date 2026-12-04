@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t10">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t10">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=eFuXhw6urgI">Recording</a></p>
 </div>
 <p>Surya Seetharaman, <a href="../../companies/red-hat/">Red Hat</a>, LLC.; Nadia Pinaeva, <a href="../../companies/nvidia/">NVIDIA</a></p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="eFuXhw6urgI" data-start="0" href="https://www.youtube.com/watch?v=eFuXhw6urgI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/eFuXhw6urgI/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/eFuXhw6urgI/maxresdefault.jpg" alt="Play the recording: A Switch, a Load Balancer, and an ACL Walk into a Pipeline…. And Conntrack Ruins Everything" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: UDN isolation is not the end state — address-space exhaustion and inter-team service access require controlled connectivity between tenant islands. This is the API (ClusterNetworkConnect in ovn-k v1.3) doing that, plus a genuinely instructive conntrack/ACL evaluation-order puzzle.</li>
 <li><strong>What</strong>: ClusterNetworkConnect, a declarative admin API connecting isolated UDNs with full pod-to-pod, service-only, or both; symmetric but non-transitive connectivity. Plus the war story of how load balancers on switches interact with conntrack and ACL evaluation order to break the "allow service, drop pod-to-pod" intent, the shipped workaround, and why the long-term fix is hard. (from abstract only)</li>

@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t28">Abstract</a></p>
+<p><a class="pick-link" href="https://www.openvswitch.org/support/ovscon2026/#t28">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=2hU9Em-c0pc">Recording</a></p>
 </div>
 <p>Gaetan Rivet, <a href="../../companies/nvidia/">NVIDIA</a></p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Video</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="pick-video__thumb" data-yt="2hU9Em-c0pc" data-start="0" href="https://www.youtube.com/watch?v=2hU9Em-c0pc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2hU9Em-c0pc/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/2hU9Em-c0pc/maxresdefault.jpg" alt="Play the recording: Targeted Megaflow Revalidation in Open vSwitch" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: A diagnosed failure mode that "has limited the scale of our Open vSwitch deployments at NVIDIA": after any configuration change, OVS revalidates <em>all</em> megaflows, which can cascade into flow eviction, revalidator destabilization, and megaflow population collapse — a rebuild under overload. A concrete fix with a dependency-tracking design, implemented and running in production fork form.</li>
 <li><strong>What</strong>: Targeted megaflow revalidation, implemented in the OVS-DOCA fork: record the reason for each revalidation and extend xcache to track each megaflow's dependencies, so only affected megaflows are retranslated after a change. Also gives controller authors a way to structure OpenFlow pipelines so configuration changes have bounded impact; upstreaming is intended. (from abstract only)</li>

@@ -34,6 +34,8 @@ Francisco Javier Arceo
 
 ### What Will You Build When AI Is 10x Faster?
 
+**Links:** [Recording](https://www.youtube.com/watch?v=5cLSqc4i3WY)
+
 Natalie Serrino (Gimlet, per abstract)
 
 - **Why**: Inference latency is a product-design and infrastructure-planning variable. This talk connects the speed of the serving layer (GPUs plus specialized accelerators) to what agent architectures become feasible — useful input for capacity and accelerator-roadmap thinking.
@@ -69,6 +71,8 @@ Theodor Marcu (Cognition, per abstract)
 - **Where applicable**: Cognition-specific numbers reflect a company whose product *is* the agent; the governance/routing/measurement playbook is transferable, but expect the 92% figure to depend on Cognition's own codebase and tooling.
 
 ### Building a Shared AI Assistant: The Platform Challenges Beyond MCP
+
+**Links:** [Recording](https://www.youtube.com/watch?v=CPFzXqnxIfk)
 
 Utkarsh Shrivastava (Netflix, per abstract)
 
@@ -160,6 +164,8 @@ James Arthur (Electric → Neon, per abstract)
 - **Where applicable**: The oracle principle generalizes to any system with a checkable specification (protocols, configs, network behaviors are obvious candidates); the specific achievement is Postgres-internal and Neon-specific.
 
 ### Autocomplete for Actions: System One from the UI to the DB
+
+**Links:** [Recording](https://www.youtube.com/watch?v=5hhlNHRVxB4)
 
 Scott Roberts (Workday, per abstract)
 

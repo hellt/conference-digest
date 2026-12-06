@@ -1,0 +1,1417 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Finnish network operators&#x27; meeting on Internet infrastructure, routing, security, and operational practice.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/nogfi-2026-11/">
+      
+      
+      
+        <link rel="prev" href="../autocon-6/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>nog.fi meeting 2026.11 - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="article" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="nog.fi meeting 2026.11 · Conference Digest" />
+<meta property="og:description" content="The Finnish network operators&#39; meeting on Internet infrastructure, routing, security, and operational practice." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/nogfi-2026-11.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/nogfi-2026-11/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="nog.fi meeting 2026.11 · Conference Digest" />
+<meta property="twitter:description" content="The Finnish network operators&#39; meeting on Internet infrastructure, routing, security, and operational practice." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/nogfi-2026-11.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              nog.fi meeting 2026.11
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./.." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beyond-the-gpu-cluster-building-networks-for-distributed-ai-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beyond the GPU Cluster - Building Networks for Distributed AI Inference
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demystifying-coherent-optics-for-network-professionals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Demystifying Coherent Optics for Network Professionals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#democratizing-layer-1-telemetry-open-source-switch-os-and-vdm-for-predictive-network-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Democratizing layer 1 telemetry: Open Source Switch OS and VDM for predictive network maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-intent-based-networking-actually-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What Intent-Based Networking Actually Means
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-proposes-humans-decide-safe-ai-for-network-automation-and-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Proposes, Humans Decide:  Safe AI for Network Automation and Operations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-telemetry-how-to-troubleshoot-afterwards" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table telemetry - how to troubleshoot afterwards?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pocket-otdrs-why-every-network-engineer-should-have-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pocket OTDRs - Why Every Network Engineer Should Have One
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-billion-dollar-backdoor-the-residential-proxy-industry-and-the-ddos-it-feeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The billion-dollar backdoor: the residential-proxy industry and the DDoS it feeds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#making-rtbh-work-across-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Making RTBH work across networks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-irr-landscape-what-rpki-can-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The IRR Landscape: What RPKI Can Replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-routing-loops-a-call-to-fix-routerconfigurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IPv6 routing loops: A call to ﬁx routerconﬁgurations.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-dietary-plan-for-bgp-frrouting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A dietary plan for BGP (FRRouting)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#happy-eyeballs-for-mtu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Happy Eyeballs for MTU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concentration-of-power-and-sanctions-weaponize-the-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Concentration of power and sanctions weaponize the internet.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eu-sovereign-tech-fund-survey" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EU Sovereign Tech Fund Survey
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beyond-the-gpu-cluster-building-networks-for-distributed-ai-inference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beyond the GPU Cluster - Building Networks for Distributed AI Inference
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demystifying-coherent-optics-for-network-professionals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Demystifying Coherent Optics for Network Professionals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#democratizing-layer-1-telemetry-open-source-switch-os-and-vdm-for-predictive-network-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Democratizing layer 1 telemetry: Open Source Switch OS and VDM for predictive network maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-intent-based-networking-actually-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What Intent-Based Networking Actually Means
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-proposes-humans-decide-safe-ai-for-network-automation-and-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Proposes, Humans Decide:  Safe AI for Network Automation and Operations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-telemetry-how-to-troubleshoot-afterwards" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table telemetry - how to troubleshoot afterwards?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pocket-otdrs-why-every-network-engineer-should-have-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pocket OTDRs - Why Every Network Engineer Should Have One
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-billion-dollar-backdoor-the-residential-proxy-industry-and-the-ddos-it-feeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The billion-dollar backdoor: the residential-proxy industry and the DDoS it feeds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#making-rtbh-work-across-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Making RTBH work across networks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-irr-landscape-what-rpki-can-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The IRR Landscape: What RPKI Can Replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-routing-loops-a-call-to-fix-routerconfigurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IPv6 routing loops: A call to ﬁx routerconﬁgurations.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-dietary-plan-for-bgp-frrouting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A dietary plan for BGP (FRRouting)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#happy-eyeballs-for-mtu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Happy Eyeballs for MTU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concentration-of-power-and-sanctions-weaponize-the-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Concentration of power and sanctions weaponize the internet.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eu-sovereign-tech-fund-survey" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EU Sovereign Tech Fund Survey
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      <div class="cd-post-toolbar">
+        <a class="cd-back" href="./..">← All digests</a>
+        
+          <span>13 min read</span>
+        
+      </div>
+      
+        
+
+  
+  
+
+
+<h1 id="nogfi-meeting-202611">nog.fi meeting 2026.11<a class="headerlink" href="#nogfi-meeting-202611" title="Permanent link">#</a></h1>
+<p>A compact, single-day NOG program hosted at Nokia Oulu. The strongest thread for a networking/cloud/AI PM: AI showing up on both sides of the network (as a distributed workload to carry, and as an agent inside operations), the physical layer turning into an open telemetry surface (coherent optics, VDM, pocket OTDRs), and a recurring pattern of "everyone supports it" mechanisms (RTBH, IRR/RPKI, IPv6 hygiene) turning out to be inconsistent at network borders. Several talks are lightning-length idea or demo pieces; the picks below weigh that accordingly. The Indico pages mirror the program abstracts, so write-ups are abstract-based; the pages did confirm session types (two picks below are sponsored slots, flagged as such).</p>
+<!-- more -->
+
+<div class="digest-facts">
+<p><span class="digest-fact" markdown>November 24, 2026 – November 24, 2026</span>
+<span class="digest-fact" markdown><a href="https://nog.fi/event/73/">Program</a></span></p>
+</div>
+<div class="digest-body">
+<h2 class="tier tier-core" id="core">Core<a class="headerlink" href="#core" title="Permanent link">#</a></h2>
+<div class="pick pick-core">
+<h3 id="beyond-the-gpu-cluster-building-networks-for-distributed-ai-inference"><a href="beyond-the-gpu-cluster-building-networks-for-distributed-ai-inference/">Beyond the GPU Cluster - Building Networks for Distributed AI Inference</a><a class="headerlink" href="#beyond-the-gpu-cluster-building-networks-for-distributed-ai-inference" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/567/">Abstract</a> <a class="pick-link" href="https://nog.fi/event/73/contributions/567/attachments/315/691/Beyond%20the%20GPU%20Cluster%20%C2%B7%20NOG.FI%202026%20%C2%B7%20v2.5.pptx">Slides</a></p>
+</div>
+<p>Kaj Kjellgren</p>
+<ul>
+<li><strong>Why</strong>: Most "AI networking" conversation stops at the training-cluster fabric. This is one of the few talks that takes the next step: inference tasks that span devices, agents, models, tools, data sources and providers — i.e., networking for AI <em>after</em> the GPU cluster, across WAN and interconnection boundaries.</li>
+<li><strong>What</strong>: An argument that one user interaction increasingly becomes a dynamic distributed execution graph, an examination of how latency, compute availability, policy and state influence where parts of a task execute, why explaining performance across organisational boundaries is hard, and a mapping of existing observability building blocks. Introduces FOX, a deliberately exploratory model for exchanging selected, policy-controlled evidence, and closes with security/resilience angles: agentic amplification, inference exhaustion, hidden dependencies, stateful failover. (from abstract only)</li>
+<li><strong>How</strong>: Conceptual architecture mapping plus the FOX evidence-exchange model — a proposal for sharing policy-controlled observability evidence between parties in a multi-provider inference graph, rather than a deployed system.</li>
+<li><strong>Where applicable</strong>: Multi-provider, agent-orchestrated inference ecosystems — relevant to DC/WAN interconnect planning. Caveats: the event page tags this as a <em>sponsored</em> slot, the FOX model is explicitly "deliberately exploratory," and there is no deployment or evaluation evidence. Treat it as framing and direction-setting, not validated results.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="demystifying-coherent-optics-for-network-professionals"><a href="demystifying-coherent-optics-for-network-professionals/">Demystifying Coherent Optics for Network Professionals</a><a class="headerlink" href="#demystifying-coherent-optics-for-network-professionals" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/560/">Abstract</a> <a class="pick-link" href="https://nog.fi/event/73/contributions/560/attachments/311/699/Demystifying%20Coherent%20Optics%20for%20Network%20Professionals.pptx">Slides</a></p>
+</div>
+<p>Marcin Bała</p>
+<ul>
+<li><strong>Why</strong>: Coherent 100G/400G/800G is no longer just carrier territory — it is the default for DCI and increasingly shows up inside metro DC fabrics. Anyone specifying modules or debugging "the link won't come up" needs OSNR and Q-factor literacy, and most network engineers were never taught it.</li>
+<li><strong>What</strong>: A practitioner walk-through from coherent-technology essentials to real deployment scenarios: selecting the right module and transmission mode, checking the optical budget, and making sense of OSNR, Q-factor and Q-margin, with practical configuration and troubleshooting examples. (from abstract only)</li>
+<li><strong>How</strong>: Worked deployment examples with explicit debugging of links that refuse to come up — the failure-mode-first framing is what makes it useful rather than a primer.</li>
+<li><strong>Where applicable</strong>: Broadly applicable to anyone operating or procuring coherent optics for WAN/DCI; vendor-neutral by design ("no marketing jargon"). Educational in nature, so expect technique transfer rather than new results.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="democratizing-layer-1-telemetry-open-source-switch-os-and-vdm-for-predictive-network-maintenance"><a href="democratizing-layer-1-telemetry-open-source-switch-os-and-vdm-for-predic/">Democratizing layer 1 telemetry: Open Source Switch OS and VDM for predictive network maintenance</a><a class="headerlink" href="#democratizing-layer-1-telemetry-open-source-switch-os-and-vdm-for-predictive-network-maintenance" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/561/">Abstract</a></p>
+</div>
+<p>Gerhard Stein (Lead Research Engineer)</p>
+<ul>
+<li><strong>Why</strong>: This is the intersection of two of the PM's core interests — disaggregation and physical-layer health. Pre-FEC BER, laser bias current and optical degradation are exactly the signals you want streaming before a lossless fabric starts dropping packets, and disaggregated switches finally make them reachable without a vendor support contract.</li>
+<li><strong>What</strong>: A demonstration of using open VDM (Vendor Digital Monitoring) interfaces — which go beyond classic DDM — inside an Open Source Switch OS (SONiC) to build a continuous, high-frequency Layer-1 telemetry pipeline, and an argument that analyzing pre-FEC bit error rates, laser bias current shifts and optical signal degradation enables predictive maintenance: catching impending L1 failures before packet loss occurs, without vendor lock-in. (from abstract only)</li>
+<li><strong>How</strong>: Open VDM interfaces exposed via the SONiC-style switch OS, fed into a continuous telemetry pipeline and analyzed for physical-layer degradation trends.</li>
+<li><strong>Where applicable</strong>: Environments running disaggregated switches with modern transceivers that actually expose VDM data — the benefit is bounded by transceiver support and by having a SONiC-class OS in the fabric. Caveat: the event page tags this a <em>sponsored</em> slot, so expect a product agenda behind the (genuinely useful) technique; the "predictive maintenance" claims are demonstrated rather than evaluated at scale.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="what-intent-based-networking-actually-means"><a href="what-intent-based-networking-actually-means/">What Intent-Based Networking Actually Means</a><a class="headerlink" href="#what-intent-based-networking-actually-means" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/568/">Abstract</a></p>
+</div>
+<p>Pedro Cardoso Damasceno</p>
+<ul>
+<li><strong>Why</strong>: "Intent-based networking" is mostly vendor marketing; this is an operator-side definition with a testable boundary between real IBN and glorified config automation — directly relevant to anyone building automation/orchestration products or pipelines.</li>
+<li><strong>What</strong>: A definition of intent as a declaration of outcomes, constraints and safety rules that is versioned, validated, auditable and verifiable against reality — with "intent is stable, renderers change" — and a focus on the step most automation never reaches: compiling intent into <em>expectations</em> that define the evidence proving the intent is met. Closes with common traps and a simple test for whether you are building IBN or just automating config. (from abstract only)</li>
+<li><strong>How</strong>: Compile intent into machine-checkable expectations, then verify those expectations against reality — making correctness a proof obligation rather than an assumption, and decoupling the stable intent from changing renderers (vendor CLI/API change, intent persists).</li>
+<li><strong>Where applicable</strong>: General technique, applicable to any automation stack from enterprise to cloud platform teams. Conceptual rather than a specific tool, so expect transferable framing more than implementable artifacts.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="ai-proposes-humans-decide-safe-ai-for-network-automation-and-operations"><a href="ai-proposes-humans-decide-safe-ai-for-network-automation-and-operations/">AI Proposes, Humans Decide:  Safe AI for Network Automation and Operations</a><a class="headerlink" href="#ai-proposes-humans-decide-safe-ai-for-network-automation-and-operations" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/579/">Abstract</a></p>
+</div>
+<p>Jaakko Rautanen</p>
+<ul>
+<li><strong>Why</strong>: The honest middle ground in AI-for-network-ops: not "AI runs the network," but AI embedded in a proven change pipeline with humans holding the approval gate. Relevant to anyone weighing how far to let agents into production network change workflows.</li>
+<li><strong>What</strong>: A reported approach of placing an AI agent <em>inside</em> an existing, proven network automation workflow: the agent can discover, model, document and propose changes, but never approves or deploys; humans keep the gate and a controlled pipeline applies change. The framing critique is that tool-shipped AI assistants only see that tool's data, while real network work spans intended state, telemetry, tickets, Git and devices. (from abstract only)</li>
+<li><strong>How</strong>: An agent with broad read/model access across the operations context (state, telemetry, Git, devices) whose output terminates at a proposal that flows into an existing human-gated change pipeline.</li>
+<li><strong>Where applicable</strong>: Positioning itself as relevant to enterprises, service providers and platform teams alike — broadly applicable. It is one operator's experience report, not a validated study, so treat the safety claims as design intent demonstrated on a real workflow rather than measured results.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="table-telemetry-how-to-troubleshoot-afterwards"><a href="table-telemetry-how-to-troubleshoot-afterwards/">Table telemetry - how to troubleshoot afterwards?</a><a class="headerlink" href="#table-telemetry-how-to-troubleshoot-afterwards" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/584/">Abstract</a></p>
+</div>
+<p>Jaakko Rautanen</p>
+<ul>
+<li><strong>Why</strong>: Post-incident forensics almost always lacks the one thing you need: what the routing/ARP/MAC tables looked like at the moment of failure. Snapshots of state tables over time are a cheap, high-leverage observability primitive.</li>
+<li><strong>What</strong>: A live-demo lightning talk of a concept the speaker has been building: continuously collecting network device state tables (routing, ARP, MAC) and being able to present any table at any point in time, so you can go back and see how things were when a problem occurred. (from abstract only)</li>
+<li><strong>How</strong>: Periodic collection of device state tables into a time-indexed store with point-in-time retrieval — built on open-source tools and vendor-agnostic, so no specific NMS dependency.</li>
+<li><strong>Where applicable</strong>: Any multi-vendor network; genuinely general. Caveat: it is a 5-minute live demo of a concept, so expect proof-of-feasibility, not a hardened tool or scale data.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="pocket-otdrs-why-every-network-engineer-should-have-one"><a href="pocket-otdrs-why-every-network-engineer-should-have-one/">Pocket OTDRs - Why Every Network Engineer Should Have One</a><a class="headerlink" href="#pocket-otdrs-why-every-network-engineer-should-have-one" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/574/">Abstract</a></p>
+</div>
+<p>Tim Preston (<a href="../companies/linx/">LINX</a>)</p>
+<ul>
+<li><strong>Why</strong>: A small but real operational-shift lesson: fiber-plant troubleshooting changes when every field engineer carries an OTDR instead of booking the one shared expensive unit. For anyone running DC fiber plants, this is about mean-time-to-diagnosis on physical layer faults.</li>
+<li><strong>What</strong>: LINX's experience moving from a couple of big, expensive OTDRs to issuing every network engineer a cheap pocket OTDR — how they get used on site, and why every engineer should have one. Includes a hands-on demonstration with fiber. (from abstract only)</li>
+<li><strong>How</strong>: Cheap consumer-price OTDR hardware in every engineer's kit, used ad hoc during site visits rather than as scheduled, centralized test events.</li>
+<li><strong>Where applicable</strong>: Any organization with its own fiber plant (DCs, campuses, metro links). The experience is LINX-specific but transfers directly — it's a tooling-to-people lesson, not a topology-dependent technique.</li>
+</ul>
+</div>
+<h2 class="tier tier-adjacent" id="adjacent">Adjacent<a class="headerlink" href="#adjacent" title="Permanent link">#</a></h2>
+<div class="pick pick-adjacent">
+<h3 id="the-billion-dollar-backdoor-the-residential-proxy-industry-and-the-ddos-it-feeds"><a href="the-billion-dollar-backdoor-the-residential-proxy-industry-and-the-ddos/">The billion-dollar backdoor: the residential-proxy industry and the DDoS it feeds</a><a class="headerlink" href="#the-billion-dollar-backdoor-the-residential-proxy-industry-and-the-ddos-it-feeds" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/558/">Abstract</a></p>
+</div>
+<p>Jérôme Meyer (<a href="../companies/nokia/">Nokia</a>)</p>
+<ul>
+<li><strong>Why</strong>: Connects three threads a networking PM tracks separately: DDoS defense, consumer-device security, and AI economics. The residential-proxy business is now driven largely by AI scraping, and its byproduct is a distributed TCP-flood capability hosted on your subscribers' CPE.</li>
+<li><strong>What</strong>: A retrospective analysis of the August 2026 DDoS that knocked Norway's government digital services offline: the speaker's botnet-tracking feed showed two tracked botnets ordered to TCP-socket-flood the IP behind the digital-identity service. Because a socket flood needs a completed handshake, every source was a real, reachable home device — devices enrolled as "residential proxies" without owner consent, some shipping in firmware so a factory reset doesn't remove them. The talk argues the word "proxy" should track consent, not function, and describes detection via backend/C2 infrastructure rather than subscriber-traffic inspection. (from abstract only)</li>
+<li><strong>How</strong>: Retrospective correlation of botnet command feed with attack target and traffic characteristics; detection through the infrastructure enrolled devices call home to, not DPI on subscriber traffic.</li>
+<li><strong>Where applicable</strong>: Access/broadband operators and anyone downstream of consumer networks — the collateral lands on the operator whose subscribers host the backdoors. Based on Nokia's botnet-tracking feed (single-vendor visibility), but the detection methodology generalizes.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="making-rtbh-work-across-networks"><a href="making-rtbh-work-across-networks/">Making RTBH work across networks</a><a class="headerlink" href="#making-rtbh-work-across-networks" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/569/">Abstract</a></p>
+</div>
+<p>Filip Wilhelmsson (<a href="../companies/inter-link/">Inter.link</a>)</p>
+<ul>
+<li><strong>Why</strong>: RTBH is the 20-year-old DDoS-mitigation primitive everyone claims to support — but its actual cross-network behavior is undocumented and inconsistent. If you design DDoS runbooks that assume RTBH works transitively, this talk has the data that says otherwise.</li>
+<li><strong>What</strong>: A data-backed look at RTBH as actually implemented, from a community project where 88 networks self-reported their RTBH policies: fewer than half use the RFC 7999 community, a quarter require a ticket before blackholing works, only half forward the blackhole route onward, and there is no agreement on how to treat a blackhole route that is RPKI-invalid. None of it is "wrong," but almost none of it is documented — which is what makes RTBH unreliable across network borders. (from abstract only)</li>
+<li><strong>How</strong>: Self-reported policy survey across 88 networks, presented as the divergence landscape rather than a benchmark.</li>
+<li><strong>Where applicable</strong>: Any transit/peering relationship where remote-triggered blackholing is part of the DDoS plan. Caveat: self-reported data carries reporting bias, but88 networks is a substantial sample for a mechanism this undeployed-in-practice.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="the-irr-landscape-what-rpki-can-replace"><a href="the-irr-landscape-what-rpki-can-replace/">The IRR Landscape: What RPKI Can Replace</a><a class="headerlink" href="#the-irr-landscape-what-rpki-can-replace" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/582/">Abstract</a></p>
+</div>
+<p>Daniel Wagner (<a href="../companies/technical-university-of-vienna/">TU Wien</a>)</p>
+<ul>
+<li><strong>Why</strong>: The IRR-to-RPKI migration is a live operational question for anyone doing route filtering at IXPs or against peers; knowing which IRR objects can be safely dropped matters for filter hygiene and automation.</li>
+<li><strong>What</strong>: The final part of a three-part RIPE Labs article series on the IRR landscape: what-if simulations of replacing IRR information with what RPKI provides, run at multiple IXPs across the globe. The finding: ROUTE(6) objects from non-authoritative IRR sources can safely be replaced, while AS-SET objects remain crucial regardless of their source's authority. (from abstract only)</li>
+<li><strong>How</strong>: Simulated replacement scenarios applied to real IXP filtering datasets — a measurement methodology rather than a production migration.</li>
+<li><strong>Where applicable</strong>: IXP route servers and peer/AS-set filtering everywhere. Simulation-based, so the "safely replaced" conclusion holds under the studied IXP scenarios; note AS-SETs can't be retired yet because RPKI has no equivalent for them.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="ipv6-routing-loops-a-call-to-fix-routerconfigurations"><a href="ipv6-routing-loops-a-call-to-fix-routerconfigurations/">IPv6 routing loops: A call to ﬁx routerconﬁgurations.</a><a class="headerlink" href="#ipv6-routing-loops-a-call-to-fix-routerconfigurations" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/576/">Abstract</a></p>
+</div>
+<p>Maynard Koch (<a href="../companies/technical-university-of-dresden/">TU Dresden</a>)</p>
+<ul>
+<li><strong>Why</strong>: Routing loops and looping-packet amplification are quiet IPv6 stability problems, and this is a good example of measurement-driven operator outreach actually moving the needle — plus a public tool to check your own networks.</li>
+<li><strong>What</strong>: An update on a measurement study that found IPv6 routing loops and amplification still present; since 2026 the group measures their deployment weekly on the IPv6 Internet. The talk reports that community outreach at operator events since 2025 has significantly reduced the impact of these misconfigurations, gives the current state with focus on the RIPE and FIN region, and points to public findings at <a href="https://ipv6-sra.realmv6.org/routingloops">https://ipv6-sra.realmv6.org/routingloops</a> so operators can check whether they are affected. (from abstract only)</li>
+<li><strong>How</strong>: Weekly Internet-wide measurement of routing loops and amplification, per-operator publication of affected networks, and awareness campaigns at NOGs.</li>
+<li><strong>Where applicable</strong>: Every IPv6 operator — the actionable step is checking your own prefixes against their public data. The outreach-effectiveness claim is the group's own before/after comparison, so treat magnitude with mild caution.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="a-dietary-plan-for-bgp-frrouting"><a href="a-dietary-plan-for-bgp-frrouting/">A dietary plan for BGP (FRRouting)</a><a class="headerlink" href="#a-dietary-plan-for-bgp-frrouting" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/559/">Abstract</a></p>
+</div>
+<p>Donatas Abraitis (<a href="../companies/netdef/">NetDef</a> (OpenSourceRouting.org))</p>
+<ul>
+<li><strong>Why</strong>: FRRouting is the open control plane underneath a large share of automation stacks and white-box deployments; BGP memory layout is a real scaling constraint on route reflectors and full-table speakers.</li>
+<li><strong>What</strong>: A lightning talk on recent memory-layout optimizations for BGP in FRRouting and why they matter. (from abstract only — the abstract is one sentence; the substance is in the slides)</li>
+<li><strong>How</strong>: Memory-layout restructuring inside FRR's BGP daemon to reduce per-prefix/per-attribute memory overhead.</li>
+<li><strong>Where applicable</strong>: FRRouting deployments carrying large tables — datacenter BGP fabrics benefit less than full-BGP-feed route servers, but anyone running FRR at scale cares. Lightning-length, so a pointer to follow up in the FRR changelogs rather than a full treatment.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="happy-eyeballs-for-mtu"><a href="happy-eyeballs-for-mtu/">Happy Eyeballs for MTU</a><a class="headerlink" href="#happy-eyeballs-for-mtu" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/578/">Abstract</a></p>
+</div>
+<p>Aleksi Suhonen (<a href="../companies/nog-fi/">nog.fi</a>)</p>
+<ul>
+<li><strong>Why</strong>: A five-minute idea talk, but a genuinely interesting one: the deployment blocker for jumbo frames (and for any MTU change) is fear of blackholing — the same fear that stalled IPv6 until Happy Eyeballs made fallback automatic.</li>
+<li><strong>What</strong>: A proposal, by analogy, that something like Happy Eyeballs — racing paths / automatic fallback on failure — could make jumbo-frame (MTU) deployment safe enough to actually happen. (from abstract only — one-sentence abstract; the idea is the whole content)</li>
+<li><strong>How</strong>: Borrowing the Happy Eyeballs pattern (parallel attempts, prefer the working one, fall back transparently) from the dual-stack IPv6/IPv4 case to the MTU dimension.</li>
+<li><strong>Where applicable</strong>: Anyone who has wanted jumbo frames across administrative boundaries (DCI, peering, tenant networks) but couldn't guarantee PMTUD correctness end to end. Explicitly an exploratory idea, not a design or implementation.</li>
+</ul>
+</div>
+<h2 class="tier tier-wildcard" id="wildcard">Wildcard<a class="headerlink" href="#wildcard" title="Permanent link">#</a></h2>
+<div class="pick pick-wildcard">
+<h3 id="concentration-of-power-and-sanctions-weaponize-the-internet"><a href="concentration-of-power-and-sanctions-weaponize-the-internet/">Concentration of power and sanctions weaponize the internet.</a><a class="headerlink" href="#concentration-of-power-and-sanctions-weaponize-the-internet" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/575/">Abstract</a> <a class="pick-link" href="https://nog.fi/event/73/contributions/575/attachments/319/683/nog.fi-internet%20killswitch.pptx">Slides</a> <a class="pick-link" href="https://www.youtube.com/watch?v=o-pVuZC87lI">Recording</a></p>
+</div>
+<p>Raymond Jetten</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="o-pVuZC87lI" data-start="0" href="https://www.youtube.com/watch?v=o-pVuZC87lI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/o-pVuZC87lI/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/o-pVuZC87lI/maxresdefault.jpg" alt="Play the recording: Concentration of power and sanctions weaponize the internet." loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Not a technical talk, but it names a trend that directly changes DC/WAN interconnect and peering assumptions: concentration of control over fundamental internet functions in one jurisdiction, plus sanctions used as an internet weapon. A PM planning interconnect strategy should know this framing even if they discount the politics.</li>
+<li><strong>What</strong>: Examples of what has already happened when fundamental parts of the internet are managed by predominantly one country, what could happen, and governmental action elsewhere that could change the internet as we know it — presented as "only facts" with an explicit motivation push for operators to act. (from abstract only)</li>
+<li><strong>How</strong>: Case examples of jurisdictional concentration and sanctions-driven internet actions, rather than measurement or architecture.</li>
+<li><strong>Where applicable</strong>: Strategic/planning context for interconnection, vendor, and jurisdiction choices — not directly applicable to any specific network design. Caveats: the speaker explicitly frames it as a personal ("private hat") political-geographical talk, and the "only facts" claim is unverifiable from the abstract; treat as a perspective worth stress-testing your assumptions against, not a data source.</li>
+</ul>
+</div>
+<div class="pick pick-wildcard">
+<h3 id="eu-sovereign-tech-fund-survey"><a href="eu-sovereign-tech-fund-survey/">EU Sovereign Tech Fund Survey</a><a class="headerlink" href="#eu-sovereign-tech-fund-survey" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://nog.fi/event/73/contributions/577/">Abstract</a></p>
+</div>
+<p>Daniel Wagner (<a href="../companies/technical-university-of-vienna/">TU Wien</a>)</p>
+<ul>
+<li><strong>Why</strong>: A small item with a real signal: the EU is planning a fund for technical sovereignty that would fund core open-source network projects — bird, FRR, knot, unbound, nginx — i.e., the exact software foundation beneath the disaggregated/open-networking stack the other talks in this program assume.</li>
+<li><strong>What</strong>: A lightning talk introducing the planned EU sovereign-tech fund, the part apparently aimed at funding open-source projects like bird, frr, knot, unbound and nginx, and pointing operators to the survey at <a href="https://survey.sovereign.tech/eustf">https://survey.sovereign.tech/eustf</a>. (from abstract only; the event page lists Aleksi Suhonen as co-author)</li>
+<li><strong>How</strong>: A survey and awareness effort — operators and users of these projects are the constituency being polled.</li>
+<li><strong>Where applicable</strong>: EU context, but the downstream effect is global: sustained funding for FRR/bird-class tooling changes the risk calculus for anyone building on open routing software. Survey-stage, so nothing is committed yet.</li>
+</ul>
+</div>
+<h2 class="tier tier-themes" id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>AI appears on all three sides of the network</strong>: as a workload (distributed inference graphs crossing providers, Kjellgren), as an operator tool (human-gated agents in automation, Rautanen), and as an economic driver of abuse (AI scraping funding the residential-proxy/botnet industry, Meyer). The field has moved past "AI networking = GPU fabrics."</li>
+<li><strong>The physical layer is becoming an open telemetry surface</strong>: coherent-optics literacy for engineers, SONiC + VDM streaming pre-FEC/laser metrics for predictive maintenance, and an OTDR in every engineer's pocket. Layer-1 health data is shifting from a vendor-support diagnostic to something operators pipeline themselves — a direct consequence of disaggregation.</li>
+<li><strong>Automation's question is shifting from "can we push the config?" to "is the network doing what we meant?"</strong>: intent compiled into verifiable expectations (IBN talk), AI that proposes while humans gate (Rautanen), and time-indexed state tables for post-incident proof (table telemetry). Verification, not velocity, is the new frontier.</li>
+<li><strong>"Everyone supports it" mechanisms turn out inconsistent at network borders</strong>: RTBH fragmented across 88 networks, IRR objects only partially replaceable by RPKI, IPv6 routing loops persisting until measured and publicized. The recurring pattern: mechanisms that work <em>within</em> an operator's control fail at the seams between operators, and measurement is the only thing that surfaces it.</li>
+<li><strong>The open-networking software base is becoming infrastructure worth funding</strong>: SONiC, FRR memory work at scale, and the EU sovereign tech fund eyeing bird/frr/nginx. Open source is no longer the budget alternative; it is the load-bearing layer that now needs a sustainability model.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">About this digest</p>
+<p>ToFaRev picked and wrote this digest on Nebius Token Factory, from the conference's published program. A person reviewed it in a pull request before it was published. Write-ups marked "from abstract only" had no fuller source to read. Source: <a href="https://github.com/hellt/conference-digest/blob/main/digests/nogfi-2026-11.md"><code>digests/nogfi-2026-11.md</code></a> · prompt: <a href="https://github.com/hellt/conference-digest/blob/main/prompts/nogfi-2026-11.md"><code>prompts/nogfi-2026-11.md</code></a></p>
+</div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../autocon-6/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AutoCon 6">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                AutoCon 6
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/video.js"></script>
+      
+        <script src="../javascripts/slides.js"></script>
+      
+        <script src="../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

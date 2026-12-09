@@ -1,0 +1,1233 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Greek network operators&#x27; meeting on Internet infrastructure, routing, security, and operational practice.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/grnog-23/">
+      
+      
+      
+        <link rel="prev" href="../nogfi-2026-11/">
+      
+      
+        <link rel="next" href="../grnog-22/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>GRNOG 23 (Serafio City of Athens) - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="article" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="GRNOG 23 (Serafio City of Athens) · Conference Digest" />
+<meta property="og:description" content="The Greek network operators&#39; meeting on Internet infrastructure, routing, security, and operational practice." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/grnog-23.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/grnog-23/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="GRNOG 23 (Serafio City of Athens) · Conference Digest" />
+<meta property="twitter:description" content="The Greek network operators&#39; meeting on Internet infrastructure, routing, security, and operational practice." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/grnog-23.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              GRNOG 23 (Serafio City of Athens)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./.." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coherent-metro-optical-lambda-switched-network-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coherent Metro Optical Lambda-Switched Network Modeling
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-education" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for-combining-local-and-multi-region-cloud-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region Cloud Deployments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-network-resilience-in-an-age-of-fragile-systems-operational-lessons-for-greece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Building Network Resilience in an Age of Fragile Systems: Operational Lessons for Greece
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-gen-data-management-platform-for-design-driven-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Next-gen data management platform for Design-Driven Automation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aspa-autonomous-system-provider-authorisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ASPA - Autonomous System Provider Authorisation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bgp-related-software-in-the-debian-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BGP-related software in the Debian ecosystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-bad-device-a-hundred-blocked-neighbours-nat-pools-on-reputation-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One bad device, a hundred blocked neighbours: NAT pools on reputation lists
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scion-what-is-it-whos-using-it-and-why-should-we-care" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SCION: What Is It, Who's Using It, and Why Should We Care?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coherent-metro-optical-lambda-switched-network-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coherent Metro Optical Lambda-Switched Network Modeling
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-education" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for-combining-local-and-multi-region-cloud-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region Cloud Deployments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-network-resilience-in-an-age-of-fragile-systems-operational-lessons-for-greece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Building Network Resilience in an Age of Fragile Systems: Operational Lessons for Greece
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-gen-data-management-platform-for-design-driven-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Next-gen data management platform for Design-Driven Automation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aspa-autonomous-system-provider-authorisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ASPA - Autonomous System Provider Authorisation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bgp-related-software-in-the-debian-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BGP-related software in the Debian ecosystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-bad-device-a-hundred-blocked-neighbours-nat-pools-on-reputation-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One bad device, a hundred blocked neighbours: NAT pools on reputation lists
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scion-what-is-it-whos-using-it-and-why-should-we-care" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SCION: What Is It, Who's Using It, and Why Should We Care?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      <div class="cd-post-toolbar">
+        <a class="cd-back" href="./..">← All digests</a>
+        
+          <span>9 min read</span>
+        
+      </div>
+      
+        
+
+  
+  
+
+
+<h1 id="grnog-23-serafio-city-of-athens">GRNOG 23 (Serafio City of Athens)<a class="headerlink" href="#grnog-23-serafio-city-of-athens" title="Permanent link">#</a></h1>
+<p><em>Note on sources: the GRNOG 23 program published titles and speakers only — no abstracts for any session — and one GRNET slot is still listed as "TBD" (excluded here). The talk pages add only schedule, language and slide availability, so the write-ups below are grounded in the titles, the speakers' known roles, and public knowledge of the topic; each is flagged accordingly. Slides for most sessions are already posted on the event pages, so treat this digest as a watch-list rather than a verdict.</em></p>
+<!-- more -->
+
+<div class="digest-facts">
+<p><span class="digest-fact" markdown>December 7, 2026</span>
+<span class="digest-fact" markdown><a href="https://grnog.indico.nogalliance.org/">Program</a></span></p>
+</div>
+<div class="digest-body">
+<h2 class="tier tier-core" id="core">Core<a class="headerlink" href="#core" title="Permanent link">#</a></h2>
+<div class="pick pick-core">
+<h3 id="coherent-metro-optical-lambda-switched-network-modeling"><a href="coherent-metro-optical-lambda-switched-network-modeling/">Coherent Metro Optical Lambda-Switched Network Modeling</a><a class="headerlink" href="#coherent-metro-optical-lambda-switched-network-modeling" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/205/">Abstract</a> <a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/205/attachments/128/214/coherent-metro-optical-lambda-switched-network-modelling-blake-willis.pptx">Slides</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Blake Willis (<a href="../companies/l33-networks/">L33 Networks</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: Coherent Metro Optical Lambda-Switched Network Modeling" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Metro optical is where DC-interconnect traffic actually lives, and coherent pluggables (400G/800G ZR-class) plus wavelength switching have changed the economics of metro point-to-point transport. The hard practitioner problem is modeling whether a planned lightpath will close before you buy the line system — exactly the kind of physical-transport work this program otherwise lacks.</li>
+<li><strong>What</strong>: An approach to modeling coherent, lambda-switched metro optical networks: treating the metro as a set of switched wavelengths on coherent DWDM and modeling the physical-layer constraints that decide capacity and reach (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect per-lambda engineering over a modeled fiber plant — span loss, dispersion, OSNR budgets, ROADM/filter cascade penalties, and baud-rate/modulation trade-offs against the coherent DSP's capability — so that decisions like "which lambda at what rate over which spans" come from the model rather than rules of thumb.</li>
+<li><strong>Where applicable</strong>: Metro/regional operators and DCI builders running coherent DWDM between sites. The modeling discipline is broadly applicable, but the answers are always specific to your fiber plant, line-system vendor and coherent DSP generation. 25-minute talk by a long-time optical practitioner.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-education"><a href="pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-e/">Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education</a><a class="headerlink" href="#pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-education" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/207/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Panos Louridas</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: National-scale GPU infrastructure is arriving across Europe under the EU AI Factories push, and this is the Greek instance — the GPU-cluster-plus-fabric buildout, and the operating model for sharing it between research, education and SMEs rather than hyperscalers. Directly relevant to anyone planning or consuming shared AI infrastructure.</li>
+<li><strong>What</strong>: An overview of the Pharos AI Factory — Greece's large-scale AI infrastructure offering for SMEs, research and education — its resources, and how it is positioned to serve communities that cannot build their own (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect a description of the accelerator cluster and its supporting stack — compute, storage, and the high-speed networking that binds it — along with access and service models for research/education users and smaller companies.</li>
+<li><strong>Where applicable</strong>: Research-and-education and SME context in Greece, but the GPU-cluster architecture and shared-access patterns are broadly relevant to anyone building or buying AI capacity. Caveat: no materials are posted for this session yet, so the 30-minute morning talk is the primary source.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for-combining-local-and-multi-region-cloud-deployments"><a href="aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for/">AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region Cloud Deployments</a><a class="headerlink" href="#aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for-combining-local-and-multi-region-cloud-deployments" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/198/">Abstract</a> <a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/198/attachments/130/216/02.%20Andreas%20Kitsios%20-%20AWS%20expansion%20in%20Greece_%20AWS%20Local%20Zone%20in%20Athens%20and%20Design%20Patterns%20for%20Combining%20Local%20and%20Multi-Region%20Cloud%20Deployments.pptx">Slides</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Andreas Kitsios (<a href="../companies/amazon/">AWS</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region Cloud Deployments" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A Local Zone in Athens changes the latency and data-residency calculus for Greek workloads, and the design-patterns half of the talk — how to split an application between metro-local compute and full regions — is a hybrid/multi-region architecture question every cloud PM faces.</li>
+<li><strong>What</strong>: AWS's footprint expansion into Greece — an AWS Local Zone in Athens — paired with design patterns for combining Local Zone deployments with multi-region cloud architectures (from title only — no abstract published).</li>
+<li><strong>How</strong>: Local Zones place a slice of AWS compute, storage and services in metro proximity; expect patterns covering which latency-sensitive components belong in the Local Zone, what stays in a full region or on-premises/private cloud, state replication and DR between the two, and the interconnect between them.</li>
+<li><strong>Where applicable</strong>: AWS-specific in detail, but the local-vs-region workload-splitting patterns transfer to any cloud with metro edge zones. Delivered by an AWS employee, so expect product-forward framing; note the talk is delivered in Greek (slides posted). Worth the slides even if you skip the live session.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="building-network-resilience-in-an-age-of-fragile-systems-operational-lessons-for-greece"><a href="building-network-resilience-in-an-age-of-fragile-systems-operational-les/">Building Network Resilience in an Age of Fragile Systems: Operational Lessons for Greece</a><a class="headerlink" href="#building-network-resilience-in-an-age-of-fragile-systems-operational-lessons-for-greece" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/193/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Olena Lutsenko (<a href="../companies/retn/">RETN</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: Building Network Resilience in an Age of Fragile Systems: Operational Lessons for Greece" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: The region has seen repeated cable damage and infrastructure fragility — Baltic, Black Sea, Eastern Mediterranean — and "operational lessons" from a pan-European carrier that has rerouted around real incidents is exactly the incident-driven, transferable content this PM's triage criteria favor.</li>
+<li><strong>What</strong>: Operational lessons on building network resilience, framed for the Greek environment: what held, what broke, and what an operator should change before the next failure (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect carrier-grade diversity engineering (physically diverse paths, multiple cable systems and entry points), detection and failover realities (how fast reroute actually happens), and the organizational side — monitoring, coordination, restoration.</li>
+<li><strong>Where applicable</strong>: Backbone and interconnect operations; RETN-specific experience, but the lessons on diversity, failover and preparedness transfer to any operator with WAN/DCI dependencies. 25-minute talk, slides posted.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="next-gen-data-management-platform-for-design-driven-automation"><a href="next-gen-data-management-platform-for-design-driven-automation/">Next-gen data management platform for Design-Driven Automation</a><a class="headerlink" href="#next-gen-data-management-platform-for-design-driven-automation" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/192/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Wim Van Deun (<a href="../companies/opsmill/">Opsmill</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: Next-gen data management platform for Design-Driven Automation" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Network automation at scale collapses without a source of truth that goes beyond a device inventory; the current frontier is modeling designs and intent as data. That is squarely in the automation/config-management lane, and Opsmill (the company behind the open-source InfraHub platform) is one of the newer entrants challenging the NetBox-style inventory model.</li>
+<li><strong>What</strong>: A next-generation data-management platform for design-driven network automation — where network designs (topologies, addressing, services) live as data objects that drive generated configurations (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect a graph-based source of truth in which design/intent objects and their relationships are stored, validated and versioned, with automation consuming the graph to render device configurations — versus the older pattern of templating directly against a flat inventory.</li>
+<li><strong>Where applicable</strong>: Network automation programs of any size. The design-driven data-modeling pattern is vendor-neutral and transferable; the platform demo is Opsmill's own, so treat the product-specific parts accordingly. 25-minute talk, slides posted.</li>
+</ul>
+</div>
+<h2 class="tier tier-adjacent" id="adjacent">Adjacent<a class="headerlink" href="#adjacent" title="Permanent link">#</a></h2>
+<div class="pick pick-adjacent">
+<h3 id="aspa-autonomous-system-provider-authorisation"><a href="aspa-autonomous-system-provider-authorisation/">ASPA - Autonomous System Provider Authorisation</a><a class="headerlink" href="#aspa-autonomous-system-provider-authorisation" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/199/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Fernando de Peroy Rodriguez (<a href="../companies/ripe-ncc/">RIPE NCC</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: ASPA - Autonomous System Provider Authorisation" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Route leaks and path forgery are not solved by RPKI ROV alone, and ASPA is the next RPKI-based mechanism moving through the IETF SIDROPS work with registry support arriving. For an operator who has already done ROV, this is the natural next item on the routing-security roadmap.</li>
+<li><strong>What</strong>: An introduction to ASPA — an RPKI object type that lets an AS cryptographically declare its provider ASes, enabling validation of upstream AS_PATH segments to catch route leaks and unauthorized paths (from title only — no abstract published).</li>
+<li><strong>How</strong>: ASPA objects are signed in the RPKI and consumed by validators checking that each AS in a received route's path is authorized by its customer to be a provider; expect coverage of how to publish ASPAs through RIPE NCC, what validators do with them today, and current adoption.</li>
+<li><strong>Where applicable</strong>: Any BGP-speaking operator; protection only materializes as both publication and validation spread through the ecosystem, so this is a track-and-prepare item rather than a deploy-today one. 25-minute talk, slides posted.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="bgp-related-software-in-the-debian-ecosystem"><a href="bgp-related-software-in-the-debian-ecosystem/">BGP-related software in the Debian ecosystem</a><a class="headerlink" href="#bgp-related-software-in-the-debian-ecosystem" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/197/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Marco d'Itri (<a href="../companies/seeweb-dhh/">Seeweb | DHH</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: BGP-related software in the Debian ecosystem" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A large share of route servers, route reflectors and automation containers start life as a Debian-family image; which BGP daemon you get from apt, in which version and with what maintenance cadence quietly shapes what you can safely run. Marco d'Itri is a long-time Debian maintainer of exactly this software — an authoritative voice on the supply chain.</li>
+<li><strong>What</strong>: A survey of BGP-related software in Debian — daemons such as BIRD and FRR, plus libraries and tooling — covering packaging status, version currency versus upstream, and the operational implications (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect a maintainer's-eye tour: what's in stable versus backports, how updates flow, security-support timelines, and how to choose between the available daemons for production use.</li>
+<li><strong>Where applicable</strong>: Anyone running BGP on Debian/Ubuntu-family hosts or container images; version detail is Debian-specific but the package-lifecycle lesson applies to any distro-driven control-plane deployment. 25-minute talk, slides posted.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="one-bad-device-a-hundred-blocked-neighbours-nat-pools-on-reputation-lists"><a href="one-bad-device-a-hundred-blocked-neighbours-nat-pools-on-reputation-list/">One bad device, a hundred blocked neighbours: NAT pools on reputation lists</a><a class="headerlink" href="#one-bad-device-a-hundred-blocked-neighbours-nat-pools-on-reputation-lists" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/202/">Abstract</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Matej Pavelka (<a href="../companies/flowcutter/">FLOWCUTTER</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: One bad device, a hundred blocked neighbours: NAT pools on reputation lists" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: CGNAT makes hundreds of subscribers share one address, so a single compromised device can land the whole pool on reputation/block lists — a shared-infrastructure externality that hits operators of any size and connects directly to the IPv6 attribution argument.</li>
+<li><strong>What</strong>: An examination of how NAT pool addresses end up on reputation lists because of individual misbehaving devices, the collateral damage to the other subscribers behind the same NAT, and what to do about it (from title only — no abstract published).</li>
+<li><strong>How</strong>: Expect analysis of how reputation systems treat shared CGNAT address space, detection of the offending subscriber inside a pool, remediation with list operators, and mitigation design — pool segmentation, abuse handling, and steering traffic toward IPv6 where per-subscriber addressing restores attribution.</li>
+<li><strong>Where applicable</strong>: Any ISP or enterprise doing large-scale NAT; the reputation-list dynamics are universal, while mitigation economics depend on your subscriber base and exposure. 25-minute talk, slides posted.</li>
+</ul>
+</div>
+<h2 class="tier tier-wildcard" id="wildcard">Wildcard<a class="headerlink" href="#wildcard" title="Permanent link">#</a></h2>
+<div class="pick pick-wildcard">
+<h3 id="scion-what-is-it-whos-using-it-and-why-should-we-care"><a href="scion-what-is-it-whos-using-it-and-why-should-we-care/">SCION: What Is It, Who's Using It, and Why Should We Care?</a><a class="headerlink" href="#scion-what-is-it-whos-using-it-and-why-should-we-care" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/196/">Abstract</a> <a class="pick-link" href="https://grnog.indico.nogalliance.org/event/14/contributions/196/attachments/136/224/11.%20Maria%20Souvalioti%20-%20SCION_%20What%20Is%20It,%20Who%E2%80%99s%20Using%20It,%20and%20Why%20Should%20We%20Care_.pptx">Slides</a> <a class="pick-link" href="https://www.youtube.com/watch?v=mMmSErFYNsY">Recording</a></p>
+</div>
+<p>Maria Souvalioti (<a href="../companies/ncsr-demokritos/">NCSR Demokritos</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="mMmSErFYNsY" data-start="0" href="https://www.youtube.com/watch?v=mMmSErFYNsY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/mMmSErFYNsY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/mMmSErFYNsY/maxresdefault.jpg" alt="Play the recording: SCION: What Is It, Who's Using It, and Why Should We Care?" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: SCION is the most credible clean-slate next-generation internet architecture with real deployments — banking and critical-infrastructure networks, research testbeds — and it is starting to appear in national/sovereign infrastructure discussions. This is a "where the field might be heading" item, not something you deploy this quarter.</li>
+<li><strong>What</strong>: An explainer of SCION — path-aware inter-domain networking with built-in multipath failover, per-packet path control and cryptographically authenticated paths — who is actually running it today, and why a regional operator should care (from title only — no abstract published).</li>
+<li><strong>How</strong>: SCION organizes the internetwork into isolation domains; path-construction beacons build path segments that endpoints assemble into authenticated end-to-end paths they can switch per packet — giving fast failover and verified routing without relying on the legacy BGP trust model.</li>
+<li><strong>Where applicable</strong>: Currently greenfield/critical-infrastructure islands rather than a drop-in Internet replacement; near-term relevance for a regional operator is strategic (interconnect federations, critical-services overlays). The academic speaker (NCSR Demokritos) suggests an accessible, non-evangelistic introduction. 30 minutes including Q&amp;A, slides posted.</li>
+</ul>
+</div>
+<h2 class="tier tier-themes" id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Resilience and trust as the through-line</strong>: SCION, ASPA and the RETN resilience talk collectively respond to the "age of fragile systems" — operators are looking for verifiable routing, path control, and hard-won lessons in surviving physical infrastructure damage.</li>
+<li><strong>A capacity and sovereignty wave in Greece</strong>: an AWS Local Zone in Athens, a national AI Factory (Pharos), and carrier expansion all landing at once — the network layer (optics, interconnect, automation) has to keep pace with new cloud and AI footprints.</li>
+<li><strong>Physical-layer fundamentals still headline NOGs</strong>: the deepest technical talk in the program is coherent metro optical modeling, a reminder that DCI/WAN transport engineering underpins both cloud edge buildouts and AI factories.</li>
+<li><strong>Automation is shifting from inventory to data models</strong>: the design-driven automation talk reflects the industry move from "source of truth as a device list" to "source of truth as a graph of designs and intent."</li>
+<li><strong>Operational hygiene rounds out the program</strong>: CGNAT pool reputation and distro packaging of routing daemons are the bread-and-butter concerns of the regional NOG audience — shared-address externalities and software supply chains for the network stack.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">About this digest</p>
+<p>ToFaRev picked and wrote this digest on Nebius Token Factory, from the conference's published program. A person reviewed it in a pull request before it was published. Write-ups marked "from abstract only" had no fuller source to read. Source: <a href="https://github.com/hellt/conference-digest/blob/main/digests/grnog-23.md"><code>digests/grnog-23.md</code></a> · prompt: <a href="https://github.com/hellt/conference-digest/blob/main/prompts/grnog-23.md"><code>prompts/grnog-23.md</code></a></p>
+</div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../nogfi-2026-11/" class="md-footer__link md-footer__link--prev" aria-label="Previous: nog.fi meeting 2026.11">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                nog.fi meeting 2026.11
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../grnog-22/" class="md-footer__link md-footer__link--next" aria-label="Next: GRNOG 22 (Serafio City of Athens)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                GRNOG 22 (Serafio City of Athens)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/video.js"></script>
+      
+        <script src="../javascripts/slides.js"></script>
+      
+        <script src="../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

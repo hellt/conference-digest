@@ -16,6 +16,8 @@ No `page:`/`pdf:`/`slides:` links appear in the program text, so every write-up 
 
 ### Inference Engineering for Coding Agents
 
+**Links:** [Recording](https://www.youtube.com/watch?v=u-Gy1PQ4dYw)
+
 Philip Kiely
 
 - **Why**: Coding agents are the dominant paying workload for LLM inference right now, yet mostly run on general-purpose serving stacks. This is one of the few talks that treats agentic inference as a distinct optimization domain — directly relevant to anyone building GPU-serving infrastructure.
@@ -44,6 +46,8 @@ Natalie Serrino (Gimlet, per abstract)
 - **Where applicable**: The product framing is general; the acceleration claims are Gimlet-specific and unquantified in the abstract — treat the "10x" as directional rather than measured.
 
 ### The Rise of the Agent Workforce: Rethinking Agent Infrastructure
+
+**Links:** [Recording](https://www.youtube.com/watch?v=1KedACPCONk)
 
 Ankit Mathur
 
@@ -135,6 +139,8 @@ Melvin Johnson (VP, Google DeepMind, per program text)
 - **Where applicable**: Google-specific post-training practice; the grader-design and honest-reporting lessons transfer to anyone building evaluation or verification for agents.
 
 ### I deleted 90% of my harness (And It Got Better)
+
+**Links:** [Recording](https://www.youtube.com/watch?v=AnUH-wLTizU)
 
 Philipp Schmid
 

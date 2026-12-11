@@ -153,6 +153,8 @@ Urs Baumann
 
 ### You Do It, I Do It, Teach It To Me: Using AI To Upskill Network Engineers in Automation
 
+**Links:** [Recording](https://www.youtube.com/watch?v=aL5S819V5M8)
+
 Erika Dietrick (Lightning Talk)
 
 - **Why**: Using AI itself as the on-ramp for engineers learning automation — a meta-application that points at where LLMs change skills development, not just operations. Interesting signal on AI's second-order effects on the workforce.

@@ -821,3 +821,21 @@ series:
     program_url_template: "https://cph-automate.network/{year}/schedule/"
     manual_fallback_url_template: "https://cph-automate.network/{year}/schedule/"
     notes: "Copenhagen network automation practitioners: production war stories, NetDevOps, sources of truth, testing and AI-assisted operations. Full talk abstracts and PDF slides; recordings are on IDA's video platform."
+
+  # AWS re:Invent. The session catalog is a RainFocus app whose public search
+  # API the fetcher reads (tokens resolved from the edition's own catalog page,
+  # which must name the edition's year). AWS withdraws the catalog once it
+  # moves on, so editions listed in PLAYLISTS in reinvent.py (2025) are read
+  # from the per-topic playlists AWS's on-demand page links. The program is
+  # kept to the topics in reinvent.py's TOPICS; the catalog's Day facet gives
+  # discovery exact dates.
+  - series: reinvent
+    enumerate: year
+    key_template: "reinvent-{year}"
+    name_template: "AWS re:Invent {year}"
+    description: "AWS's flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security."
+    fetcher: reinvent
+    end_date_hint: "12-05"
+    program_url_template: "https://registration.awsevents.com/flow/awsevents/reinvent{year}/eventcatalog/page/eventcatalog"
+    manual_fallback_url_template: "https://aws.amazon.com/events/reinvent/on-demand/"
+    notes: "AWS's cloud conference (Las Vegas, ~3,000 sessions): cloud networking (VPC, CloudFront, Transit Gateway), compute and Graviton, containers and serverless, cloud operations, AI/Bedrock, architecture, security and identity. Program kept to the topics in conferences/fetchers/reinvent.py; recordings on AWS's channel (@AWSEventsChannel)."

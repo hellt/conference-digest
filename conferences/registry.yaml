@@ -222,6 +222,28 @@ conferences:
     manual_fallback_url: "https://www.nvidia.com/en-us/on-demand/search/?facet.event_name%5B%5D=GTC%20San%20Jose&facet.event_year%5B%5D=2026"
     notes: "NVIDIA's AI conference: AI-factory networking (Spectrum-X, InfiniBand, NVLink, BlueField/DOCA), accelerated infrastructure, AI security and confidential computing. end_date is the last main-conference day; the post-event Chinese-language livestream days (Mar 22-25) are filtered out by the fetcher."
 
+  - key: reinvent-2025
+    name: "AWS re:Invent 2025"
+    location: "Las Vegas · United States"
+    description: "AWS's flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security."
+    start_date: 2025-12-01
+    end_date: 2025-12-05
+    fetcher: reinvent
+    program_url: "https://registration.awsevents.com/flow/awsevents/reinvent2025/eventcatalog/page/eventcatalog"
+    manual_fallback_url: "https://aws.amazon.com/events/reinvent/on-demand/"
+    notes: "AWS's cloud conference: cloud networking (VPC, CloudFront, Transit Gateway), compute and Graviton, containers and serverless, cloud operations, AI/Bedrock, architecture, security and identity. The 2025 session catalog was withdrawn, so the program is AWS's own recordings, from the per-topic playlists its on-demand page links: recorded sessions only, with abstracts from the video descriptions and no speakers. YouTube does not reliably serve the Architecture playlist the on-demand page links (added 2026-12-09), so that topic may be absent from the program; the run detail says so when it is."
+
+  - key: reinvent-2026
+    name: "AWS re:Invent 2026"
+    location: "Las Vegas · United States"
+    description: "AWS's flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security."
+    start_date: 2026-11-30
+    end_date: 2026-12-04
+    fetcher: reinvent
+    program_url: "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog"
+    manual_fallback_url: "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog"
+    notes: "AWS's cloud conference: cloud networking (VPC, CloudFront, Transit Gateway), compute and Graviton, containers and serverless, cloud operations, AI/Bedrock, architecture, security and identity. Program from the session catalog, kept to the topics in conferences/fetchers/reinvent.py; recordings are found on AWS's channel (@AWSEventsChannel) by the links step."
+
   # --------------------------------------------------------------------- #
   # Auto-discovered editions (scripts/discover_editions.py).
   # Appended by the scheduled run once the source confirmed the edition

@@ -14,6 +14,8 @@ written_by: ToFaRev (zai-org/GLM-5.3)
 
 ### 60/40: How Meta Taught AI to Triage Its Own Network
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Goutam%20Nalamati-60_40%20-%20How%20Meta%20Taught%20AI%20to%20Triage%20Its%20Own%20Network.pdf)
+
 Goutam Nalamati
 
 - **Why**: This is the ml-for-networking item of the conference — an AI system doing network triage in production at hyperscale, exactly the intersection of your AI and network-operations interests. Large-operator production experience is the signal here, not a demo.
@@ -22,6 +24,8 @@ Goutam Nalamati
 - **Where applicable**: Almost certainly Meta-specific in its training data, topology, and tooling — treat the transferable value as the methodology and the human/AI division of labor, not the artifacts. *(assessment based on title and venue only)*
 
 ### From PoC to the NOC: A Multi-Agent Network Troubleshooting Platform at Internet2
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Karl%20Newell-%20From%20PoC%20to%20the%20NOC%20A%20Multi-Agent%20Network%20Troubleshooting%20Platform%20at%20Internet2.pdf)
 
 Karl Newell
 
@@ -32,6 +36,8 @@ Karl Newell
 
 ### Agentic Networking is here - Introducing the Tools and Techniques Required to be Successful
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-John%20Capobianco-Agentic%20Networking%20is%20Here.pdf)
+
 John Capobianco
 
 - **Why**: The practical on-ramp talk for agentic AI in network operations — the "how do I actually do this" companion to the Meta and Internet2 stories. Directly relevant to your LLM/agents interests.
@@ -40,6 +46,8 @@ John Capobianco
 - **Where applicable**: Framed as generally applicable tools and techniques — useful as a survey of the current agentic toolbox; treat as an orientation talk, not a validated-results talk.
 
 ### Network Automation Agentified: Self-serving Network Deployments using AI Agents Soup to Nuts
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Senad%20Palislamovic-Network%20Automation%20Agentified%20Self-serving%20Network%20Deployments%20using%20AI%20Agents%20Soup%20to%20Nuts.pdf)
 
 Senad Palislamovic
 
@@ -50,6 +58,8 @@ Senad Palislamovic
 
 ### Human Driven AI: Who's Actually Driving Your Network's AI?
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Ryan%20Booth-Human%20Driven%20AI.pdf)
+
 Ryan Booth
 
 - **Why**: The counterweight talk to the agentic enthusiasm — who is accountable and in control when AI acts on the network. For a PM shipping AI-driven operations tooling, the human-in-the-loop question is a product question, not just a safety one.
@@ -58,6 +68,8 @@ Ryan Booth
 - **Where applicable**: Generally applicable wherever AI touches production networks; the quality depends on whether it offers concrete patterns versus opinion.
 
 ### Stop Funding Hallucinations: A Seasoned Technologist's Guide to Business Success with AI Evaluation
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Eric%20Chou-Stop%20Funding%20Hallucinations_A%20Seasoned%20Technologist_s%20Guide%20to%20Business%20Success%20with%20AI%20Evaluation.pdf)
 
 Eric Chou
 
@@ -70,6 +82,8 @@ Eric Chou
 
 ### Digital Twinning at Scale
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Russ%20White-butterfly%20at%20scale.pdf)
+
 Russ White
 
 - **Why**: Digital twins of networks — simulation and modeling at scale — matter for change validation, capacity work, and increasingly as the safe environment in which AI agents can act. Russ White reliably brings architectural depth rather than vendor talk.
@@ -78,6 +92,8 @@ Russ White
 - **Where applicable**: The hard constraint is twin fidelity — a twin is only as good as the state and topology data feeding it, which ties it back to source-of-truth discipline.
 
 ### 2026 State of Network Automation Survey Results
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Chris%20Grundemann-State%20of%20Network%20Automation%20Survey.pdf)
 
 Chris Grundemann
 
@@ -88,6 +104,8 @@ Chris Grundemann
 
 ### Every Automation Demo Lies: What Building a Disposable Network Lab Platform Taught Me
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Craig%20Johnson-Every%20Automation%20Demo%20Lies_What%20Building%20a%20Disposable%20Network%20Lab%20Platform%20Taught%20Me.pdf)
+
 Craig Johnson
 
 - **Why**: The title is a good thesis — demos flatter automation that then fails on real devices. A disposable lab platform for testing automation is the CI/CD-for-networks story, which transfers across environments.
@@ -97,6 +115,8 @@ Craig Johnson
 
 ### Test Before You Touch the Network: Reproducing Real Device Behavior with Mock Devices
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Pieter%20van%20Os-Test%20Before%20You%20Touch%20the%20Network_Reproducing%20Device%20Behavior%20with%20Mock%20Devices.pdf)
+
 Pieter van Os
 
 - **Why**: The complement to lab platforms: mocking device behavior so automation can be tested without the gear. Directly relevant to network CI/CD and to providing safe sandboxes for AI agents.
@@ -105,6 +125,8 @@ Pieter van Os
 - **Where applicable**: General technique; the perennial risk is mock divergence from real firmware behavior — worth hearing how they keep mocks honest.
 
 ### From Failure to Recovery: Designing Resumable Network Upgrade Automation
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Joseph%20Nicholson-From%20Failure%20to%20Recovery_Designing%20Resumable%20Network%20Upgrade%20Automation.pdf)
 
 Joseph Nicholson
 
@@ -124,6 +146,8 @@ Ed Horley (Lightning Talk)
 
 ### What Should You Build When You Can Build Anything?
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Damien%20Garros-What%20Should%20You%20Build%20When%20You%20Can%20Build%20Anything.pdf)
+
 Damien Garros (Closing Keynote)
 
 - **Why**: With agentic AI lowering the cost of building almost anything, the scarce skill becomes choosing what to build. As a closing keynote from a longtime network-automation practitioner, this is likely a build-vs-buy-vs-reuse synthesis rather than a pitch.
@@ -135,6 +159,8 @@ Damien Garros (Closing Keynote)
 
 ### The adoption gap is an accounting gap: how to measure what your automation returned
 
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Jonathon%20Davis-%20The%20adoption%20gap%20is%20an%20accounting%20gap_%20how%20to%20measure%20what%20your%20automation%20returned.pdf)
+
 Jonathon Davis
 
 - **Why**: A genuinely different framing: automation stalls not for technical reasons but because organizations can't measure its return. An economics/measurement lens on a field that over-indexes on tooling — the kind of reframe you wouldn't search for.
@@ -143,6 +169,8 @@ Jonathon Davis
 - **Where applicable**: Any organization whose automation program has plateaued despite working technology; org-culture dependent in execution.
 
 ### I 💖 YANG. Said No Python Developer Ever
+
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/AC6%20-%20Urs%20Baumann%20-%20I%20%F0%9F%92%96%20YANG.%20Said%20No%20Python%20Developer%20Ever.pdf)
 
 Urs Baumann
 
@@ -153,7 +181,7 @@ Urs Baumann
 
 ### You Do It, I Do It, Teach It To Me: Using AI To Upskill Network Engineers in Automation
 
-**Links:** [Recording](https://www.youtube.com/watch?v=aL5S819V5M8)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Erika%20Dietrick-%20You%20Do%20It%2C%20I%20Do%20It%2C%20Teach%20It%20To%20Me%20Using%20AI%20To%20Upskill%20Network%20Engineers%20in%20Automation.pdf) · [Recording](https://www.youtube.com/watch?v=aL5S819V5M8)
 
 Erika Dietrick (Lightning Talk)
 

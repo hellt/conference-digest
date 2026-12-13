@@ -73,6 +73,7 @@ class EmployerTests(TestCase):
         self.assertIn("[Stealthium](../companies/stealthium.md)", link_employers(line))
         self.assertEqual(link_employers(line).count("[Jump Trading](../companies/jump-trading.md)"), 2)
         self.assertEqual(employer_spans("Jane Doe (no affiliation listed)"), [])
+        self.assertEqual(employer_spans("Erika Dietrick (Lightning Talk)"), [])
         self.assertEqual(employer_spans("Jane Doe (Cybersecurity Researcher)"), [])
         self.assertEqual(
             {canonical for _, _, canonical in employer_spans(

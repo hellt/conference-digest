@@ -785,7 +785,9 @@ def anchor_id(heading: str) -> str:
     return re.sub(r"[-\s]+", "-", text)
 
 
-_NOT_AN_EMPLOYER = {"", "n/a", "na", "none", "unknown", "no affiliation", "no affiliation listed"}
+_NOT_AN_EMPLOYER = {
+    "", "n/a", "na", "none", "unknown", "no affiliation", "no affiliation listed", "lightning talk",
+}
 _NOT_AN_EMPLOYER_RE = re.compile(r"\baffiliation\b|\bsession$|\bproject$|^per\s|\bnot listed\b", re.I)
 _ROLE_PREFIX = re.compile(
     r"^(?:co[- ]?lead\b|chief\b|ceo\b|cto\b|cfo\b|coo\b|head\b|lead\b|"

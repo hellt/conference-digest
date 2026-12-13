@@ -9,12 +9,14 @@ Where each link comes from, in order:
 
 1. The program item's link line (`page:`, `pdf:`, `slides:`, `video:`,
    `materials:`), written by the fetcher from the conference's own pages.
-2. The item's `page:` (the talk or paper page), fetched again now: USENIX,
+2. AutoCon's handyinfo repository, checked again because its decks are often
+   published after the program prompt was generated.
+3. The item's `page:` (the talk or paper page), fetched again now: USENIX,
    Sched and netdev pages gain slides and an embedded recording after the event.
-3. A reviewed offset into a conference's whole-day YouTube stream
+4. A reviewed offset into a conference's whole-day YouTube stream
    (RECORDING_STREAMS), when the daily video has no per-talk upload or chapter
    metadata. These offsets are established from the caption transcript.
-4. For a pick still without a recording: the conference's own YouTube
+5. For a pick still without a recording: the conference's own YouTube
    channel when one is known (UPLOAD_CHANNELS), then a general YouTube
    search, falling back to Tavily search when YouTube cannot be reached
    (TAVILY_API_KEY). A candidate is linked only after `verify()` accepts it:
@@ -925,6 +927,25 @@ def parse_row(rest: str) -> dict[str, str]:
 def enrich(markdown: str, prompt: str, ctx: Context, log=print) -> tuple[str, dict]:
     """Put a verified links row under every `###` pick; returns (markdown, stats)."""
     items = program_items(prompt)
+    if ctx.marker == "autocon" and items:
+        # Decks often arrive after the prompt. Refresh them from NAF's
+        # repository instead of requiring a prompt regeneration.
+        from conferences.fetchers.autocon import match_slides, slide_files
+        talks = []
+        for item in items:
+            said = re.search(r"^(?:Speakers|Authors):\s*(.+)$", item.text, re.M)
+            talks.append({"title": item.title, "speakers": said.group(1) if said else ""})
+        try:
+            match_slides(talks, slide_files(ctx.key.removeprefix("autocon-")), speaker_names)
+        except Exception as exc:
+            log(f"  AutoCon slides unavailable: {exc}")
+        else:
+            for item, talk in zip(items, talks):
+                for deck in talk.get("slides", []):
+                    if deck in item.links.values():
+                        continue
+                    key = "slides" if not item.links.get("slides") else "slides2"
+                    item.links.setdefault(key, deck)
     lines = markdown.split("\n")
     heads = []
     fence = False

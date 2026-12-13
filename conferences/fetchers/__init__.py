@@ -38,6 +38,7 @@ from .atscale import AtScaleFetcher
 from .aiengineer import AiEngineerFetcher
 from .chnug import ChnugFetcher
 from .cphautomate import CphAutomateFetcher
+from .reinvent import ReinventFetcher
 
 FETCHERS = {
     "usenix": UsenixFetcher(),
@@ -80,6 +81,7 @@ FETCHERS = {
     "aiengineer": AiEngineerFetcher(),
     "chnug": ChnugFetcher(),
     "cphautomate": CphAutomateFetcher(),
+    "reinvent": ReinventFetcher(),
 }
 
 

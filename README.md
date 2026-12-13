@@ -211,6 +211,7 @@ conferences/
     netnod.py        # Netnod Tech Meeting agenda paragraphs
     chnug.py         # Swiss Network User Group agendas, slides and recordings
     cphautomate.py   # CPH^Automate schedules, per-talk abstracts and slides
+    reinvent.py       # AWS re:Invent: RainFocus session catalog, or AWS's recordings
                     #   (cfgmgmtcamp reuses pretalx.py)
 scripts/
   generate_digest_prompt.py   # orchestrator (state machine)
@@ -546,6 +547,25 @@ run.
   from the edition overview. Recordings are collected on IDA's video platform
   rather than linked from individual talks; only published per-talk materials
   are emitted.
+- **AWS re:Invent**: the session catalog
+  (`registration.awsevents.com/flow/awsevents/reinvent<year>/eventcatalog/`)
+  is a client-rendered RainFocus app whose public search API
+  (`catalog.awsevents.com/api/search`) answers anonymous requests. The
+  widget and API-profile tokens are public catalog identifiers the fetcher
+  reads off the edition's catalog page and its page definition
+  (`flow/loadPage`); both must name the edition's year, so a URL that AWS
+  has redirected to a newer edition probes as "not up". The catalog lists
+  ~3,000 sessions; the fetcher keeps the `Topic` values in `TOPICS`
+  (`conferences/fetchers/reinvent.py`), lists a repeat or simulcast once, and
+  gives each item its session page. Recordings are not in the catalog: the
+  links step finds them on AWS's channel (`@AWSEventsChannel`). AWS withdraws
+  an edition's catalog once it moves on, so the years in `PLAYLISTS` (2025)
+  are read from the per-topic playlists AWS's on-demand page links: recorded
+  sessions only, with the abstract from the video description and no
+  speakers. YouTube does not reliably serve the 2025 Architecture playlist
+  (it answered "The playlist does not exist" at add time); when it says so,
+  the edition is built without that topic and the run detail names it, while
+  an empty answer with no such statement fails the run.
 - The `*.sched.com` subdomains and exact `end_date`s in the registry should be
   verified close to each event; they're flagged in registry `notes`.
 

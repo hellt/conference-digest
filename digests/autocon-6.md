@@ -146,7 +146,7 @@ Ed Horley (Lightning Talk)
 
 ### What Should You Build When You Can Build Anything?
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Damien%20Garros-What%20Should%20You%20Build%20When%20You%20Can%20Build%20Anything.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Damien%20Garros-What%20Should%20You%20Build%20When%20You%20Can%20Build%20Anything.pdf) · [Recording](https://www.youtube.com/watch?v=eIYOZRDZtmo)
 
 Damien Garros (Closing Keynote)
 

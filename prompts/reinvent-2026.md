@@ -242,7 +242,7 @@ show in the rendered view but stays in the source:
 <!--
 conference: AWS re:Invent 2026
 source_url: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog
-generated: 2026-12-10
+generated: 2026-12-15
 registry_key: reinvent-2026
 -->
 
@@ -1233,7 +1233,7 @@ Type: Breakout session · 300 – Advanced
 The best incident is the one that never happens, yet most teams stay stuck firefighting. Learn to collect the right operational signals beyond just observability and use AI to spot problems before they page anyone. We'll cover auto-healing and remediation with traditional techniques and AI agents that catch misconfiguration before production. You'll discover how early-warning systems spot issues before customers do, and how agentic investigation turns past incidents into ranked recommendations that prevent future ones. Walk away with actionable steps to start building proactive operations.
 
 ### Turn security logs into actionable intelligence
-Speakers: Erik Weber (AWS), Thomas Sceifers (AWS), Rafael Pereyra (Amazon Web Services), Dan Girard (AWS), Yohan Ponniah (Amazon Web Services)
+Speakers: Dan Girard (AWS), Erik Weber (AWS), Yohan Ponniah (Amazon Web Services), Rafael Pereyra (Amazon Web Services), Thomas Sceifers (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441492027001GE0A
 Type: Builders' session · 300 – Advanced
 Security teams drown in logs but struggle to investigate fast. In this hands-on session, turn raw security telemetry from CloudTrail, S3 access logs, and VPC flow logs into actionable intelligence with Amazon CloudWatch. We'll centralize logs in the CloudWatch Unified Data Store, then query across sources to investigate real scenarios: after-hours data access, credential misuse, and exfiltration patterns. You'll build a security dashboard that surfaces who did what, from where, and when. Walk away with reusable queries and dashboards you can deploy in your own accounts, moving from reactive log search to proactive security visibility.
@@ -1251,7 +1251,7 @@ Type: Builders' session · 300 – Advanced
 Teams standardized on Prometheus, Grafana, and OpenSearch should not have to abandon their tools to get scale and lower operational overhead. In this hands-on builders session, you will learn about instrumentation and collection powered by OpenTelemetry, and explore that telemetry into managed open source services: ship metrics to PromQL in Amazon Managed Service for Prometheus, logs and traces in Amazon OpenSearch Service, and correlate all signals in Amazon Managed Grafana. Own your telemetry pipelines end-to-end with open standards and AWS managed services.
 
 ### Turn raw telemetry into answers with OpenTelemetry
-Speakers: Sudheer Sangunni (Amazon Web Services), Snehal Nahar (Amazon Web Services (AWS)), Kiran Prakash (Amazon Web Services), Mateus Prado (AWS), Jose Augusto Ferronato (AWS)
+Speakers: Sudheer Sangunni (Amazon Web Services), Mateus Prado (AWS), Snehal Nahar (Amazon Web Services (AWS)), Kiran Prakash (Amazon Web Services), Jose Augusto Ferronato (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442225452001cCct
 Type: Builders' session · 300 – Advanced
 Raw telemetry arrives noisy, unlabeled, and hard to query, so teams waste time cleaning data before they can act. In this hands-on builders session, you set up OpenTelemetry for metrics, logs, and traces from a live sample application, then use Amazon CloudWatch pipeline processors to enrich and normalize the data in flight. You build the enrichment rules, explore results with natural language query, and leave with a reusable pattern for turning raw signals into analysis-ready telemetry.
@@ -1635,7 +1635,7 @@ Type: Lightning talk · 400 – Expert
 Moving a database from on-premises to the cloud is easy to get wrong: undersized instances, surprise costs, unplanned downtime. Join Kellyn and John as we look at Redgate Monitor's new database migration planning feature, designed to help you size, plan, and cost a move with real data instead of guesswork. We will also explore how Redgate Monitor is evolving to support the next generation of database operations, supporting teams who are using AI assistants and Agents who need access to observability data quickly, giving operational staff faster answers and smarter recommendations when managing complex database systems. This presentation is brought to you by Red Gate, an AWS Partner.
 
 ### Spend Smarter: Cloud Financial Management in the Age of AI
-Speakers: Andrew Shamiya (AWS), Matt Berk (AWS), Koushik Das (Amazon Web Services), Larry Im (AWS), Bowen Wang (Amazon Web Services)
+Speakers: Bowen Wang (Amazon Web Services), Larry Im (AWS), Matt Berk (AWS), Andrew Shamiya (AWS), Koushik Das (Amazon Web Services)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1789805680224001IbjT
 Type: Meetup · 200 – Intermediate
 Cloud spend is easy to grow and hard to govern, especially as AI workloads reshape usage patterns overnight. How do you give teams freedom to build while keeping costs predictable? Join this networking session to connect with practitioners wrestling with the same questions: how to set up reporting and alerting, allocate costs fairly, and turn billing data into decisions. We'll explore how AWS Cloud Financial Management tools help you plan, measure, and optimize spend, and how AI is changing the game. Come to network, trade a cost-saving tip, or challenge us with your thorniest FinOps questions.
@@ -1971,7 +1971,7 @@ Type: Breakout session · 200 – Intermediate
 Give your applications a voice and ears. This session shows how Amazon Transcribe converts speech to text and Amazon Polly turns text into lifelike speech. See how to build real-time voice agents, and multilingual experiences, with practical patterns for latency, accuracy, and scale.
 
 ### Building conversational AI with Amazon Nova 2.5 Sonic
-Speakers: Logan Campi (AWS), Gui Ruggiero (Amazon)
+Speakers: Gui Ruggiero (Amazon), Logan Campi (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442234913001cm5a
 Type: Chalk talk · 200 – Intermediate
 We'll explore how bidirectional audio streaming enables natural, low-latency dialogue, with expressive voices across multiple languages. See how new capabilities like cross-modal voice-and-text switching, asynchronous tool calling for multi-step tasks, and a large context window let you build voice agents, customer service automation, and conversational apps.
@@ -3637,7 +3637,7 @@ Type: Chalk talk · 300 – Advanced
 Every GenAI workload hits the same question: GPU, Trainium, Graviton, or Inferentia—and when do you use each? In this chalk talk, we walk through a practical decision tree covering model training, real-time inference, and agentic AI workloads. We then go deep on inference cost optimization: right-sizing GPU instances, offloading pre/post-processing to Graviton, using Spot for batch inference, prompt caching, and moving production inference to Inferentia2. Expect opinionated guidance, real customer math from teams that cut inference costs without sacrificing latency, and a whiteboard framework you can take back to your team on Monday.
 
 ### Accelerating AWS Graviton migrations at scale with AI
-Speakers: Jackson Wagstaff (Amazon Web Services), Jake Wolf (AWS)
+Speakers: Jake Wolf (AWS), Jackson Wagstaff (Amazon Web Services)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442238275001cH3a
 Type: Chalk talk · 300 – Advanced
 In this session, we explore how agents accelerate AWS Graviton migrations, improving price/performance for workloads across every phase from migration planning, compatibility validation, to performance testing and optimization. We’ll examine various agentic tools where attendees will learn how to choose the right solution and practical steps to implement the tools in their environments. Participants will leave with actionable strategies to reduce manual overhead and harness AI to unlock Graviton’s benefits at scale.
@@ -3779,7 +3779,7 @@ Type: Breakout session · 300 – Advanced
 You have enough GPUs in your server to cover your software requirements. But is that all you need to consider? In a world where everyone is fighting for GPUs, picking the wrong server type is one of the most expensive mistakes an engineering team makes at scale. This session shares lessons running GPU inference across AWS and bare metal connected privately. You'll see how EKS Hybrid Nodes provides a single scheduling plane, failure modes, and how to use AI to accelerate decisions without replacing engineering judgement. Leave with a cloud and bare metal architectural pattern and a GPU selection framework covering workload fit and server tradeoffs.
 
 ### Think Beyond DevOps: SRE, SOC, and Compliance in One AWS DevOps Agent
-Speakers: Richard Fan (ExpressVPN), Shaoyi Li (Pax Technology)
+Speakers: Shaoyi Li (Pax Technology), Richard Fan (ExpressVPN)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442237917001cE9g
 Type: Chalk talk · 300 – Advanced
 As AI speeds up releases, continuous security control assurance and detecting threats in millions of telemetry signals get harder. We transformed AWS DevOps Agent into one agent for SRE, SOC and compliance, effectively addressing AI-era cloud security challenges in production. With AWS Config Conformance Packs for compliance-as-code and security MCP for finding triage, it produces point-in-time compliance and well-architected assessments, and drives alarm-triggered agentic SOC investigations within a controlled agent space, automating responses and keeping human-in-the-loop on high-risk mitigations only. You'll learn the methodology to design an agentic compliance and SOC solution that ports seamlessly into your own environment.
@@ -4054,7 +4054,7 @@ Type: Builders' session · 300 – Advanced
 Cost overruns from infrastructure changes often go undetected until after deployment, making shift-left cost governance a critical capability for platform and DevOps engineers. This builders' session guides attendees through constructing a working cost estimation gate integrated directly into a CI/CD pipeline. Using AWS CodePipeline, the AWS Pricing Calculator, and CloudFormation change sets, attendees build a pipeline stage that evaluates infrastructure cost impact at pull request time and enforces configurable spend thresholds before deployment proceeds. Bring a laptop to complete hands-on exercises with expert guidance in a small-group setting.
 
 ### Hands-on with AWS DevOps agent
-Speakers: Dan Malloy (AWS), Shyam Sunder Kulkarni (Amazon Web Services)
+Speakers: Shyam Sunder Kulkarni (Amazon Web Services), Dan Malloy (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442277163001c1qJ
 Type: Workshop · 300 – Advanced
 AWS DevOps Agent is your always-available operations teammate that investigates, resolves, and proactively prevents incidents. In this hands-on workshop, take the on-call seat: inject real faults into a live microservices store on Amazon EKS, partner with the agent to root-cause them in minutes, and judge its mitigation plans. Then extend it — encode your team's expertise as skills, connect custom MCP tools, automate investigations from alarms, and approve agent-executed fixes. Leave with production-ready patterns that keep your infrastructure running.
@@ -4156,7 +4156,7 @@ Type: Code talk · 400 – Expert
 LLMs hallucinate. Code doesn't. When your AI agent investigates a production incident, some answers demand computation, not just reasoning. In this code talk, we crack open the sandbox in AWS DevOps Agent: an ephemeral, investigation-scoped Linux environment where the agent writes and runs code inside a Lambda MicroVM with read-only AWS access and zero lateral blast radius. We'll discuss how networking allowlists, pre-installed packages, and executable skills give you deterministic, auditable results for log parsing, metric correlation, and multi-source analysis. Bring your problems and we'll whiteboard the isolation boundaries live.
 
 ### Rethink release management for the agentic coding era
-Speakers: Arun KM (Amazon Web Services), Carl Caum (Amazon Web Services)
+Speakers: Carl Caum (Amazon Web Services), Arun KM (Amazon Web Services)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442254321001cD12
 Type: Code talk · 400 – Expert
 GitOps was designed for human-speed change. Agentic coding tools now generate pull requests faster than any team can review and safely release. Your release process is the new bottleneck. In this code talk, we'll live-code a GitOps release workflow where AWS DevOps Agent acts as an intelligent release manager, validating the results through a release pipeline at every promotion gate. Instead of manual approvals, DevOps Agent uses production intelligence (runtime dependencies, service health, deployment risk) to make real-time go/no-go decisions. Learn how to wire DevOps Agent into your GitOps reconciliation loop so releases match the velocity of agentic code generation without sacrificing safety.
@@ -4257,7 +4257,7 @@ Type: Workshop · 400 – Expert
 Turn Aurora PostgreSQL runbooks into agent skills and test whether they improve an agent's advice. Work through three incidents on a live cluster: RDS Proxy session pinning that starves checkout connections, a payout job whose open transaction blocks checkouts, and stalled order delivery alongside a long-running transaction that holds back vacuum cleanup. Complete and refine skills that cover pre-flight checks, execution, validation and rollback. Freeze a grading rubric, then compare the same agent, hosted on Amazon Bedrock AgentCore, without and with your skill. Write Python recovery checks that reject incomplete fixes, perform the repairs yourself, and verify customer recovery using independent database and business records.
 
 ### Build a knowledge graph-based agent guardrail with Amazon Neptune
-Speakers: Melissa Kwok (AWS), Varma Gottumukkala (Amazon Web Services), Taylor Riggan (Amazon Web Services), Don Simpson (AWS), Chun Schiros (AMAZON)
+Speakers: Taylor Riggan (Amazon Web Services), Chun Schiros (AMAZON), Don Simpson (AWS), Varma Gottumukkala (Amazon Web Services), Melissa Kwok (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1790358240707001iew8
 Type: Builders' session · 400 – Expert
 AI agents assert relationships such as compatible products, cleared counterparties, or approved suppliers, derived from LLM reasoning rather than verified data. When these assertions are wrong, downstream business decisions fail. In this session, explore how to implement Amazon Neptune as a post-generation verification layer. Before the agent responds, a graph traversal confirms or contradicts the assertion against a live knowledge graph. Learn how to build the verification tool, the override pattern when Neptune contradicts the model, and the graph data model for storing authoritative relationship data that constrains agent behavior. Bring your laptop to participate.
@@ -4275,7 +4275,7 @@ Type: Code talk · 400 – Expert
 Modern algorithmic trading platforms deploy fleets of specialized AI agents, including market analysts, risk assessors, order executors, and compliance monitors, that must coordinate in real time without conflict. In this session, follow along as a trading platform's multi-agent workflows are coded live using Amazon ElastiCache for Valkey. Valkey Streams organize agent task queues, pub/sub channels broadcast market signals to agent swarms with low latency, and vector similarity search gives agents memory of prior market scenarios. Discover how atomic Lua scripts prevent duplicate orders and enable exactly-once workflow transitions.
 
 ### Building ontologies with Amazon Neptune
-Speakers: Jayaraman Sampath (AWS), Taylor Riggan (Amazon Web Services)
+Speakers: Taylor Riggan (Amazon Web Services), Jayaraman Sampath (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442278879001cfZw
 Type: Workshop · 400 – Expert
 Large language models pattern-match on tokens, not business meaning, which causes subtle failures when applied to enterprise data. Ontologies address this by giving AI systems a formal structure for knowledge: a graph defining what exists, how entities relate, and what questions are meaningful. In this workshop, build an ontology-driven semantic layer using Amazon Neptune to power accurate, trustworthy agentic workloads across diverse data sources. Bring a laptop to participate.
@@ -4293,7 +4293,7 @@ Type: Breakout session · 400 – Expert
 As vector search becomes a standard component of AI applications, scaling to billions or even trillions of vectors while maintaining single-digit millisecond latency and high recall remains a significant challenge. In this session, deep dive into the decisions made when building vector indexes for DynamoDB, including how vector indexes shard alongside table data, the scatter-gather query mechanism that keeps latencies tight, and the filtering that avoids recall degradation at scale. Learn how the partition key in DynamoDB maps naturally to multi-tenant workloads, enabling per-tenant index isolation without operational overhead. Discover the trade-offs between recall, latency, and cost in production for real-time vector search.
 
 ### Build an agentic context layer with ontologies on Amazon Neptune
-Speakers: Jeff Bascle (Lockheed Martin Corporation), Taylor Riggan (Amazon Web Services)
+Speakers: Taylor Riggan (Amazon Web Services), Jeff Bascle (Lockheed Martin Corporation)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441469642001GW8z
 Type: Breakout session · 400 – Expert
 Most knowledge graphs answer questions but never close the loop with operational systems. In this session, explore how to build an ontology-driven context layer that transforms a knowledge graph into an active control plane for AI agents. The session covers RDF ontology design, SHACL constraint validation, synchronization patterns, agent integration, and write-back mechanisms that propagate decisions to systems of record. Hear how Lockheed Martin applied these patterns in production, enabling agents to reason across supply chain, manufacturing, and engineering domains. Leave with a concrete architectural blueprint and lessons learned from building context layers that act while increasing your trust.
@@ -4406,7 +4406,7 @@ Type: Chalk talk · 300 – Advanced
 AI now touches every stage of software delivery: coding assistants, autonomous agents, modernization tools, security scanners, operations, and the list grows every week. Which do you actually use, and when? This open discussion helps you make sense of the SDLC tooling landscape. Bring your scenario and we'll talk through it together: when to hand work to an autonomous agent versus a deterministic tool, how to chain AI across design, code, review, and operations without creating new bottlenecks, and how to avoid adopting every shiny agent at once. Leave with a plan for building software with AI, not just a tool list.
 
 ### Beyond code generation: accelerating the entire SDLC on AWS
-Speakers: Tony Patino (Transamerica), Adnan Bilwani (Amazon Web Services), Ryan Bachman (Amazon)
+Speakers: Adnan Bilwani (Amazon Web Services), Tony Patino (Transamerica), Ryan Bachman (Amazon)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441470199001Gi3I
 Type: Breakout session · 300 – Advanced
 Teams pour AI into code generation and wonder why they're not shipping faster. In reality, accelerating one stage just moves the bottleneck downstream. This session follows a single task across its entire lifecycle and shows where AI compounds. We'll design and build with Kiro, pay down tech debt with AWS Transform, catch vulnerabilities early with AWS Continuum (formerly known as AWS Security Agent), ship through safe CI/CD pipelines, and resolve production issues with AWS DevOps Agent—then feed what we learn back into the next task. Come see our vision for an SDLC where every stage moves at the same speed.
@@ -4442,7 +4442,7 @@ Type: Breakout session · 300 – Advanced
 Most developers use AI coding assistants as interactive tools and see modest gains. A small cohort works differently: they treat agents as autonomous workers they direct and validate, and the results are a step function in productivity improvements, not an increment. In this session, we break down what these power users do differently, share success stories, where experts still find friction, and the bottlenecks coming next. We'll share demos so you leave with concrete, repeatable practices for getting orders-of-magnitude more out of Kiro agents.
 
 ### How Kiro learns: an AI coding agent that improves with every session
-Speakers: Trevor Mack (Rapid7), David Killmon (AWS), Navyata Bawa (AWS)
+Speakers: David Killmon (AWS), Navyata Bawa (AWS), Trevor Mack (Rapid7)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441470484001G8a6
 Type: Breakout session · 300 – Advanced
 How Kiro learns: an AI coding agent that improves with every session Learn how Kiro turns working sessions into durable knowledge and how to design, debug, and evaluate an agent’s memory lifecycle. See how Kiro extracts learnings from explicit instructions and task outcomes, such as successful build commands or rejected pull requests. Explore how it consolidates new knowledge with existing memories, resolves contradictions and expiring facts, and retrieves only relevant context for tasks. You’ll also learn how provenance keeps memories auditable and correctable, how memory stays consistent across IDE, CLI, and Web.
@@ -5957,7 +5957,7 @@ Type: Chalk talk · 300 – Advanced
 Kiro Crew is an open source AI coding workspace built on Kiro CLI that grew from a side project to 39,000 users and nearly 500 contributors inside Amazon. Unlike single-session assistants, Kiro Crew combines multi-step task orchestration, tool-use planning, and a shared context layer for real engineering workflows. In this chalk talk, we'll walk through how Kiro Crew decomposes complex tasks, selects and chains tools, manages execution state, and integrates with existing developer environments. We'll discuss the design trade-offs that enabled rapid adoption and our journey to open source.
 
 ### Powertools for agent DevOps: Debug reasoning, not just exceptions
-Speakers: Leandro Cavalcante Damascena (AWS - Amazon Web Services), Philipp Page (Amazon Web Services), Stefano Vozza (Amazon Web Services), Andrea Amorosi (AWS), Henrique Graca (AWS)
+Speakers: Leandro Cavalcante Damascena (AWS - Amazon Web Services), Philipp Page (Amazon Web Services), Andrea Amorosi (AWS), Henrique Graca (AWS), Stefano Vozza (Amazon Web Services)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442229931001cSHr
 Type: Builders' session · 400 – Expert
 Your agent returned the wrong answer — no exception, no alarm, it just reasoned poorly. Traditional monitoring catches crashes, not bad decisions. In this builder session, you'll use Powertools for AWS Lambda to build agent observability: Logger with log buffering to capture decision context only on failure, Tracer with annotations for confidence scores and tool selections, and Metrics tracking token cost and reasoning steps. Wire OTEL with Strands SDK for end-to-end traces across the agent loop. You leave with dashboards that answer "why did the agent decide this?" - not "did it crash?"
@@ -7881,7 +7881,7 @@ Type: Lightning talk · 300 – Advanced
 What if modernization started beyond the code? SoftServe is reimagining application modernization by working backwards from business needs and desired outcomes to determine what should change and why. In this session, see how SoftServe Agentic Application Modernization combines this outcome-driven approach with CAST Software, AWS Transform, Kiro, AI-DLC and specialized AI agents to accelerate discovery, assessment, transformation, and validation. Learn how SoftServe provides the AI foundation to orchestrate and govern these agents, turning modernization into an intelligent, repeatable journey that enables AI for organizations, connects business intent with technology decisions and execution on AWS. This presentation is brought to you by SoftServe, an AWS Partner.
 
 ### Build and test HA/DR architectures for Microsoft workloads on AWS
-Speakers: Kevin Sookhan (AWS), Chase Lindeman (Amazon), Luciano Bernardes (AWS), Sagal Farah (AWS), Sivasekar Elumalai (Amazon Web Services)
+Speakers: Sivasekar Elumalai (Amazon Web Services), Sagal Farah (AWS), Kevin Sookhan (AWS), Chase Lindeman (Amazon), Luciano Bernardes (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442229428001cp1C
 Type: Builders' session · 400 – Expert
 Can your Windows Server applications and SQL Server databases survive a system outage? In this builders' session, you'll find out by building and testing HA/DR architectures against simulated failures. Get hands-on experience with Elastic Disaster Recovery and Systems Manager to construct resilient infrastructure and recovery automation. Measure RTO and RPO in real time as you purposely break production workloads. Explore additional topics like RDS, S3, Elastic Beanstalk, and AWS Managed AD. You'll leave with a validated resiliency blueprint and the confidence to protect your most critical Microsoft workloads.
@@ -8678,7 +8678,7 @@ Type: Breakout session · 300 – Advanced
 Vulnerability management is evolving beyond detection. As AI agents generate and deploy code at machine speed, security teams need a fundamentally different approach to identifying, prioritizing, and resolving software vulnerabilities. In this session, explore how AWS thinks about the future of vulnerability management — from contributing to open source vulnerability databases and detecting malicious packages before they reach your pipeline, to enforcing remediation at scale without slowing development velocity. Learn how to shift from reactive CVE chasing to a proactive posture that accounts for AI-generated code, autonomous deployments, and the expanding software supply chain.
 
 ### Introducing AWS Assurance: AI-powered continuous monitoring
-Speakers: Marc Chene (AWS), McCall Peltier (AWS Village - Governance & Compliance)
+Speakers: McCall Peltier (AWS Village - Governance & Compliance), Marc Chene (AWS)
 page: https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442260920001cmcx
 Type: Lightning talk · 300 – Advanced
 Compliance doesn't have to mean spreadsheets, screenshots, and scrambling before audits. In this lightning talk, learn how AWS Assurance, a new AI-powered compliance service, provides continuous monitoring, collects evidence, and maps findings to built-in and custom frameworks. See how it natively scans AWS resources, including AI agents built on Amazon Bedrock AgentCore, severity-ranks every finding with prescriptive remediation recommendations, and provides a MCP server to query compliance posture in natural language. Walk away knowing how to go from setup to audit-ready.

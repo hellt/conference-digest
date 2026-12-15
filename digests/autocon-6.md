@@ -25,7 +25,7 @@ Goutam Nalamati
 
 ### From PoC to the NOC: A Multi-Agent Network Troubleshooting Platform at Internet2
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Karl%20Newell-%20From%20PoC%20to%20the%20NOC%20A%20Multi-Agent%20Network%20Troubleshooting%20Platform%20at%20Internet2.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%203%20-%20Friday/ac6-Karl%20Newell-%20From%20PoC%20to%20the%20NOC%20A%20Multi-Agent%20Network%20Troubleshooting%20Platform%20at%20Internet2.pdf) · [Recording](https://www.youtube.com/watch?v=lryvfSLkuww)
 
 Karl Newell
 

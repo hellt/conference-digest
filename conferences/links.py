@@ -130,6 +130,7 @@ DISPLAY = {"kubecon": "KubeCon", "nsdi": "NSDI", "sigcomm": "SIGCOMM", "srecon":
 # search: uploads are often retitled or shortened when published, and the
 # global results can bury them behind promo clips.
 UPLOAD_CHANNELS = {
+    "autocon": "@NetworkAutomationForum",
     "denog": "@DENOG",
     "chnug": "@CH-NUG",
     "netnod": "@netnodix",

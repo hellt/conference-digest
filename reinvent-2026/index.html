@@ -1,0 +1,1750 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AWS&#x27;s flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/reinvent-2026/">
+      
+      
+      
+        <link rel="prev" href="../nogfi-2026-11/">
+      
+      
+        <link rel="next" href="../grnog-24/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>AWS re:Invent 2026 - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="article" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="AWS re:Invent 2026 · Conference Digest" />
+<meta property="og:description" content="AWS&#39;s flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/reinvent-2026.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/reinvent-2026/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="AWS re:Invent 2026 · Conference Digest" />
+<meta property="twitter:description" content="AWS&#39;s flagship cloud conference on cloud architecture, networking, compute, containers, operations, AI, and security." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/reinvent-2026.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              AWS re:Invent 2026
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./.." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#owning-atoms-to-bits-how-aws-accelerates-network-innovation-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Owning atoms to bits: How AWS accelerates network innovation at scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efa-deep-dive-architecture-evolution-and-scaling-with-openai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EFA deep dive: Architecture, evolution, and scaling with OpenAI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-fastest-tokens-on-aws-inside-trn3sr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The fastest tokens on AWS: Inside Trn3SR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-llm-inference-cost-with-amazon-elasticache-for-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reduce LLM inference cost with Amazon ElastiCache for Valkey
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make every GPU count: Maximizing GPU efficiency for inference at scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-cluster-failure-patterns-on-aws-observe-diagnose-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GPU cluster failure patterns on AWS: observe, diagnose, recover
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-think-about-numa-optimizing-ai-inference-on-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to think about NUMA: Optimizing AI inference on EC2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-the-routes-change-live-bgp-with-aws-direct-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        See the routes change: Live BGP with AWS Direct Connect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managing-and-monitoring-aws-direct-connect-at-scale-customer-lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Managing and monitoring AWS Direct Connect at scale: customer lessons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#five-nines-network-availability-with-multipath-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Five-nines network availability with multipath resilience
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-amazon-ads-built-a-service-mesh-without-a-control-plane-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Amazon Ads Built a Service Mesh Without a Control Plane Service
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deep dive into networking architectures for Amazon EKS Hybrid Nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale, optimize and deploy inference with Karpenter and EKS Auto Mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From 1 to 20,000: Scale reliably on AWS Trainium with AWS EKS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-of-the-art-fairness-and-admission-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        State of the art Fairness and Admission Control
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-nitro-system-deep-dive-security-isolation-and-innovation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS Nitro System deep dive: Security, isolation, and innovation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-ai-factories-bring-production-scale-ai-to-your-data-center" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS AI Factories: Bring production scale AI to your data center
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentic-network-operations-with-aws-ops-agent-for-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agentic network operations with AWS Ops Agent for networking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teaching-telemetry-to-think-from-raw-signals-to-root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Teaching Telemetry to Think: From Raw Signals to Root Cause
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-epic-tale-hyperscale-storage-compute-for-the-fortnite-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An Epic Tale: Hyperscale Storage &amp; Compute for the Fortnite Ecosystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#democratizing-precision-time-on-ec2-make-clocks-work-for-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Democratizing precision time on EC2: make clocks work for you
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-need-names-too-open-standards-for-agent-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents need names too: Open standards for agent discovery
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifying-post-quantum-cryptography-at-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verifying Post-Quantum Cryptography at Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-evaluator-is-the-algorithm-evolving-sota-for-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Evaluator Is the Algorithm: Evolving SOTA for $15
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#owning-atoms-to-bits-how-aws-accelerates-network-innovation-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Owning atoms to bits: How AWS accelerates network innovation at scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efa-deep-dive-architecture-evolution-and-scaling-with-openai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EFA deep dive: Architecture, evolution, and scaling with OpenAI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-fastest-tokens-on-aws-inside-trn3sr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The fastest tokens on AWS: Inside Trn3SR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-llm-inference-cost-with-amazon-elasticache-for-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reduce LLM inference cost with Amazon ElastiCache for Valkey
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make every GPU count: Maximizing GPU efficiency for inference at scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-cluster-failure-patterns-on-aws-observe-diagnose-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GPU cluster failure patterns on AWS: observe, diagnose, recover
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-think-about-numa-optimizing-ai-inference-on-ec2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to think about NUMA: Optimizing AI inference on EC2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#see-the-routes-change-live-bgp-with-aws-direct-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        See the routes change: Live BGP with AWS Direct Connect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managing-and-monitoring-aws-direct-connect-at-scale-customer-lessons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Managing and monitoring AWS Direct Connect at scale: customer lessons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#five-nines-network-availability-with-multipath-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Five-nines network availability with multipath resilience
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-amazon-ads-built-a-service-mesh-without-a-control-plane-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Amazon Ads Built a Service Mesh Without a Control Plane Service
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deep dive into networking architectures for Amazon EKS Hybrid Nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale, optimize and deploy inference with Karpenter and EKS Auto Mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From 1 to 20,000: Scale reliably on AWS Trainium with AWS EKS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-of-the-art-fairness-and-admission-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        State of the art Fairness and Admission Control
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-nitro-system-deep-dive-security-isolation-and-innovation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS Nitro System deep dive: Security, isolation, and innovation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-ai-factories-bring-production-scale-ai-to-your-data-center" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS AI Factories: Bring production scale AI to your data center
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentic-network-operations-with-aws-ops-agent-for-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agentic network operations with AWS Ops Agent for networking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teaching-telemetry-to-think-from-raw-signals-to-root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Teaching Telemetry to Think: From Raw Signals to Root Cause
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-epic-tale-hyperscale-storage-compute-for-the-fortnite-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An Epic Tale: Hyperscale Storage &amp; Compute for the Fortnite Ecosystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#democratizing-precision-time-on-ec2-make-clocks-work-for-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Democratizing precision time on EC2: make clocks work for you
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-need-names-too-open-standards-for-agent-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents need names too: Open standards for agent discovery
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifying-post-quantum-cryptography-at-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verifying Post-Quantum Cryptography at Speed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-evaluator-is-the-algorithm-evolving-sota-for-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Evaluator Is the Algorithm: Evolving SOTA for $15
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      <div class="cd-post-toolbar">
+        <a class="cd-back" href="./..">← All digests</a>
+        
+          <span>17 min read</span>
+        
+      </div>
+      
+        
+
+  
+  
+
+
+<h1 id="aws-reinvent-2026">AWS re:Invent 2026<a class="headerlink" href="#aws-reinvent-2026" title="Permanent link">#</a></h1>
+<p><em>Note on sources: the re:Invent session pages are JavaScript-rendered and returned no additional content when fetched, so every write-up below is grounded in the session abstracts from the program text only. Numbers cited are the presenters' claims, not independently validated.</em></p>
+<!-- more -->
+
+<div class="digest-facts">
+<p><span class="digest-fact" markdown>November 30, 2026 – December 4, 2026</span>
+<span class="digest-fact" markdown><a href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog">Program</a></span></p>
+</div>
+<div class="digest-body">
+<h2 class="tier tier-core" id="core">Core<a class="headerlink" href="#core" title="Permanent link">#</a></h2>
+<div class="pick pick-core">
+<h3 id="owning-atoms-to-bits-how-aws-accelerates-network-innovation-at-scale"><a href="owning-atoms-to-bits-how-aws-accelerates-network-innovation-at-scale/">Owning atoms to bits: How AWS accelerates network innovation at scale</a><a class="headerlink" href="#owning-atoms-to-bits-how-aws-accelerates-network-innovation-at-scale" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441479257001GWPL">Abstract</a></p>
+</div>
+<p>Speakers: Stephen Callaghan (<a href="../companies/amazon/">AWS</a>), Giacomo Bernardi (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: This is the physical-fabric talk of the conference. AWS's Senior Principal Engineers covering "random graph fabrics" — the current rethink of data center topology orthodoxy beyond rigid CLOS — plus highly available systems for planet-scale ML, is exactly where the PM's DC-fabric and AI-networking interests converge.</li>
+<li><strong>What</strong>: How AWS's end-to-end ownership of its infrastructure (buildings, fiber, routers, protocols) lets it drive performance and resilience improvements into production quickly; specifically its application to random graph fabrics reshaping data center topologies and HA systems for ML at planet scale, plus the practice of refreshing, upgrading, and re-architecting live infrastructure without interrupting customer workloads. (from abstract only)</li>
+<li><strong>How</strong>: Not detailed in the abstract — the mechanism is full-stack ownership removing the coordination barriers that slow operators who depend on vendor silicon, optics, and software cycles. (from abstract only)</li>
+<li><strong>Where applicable</strong>: The ownership model is AWS-specific at a scale few can replicate; the transferable content is the operational discipline around live re-architecture and the design rationale for non-CLOS topologies.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="efa-deep-dive-architecture-evolution-and-scaling-with-openai"><a href="efa-deep-dive-architecture-evolution-and-scaling-with-openai/">EFA deep dive: Architecture, evolution, and scaling with OpenAI</a><a class="headerlink" href="#efa-deep-dive-architecture-evolution-and-scaling-with-openai" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442221452001ckfr">Abstract</a></p>
+</div>
+<p>Speakers: Sujith Katakam (<a href="../companies/openai/">OpenAI</a>), John Pangle (<a href="../companies/amazon/">Amazon</a>), Brian Barrett (<a href="../companies/amazon-web-services/">Amazon Web Services</a>)</p>
+<ul>
+<li><strong>Why</strong>: EFA is AWS's RDMA-class answer to networking for AI at scale, and OpenAI presenting its production adaptation on EC2 UltraServers — including disaggregated inference and expert parallelism — makes this the rare AI-networking session with a top-tier operator's deployment experience attached.</li>
+<li><strong>What</strong>: The EFA architecture and its evolution: multi-tenant, elastic, high-performance networking portable across instance types and accelerators via Libfabric; multipath packet spraying with out-of-order delivery and encryption of every byte in transit; scaled from HPC to today's largest AI training clusters; now evolving for disaggregated inference and expert parallelism. OpenAI covers adapting its production inference stack to EFA on UltraServers: Reliable Datagram semantics for GPU-to-GPU collectives, NCCL tuning, and topology-aware communication patterns. (from abstract only)</li>
+<li><strong>How</strong>: Packet spraying across multipath with reassembly tolerating out-of-order delivery (sidestepping classic ECMP flow-collapse concerns), per-byte encryption, and Libfabric as the portability layer; on the OpenAI side, collective and NCCL tuning matched to UltraServer topology. (from abstract only)</li>
+<li><strong>Where applicable</strong>: EFA/EC2 UltraServer-specific; the NCCL tuning and topology-aware communication lessons transfer to any large GPU training or disaggregated-inference cluster regardless of fabric.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="the-fastest-tokens-on-aws-inside-trn3sr"><a href="the-fastest-tokens-on-aws-inside-trn3sr/">The fastest tokens on AWS: Inside Trn3SR</a><a class="headerlink" href="#the-fastest-tokens-on-aws-inside-trn3sr" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441471229001GBZO">Abstract</a></p>
+</div>
+<p>Speakers: Ron Diamant (<a href="../companies/amazon/">Amazon</a>), Serina Tan (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: Decode is the bottleneck for agentic and long-context workloads, and purpose-built SRAM decode silicon is a genuine architectural shift in inference economics — with knock-on effects for how prefill/decode disaggregation shapes cluster and network design.</li>
+<li><strong>What</strong>: AWS Trainium3SR, an SRAM-based accelerator designed from the ground up for decode, and the architecture that separates prefill and decode onto purpose-matched hardware; how Trainium3SR fits into a disaggregated inference system alongside Trainium3. (from abstract only)</li>
+<li><strong>How</strong>: SRAM-centric design optimized for token-by-token generation (memory-bandwidth-bound decode), with workload-level prefill/decode disaggregation across Trainium3 and Trainium3SR. (from abstract only)</li>
+<li><strong>Where applicable</strong>: The AWS Trainium ecosystem; the prefill/decode-disaggregation system pattern generalizes to any inference platform, including GPU-based ones.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="reduce-llm-inference-cost-with-amazon-elasticache-for-valkey"><a href="reduce-llm-inference-cost-with-amazon-elasticache-for-valkey/">Reduce LLM inference cost with Amazon ElastiCache for Valkey</a><a class="headerlink" href="#reduce-llm-inference-cost-with-amazon-elasticache-for-valkey" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441469106001G8jt">Abstract</a></p>
+</div>
+<p>Speakers: Larry Im (<a href="../companies/amazon/">AWS</a>), Madelyn Olson (<a href="../companies/amazon/">AWS</a>), Chai Nuthalapati (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Agents resend long, repeated prompts every turn, so KV-cache reuse across turns is a real cost lever for self-hosted inference — and serving multi-megabyte KV tensors over RDMA from a distributed cache is a pattern the PM can evaluate beyond the AWS product wrapper.</li>
+<li><strong>What</strong>: Distributed KV caching via ElastiCache for Valkey for self-hosted LLM inference: claimed cuts of up to 40% in cost per million tokens and up to 80% in time-to-first-token; Valkey stores multi-megabyte tensors as native large objects, tiers them to NVMe, and serves them over RDMA at 220 Gbps per instance; production design patterns with open-weight models and vLLM. (from abstract only)</li>
+<li><strong>How</strong>: KV tensors are cached as Valkey large objects (avoiding serialization overhead), tiered between memory and NVMe, and fetched by inference instances over RDMA rather than recomputed. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Self-hosted inference (vLLM plus open-weight models) on AWS; the KV-tiering-over-RDMA pattern is general, but the 220 Gbps figure is per-instance on AWS instance types.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale"><a href="make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale/">Make every GPU count: Maximizing GPU efficiency for inference at scale</a><a class="headerlink" href="#make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441465319001G3IT">Abstract</a></p>
+</div>
+<p>Speakers: Meng Dong (<a href="../companies/openai/">OpenAI</a>), Erik Anderson (<a href="../companies/amazon/">AWS</a>), Archana Balakrishnan (<a href="../companies/amazon-web-services/">Amazon Web Services</a>)</p>
+<ul>
+<li><strong>Why</strong>: At NVL72 granularity, a badly placed job fragments a capacity block or strands GPUs behind a topology boundary — scheduling across NVLink domains is now a first-order operational problem, and OpenAI sharing production bin-packing strategies on UltraServers is exactly the kind of operator experience that transfers.</li>
+<li><strong>What</strong>: Scheduling and bin-packing strategies developed for production inference on Amazon EC2 UltraServers: rack-aware placement respecting 72-GPU NVLink domains, handling mixed workload profiles (prefill vs. decode vs. batch), maximizing capacity-block utilization, and Kubernetes scheduling primitives that enforce topology constraints. (from abstract only)</li>
+<li><strong>How</strong>: Topology-aware placement and bin-packing that treats the NVLink domain as the atomic scheduling unit, with K8s primitives (topology hints/constraints) enforcing it. (from abstract only)</li>
+<li><strong>Where applicable</strong>: NVIDIA NVL72-rack-based fleets (EC2 UltraServers, OpenAI + AWS production context); the placement principles apply to any topology-bounded GPU fleet, including Trainium UltraServers.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="gpu-cluster-failure-patterns-on-aws-observe-diagnose-recover"><a href="gpu-cluster-failure-patterns-on-aws-observe-diagnose-recover/">GPU cluster failure patterns on AWS: observe, diagnose, recover</a><a class="headerlink" href="#gpu-cluster-failure-patterns-on-aws-observe-diagnose-recover" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442224610001cWDT">Abstract</a></p>
+</div>
+<p>Speakers: Harish Rao (<a href="../companies/amazon/">Amazon</a>), SooJung Lee (<a href="../companies/amazon/">AWS</a>), Keita Watanabe (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Natarajan Chennimalai Kumar (<a href="../companies/amazon/">AWS</a>), Daisuke Miyamoto (<a href="../companies/amazon-web-services-japan/">Amazon Web Services Japan</a>)</p>
+<ul>
+<li><strong>Why</strong>: At fleet scale, failure signatures invert: NCCL timeouts that are really storage problems, health-check-passing GPUs that corrupt results. Hard-won triage knowledge delivered in runbook form is immediately reusable by anyone operating GPU clusters.</li>
+<li><strong>What</strong>: Failure modes that only appear at cluster scale, and how to diagnose them on NVIDIA EC2 instances with EFA: reading NCCL debug logs, interpreting all-reduce bus bandwidth against per-instance baselines, and running open-source health checks that catch faults early; the session provides a failure-signature runbook and triage method drawn from operating large GPU fleets. (from abstract only)</li>
+<li><strong>How</strong>: Hands-on diagnosis of reproduced failures, baseline comparison of collective busbw, and pre-emptive health checks rather than post-failure debugging. (from abstract only)</li>
+<li><strong>Where applicable</strong>: NVIDIA GPU + EFA clusters on AWS; the triage method generalizes to any NCCL-based fleet — the specific baselines are per-instance-type.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="how-to-think-about-numa-optimizing-ai-inference-on-ec2"><a href="how-to-think-about-numa-optimizing-ai-inference-on-ec2/">How to think about NUMA: Optimizing AI inference on EC2</a><a class="headerlink" href="#how-to-think-about-numa-optimizing-ai-inference-on-ec2" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441493818001G8WE">Abstract</a></p>
+</div>
+<p>Speakers: Tyler Jones (<a href="../companies/amazon/">AWS</a>), Kinnar Sen (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: NUMA misalignment silently costs throughput on CPU inference and bites GPU workloads too (preprocessing, KV-cache offload on the host). A distinguished-level chalk talk on hardware-topology-aware inference is practical across any deployment, cloud or on-prem.</li>
+<li><strong>What</strong>: Why NUMA topology shapes how model weights reach compute cores; what changes across Graviton-, Intel-, and AMD-based instances; deliberate thread-to-data alignment for CPU inference where SIMD/AMX amplify per-core bandwidth demands; host-side NUMA effects on GPU instances. (from abstract only)</li>
+<li><strong>How</strong>: Understanding per-instance topology and aligning threads, memory allocation, and data placement to NUMA nodes. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Any multi-socket inference deployment on EC2 or bare metal; a general technique, not AWS-specific.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="see-the-routes-change-live-bgp-with-aws-direct-connect"><a href="see-the-routes-change-live-bgp-with-aws-direct-connect/">See the routes change: Live BGP with AWS Direct Connect</a><a class="headerlink" href="#see-the-routes-change-live-bgp-with-aws-direct-connect" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442257039001cTAG">Abstract</a></p>
+</div>
+<p>Speakers: Harold Lotz (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Josh Dean (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: Watching a Direct Connect maintenance unfold live from both sides of the BGP session — including how AWS signals maintenance ahead of time so traffic shifts before any route is withdrawn — is a rare concrete demonstration of maintenance choreography done without paging anyone.</li>
+<li><strong>What</strong>: A live show-and-tell of a Direct Connect maintenance from the AWS side and the customer's on-prem router: how AWS signals maintenance via AS path prepending and graceful shutdown, how traffic shifts to the backup path before route withdrawal, and the policy/checklist to survive a maintenance without an incident. (from abstract only)</li>
+<li><strong>How</strong>: BGP traffic engineering — prepending to de-prefer a path ahead of time, graceful shutdown ordering failover before withdrawal — observed live on both endpoints. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Direct Connect customers from 1G to hundreds of 100G ports; the prepending/graceful-shutdown sequencing is a general eBGP maintenance technique applicable to any operator's practice.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="managing-and-monitoring-aws-direct-connect-at-scale-customer-lessons"><a href="managing-and-monitoring-aws-direct-connect-at-scale-customer-lessons/">Managing and monitoring AWS Direct Connect at scale: customer lessons</a><a class="headerlink" href="#managing-and-monitoring-aws-direct-connect-at-scale-customer-lessons" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441479561001GfXl">Abstract</a></p>
+</div>
+<p>Speakers: Dave Gadling (<a href="../companies/meta/">Meta</a>), Robin Rodriguez (<a href="../companies/amazon/">AWS</a>), Pratik Mankad (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Meta operating one of the world's largest Direct Connect footprints — spanning regions and supporting AI training workloads — sharing monitoring practice (BGP session health metrics, prefix counts, VIF rate limiting, synthetic path monitoring) is hyperscaler interconnect operations experience, directly in the PM's DC/WAN interconnect space.</li>
+<li><strong>What</strong>: Customer best practices for operating a hyperscale Direct Connect estate: new monitoring capabilities including CloudWatch metrics for BGP session health and prefix counts, VIF rate limiters preventing bandwidth contention across shared connections, and Network Synthetic Monitor for proactive path-level diagnostics; strategies for alerting, capacity planning, and unified cross-Region dashboards. (from abstract only)</li>
+<li><strong>How</strong>: Layered monitoring (session-level metrics, prefix-count tracking, per-VIF rate limits, synthetic path probing) with unified dashboards for cross-Region visibility. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Large multi-region Direct Connect footprints; Meta-specific scale, but the monitoring categories and rate-limiter rationale generalize to any substantial interconnect estate.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="five-nines-network-availability-with-multipath-resilience"><a href="five-nines-network-availability-with-multipath-resilience/">Five-nines network availability with multipath resilience</a><a class="headerlink" href="#five-nines-network-availability-with-multipath-resilience" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442261056001c8FF">Abstract</a></p>
+</div>
+<p>Speakers: Jorge Vasquez (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: A 99.999% packet-delivery SLA implemented by replicating traffic across diverse AWS backbone paths — first-arriving packet wins, duplicates discarded — is a notable new resilience primitive that turns backbone path diversity into an SLA product.</li>
+<li><strong>What</strong>: A new VPC capability delivering five-nines packet delivery over the AWS backbone by replicating traffic across multiple diverse paths, delivering the first arriving packet and discarding duplicates, so traffic keeps flowing if one path degrades; enabled with a single setting on cross-Region VPC peering and Transit Gateway connections with no application changes. (from abstract only)</li>
+<li><strong>How</strong>: Path-level replication with duplicate suppression at the receiver, exposing bandwidth and path diversity as a simple toggle for region-to-region traffic. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Cross-Region VPC peering and Transit Gateway on the AWS backbone — inherently AWS-specific since it depends on AWS's owned path diversity; the concept (replication-over-diverse-paths as a managed SLA) is a design idea worth watching elsewhere.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="how-amazon-ads-built-a-service-mesh-without-a-control-plane-service"><a href="how-amazon-ads-built-a-service-mesh-without-a-control-plane-service/">How Amazon Ads Built a Service Mesh Without a Control Plane Service</a><a class="headerlink" href="#how-amazon-ads-built-a-service-mesh-without-a-control-plane-service" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442256737001cYLc">Abstract</a></p>
+</div>
+<p>Speakers: Garry Galinsky (<a href="../companies/amazon/">AWS</a>), Yiwen Luo (<a href="../companies/amazon/">Amazon</a>), Soham Kale (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: A service mesh whose control plane is fully serverless (Lambda + S3) yet manages hundreds of Envoy proxies at 100K+ RPS with 2ms p99 overhead is a genuinely different mesh operating model — relevant to anyone weighing Envoy/mesh control-plane costs.</li>
+<li><strong>What</strong>: Amazon Ads' mesh architecture: Envoy sidecars on Amazon ECS for service-to-service traffic, an edge proxy for external ingress, and a fully serverless xDS control plane built on AWS Lambda and S3 — no long-running control plane servers — serving hundreds of Envoys at 100K+ RPS with 2ms p99 overhead. (from abstract only)</li>
+<li><strong>How</strong>: xDS state served statelessly out of Lambda/S3 rather than a dedicated controller deployment; Envoy sidecars pull configuration and keep the data plane independent of control-plane uptime. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Amazon Ads-specific deployment, but the architecture is reproducible with open components (Envoy xDS + serverless functions); a useful contrast to Istio/Cilium control-plane models.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes"><a href="deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes/">Deep dive into networking architectures for Amazon EKS Hybrid Nodes</a><a class="headerlink" href="#deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442238827001cdLF">Abstract</a></p>
+</div>
+<p>Speakers: YoungJoon Jeong (<a href="../companies/amazon/">AWS</a>), Sheng Chen (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Squarely in the PM's Kubernetes-networking wheelhouse: IPAM and routing strategies for hybrid pod networks, Cilium BGP control-plane integration with on-prem infrastructure, load balancing and Service networking options for hybrid nodes, and the EKS Hybrid Nodes gateway.</li>
+<li><strong>What</strong>: Hybrid networking design patterns for EKS Hybrid Nodes: IPAM and routing strategies for hybrid pod networks, Cilium BGP control-plane integration with on-premises infrastructure, load balancing and Kubernetes services networking options, and a deep dive on the new EKS Hybrid Nodes gateway for pod-to-pod communication, webhook connectivity, and AWS service integration across cloud and on-prem — without changes to existing network infrastructure. (from abstract only)</li>
+<li><strong>How</strong>: Advertising pod reachability on-prem via Cilium's BGP control plane with deliberate IPAM design, plus a gateway component abstracting the cloud/on-prem boundary. (from abstract only)</li>
+<li><strong>Where applicable</strong>: EKS Hybrid Nodes (on-prem nodes joining a cloud-hosted control plane); the Cilium BGP + IPAM patterns generalize to any hybrid Kubernetes setup.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode"><a href="scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode/">Scale, optimize and deploy inference with Karpenter and EKS Auto Mode</a><a class="headerlink" href="#scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442238943001cHVK">Abstract</a></p>
+</div>
+<p>Speakers: Sheetal Joshi (<a href="../companies/amazon/">AWS</a>), Erez Zarum (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: For accelerated compute, the wrong instance choice, scheduling constraint, or disruption policy directly costs GPU utilization; this covers how EKS provisions and scales accelerated nodes for real inference workloads — practical K8s capacity engineering.</li>
+<li><strong>What</strong>: How EKS Auto Mode and self-managed Karpenter provision and scale accelerated compute for inference: instance selection across GPU and accelerator families, topology-aware scheduling, NodePool and disruption settings that keep utilization high without hurting latency-sensitive serving, Dynamic Resource Allocation and GPU sharing to squeeze more inference per device, and accelerator-aware node repair for long-running jobs. (from abstract only)</li>
+<li><strong>How</strong>: NodePool/disruption-budget tuning plus DRA-based GPU sharing, with topology awareness in scheduling. (from abstract only)</li>
+<li><strong>Where applicable</strong>: EKS on AWS; the disruption-policy and topology-aware-provisioning reasoning transfers to any K8s cluster running inference.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks"><a href="from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks/">From 1 to 20,000: Scale reliably on AWS Trainium with AWS EKS</a><a class="headerlink" href="#from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780442234564001c6Fm">Abstract</a></p>
+</div>
+<p>Speakers: Chelsie Zhang (<a href="../companies/amazon/">Amazon</a>), Yahav Biran (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: A concrete, named resiliency stack for distributed training and inference on Kubernetes — DRA topology scheduling, sub-second fault detection, taint-based automated recovery — scaling from one accelerator to 20,000 is a transferable operational blueprint.</li>
+<li><strong>What</strong>: The resiliency stack for Trainium on EKS: Neuron DRA Driver for topology-aware scheduling, UltraServer Operator for provisioning UltraServer workloads, Neuron Observer for sub-second fault detection, and Device Taint for automated recovery — patterns supporting fault-tolerant training and inference from a single accelerator to 20,000. (from abstract only)</li>
+<li><strong>How</strong>: Kubernetes DRA for topology-aware allocation, an operator to manage UltraServer-scale workloads, a fast-fault detector, and taint-driven eviction/recovery closing the loop. (from abstract only)</li>
+<li><strong>Where applicable</strong>: AWS Trainium + EKS; the detect → taint → recover operator pattern generalizes directly to NVIDIA-based fleets.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="state-of-the-art-fairness-and-admission-control"><a href="state-of-the-art-fairness-and-admission-control/">State of the art Fairness and Admission Control</a><a class="headerlink" href="#state-of-the-art-fairness-and-admission-control" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494940001Gt5u">Abstract</a></p>
+</div>
+<p>Speakers: Colm MacCarthaigh (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Colm MacCarthaigh's fairness/admission-control material — back-pressure, PID control loops, shuffle sharding, floodgates — is the definitive practical treatment of preventing metastable failures, thundering herds, and noisy neighbors; it transfers to any large distributed system, networks included.</li>
+<li><strong>What</strong>: Practical techniques that prevent or mitigate long outages, metastable events, thundering herds, DoS, resource/concurrency starvation, and noisy neighbors: back-pressure, PID control loops, shuffle sharding, floodgates, and other techniques developed at AWS, plus common industry mistakes. (from abstract only)</li>
+<li><strong>How</strong>: Interactive chalk talk on the mechanisms: shuffle sharding (per-client isolated resource slices), admission floodgates, and control-theory framing of load management. (from abstract only)</li>
+<li><strong>Where applicable</strong>: General — any high-scale service or platform; AWS-derived but not AWS-specific.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="aws-nitro-system-deep-dive-security-isolation-and-innovation"><a href="aws-nitro-system-deep-dive-security-isolation-and-innovation/">AWS Nitro System deep dive: Security, isolation, and innovation</a><a class="headerlink" href="#aws-nitro-system-deep-dive-security-isolation-and-innovation" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441467781001GJgx">Abstract</a></p>
+</div>
+<p>Speakers: Alexander Graf (<a href="../companies/amazon-web-services-development-center-germany-gmbh/">Amazon Web Services Development Center Germany GmbH</a>), Scott Peterson (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: Nitro is the canonical hyperscale DPU/offload architecture; the sixth generation adding the Nitro Isolation Engine — formal verification applied to cloud isolation, extended to containers — matters both as DPU reference architecture and as verification reaching production infrastructure.</li>
+<li><strong>What</strong>: Nitro architecture from custom silicon and modular card design to networking and storage offload; the sixth-generation Nitro Isolation Engine bringing formal verification to cloud isolation and extending Nitro-level isolation to containers; how Nitro enables enhanced networking and confidential computing. (from abstract only)</li>
+<li><strong>How</strong>: Purpose-built hardware/firmware offloads network and storage virtualization away from instance CPUs; formal verification is applied to the isolation properties of that offload path. (from abstract only)</li>
+<li><strong>Where applicable</strong>: AWS-specific silicon and firmware; as a design pattern it is the industry reference point for DPU-based multi-tenant offload.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="aws-ai-factories-bring-production-scale-ai-to-your-data-center"><a href="aws-ai-factories-bring-production-scale-ai-to-your-data-center/">AWS AI Factories: Bring production scale AI to your data center</a><a class="headerlink" href="#aws-ai-factories-bring-production-scale-ai-to-your-data-center" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441463863001G5Cr">Abstract</a></p>
+</div>
+<p>Speakers: Pranav Chachra (<a href="../companies/amazon/">AWS</a>), Gareth Tucker (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Daniel Xu (<a href="../companies/anthropic/">Anthropic</a>)</p>
+<ul>
+<li><strong>Why</strong>: Strategically significant for the PM's private-cloud/AI-infrastructure scope: AWS's answer to sovereignty, data gravity, and latency constraints — fully AWS-operated AI infrastructure in customer data centers, with Anthropic participating. More product/program than engineering, but it defines where the on-prem AI line is being drawn.</li>
+<li><strong>What</strong>: AWS AI Factories: AWS and NVIDIA AI infrastructure deployed directly into the customer's data center, fully operated, maintained, and continuously updated by AWS, running leading foundation models on-premises for training and inference without separately negotiated model-provider agreements; positioning around sovereignty, control, and time-to-value. (from abstract only)</li>
+<li><strong>How</strong>: Program-level architecture (operated service in customer facilities) rather than deep technical mechanism in the abstract. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Organizations with sovereignty, data-gravity, or latency constraints; the model is AWS-operated rather than self-built — essentially the opposite of DIY on-prem AI, and the scale of an individual factory is not stated.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="agentic-network-operations-with-aws-ops-agent-for-networking"><a href="agentic-network-operations-with-aws-ops-agent-for-networking/">Agentic network operations with AWS Ops Agent for networking</a><a class="headerlink" href="#agentic-network-operations-with-aws-ops-agent-for-networking" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441472451001GXrN">Abstract</a></p>
+</div>
+<p>Speakers: Neil Yajnik (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Vishwas Puttasubbappa (<a href="../companies/amazon-inc/">Amazon Inc.</a>)</p>
+<ul>
+<li><strong>Why</strong>: An early, concrete look at agentic AI applied to network operations — unifying observability across hundreds of thousands of resources and thousands of accounts, and correlating findings that today arrive in separate consoles — directly in the PM's ML-for-operations space.</li>
+<li><strong>What</strong>: AWS Ops Agent for networking as an "AWS networking expert alongside the team": unified network observability in a single agentic experience, topology and reachability visibility, security posture assessment, and analysis; demos include detecting a Network Firewall inspection bypass and investigating a Transit Gateway event; aimed at enterprises managing huge multi-account estates with no single view of monitoring coverage. (from abstract only)</li>
+<li><strong>How</strong>: An agent that correlates findings across network consoles and accounts into unified incident analysis, working within existing operations experiences. (from abstract only)</li>
+<li><strong>Where applicable</strong>: AWS enterprise networking estates; a product session — the transferable value is the demonstration of what agentic netops can and cannot yet do.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="teaching-telemetry-to-think-from-raw-signals-to-root-cause"><a href="teaching-telemetry-to-think-from-raw-signals-to-root-cause/">Teaching Telemetry to Think: From Raw Signals to Root Cause</a><a class="headerlink" href="#teaching-telemetry-to-think-from-raw-signals-to-root-cause" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494533001GKz1">Abstract</a></p>
+</div>
+<p>Speakers: Shiva Kasiviswanathan (<a href="../companies/amazon/">AWS</a>), Krishna Balasubramanian (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: A distinguished-level chalk talk on the architecture of agentic observability — how to give an AI incident investigator the context it starts cold without — squarely in the PM's ML-for-infrastructure-operations interest.</li>
+<li><strong>What</strong>: An intelligence layer for agentic observability: streaming detectors and a live service graph distill billions of signals into incident observations, then fine-tuned reasoning models built on open-weight LLMs correlate them into ranked root causes; explicit discussion of what to teach a model (fine-tune) versus retrieve at inference, how domain fine-tuning beats frontier scale, and where reasoning models still fail. (from abstract only)</li>
+<li><strong>How</strong>: A distillation pipeline (streaming detectors + live service graph) feeding fine-tuned open-weight reasoning models that rank causes, rather than an agent rebuilding context from raw documents every time. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Any large telemetry estate; AWS-flavored, but the fine-tune-vs-retrieve design question is general for ML-for-ops.</li>
+</ul>
+</div>
+<h2 class="tier tier-adjacent" id="adjacent">Adjacent<a class="headerlink" href="#adjacent" title="Permanent link">#</a></h2>
+<div class="pick pick-adjacent">
+<h3 id="an-epic-tale-hyperscale-storage-compute-for-the-fortnite-ecosystem"><a href="an-epic-tale-hyperscale-storage-compute-for-the-fortnite-ecosystem/">An Epic Tale: Hyperscale Storage &amp; Compute for the Fortnite Ecosystem</a><a class="headerlink" href="#an-epic-tale-hyperscale-storage-compute-for-the-fortnite-ecosystem" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441477430001GdX8">Abstract</a></p>
+</div>
+<p>Speakers: Paul Sharpe (Epic Games, Inc.), Dan Backhaus (<a href="../companies/amazon/">AWS</a>), Mattias Jansson (Epic Games, Inc.)</p>
+<ul>
+<li><strong>Why</strong>: Not networking per se, but a serious multi-region platform-engineering reference architecture — distributed version control for petabyte-scale binaries, an ephemeral multi-region compute orchestrator, EKS control planes with durable workflows — with lessons on tenant isolation and sovereignty that transfer to any large platform.</li>
+<li><strong>What</strong>: The AWS architecture behind Epic's Lore (distributed version control for massive binary repositories) and Overmind (multi-region ephemeral compute orchestrator): self-managed scheduling on EC2, S3/DynamoDB/Keyspaces/Aurora for the data plane, EKS-hosted control planes running durable workflows, and MSK for replayable event streams; lessons on tenant isolation, regional sovereignty, and global platform scale. (from abstract only)</li>
+<li><strong>How</strong>: Event-sourced orchestration with replayable streams (MSK), durable workflow control planes on EKS, and a serverless data plane. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Large multi-tenant content and gaming platforms; Epic-specific, but the orchestration and data-plane patterns generalize.</li>
+</ul>
+</div>
+<div class="pick pick-adjacent">
+<h3 id="democratizing-precision-time-on-ec2-make-clocks-work-for-you"><a href="democratizing-precision-time-on-ec2-make-clocks-work-for-you/">Democratizing precision time on EC2: make clocks work for you</a><a class="headerlink" href="#democratizing-precision-time-on-ec2-make-clocks-work-for-you" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441498191001GgTK">Abstract</a></p>
+</div>
+<p>Speakers: Josh Levinson (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Shamik Chakraborty (<a href="../companies/amazon/">Amazon</a>)</p>
+<ul>
+<li><strong>Why</strong>: Microsecond-accurate time on instances changes what is safely buildable in distributed systems — and precise time sync is a long-standing networking topic (PTP/GNSS distribution). The open-source ClockBound error-bound interface is a portable idea.</li>
+<li><strong>What</strong>: Amazon Time Sync now delivering microsecond accuracy on EC2, making wall-clock precision a usable design feature; how customers in databases, AI, financial services, and media design differently with precise clocks; open-source ClockBound work exposing the clock error bound as a standard application interface. (from abstract only)</li>
+<li><strong>How</strong>: Precise time distribution to instances plus an error-bound API so applications can reason about clock trustworthiness rather than pretending clocks are exact. (from abstract only)</li>
+<li><strong>Where applicable</strong>: EC2 (and comparable precise-time clouds); the ClockBound error-bound pattern is open-source and portable to other environments.</li>
+</ul>
+</div>
+<h2 class="tier tier-wildcard" id="wildcard">Wildcard<a class="headerlink" href="#wildcard" title="Permanent link">#</a></h2>
+<div class="pick pick-wildcard">
+<h3 id="agents-need-names-too-open-standards-for-agent-discovery"><a href="agents-need-names-too-open-standards-for-agent-discovery/">Agents need names too: Open standards for agent discovery</a><a class="headerlink" href="#agents-need-names-too-open-standards-for-agent-discovery" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441479834001Gqmr">Abstract</a></p>
+</div>
+<p>Speakers: Bhargav Talluri (<a href="../companies/amazon-web-services/">Amazon Web Services</a>), Jeffrey Damick (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Not about the PM's core infrastructure, but a signal of where the internet's naming layer is heading: as AI agents become infrastructure, they need decentralized naming, discovery, and trust — built on DNS of all things. Standards-first, no vendor lock-in.</li>
+<li><strong>What</strong>: Open standards for naming, discovering, and trusting AI agents: AWS contributions to DNS-AID (IETF/Linux Foundation) and AI-Catalog (Linux Foundation) defining an agent discovery layer atop existing DNS; the specs include SVCB records, W3C DIDs, Verifiable Credentials, and HTTP Message Signatures, enabling anyone to resolve and verify an agent with off-the-shelf libraries and a single DNS query. (from abstract only)</li>
+<li><strong>How</strong>: Layer agent identity and discovery onto existing DNS infrastructure using SVCB records plus DIDs/Verifiable Credentials for trust and HTTP Message Signatures for authenticity. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Early-stage, general internet infrastructure rather than AWS-specific; worth tracking for anyone who runs DNS or builds agent platforms.</li>
+</ul>
+</div>
+<div class="pick pick-wildcard">
+<h3 id="verifying-post-quantum-cryptography-at-speed"><a href="verifying-post-quantum-cryptography-at-speed/">Verifying Post-Quantum Cryptography at Speed</a><a class="headerlink" href="#verifying-post-quantum-cryptography-at-speed" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494710001GCwo">Abstract</a></p>
+</div>
+<p>Speakers: Hanno Becker (<a href="../companies/amazon-web-services/">Amazon Web Services</a>)</p>
+<ul>
+<li><strong>Why</strong>: A surprising inversion of the performance/assurance trade-off: automated reasoning used to <em>superoptimize</em> post-quantum crypto at the assembly level, then formally verify the result — assurance enabling speed rather than costing it. A genuinely novel technique direction in production at cloud scale.</li>
+<li><strong>What</strong>: mlkem-native and mldsa-native, open-source post-quantum cryptography libraries co-maintained by AWS and deployed in AWS-LC (Amazon's crypto library): constraint-solving-based automated superoptimization at the assembly level with formal verification vetting the output — deployed at cloud scale. (from abstract only)</li>
+<li><strong>How</strong>: Automated reasoning (constraint solving) searches the assembly-level optimization space, and formal verification checks the result, replacing the handwritten-assembly-vs-clean-code trade-off. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Cryptographic libraries generally; open-source and usable beyond AWS. The technique (verified superoptimization) extends well beyond crypto.</li>
+</ul>
+</div>
+<div class="pick pick-wildcard">
+<h3 id="the-evaluator-is-the-algorithm-evolving-sota-for-15"><a href="the-evaluator-is-the-algorithm-evolving-sota-for-15/">The Evaluator Is the Algorithm: Evolving SOTA for $15</a><a class="headerlink" href="#the-evaluator-is-the-algorithm-evolving-sota-for-15" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494589001GmFd">Abstract</a></p>
+</div>
+<p>Speakers: Rohit Malshe (<a href="../companies/amazon-com/">Amazon.com</a>), Michael Wagner (<a href="../companies/amazon-and-university-of-washington/">Amazon and University of Washington</a>)</p>
+<ul>
+<li><strong>Why</strong>: A provocative claimed result — that evaluator quality, not model choice, determines whether LLM-guided evolutionary search finds SOTA — from experiments at 20× the scale of Google's AlphaEvolve, plus a production vehicle-routing deployment. Not the PM's domain, but it changes how to think about AI-driven optimization of infrastructure problems.</li>
+<li><strong>What</strong>: A claimed "evaluator-dominance principle": when the evaluation function provides smooth gradient signal, SOTA emerges automatically regardless of model choice; when it doesn't, no compute compensates. Derived from stress-testing evolutionary search across 403 problems in 27 domains on Amazon Bedrock (claimed 20× AlphaEvolve's scale), achieving 96% SOTA-matching at $15/problem median cost; includes a Bedrock-native architecture (MAP-Elites, staged evaluation cascade, Opus/Haiku phase routing) and a production vehicle-routing deployment claiming 1.28% savings on 100,000-customer routes at $530 total spend. (from abstract only)</li>
+<li><strong>How</strong>: Evolutionary search (MAP-Elites) with a staged evaluation cascade and model phase routing, where evaluator design determines success or failure. (from abstract only)</li>
+<li><strong>Where applicable</strong>: Optimizable domains with cheap, informative evaluation (routing, scheduling — infrastructure-adjacent); all magnitudes are the presenters' claims and warrant caution until independently validated.</li>
+</ul>
+</div>
+<h2 class="tier tier-themes" id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>AI inference is re-architecting the entire stack</strong>: purpose-built decode silicon (Trainium3SR), prefill/decode disaggregation, KV caches served over RDMA at 220 Gbps, EFA evolving for expert parallelism, and topology-aware scheduling over NVLink domains — inference is now a systems-design problem spanning silicon to orchestrator.</li>
+<li><strong>Kubernetes has become the control plane for accelerator fleets</strong>: DRA for topology-aware GPU allocation, Karpenter/Auto Mode provisioning across accelerator families, GPU sharing, taint-based automated recovery, and Trainium resiliency operators — K8s scheduling primitives now encode rack and interconnect topology as first-class constraints.</li>
+<li><strong>Operating live infrastructure without downtime is a discipline of its own</strong>: atoms-to-bits refresh of running fabrics, BGP maintenance choreography (prepend, then gracefully shut down), five-nines multipath replication over the backbone, and admission control against metastable failure.</li>
+<li><strong>Agentic AI is turning inward on operations</strong>: an agentic network-operations experience over multi-account AWS estates, and reasoning models that turn raw telemetry into ranked root causes — ML-for-ops is graduating from anomaly dashboards to agents that investigate.</li>
+<li><strong>Hybrid and sovereign deployments are back</strong>: AI Factories (AWS-operated AI infrastructure in customer data centers) and EKS Hybrid Nodes (on-prem nodes with Cilium BGP and gateway-based cloud integration) — the cloud/on-prem boundary is being redrawn around AI data gravity.</li>
+<li><strong>Formal methods are reaching production</strong>: the Nitro Isolation Engine (formal verification of cloud isolation) and verified superoptimized PQC — assurance is increasingly delivered at speed rather than traded against it.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">About this digest</p>
+<p>ToFaRev picked and wrote this digest on Nebius Token Factory, from the conference's published program. A person reviewed it in a pull request before it was published. Write-ups marked "from abstract only" had no fuller source to read. Source: <a href="https://github.com/hellt/conference-digest/blob/main/digests/reinvent-2026.md"><code>digests/reinvent-2026.md</code></a> · prompt: <a href="https://github.com/hellt/conference-digest/blob/main/prompts/reinvent-2026.md"><code>prompts/reinvent-2026.md</code></a></p>
+</div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../nogfi-2026-11/" class="md-footer__link md-footer__link--prev" aria-label="Previous: nog.fi meeting 2026.11">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                nog.fi meeting 2026.11
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../grnog-24/" class="md-footer__link md-footer__link--next" aria-label="Next: GRNOG 24 (Serafio City of Athens)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                GRNOG 24 (Serafio City of Athens)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/video.js"></script>
+      
+        <script src="../javascripts/slides.js"></script>
+      
+        <script src="../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

@@ -27,6 +27,8 @@ Philip Kiely
 
 ### Keep the Harness, Own Your Inference
 
+**Links:** [Recording](https://www.youtube.com/watch?v=8qaJcrhTraA)
+
 Francisco Javier Arceo
 
 - **Why**: Speaks directly to the decoupling of agent harnesses from serving infrastructure — the same architectural question the PM faces in cloud platform work, applied to the AI stack.
@@ -119,6 +121,8 @@ Simon Willison
 - **Where applicable**: General-audience overview; worth 20 minutes for the export-control and open-weights threads alone, which bear directly on accelerator supply and model strategy.
 
 ### Multiplayer software factories
+
+**Links:** [Recording](https://www.youtube.com/watch?v=jff02Et8VvA)
 
 Patrick Debois
 

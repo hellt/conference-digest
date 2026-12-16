@@ -102,7 +102,7 @@ Kunihiro Ishiguro, CTO, Hash-Set (creator of GNU Zebra, the ancestor of Quagga a
 
 ### SONiC Workshop: New Routing Stack zebra-rs on SONiC - Kunihiro Ishiguro, Hash - Set
 
-**Links:** [Abstract](https://onesummit2026.sched.com/event/2jx9T/sonic-workshop-new-routing-stack-zebra-rs-on-sonic-kunihiro-ishiguro-hash-set)
+**Links:** [Abstract](https://onesummit2026.sched.com/event/2jx9T/sonic-workshop-new-routing-stack-zebra-rs-on-sonic-kunihiro-ishiguro-hash-set) · [Slides](https://hosted-files.sched.co/onesummit2026/b5/New%20routing%20stack%20zebra-rs%20on%20SONiC.pdf)
 
 Kunihiro Ishiguro, CTO, Hash-Set
 
@@ -113,7 +113,7 @@ Kunihiro Ishiguro, CTO, Hash-Set
 
 ### SONiC Workshop: NSF Upgrade Validation Infrastructure, Thinesh V S & Mohamed Ismayil, Google
 
-**Links:** [Abstract](https://onesummit2026.sched.com/event/2jxAW/sonic-workshop-nsf-upgrade-validation-infrastructure-thinesh-v-s-mohamed-ismayil-google)
+**Links:** [Abstract](https://onesummit2026.sched.com/event/2jxAW/sonic-workshop-nsf-upgrade-validation-infrastructure-thinesh-v-s-mohamed-ismayil-google) · [Slides](https://hosted-files.sched.co/onesummit2026/65/NSF%20Upgrade%20Validation%20Infrastructure.pdf)
 
 Thinesh V S & Mohamed Ismayil, Google
 
@@ -124,7 +124,7 @@ Thinesh V S & Mohamed Ismayil, Google
 
 ### SONiC Workshop: Zero-Touch Topology Assurance for SONiC - Sneha Singh & Balachandar Rajarathinam, Nokia
 
-**Links:** [Abstract](https://onesummit2026.sched.com/event/2jxMs/sonic-workshop-zero-touch-topology-assurance-for-sonic-sneha-singh-balachandar-rajarathinam-nokia)
+**Links:** [Abstract](https://onesummit2026.sched.com/event/2jxMs/sonic-workshop-zero-touch-topology-assurance-for-sonic-sneha-singh-balachandar-rajarathinam-nokia) · [Slides](https://hosted-files.sched.co/onesummit2026/d7/Zero-Touch%20Topology%20Assurance%20for%20SONiC.pdf)
 
 Sneha Singh & Balachandar Rajarathinam, Nokia
 

@@ -546,9 +546,18 @@
 </div>
 <div class="pick pick-core">
 <div class="pick-links">
-<p><a class="pick-link" href="https://onesummit2026.sched.com/event/2jxMs/sonic-workshop-zero-touch-topology-assurance-for-sonic-sneha-singh-balachandar-rajarathinam-nokia">Abstract</a></p>
+<p><a class="pick-link" href="https://onesummit2026.sched.com/event/2jxMs/sonic-workshop-zero-touch-topology-assurance-for-sonic-sneha-singh-balachandar-rajarathinam-nokia">Abstract</a> <a class="pick-link" href="https://hosted-files.sched.co/onesummit2026/d7/Zero-Touch%20Topology%20Assurance%20for%20SONiC.pdf">Slides</a></p>
 </div>
 <p>Sneha Singh &amp; Balachandar Rajarathinam, <a href="../../companies/nokia/">Nokia</a></p>
+<div class="pick-media">
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">PDF</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><iframe class="pick-slides__frame" src="https://hosted-files.sched.co/onesummit2026/d7/Zero-Touch%20Topology%20Assurance%20for%20SONiC.pdf" title="PDF slides: SONiC Workshop: Zero-Touch Topology Assurance for SONiC - Sneha Singh &amp; Balachandar Rajarathinam, Nokia" loading="lazy" allowfullscreen></iframe></p>
+</div>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Why</strong>: Automates the least-glamorous, most error-prone part of DC turn-up — cabling and QoS validation — directly in the NOS, before BGP even peers. Cabling + rack turn-up automation is a core pain point this solves cheaply.</li>
 <li><strong>What</strong>: <code>topovalid</code>, integrated into SONiC's existing lldp container with zero added overhead: it compares <code>TOPOLOGY_INTENT</code> in CONFIG_DB (ingested via ZTP) against the live <code>LLDP_NEIGH_TABLE</code> using Redis Pub/Sub, validates strict IEEE 802.1AB TLVs and Type 127 OUI extensions (chassis/port IDs, port description, VLAN, LAG membership, 802.3 MTU, DCBX TLVs for PFC/ETS audit), publishes results to STATE_DB, and triggers orchagent to administratively down mismatched links <em>before</em> BGP peering. The POC is an end-to-end prototype including ZTP ingestion, port-down enforcement, and OpenConfig gNMI telemetry (from abstract only).</li>

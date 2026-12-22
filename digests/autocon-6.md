@@ -36,7 +36,7 @@ Karl Newell
 
 ### Agentic Networking is here - Introducing the Tools and Techniques Required to be Successful
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-John%20Capobianco-Agentic%20Networking%20is%20Here.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-John%20Capobianco-Agentic%20Networking%20is%20Here.pdf) · [Recording](https://www.youtube.com/watch?v=d-AR266-O6M)
 
 John Capobianco
 
@@ -47,7 +47,7 @@ John Capobianco
 
 ### Network Automation Agentified: Self-serving Network Deployments using AI Agents Soup to Nuts
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Senad%20Palislamovic-Network%20Automation%20Agentified%20Self-serving%20Network%20Deployments%20using%20AI%20Agents%20Soup%20to%20Nuts.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Senad%20Palislamovic-Network%20Automation%20Agentified%20Self-serving%20Network%20Deployments%20using%20AI%20Agents%20Soup%20to%20Nuts.pdf) · [Recording](https://www.youtube.com/watch?v=B2uTK1w6LtM)
 
 Senad Palislamovic
 
@@ -58,7 +58,7 @@ Senad Palislamovic
 
 ### Human Driven AI: Who's Actually Driving Your Network's AI?
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Ryan%20Booth-Human%20Driven%20AI.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Ryan%20Booth-Human%20Driven%20AI.pdf) · [Recording](https://www.youtube.com/watch?v=QrCqQR8rSv0)
 
 Ryan Booth
 
@@ -69,7 +69,7 @@ Ryan Booth
 
 ### Stop Funding Hallucinations: A Seasoned Technologist's Guide to Business Success with AI Evaluation
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Eric%20Chou-Stop%20Funding%20Hallucinations_A%20Seasoned%20Technologist_s%20Guide%20to%20Business%20Success%20with%20AI%20Evaluation.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Eric%20Chou-Stop%20Funding%20Hallucinations_A%20Seasoned%20Technologist_s%20Guide%20to%20Business%20Success%20with%20AI%20Evaluation.pdf) · [Recording](https://www.youtube.com/watch?v=MFKgJKlcmzo)
 
 Eric Chou
 
@@ -82,7 +82,7 @@ Eric Chou
 
 ### Digital Twinning at Scale
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Russ%20White-butterfly%20at%20scale.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Russ%20White-butterfly%20at%20scale.pdf) · [Recording](https://www.youtube.com/watch?v=3p_an_7-rJA)
 
 Russ White
 
@@ -104,7 +104,7 @@ Chris Grundemann
 
 ### Every Automation Demo Lies: What Building a Disposable Network Lab Platform Taught Me
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Craig%20Johnson-Every%20Automation%20Demo%20Lies_What%20Building%20a%20Disposable%20Network%20Lab%20Platform%20Taught%20Me.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Craig%20Johnson-Every%20Automation%20Demo%20Lies_What%20Building%20a%20Disposable%20Network%20Lab%20Platform%20Taught%20Me.pdf) · [Recording](https://www.youtube.com/watch?v=2QBxtQETEfI)
 
 Craig Johnson
 
@@ -115,7 +115,7 @@ Craig Johnson
 
 ### Test Before You Touch the Network: Reproducing Real Device Behavior with Mock Devices
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Pieter%20van%20Os-Test%20Before%20You%20Touch%20the%20Network_Reproducing%20Device%20Behavior%20with%20Mock%20Devices.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Pieter%20van%20Os-Test%20Before%20You%20Touch%20the%20Network_Reproducing%20Device%20Behavior%20with%20Mock%20Devices.pdf) · [Recording](https://www.youtube.com/watch?v=9J9REqJjLjg)
 
 Pieter van Os
 
@@ -126,7 +126,7 @@ Pieter van Os
 
 ### From Failure to Recovery: Designing Resumable Network Upgrade Automation
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Joseph%20Nicholson-From%20Failure%20to%20Recovery_Designing%20Resumable%20Network%20Upgrade%20Automation.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20A/ac6-Joseph%20Nicholson-From%20Failure%20to%20Recovery_Designing%20Resumable%20Network%20Upgrade%20Automation.pdf) · [Recording](https://www.youtube.com/watch?v=I-SMihB28e0)
 
 Joseph Nicholson
 
@@ -159,7 +159,7 @@ Damien Garros (Closing Keynote)
 
 ### The adoption gap is an accounting gap: how to measure what your automation returned
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Jonathon%20Davis-%20The%20adoption%20gap%20is%20an%20accounting%20gap_%20how%20to%20measure%20what%20your%20automation%20returned.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/ac6-Jonathon%20Davis-%20The%20adoption%20gap%20is%20an%20accounting%20gap_%20how%20to%20measure%20what%20your%20automation%20returned.pdf) · [Recording](https://www.youtube.com/watch?v=euvPnxqzAeY)
 
 Jonathon Davis
 
@@ -170,7 +170,7 @@ Jonathon Davis
 
 ### I 💖 YANG. Said No Python Developer Ever
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/AC6%20-%20Urs%20Baumann%20-%20I%20%F0%9F%92%96%20YANG.%20Said%20No%20Python%20Developer%20Ever.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%202%20-%20Track%20B/AC6%20-%20Urs%20Baumann%20-%20I%20%F0%9F%92%96%20YANG.%20Said%20No%20Python%20Developer%20Ever.pdf) · [Recording](https://www.youtube.com/watch?v=EJnhBOjT2ag)
 
 Urs Baumann
 

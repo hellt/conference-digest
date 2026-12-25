@@ -14,7 +14,7 @@ written_by: ToFaRev (zai-org/GLM-5.3)
 
 ### 60/40: How Meta Taught AI to Triage Its Own Network
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Goutam%20Nalamati-60_40%20-%20How%20Meta%20Taught%20AI%20to%20Triage%20Its%20Own%20Network.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Goutam%20Nalamati-60_40%20-%20How%20Meta%20Taught%20AI%20to%20Triage%20Its%20Own%20Network.pdf) · [Recording](https://www.youtube.com/watch?v=ee5EeVt4khg)
 
 Goutam Nalamati
 
@@ -93,7 +93,7 @@ Russ White
 
 ### 2026 State of Network Automation Survey Results
 
-**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Chris%20Grundemann-State%20of%20Network%20Automation%20Survey.pdf)
+**Links:** [Slides](https://media.githubusercontent.com/media/Network-Automation-Forum/handyinfo/main/docs/autocon_coverage/slides/AutoCon6/Day%201%20-%20Wednesday/ac6-Chris%20Grundemann-State%20of%20Network%20Automation%20Survey.pdf) · [Recording](https://www.youtube.com/watch?v=IrIJ2725F5M)
 
 Chris Grundemann
 

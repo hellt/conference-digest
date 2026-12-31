@@ -1,0 +1,1772 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Cloud Native Computing Foundation&#x27;s flagship conference for Kubernetes, cloud-native infrastructure, networking, and platform engineering.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/kubecon-na-2026/">
+      
+      
+      
+        <link rel="prev" href="../ovscon-2026/">
+      
+      
+        <link rel="next" href="../chnug-5/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>KubeCon + CloudNativeCon North America 2026 - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="article" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="KubeCon + CloudNativeCon North America 2026 · Conference Digest" />
+<meta property="og:description" content="The Cloud Native Computing Foundation&#39;s flagship conference for Kubernetes, cloud-native infrastructure, networking, and platform engineering." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/kubecon-na-2026.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/kubecon-na-2026/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="KubeCon + CloudNativeCon North America 2026 · Conference Digest" />
+<meta property="twitter:description" content="The Cloud Native Computing Foundation&#39;s flagship conference for Kubernetes, cloud-native infrastructure, networking, and platform engineering." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/kubecon-na-2026.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              KubeCon + CloudNativeCon North America 2026
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./.." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium-and-netkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevirt-dra" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-pod-creation-to-first-packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Pod Creation to First Packet
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-ai-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Extending NetworkPolicy to RDMA: Hardware-Enforced Tenant Isolation for AI Clusters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quota Isn't Enough: Topology Aware Scheduling on Modern GPU Clusters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed-ai-training-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topograph-your-ai-clusters-missing-live-transit-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topograph - Your AI Cluster's Missing Live Transit Map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-coherent-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serving-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From GPU to Fleet. The llm-d KV Cache Hierarchy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-inference-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the Docs Don't Tell You: A Telecom's Year Operating Cache-Aware LLM Inference on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-anthropic-almost-melted-gke-and-the-prs-that-saved-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Anthropic Almost Melted GKE (And the PRs That Saved It)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-networking-in-metal3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintaining-at-agent-speed-with-hive-commons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintaining at Agent Speed with Hive Commons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-air-gapped-vpcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium-and-netkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevirt-dra" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-pod-creation-to-first-packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Pod Creation to First Packet
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-ai-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Extending NetworkPolicy to RDMA: Hardware-Enforced Tenant Isolation for AI Clusters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quota Isn't Enough: Topology Aware Scheduling on Modern GPU Clusters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed-ai-training-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topograph-your-ai-clusters-missing-live-transit-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Topograph - Your AI Cluster's Missing Live Transit Map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-coherent-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serving-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From GPU to Fleet. The llm-d KV Cache Hierarchy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-inference-on-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the Docs Don't Tell You: A Telecom's Year Operating Cache-Aware LLM Inference on Kubernetes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-anthropic-almost-melted-gke-and-the-prs-that-saved-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Anthropic Almost Melted GKE (And the PRs That Saved It)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-networking-in-metal3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjacent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjacent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adjacent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wildcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wildcard
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wildcard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintaining-at-agent-speed-with-hive-commons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintaining at Agent Speed with Hive Commons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-air-gapped-vpcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Themes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      <div class="cd-post-toolbar">
+        <a class="cd-back" href="./..">← All digests</a>
+        
+          <span>28 min read</span>
+        
+      </div>
+      
+        
+
+  
+  
+
+
+<h1 id="kubecon-cloudnativecon-north-america-2026">KubeCon + CloudNativeCon North America 2026<a class="headerlink" href="#kubecon-cloudnativecon-north-america-2026" title="Permanent link">#</a></h1>
+<p>This program is heavily dominated by AI infrastructure: topology-aware gang scheduling, GPU/NIC placement, RDMA tenant isolation, KV-cache serving architectures, and control planes straining at tens of thousands of nodes. Physical datacenter and silicon realities (NVL72 racks, PCIe roots, NUMA-exposed HBM, ToR switches, BMCs) are no longer adjacent topics here — they are the scheduling and networking APIs themselves. 24 picks below; one pre-selected sponsor demo-theater item (Isovalent/Cisco Nexus One) was dropped as a vendor pitch despite its relevant EVPN/fabric subject matter.</p>
+<!-- more -->
+
+<div class="digest-facts">
+<p><span class="digest-fact" markdown>November 12, 2026</span>
+<span class="digest-fact" markdown><a href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/">Program</a></span></p>
+</div>
+<div class="digest-body">
+<h2 class="tier tier-core" id="core">Core<a class="headerlink" href="#core" title="Permanent link">#</a></h2>
+<div class="pick pick-core">
+<h3 id="here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium-and-netkit"><a href="here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium/">Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit</a><a class="headerlink" href="#here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium-and-netkit" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1244000">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/flaxjegtapzesvaz~WYx2KqFdfLcwUYtTHua9YB.pdf~cilium_dra_netkit.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=0Jt75OfvFBw">Recording</a></p>
+</div>
+<p>Daniel Borkmann (<a href="../companies/cisco/">Isovalent at Cisco</a>), Aaron Campbell (<a href="../companies/cisco/">Cisco</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="0Jt75OfvFBw" data-start="0" href="https://www.youtube.com/watch?v=0Jt75OfvFBw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0Jt75OfvFBw/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/0Jt75OfvFBw/maxresdefault.jpg" alt="Play the recording: Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Pods have been locked out of NIC hardware acceleration by namespace isolation and the veth model. This is the talk that closes that gap inside Cilium — squarely at the intersection of eBPF, kernel datapath, and hardware offload.</li>
+<li><strong>What</strong>: Cilium v1.21 ships two DRA drivers giving Pods hardware networking: an SR-IOV VF driver, and a netkit "queue leasing" driver (merged in Linux v7.1) that carves a physical NIC RX queue out and proxies it to a virtual netdev inside the Pod — enabling native io_uring zero-copy in Pods for the first time, with 100G+ single-stream TCP. The slides also carry the best public write-up of netkit itself: it eliminates the veth backlog-queue traversal, accounts softirq time to the application instead of ksoftirqd, and Meta reports P99 reductions from &gt;12s to 0.1s in their container platform after adopting it.</li>
+<li><strong>How</strong>: cilium-agent discovers node hardware into StateDB and publishes devices as DRA ResourceSlices; the scheduler binds Pods via ResourceClaims; a kubelet-embedded DRA plugin prepares the claim (IPAM, VLAN, queue reservation) and an NRI plugin moves the prepared device into the Pod netns. Queue leasing uses NIC header/data split so payload buffers ("memory providers") are DMA-mapped into Pod memory, charged to the Pod's cgroup. A detailed SR-IOV vs netkit comparison covers multicast (SR-IOV only, via eSwitch), VLAN offloads, and the big tradeoff: SR-IOV VF traffic bypasses Cilium's datapath entirely — no policy, no Hubble visibility — while leased-queue traffic stays fully visible and load-balanceable.</li>
+<li><strong>Where applicable</strong>: Queue leasing needs Linux ≥ v7.1 and a NIC supporting queue lease + HDS + ntuple steering — explicitly mlx5, bnxt, and gve today, so silicon-constrained. SR-IOV flavor needs VFs enabled in firmware, and resizing sriov_numvfs tears down all VFs on the PF. Requires Cilium ≥ 1.21 and Kubernetes ≥ 1.34. Broadly applicable to any Cilium deployment with modern NICs; the zero-copy path specifically to the three named driver families.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevirt-dra"><a href="two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevir/">Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA</a><a class="headerlink" href="#two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevirt-dra" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1334848">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/lsaqpehqazopge~LeQeKgp3v2kAyQRYBteUcK.pptx~kubecon-na-2026-cloud-native-mysql.pptx">Slides (PPTX)</a> <a class="pick-link" href="https://sessionize.com/download/cvaxvedyahzekyay~RTF6h4qbATXPmK8nvZ6Yay.pdf~slides.pdf">Slides (PDF)</a> <a class="pick-link" href="http://www.youtube.com/watch?v=ozNm287638s">Recording</a></p>
+</div>
+<p>Jian Li (<a href="../companies/sk-telecom/">SK Telecom</a>), Kazuki Sato (<a href="../companies/ntt/">NTT</a> DOCOMO BUSINESS, Inc.)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="ozNm287638s" data-start="0" href="https://www.youtube.com/watch?v=ozNm287638s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/ozNm287638s/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/ozNm287638s/maxresdefault.jpg" alt="Play the recording: Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A VM can get the GPUs and RDMA NICs it asked for and still get a fraction of the bandwidth it paid for — because each GPU needs its NIC on the same rail under the same PCIe root. This is the physical-placement problem of multi-tenant GPU clouds expressed in Kubernetes API terms.</li>
+<li><strong>What</strong>: A demonstration, from a production multi-site GPU cloud, of KubeVirt's DRA support requesting a VM with GPU and NIC aligned on the PCIe-root attribute, served by two drivers within a single ResourceClaim. Device plugins allocate GPUs and SR-IOV VFs independently and cannot express relative placement between devices; DRA can. (from abstract only)</li>
+<li><strong>How</strong>: One ResourceClaim references both drivers with a shared PCIe-topology attribute so the scheduler co-selects aligned devices; the talk also surfaces gaps in Multus DRA networking and proposes a fix that keeps the existing CNI chain intact.</li>
+<li><strong>Where applicable</strong>: KubeVirt-based GPU clouds with RDMA-accelerated VMs (distributed training, disaggregated inference, GPUDirect Storage). SK Telecom / NTT DOCOMO production environment; requires DRA with topology attributes — the pattern generalizes to any rail-optimized fabric.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="from-pod-creation-to-first-packet"><a href="from-pod-creation-to-first-packet/">From Pod Creation to First Packet</a><a class="headerlink" href="#from-pod-creation-to-first-packet" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1247552">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/iwyaykeblarpeto~E9p71tUAoaq8iUtT7B3ooF.pdf~kubeconna-2026_-from-pod-creation-to-first-packet.pptx.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=rQY8--37GYk">Recording</a></p>
+</div>
+<p>Surya Seetharaman (<a href="../companies/red-hat/">Red Hat</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="rQY8--37GYk" data-start="0" href="https://www.youtube.com/watch?v=rQY8--37GYk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/rQY8--37GYk/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/rQY8--37GYk/maxresdefault.jpg" alt="Play the recording: From Pod Creation to First Packet" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Most of this is a novice-track walkthrough of pause container → CNI ADD → veth → IPAM → routes → first ARP, which an experienced networking PM can skim. The reason it's here is the final third: the clearest map yet of the emerging post-CNI "Kubernetes Network Driver" model.</li>
+<li><strong>What</strong>: A packet-traced lifecycle of Pod startup with a per-layer debug checklist (no IP = CNI/IPAM never came; IP but no egress = veth/route; cross-node failures = underlay vs overlay; reachable-but-blocked = NetworkPolicy), plus a survey of how kindnet, Flannel, Calico, Cilium, and OVN-Kubernetes each answer "is the Pod IP real on the wire?". The forward-looking part covers KEP-6313 <code>defaultNetwork: None</code> — a Pod with only lo, skipping the pod-network CNI entirely — and the DRA + NRI network-driver path (reference driver DraNet) where the scheduler places the NIC by topology and an NRI hook attaches it, replacing serial CNI chaining.</li>
+<li><strong>How</strong>: Sandbox creation via CRI, CNI plugin binary wiring veth + host-local IPAM, then contrasted with the DRA flow: ResourceClaim ⇄ ResourceSlice allocation, NodePrepareResources, and NRI moving the prepared netdev (or SR-IOV VF) into the Pod netns.</li>
+<li><strong>Where applicable</strong>: The DRA network-driver model is alpha (KEP-6313 explicitly subject to change) and cited to a SIG-Network paper (arXiv 2506.23628). Novice-track talk — valuable as the reference diagram for where Pod networking is heading and how it connects to the DRA talks above.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-ai-clusters"><a href="extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-a/">Extending NetworkPolicy to RDMA: Hardware-Enforced Tenant Isolation for AI Clusters</a><a class="headerlink" href="#extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-ai-clusters" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1249358">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/wosixzaniwqe~NkEAqghBhWr3mPjvBuRYiL.jpg~kubecon2026_rdma_networkpolicy_poster-4.jpg">Slides</a> <a class="pick-link" href="https://sessionize.com/download/cvaxvedyahzekyay~RTF6h4qbATXPmK8nvZ6Yay.pdf~slides.pdf">Slides (PDF)</a></p>
+</div>
+<p>Pavani Panakanti (<a href="../companies/amazon/">AWS</a>), Jayanth Varavani (<a href="../companies/amazon/">AWS</a>)</p>
+<ul>
+<li><strong>Why</strong>: Every Kubernetes policy engine — NetworkPolicy, Cilium, Calico — runs in the kernel, and RDMA bypasses the kernel entirely. On multi-tenant AI clusters sharing GPU nodes, nothing software-layer can police RDMA traffic. This is a real, unsolved isolation gap for exactly the clusters this PM cares about.</li>
+<li><strong>What</strong>: A production-validated pattern: a namespace-scoped CRD with NetworkPolicy-shaped selectors makes each Pod the subject of a tenant policy; a controller resolves selectors at admission time and programs the NIC's hardware access-control lists before the first RDMA verb fires. Same-tenant pods communicate freely; cross-tenant traffic is dropped at the NIC, with enforcement inside1 second and no throughput degradation. (from abstract only)</li>
+<li><strong>How</strong>: Selector-to-hardware translation at admission; live demo applies the CRD, starts cross-tenant RDMA traffic, watches it drop at the NIC, then permits it via a selector change. The talk covers failure modes and how the pattern could inform NetworkPolicy extensions for kernel-bypass transports generally.</li>
+<li><strong>Where applicable</strong>: AWS-validated on multi-tenant GPU clusters; requires NIC hardware ACL support, so silicon-dependent. Poster-session format — depth is limited, but the pattern (policy resolved at admission, enforced in hardware) is the right shape for any RoCE deployment.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes"><a href="new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes/">New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes</a><a class="headerlink" href="#new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1289716">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/irbackefdaxzerwa~3oi92p1pXpZK4cxAobdcaJ.pdf~kubecon-cloudnativecon-na-2026-wg-ai-gateway-nir-rozenbaum-keith-mattix.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=kwJTUGK4FPM">Recording</a></p>
+</div>
+<p>Nir Rozenbaum (<a href="../companies/nvidia/">NVIDIA</a>), Keith Mattix (<a href="../companies/solo-io/">Solo.io</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="kwJTUGK4FPM" data-start="0" href="https://www.youtube.com/watch?v=kwJTUGK4FPM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/kwJTUGK4FPM/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/kwJTUGK4FPM/maxresdefault.jpg" alt="Play the recording: New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: This is where AI-aware Kubernetes networking gets standardized — Gateway API extension design that will shape how inference traffic is routed for the next several years.</li>
+<li><strong>What</strong>: The WG AI Gateway's current proposals. GEP-5224 pre-routing filters: an ordered filter list on the Listener that runs before route matching, closing the gap that today forces everyone to build bespoke ext_proc/Lua/Wasm. GEP-5293 dynamic headers: <code>valueFrom: json(request.body).model</code> — together the two enable in-process, portable body-based routing to an InferencePool. A consumer-owned <code>Backend</code> splits the Service's two jobs (frontend discovery vs connection), fixing the ExternalName hack for external LLM/MCP egress. <code>EndpointSelector</code> gives gateway/inference controllers direct, maintained endpoint sets without a Service VIP — important because a second load-balancing decision (kube-proxy) actively defeats an inference picker's chosen pod. <code>Routability</code> gives addresses explicit reachability scopes; GEP-5250 Multi-Stage-Route models prefill/decode/tokenizer pipelines as composable stages with payload passing between them.</li>
+<li><strong>How</strong>: All built on Gateway API extension points; stages reference ordinary HTTPRoutes, <code>stage()</code> filters read earlier stages' responses, and each stage keeps its own backend, timeouts, and retries. Syntax shown is explicitly illustrative, not final.</li>
+<li><strong>Where applicable</strong>: Standardization-track work (GEPs, not shipped APIs); broadly relevant to anyone operating gateways in front of inference pools or doing external model egress. The Backend/EndpointSelector split is a generic Kubernetes networking fix that AI egress exposed, not an AI-only problem.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke"><a href="anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke/">Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke</a><a class="headerlink" href="#anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1228453">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/ckakfeblawfevnao~gDjxfSyCG74A7fJMThqRj.pdf~anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke-5.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=Gw1kY1vp21k">Recording</a></p>
+</div>
+<p>Decheng Dai (<a href="../companies/anthropic/">Anthropic</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="Gw1kY1vp21k" data-start="0" href="https://www.youtube.com/watch?v=Gw1kY1vp21k" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Gw1kY1vp21k/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/Gw1kY1vp21k/maxresdefault.jpg" alt="Play the recording: Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Frontier training makes placement a first-class scheduling problem — a TPU on the wrong torus coordinate or a GPU outside its NVLink island is worthless — and this is the most complete public account of building that scheduler and keeping it fast at 65K-node scale.</li>
+<li><strong>What</strong>: A custom scheduler that replaces only the default scheduler (via <code>schedulerName</code>) and decides for whole jobs, not pods. It models interconnect topology as scheduling domains: TPU v5e 4x4/8x8/16x16 slices, TPU v7 Ironwood 4x4x4 cubes with dynamic slicing, Trainium2 UltraServers (4 nodes, 64 chips in rings), GB200 NVL72 racks split into cliques, and the network layers above them (Google Jupiter superblocks, AWS's 3–4 EC2 network layers). Gang admission with all-or-nothing placement, binpacking-scored preemption that deliberately evicts low-priority work to keep large shapes intact, continuous defragmentation (moving small jobs to free whole slices), TPU soft-slicing around failed nodes, and a JobGroup CRD for co-placed jobs. Performance: under 3ms average per job via cheap predicates gating expensive affinity checks, minimal decoded object types, persistent-map snapshots, serial-decisions/parallel-scoring, same-shape scan reuse, and fingerprint-based plan replay. Honest upstream wishlist: no API transactions for gang binding (64 pods = 64 independent writes), no way to shorten a drain, and DRA being too heavy for the common case.</li>
+<li><strong>How</strong>: Watches feed an in-memory cluster view; planning is fully decoupled from writes; one binary in leader/standby/debug roles; multiple schedulers coordinate via <code>nominatedNodeName</code>. Much of this now exists upstream: PodGroup/gang scheduling and workload-aware preemption are beta in Kubernetes 1.37, multi-level topology-aware scheduling is alpha.</li>
+<li><strong>Where applicable</strong>: Anthropic-specific multi-cloud fleet (AWS primary, plus GCP, Azure, xAI; TPU, Trainium, NVIDIA, AMD silicon). The design lessons and the upstream API mapping transfer directly; the silicon-specific topology modeling is per-platform by definition.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters"><a href="quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters/">Quota Isn't Enough: Topology Aware Scheduling on Modern GPU Clusters</a><a class="headerlink" href="#quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1236394">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/kgawtenpabdej~HdPa7udyZ7DvKezkfk2jaP.pdf~quota-isnt-enough_-topology-aware-scheduling-on-modern-gpu-clusters.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=_njXLk28JT0">Recording</a></p>
+</div>
+<p>Amy Chen (<a href="../companies/coreweave/">CoreWeave</a>), JJ Jordan (<a href="../companies/cohere/">Cohere</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="_njXLk28JT0" data-start="0" href="https://www.youtube.com/watch?v=_njXLk28JT0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/_njXLk28JT0/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/_njXLk28JT0/maxresdefault.jpg" alt="Play the recording: Quota Isn't Enough: Topology Aware Scheduling on Modern GPU Clusters" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: On GB200/GB300 NVL72 hardware, quota no longer predicts whether a job runs or how fast it is — the rack is the unit of compute, and crossing it costs an 18x bandwidth cliff (900 GB/s NVLink vs 50 GB/s InfiniBand, vs a 4.5x cliff on H100s). Placement is now worth real money.</li>
+<li><strong>What</strong>: Kueue's Topology Aware Scheduling (KEP-2724) in production on NVL72 clusters: configuration choices that matter (preferred vs required topologies, PodSet slices), how placement affects collective performance (a single misplaced GPU forces every all-reduce round across the fabric instead of one round in four), and the production lessons off the happy path — sticky scheduling, quota debugging ("why won't it preempt?"), fragmentation ("mostly unsolved for now"), and node hot swaps coordinated with checkpointing. The awkward arithmetic: ML jobs want powers of two, an NVL72 rack gives 72, so 64 is the practical unit and 8 GPUs strand per rack. Slides claim good placement is worth 2.7x on identical hardware, and fragmentation destroys it over time.</li>
+<li><strong>How</strong>: Kueue TAS makes topology a scheduling request (required, preferred, sliced), plus configurable preemption for topology (kueue#13396: bigger jobs may move smaller ones; defrag happens on demand, not on a schedule). Includes a technique for testing placement without burning GPUs.</li>
+<li><strong>Where applicable</strong>: Kueue on NVL72-class NVIDIA racks (CoreWeave/Cohere production). The power-of-two-vs-72 fragmentation issue and the preemption/defrag behaviors are specific to this hardware generation and to Kueue's implementation, but the "topology as a scheduling request" framing is general.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed-ai-training-on-kubernetes"><a href="one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed/">One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes</a><a class="headerlink" href="#one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed-ai-training-on-kubernetes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1250239">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/cwawkeowbahlenpa~X12j4qP9jui29zi4gVBcRX.pdf~one_workload_to_rule_them_all_workload-aware_scheduling_for-distributed_ai_training_on-kubernetes.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=3O1MewPx8oA">Recording</a></p>
+</div>
+<p>Andrey Velichkevich (<a href="../companies/apple/">Apple</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="3O1MewPx8oA" data-start="0" href="https://www.youtube.com/watch?v=3O1MewPx8oA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/3O1MewPx8oA/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/3O1MewPx8oA/maxresdefault.jpg" alt="Play the recording: One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: The ecosystem previously solved gang scheduling four separate ways (Kueue, Volcano, KAI, CoScheduling plugin), each with its own APIs. Kubernetes 1.36/1.37's Workload and PodGroup APIs (KEP-4671) unify this in the scheduler itself — the structural fix for deadlock, piecemeal preemption, and disconnected roles in distributed training.</li>
+<li><strong>What</strong>: The new API surface: <code>Workload</code> (declarative intent, PodGroupTemplate), <code>PodGroup</code> (runtime gang primitive with scheduling policy, topology constraints, disruption mode, DRA claim templates), and <code>CompositePodGroup</code> (hierarchical multi-group placement — e.g., prefill gang + decode gang under one composite). Workload-aware preemption with <code>DisruptionMode: Single/All</code> fixes piecemeal eviction; hierarchical topology levels in Kubeflow Trainer map TrainJob → zone → block → rack → nodes. TrainJob (KEP-3015) owns Workload composition through a plugin architecture, with JobSet and LeaderWorkerSet converging on the same APIs.</li>
+<li><strong>How</strong>: The PodGroup scheduling cycle snapshots cluster state and runs a feasibility check over the group before any pod-by-pod binding; time-based scheduling (ETA-driven backfill) is on the roadmap via Trainer status callbacks.</li>
+<li><strong>Where applicable</strong>: Broadly applicable — this is upstream Kubernetes, though alpha/beta staged (Workload/PodGroup/CompositePodGroup available in 1.37, off by default; Trainer v2.4 supports PodGroup). For anyone currently choosing between Kueue, Volcano, and KAI, this is the convergence path to track.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="topograph-your-ai-clusters-missing-live-transit-map"><a href="topograph-your-ai-clusters-missing-live-transit-map/">Topograph - Your AI Cluster's Missing Live Transit Map</a><a class="headerlink" href="#topograph-your-ai-clusters-missing-live-transit-map" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1234985">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/czaskechazdetzac~HgNn7CT41cS8qvvsm3bwfq.pdf~kubecon-na-2026-topograph.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=dPVKgyxce7g">Session recording</a> <a class="pick-link" href="https://github.com/dsx-ai-factory/topograph">Materials</a></p>
+</div>
+<p>Dmitry Shmulevich (<a href="../companies/nvidia/">NVIDIA</a>)</p>
+<ul>
+<li><strong>Why</strong>: Every topology-aware scheduler — Kueue TAS, KAI, Slinky/Slurm — assumes accurate, current topology data exists in the cluster, and none of them solve that prerequisite. Collectives crossing spine boundaries and tensor-parallel workers split across fabrics are direct performance losses.</li>
+<li><strong>What</strong>: Topograph (open source, dsx-ai-factory/topograph): discovers cluster network topology across cloud (GCP topology blocks, AWS, OCI, Crusoe, Nebius, Lambda, and more) and on-prem environments (NVIDIA DSX, InfiniBand via ibnetdiscover, SpectrumX, LLDP, NVML accelerator domains), normalizes it into a provider-independent canonical graph, and translates it into the format each consumer understands — Kubernetes node labels/annotations, NFD topology updater (KEP-2549), Slinky bridge ConfigMaps. Dynamic regeneration triggers pipeline updates on cluster change.</li>
+<li><strong>How</strong>: "Providers discover, engines translate": pluggable discovery sources feed the canonical core model; per-engine translators emit scheduler-specific outputs. Roadmap extends to device-level topology — GPU-to-NIC paths across network rails and accelerator clique membership.</li>
+<li><strong>Where applicable</strong>: Lightning-talk depth, but the gap it fills is universal for anyone deploying TAS on Kueue or Slurm. Works across heterogeneous sources because it deliberately decouples discovery from consumption — broadly applicable rather than NVIDIA-fabric-specific.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-coherent-hardware"><a href="when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-co/">When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware</a><a class="headerlink" href="#when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-coherent-hardware" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1229671">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/flalopseizvanze~pW2ujMYKo5VmXnZbweriCF.pdf~kubecon-na-2026-when-gpus-become-numa-nodes_-challenges-running-kubernetes-with-memory-coherent-hardware.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=s8iVl8zx8dk">Recording</a></p>
+</div>
+<p>Kevin Klues (<a href="../companies/nvidia/">NVIDIA</a>), Balbir Singh (<a href="../companies/nvidia/">NVIDIA</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="s8iVl8zx8dk" data-start="0" href="https://www.youtube.com/watch?v=s8iVl8zx8dk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/s8iVl8zx8dk/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/s8iVl8zx8dk/maxresdefault.jpg" alt="Play the recording: When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: GB200/GB300 exposed GPU HBM as standard NUMA nodes in one coherent address space — and it broke Kubernetes in ways nobody anticipated: CPU-only pods silently consuming GPU memory, pod memory limits firing on CUDA allocations, pods scheduling past memory pressure. This is the definitive account of what coherent memory does to the cluster stack.</li>
+<li><strong>What</strong>: The failure catalog and the fix. NUMA mode's benefits (unified pointers — malloc valid on GPU, cudaMalloc valid on CPU; automatic OS migration; numactl placement) came at the cost of kubelet memory over-reporting (node capacity became 697Gi on a 512Gi DRAM box), a broken Pod API contract (memory.limit now bounding GPU HBM), and zero isolation (any container could malloc any GPU's memory). Two failed workarounds — memoryManager reservedMemory (fragile, breaks under dynamic MIG, must be added after driver load) and an NRI plugin restricting NUMA sets (extra component, doesn't fix limits) — preceded the real solution: CDMM (Coherent Driver-based Memory Management), a driver mode that keeps GPU memory off the OS NUMA tree while retaining NVLink-C2C coherence. CDMM became the driver default across coherent platforms in R615 (Oct 2026). Residual issue: phantom 0-byte NUMA nodes (34 nodes on one GB200) triggered a 2^34 ≈ 17B-iteration state explosion in kubelet's TopologyManager — fixed in Kubernetes 1.36 by iterating only NUMA nodes that actually host the device being allocated.</li>
+<li><strong>How</strong>: Driver-level mode switch (<code>NVreg_CoherentGPUMemoryMode=driver|numa</code>); K8s-side patch to TopologyManager; long-term work continues under k/enhancements#5726.</li>
+<li><strong>Where applicable</strong>: Specifically NVIDIA GB200/GB300/Vera Rubin-class hardware-coherent platforms (NVLink-C2C, not PCIe); GPU Operator defaults to CDMM on GB200. The pattern — coherent memory pools breaking cgroup/limits assumptions — will recur on any memory-fabric platform, so worth reading beyond the NVIDIA specifics.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernetes"><a href="fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernete/">Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes</a><a class="headerlink" href="#fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernetes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1249812">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/iovjahwecixhav~LVp5QMPYiXfiAXNjbsdmam.pptx~kubecon-vlm-kubernetes-v19.pptx">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=Pf3Us20bfow">Recording</a></p>
+</div>
+<p>Phelipe Fabres (<a href="../companies/amazon/">AWS</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="Pf3Us20bfow" data-start="0" href="https://www.youtube.com/watch?v=Pf3Us20bfow" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Pf3Us20bfow/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/Pf3Us20bfow/maxresdefault.jpg" alt="Play the recording: Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A full production blueprint for a 252-GPU (32-node B200) fine-tuning run over 50–80 TB of data — with two real, AWS-confirmed incident postmortems (one network, one hardware) rather than a happy-path architecture slide.</li>
+<li><strong>What</strong>: The organizing insight: a training job is one group of 256 ranks, not 32 Pods, and one weak member stalls the other 255. The blueprint covers gang admission (Volcano, group placed within one network domain — one AZ for EFA), the crucial separation of Pod-network attachments (Multus) from the collective transport (NCCL, AWS OFI plugin, libfabric, EFA devices — EFA doesn't need Multus and Multus doesn't choose the transport), data pipeline (KEDA-bounded Jobs with idempotent publication, S3 + FSx for Lustre sized for overlapping bandwidth), and recovery (checkpoint-resume, health-check sidecars, NoSchedule taints, a single recovery owner that both stops the attempt and blocks new placement). The two incidents: an April network issue where collective behavior changed with message size (large-message benchmarks passed while real gradient-bucket sizes were slow — AWS confirmed), and an August thermal-throttling fault where a GPU passed every EC2 status check while running at 720MHz/88°C — "reachable isn't the same as useful."</li>
+<li><strong>How</strong>: Test the transport from inside the training Pod, at your real message sizes, in your real image and placement (fi_info for provider availability, NCCL logs for the selected path, then one real application step, watching for the slowest rank not the average). Rehearse pulling one node on purpose and measure time-to-first-useful-step.</li>
+<li><strong>Where applicable</strong>: AWS-specific services (EFA, FSx for Lustre, B200) but the failure taxonomy — fail to start, talk slow, starve, get sick — and the single-owner recovery pattern transfer to any large training fleet. Real-deployment signal is strong.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serving-on-kubernetes"><a href="inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serv/">Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes</a><a class="headerlink" href="#inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serving-on-kubernetes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1244501">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/iymasqexxafxeki~n7W2Lmd7RRs1yguZjf72R3.pdf~kubecon-na-2026-inside-the-inference-load-balancer-final.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=wNJVJ8PhFO0">Recording</a></p>
+</div>
+<p>Qianru Lao (<a href="../companies/openai/">OpenAI</a>), Lu Zhang (<a href="../companies/openai/">OpenAI</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="wNJVJ8PhFO0" data-start="0" href="https://www.youtube.com/watch?v=wNJVJ8PhFO0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/wNJVJ8PhFO0/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/wNJVJ8PhFO0/maxresdefault.jpg" alt="Play the recording: Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: LLM inference routing across clusters, accelerator-backed engines, capacity limits, and geography is a cloud-native systems problem, and this gives the reusable architecture rather than OpenAI internals.</li>
+<li><strong>What</strong>: A generalized Inference Load Balancer split into a low-latency proxy data plane (applies routing weights, request-path signals, retries-with-cap, error penalties, load shedding) and a Kubernetes-operated control plane (computes source-cluster→engine weights from demand, engine capacity, TTFT/TBoT profiles, error rates, and network distance). The slides trace the evolution from the "early days" periodic feedback loop — EWMA/PID-like weight updates that "just worked" but oscillated slowly and hurt KV-cache hit rates — to an optimizer that minimizes expected end-to-end latency subject to hard constraints (route all demand, stay within effective engine capacity, non-negative weights). Three clean paths through the system: synchronous request path, async engine-signal feedback, async routing-weight pull — no request is ever blocked by the control plane, mirroring the kube-proxy/controller split.</li>
+<li><strong>How</strong>: The control plane solves a constrained allocation problem per CPU-cluster/model; the data plane keeps local routing state refreshed asynchronously. A worked example shows why nearest-only routing fails (geographic demand/capacity mismatch with20 RPS spillover at one engine, 40 RPS spare at another).</li>
+<li><strong>Where applicable</strong>: Explicitly generalized patterns, not OpenAI-specific metrics — multi-cluster, mixed-engine-fleet serving. Broadly applicable to anyone building inference gateways; the KV-cache-aware implications of routing oscillation connect directly to the cache-aware routing talk below.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy"><a href="from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy/">From GPU to Fleet. The llm-d KV Cache Hierarchy</a><a class="headerlink" href="#from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1334866">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/lsaqpehqazopge~LeQeKgp3v2kAyQRYBteUcK.pptx~kubecon-na-2026-cloud-native-mysql.pptx">Slides (PPTX)</a> <a class="pick-link" href="https://sessionize.com/download/cvaxvedyahzekyay~RTF6h4qbATXPmK8nvZ6Yay.pdf~slides.pdf">Slides (PDF)</a> <a class="pick-link" href="http://www.youtube.com/watch?v=gC7GfYxrZgI">Recording</a></p>
+</div>
+<p>Vita Bortnikov (<a href="../companies/ibm/">IBM Research</a>), Nishtha Jain (<a href="../companies/google/">Google</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="gC7GfYxrZgI" data-start="0" href="https://www.youtube.com/watch?v=gC7GfYxrZgI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/gC7GfYxrZgI/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/gC7GfYxrZgI/maxresdefault.jpg" alt="Play the recording: From GPU to Fleet. The llm-d KV Cache Hierarchy" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: KV cache is the most constrained resource in LLM serving; keeping it only in HBM means every eviction discards expensive computation. The largest cache tier may already be the rest of the fleet.</li>
+<li><strong>What</strong>: The full multi-tier hierarchy now in llm-d and vLLM: multi-tier offloading moves evicted KV blocks from GPU HBM to CPU memory to storage, extending effective capacity without recomputation; peer-to-peer sharing goes further, with llm-d tracking cluster-wide locations of reusable prefix data and a P2P tier in vLLM transferring KV blocks directly between pods — the fleet itself becomes a distributed cache. Concrete numbers: P2P transfer beats recomputation beyond ~2,000 shared tokens (up to 11x for reused prefixes); multi-tier caching gave 1.77x capacity and 2.15x throughput on a saturated 16-server deployment. (from abstract only)</li>
+<li><strong>How</strong>: Tiered eviction with locality tracking at the router, and pod-to-pod KV block transfer for prefixes already resident elsewhere; the decision framework is locality vs transfer cost vs recomputation when choosing tiers.</li>
+<li><strong>Where applicable</strong>: llm-d/vLLM serving stacks, multi-replica deployments with shared prefixes (agent workloads that resend conversation history are the canonical case). Benchmarks cited are on a16-server deployment — moderate scale, but the tradeoff framing transfers.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-inference-on-kubernetes"><a href="what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-in/">What the Docs Don't Tell You: A Telecom's Year Operating Cache-Aware LLM Inference on Kubernetes</a><a class="headerlink" href="#what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-inference-on-kubernetes" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1250865">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/ffamweozqadjepu~hfh65a6hEfnjZYyzhZ4uEZ.pdf~kubeconna2026_what-the-docs-dont-tell-you.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=5zMMBlLl_kg">Recording</a></p>
+</div>
+<p>YoungJoon Jeong (<a href="../companies/amazon/">AWS</a>), Seol Heo (<a href="../companies/lg-uplus-corp/">LG Uplus Corp.</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="5zMMBlLl_kg" data-start="0" href="https://www.youtube.com/watch?v=5zMMBlLl_kg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/5zMMBlLl_kg/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/5zMMBlLl_kg/maxresdefault.jpg" alt="Play the recording: What the Docs Don't Tell You: A Telecom's Year Operating Cache-Aware LLM Inference on Kubernetes" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A year of production operating cache-aware inference routing across a dozen live services — the failure modes, cliffs, and numbers that maintainer talks omit. Strong real-deployment signal, unusually candid (several figures are still marked "to be updated" in the slides).</li>
+<li><strong>What</strong>: The core decomposition: KV hit rate = ceiling (prompt layout) × placement (routing) × survival (KV tiers) — three factors with three different owners, and to reach 95% each must average above 98%. LG U+'s measured climb on 16 vLLM replicas (32 GPUs): load-aware71.6% → precise prefix routing on KV events 87.7% (TTFT 5.34s → 2.95s) → +240GB DRAM CPU tier 95.4% (2.20s) → self-describing KV events (EPP prediction accuracy 63% → 82%, pod switches per turn 24% → 16%) → max-num-seqs tuned 16 → 24 by watching preemptions (TTFT 0.39s). The cliffs the docs don't mention: load balancing splits one session across pods, duplicating prefix blocks and halving effective HBM; a block-size change or a variable field (working directory) early in the prompt collapses the hash-chain prefix ceiling; promoting a routing policy needs the same evaluation gate as promoting a model.</li>
+<li><strong>How</strong>: Gateway (Bifrost) → Envoy + llm-d Router with precise prefix index and affinity filter → vLLM with CPU offloading; calibrated prefill throughput (19,000 tok/s) feeds the routing decisions. P/D disaggregation with RDMA strongly recommended over TCP for KV transfer.</li>
+<li><strong>Where applicable</strong>: LG Uplus production stack on AWS; the playbook (measure your ceiling, own placement at the router, own survival at the tiers, gate every routing change on hit-rate/TTFT before shipping) transfers to any vLLM/llm-d deployment. Stack: Bifrost gateway, llm-d v1.0, Inference Extension v1.6.2, LMCache.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots"><a href="groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots/">Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots</a><a class="headerlink" href="#groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1250683">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/vxamzevsaofzeb~wd2UCYcWSbzKqKeTyvNRDr.pptx~groundhog-pod-kubecon-2026-rev2.pptx">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=4FzdSErl41M">Recording</a></p>
+</div>
+<p>David Justice (<a href="../companies/microsoft/">Microsoft</a>), Roaa Sakr (<a href="../companies/microsoft/">Microsoft</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="4FzdSErl41M" data-start="0" href="https://www.youtube.com/watch?v=4FzdSErl41M" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/4FzdSErl41M/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/4FzdSErl41M/maxresdefault.jpg" alt="Play the recording: Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: When a cluster needs another inference replica, image pull + model download + CUDA init + tensor loading takes minutes; pre-warming trades latency for cost. Neither scales — and this replaces both with VM snapshot/restore.</li>
+<li><strong>What</strong>: Extensions to Kata Containers and Cloud Hypervisor that snapshot an entire pod VM, including GPU state, after model initialization; new pods restore in seconds. Because Kata runs each pod in a VM, the snapshot captures everything at once — a clean boundary process-level checkpointing can't match. The slides' timeline: cold start ~21s+ (with skipped steps for image/model/init) vs restore in roughly half a second to a second, with copy-on-write keeping density high. Also a path to confidential containers, keeping model weights invisible to infrastructure operators.</li>
+<li><strong>How</strong>: GPU state coordination before the pod-VM snapshot; restore replays the saved CPU and GPU state onto new (compatible) hardware. Tradeoffs covered: snapshot size vs restore latency, and compatible CPU/GPU choices for restores.</li>
+<li><strong>Where applicable</strong>: Requires Kata/VM-isolated pods with GPU snapshot support — Microsoft context (Azure Container Compute platform territory). The technique is broadly interesting to any serving fleet with bursty scaling; the confidential-inference angle adds a security use for the same machinery.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-stacks"><a href="simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-s/">Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks</a><a class="headerlink" href="#simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-stacks" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1245937">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/fiwgaxxezlabmev~wvW1TdSGCGrLdpEnRZBkTF.pdf~simulate-evolve-validate-ship_-ai-discovered-algorithms-for-llm-serving-stacks.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=UooQd0QU7go">Recording</a></p>
+</div>
+<p>Jing Chen (<a href="../companies/ibm/">IBM</a>), Mert Toslali (<a href="../companies/ibm/">IBM</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="UooQd0QU7go" data-start="0" href="https://www.youtube.com/watch?v=UooQd0QU7go" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/UooQd0QU7go/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/UooQd0QU7go/maxresdefault.jpg" alt="Play the recording: Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: GPU-cluster experiments cost days and thousands of dollars per sweep, so promising serving strategies go untried. This is ML-for-infrastructure applied to the serving stack itself — with algorithms actually discovered, validated, and shipped upstream rather than proposed.</li>
+<li><strong>What</strong>: An AI-assisted evolution loop: a CPU-based discrete-event simulator (BLIS, 200x faster than hardware — an hour of real serving runs in seconds) evaluates serving policies against SLO objectives; agentic evolution (Nous) searches policy variants offline; winners are validated on real GPU clusters and translated into production llm-d code. Three shipped llm-d contributions: a probabilistic admission controller (rejection probability = saturation⁵ × 300 — the exponent and constant were discovered, not hand-tuned) that cut critical-class p90 TTFT up to 97% at the cost of shedding 5–19 points more low-priority traffic; a soft-reflective flow-control ceiling with zero free parameters that rate-limits rather than hard-blocks sheddable requests (p99 TTFT13.6s → 263ms at near capacity, zero rejections, reasoning throughput +64%); and residency-aware LoRA routing. All three are merged upstream and enable via a single YAML change.</li>
+<li><strong>How</strong>: Inner loop (plan → experiment in BLIS → learn → evolve) promotes candidates to an outer Sim2Real loop where agent-built mappers translate simulator signals to llm-d signals, Tekton pipelines run build+test gates, and only hardware-validated winners become PRs — full provenance from discovered-in-simulation to merged.</li>
+<li><strong>Where applicable</strong>: llm-d/vLLM stacks today; the methodology (reserve hardware for validation, not discovery) transfers to any serving or infrastructure control problem. Validation scale is modest (2–4x H100, Qwen3-14B) — treat magnitudes as directional, directions as confirmed.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="how-anthropic-almost-melted-gke-and-the-prs-that-saved-it"><a href="how-anthropic-almost-melted-gke-and-the-prs-that-saved-it/">How Anthropic Almost Melted GKE (And the PRs That Saved It)</a><a class="headerlink" href="#how-anthropic-almost-melted-gke-and-the-prs-that-saved-it" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1247612">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/icranqeiumfaqye~4hLi7jR1wGapRpfqmTXsrM.pdf~kubecon-na-2026-how-anthropic-almost-melted-gke-flattened-hd-lossless.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=QuoQlCSXQbA">Recording</a></p>
+</div>
+<p>Maciek Różacki (<a href="../companies/google/">Google</a>), Jian Cheung (<a href="../companies/anthropic/">Anthropic</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="QuoQlCSXQbA" data-start="0" href="https://www.youtube.com/watch?v=QuoQlCSXQbA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/QuoQlCSXQbA/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/QuoQlCSXQbA/maxresdefault.jpg" alt="Play the recording: How Anthropic Almost Melted GKE (And the PRs That Saved It)" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: At 50,000 nodes, component failure is a statistical certainty — but total control-plane collapse shouldn't be. The most valuable content here is the pattern: localized anomalies turning into cascading fleet-wide stalls because Kubernetes' self-healing lost graceful degradation, and the upstream PRs that restored blast-radius isolation.</li>
+<li><strong>What</strong>: Six joint Google/Anthropic war stories from running production AI workloads on GKE at50K nodes, including a CNI startup probe that couldn't outlast its own informer sync and an APF (API Priority and Fairness) cost-misestimation that triggered master OOMs. For each: the exact failure mode, the joint debugging path, and the upstream PR that enforced isolation. Forward-looking community work: queue isolation and stateless controllers. (from abstract only)</li>
+<li><strong>How</strong>: The failures share a shape — feedback loops between controllers, probes, and the API server where each participant's defensive behavior amplifies the others'. Fixes land as upstream Kubernetes PRs, not GKE patches.</li>
+<li><strong>Where applicable</strong>: Hyperscale (tens of thousands of nodes) with dense AI workload objects — GKE/Anthropic specific in detail, but the upstream fixes benefit every large cluster. Pair with the linked-runners talk below: this is the "fix Kubernetes in place" path; that one is the "step outside Kubernetes" path.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-ai"><a href="pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-a/">Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI</a><a class="headerlink" href="#pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-ai" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1250522">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/lsaqpehqazopge~LeQeKgp3v2kAyQRYBteUcK.pptx~kubecon-na-2026-cloud-native-mysql.pptx">Slides (PPTX)</a> <a class="pick-link" href="https://sessionize.com/download/cvaxvedyahzekyay~RTF6h4qbATXPmK8nvZ6Yay.pdf~slides.pdf">Slides (PDF)</a> <a class="pick-link" href="http://www.youtube.com/watch?v=0J5SqBQwcTU">Recording</a></p>
+</div>
+<p>David Porter (<a href="../companies/google/">Google</a>), Evan Sheng (<a href="../companies/anthropic/">Anthropic</a>), Ning Liao (<a href="../companies/google/">Google</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="0J5SqBQwcTU" data-start="0" href="https://www.youtube.com/watch?v=0J5SqBQwcTU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0J5SqBQwcTU/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/0J5SqBQwcTU/maxresdefault.jpg" alt="Play the recording: Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: The radical alternative when fixing Kubernetes in place isn't enough: at massive node scale the explosion of Nodes, Pods, and Leases melts the API server and bottlenecks etcd — and strict enclaves for multi-billion-dollar model weights make privileged Kubelets a liability in the first place.</li>
+<li><strong>What</strong>: A production-tested rethinking of Kubernetes architecture for frontier training and serving: complete separation of the control plane from the execution data plane. Compute is abstracted into "linked runners," the CRI protocol is extended, Kubelet overhead is eliminated, and traditional Node objects are bypassed entirely — while retaining dynamic multi-host topology scheduling and a zero-trust environment for the most critical AI workloads. (from abstract only)</li>
+<li><strong>How</strong>: Control plane operates on runner abstractions rather than Nodes; topology scheduling spans multiple hosts dynamically; TEE-based enclaves protect weights from insider threats including the infrastructure operators themselves.</li>
+<li><strong>Where applicable</strong>: Google/Anthropic production-tested at extreme scale with strict enclave requirements — an org-specific architecture today. Signals where frontier-AI operators think Kubernetes' Node-centric model stops working, which matters for anyone planning multi-thousand-GPU platforms.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open-source"><a href="from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open/">From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source</a><a class="headerlink" href="#from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open-source" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1238395">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/czaolgegbafzerna~NFVmAsfST39GVymruu2C1e.pdf~from-zero-to-gpu-cloud.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=-5gmLoBnfWw">Recording</a></p>
+</div>
+<p>Léonard Suslian (<a href="../companies/mistral-ai/">Mistral AI</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="-5gmLoBnfWw" data-start="0" href="https://www.youtube.com/watch?v=-5gmLoBnfWw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-5gmLoBnfWw/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/-5gmLoBnfWw/maxresdefault.jpg" alt="Play the recording: From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A sovereign GPU cloud built from empty racks to5,000 hosts in ~16 months entirely on CNCF open source — the deepest physical-ops retrospective in the program, and a reference architecture for Kubernetes-as-a-service on bare metal.</li>
+<li><strong>What</strong>: One NVL72 rack = 18 Kubernetes nodes (Grace arm64), one NVLink domain, shared power and liquid cooling; 90% GPU hosts across GB200/GB300 NVL72 and B300 HGX, growing toward 200MW. The stack: Cluster API + Metal3 + Kamaji hosted tenant control planes (dedicated etcd per tenant, via etcd-druid) + Sveltos/Argo CD + Cilium + NetBox + Kea DHCP + Slinky (Slurm). They replaced Ironic with their own provisioner ("Unironic," 350K events/day) after hitting Ironic's scaling and debuggability limits, and put BMC behavior in CI with real vendor firmware running in QEMU. The surprises are gold: the first 4,000-host scaling problem was SNAT port exhaustion (98,269 NAT mappings, 99.96% of the table) not etcd; one slow disk's32s fsync stalls restarted two tenant control planes four times in four minutes; 5M DHCP DISCOVERs from BMC and DPU ports flooded Kea and sent 857 GB300 nodes Unknown in a way that looked exactly like a control-plane outage; arm64 broke every x86 assumption in iPXE, UEFI entries, and efibootmgr; per-model Redfish boot-order quirks (accepted, never applied) forced per-hardware boot profiles; on NVL72, capacity, power budgeting, telemetry, and break-fix (4 GPUs, all 72 NVLinks up) are per-rack, and 21 of 144 alert rules watch coolant. Also: a scoped AI agent for last-resort BMC break-fix (184 runs/week, one pod per host, 30-minute kill switch, can't mark a host fixed itself).</li>
+<li><strong>How</strong>: Everything declarative and in Git; racks and devices as Kubernetes objects (RackAssignment, DeviceAssignment) with topology labels parsed from NetBox; each BMC quirk encountered in production became a CI test; NVSentinel automates GPU failure → quarantine → OOB reboot → break-fix ticket with no human in the loop.</li>
+<li><strong>Where applicable</strong>: Mistral-specific in detail, but explicitly offered as a reference architecture — the potholes (SNAT, DHCP sizing, etcd disk isolation, arm64, Redfish variance, rack-granular ops) apply to any bare-metal GPU fleet build. Deep physical datacenter content delivered from a cloud-native starting point.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-networking-in-metal3"><a href="beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-network/">Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3</a><a class="headerlink" href="#beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-networking-in-metal3" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1289661">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/cwanyeugxayjerga~sSxDWE1TtxqhFvLUgVqTFW.pdf~beyond-provisioning_-multi-tenancy-rack-awareness-and-declarative-networking-in-metal3-kashif-khan-sunnatillo-samadov.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=10Ft8fkDpr0">Recording</a></p>
+</div>
+<p>Kashif Khan (<a href="../companies/ericsson/">Ericsson</a>), Sunnatillo Samadov (<a href="../companies/ericsson/">Ericsson</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="10Ft8fkDpr0" data-start="0" href="https://www.youtube.com/watch?v=10Ft8fkDpr0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/10Ft8fkDpr0/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/10Ft8fkDpr0/maxresdefault.jpg" alt="Play the recording: Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Bare metal became declarative, but tenancy, placement, and switch wiring stayed manual. This closes all three gaps inside Metal3 — including the rare talk that automates ToR switch VLANs as part of host provisioning.</li>
+<li><strong>What</strong>: Three Metal3 extensions: (1) Multi-tenancy via <code>HostClaim</code> + <code>HostDeployPolicy</code> — tenants claim hosts by capability selector from a shared pool, admins approve namespaces, BMC credentials and hardware details never leak across namespace boundaries; binding requires both sides' agreement, default deny. (2) Failure domains — one rack label per BareMetalHost plus declared failure domains on the Metal3Cluster, and Cluster API semantics spread control-plane nodes across racks so losing a rack doesn't lose quorum. (3) ToR automation — <code>BareMetalSwitch</code> (address, driver, credentials) and <code>HostNetworkAttachment</code> (access mode, native VLAN) as Kubernetes resources; LLDP-discovered host-to-switch-port mapping lets Metal3 configure the port VLAN at provisioning and revert it at decommission, with no manual switch CLI.</li>
+<li><strong>How</strong>: Ironic drives networking-generic-switch (Netmiko SSH/CLI or NETCONF/OpenConfig) at provision/deprovision time; the operator declares intent once and Metal3 applies and restores it. Live demos of all three flows.</li>
+<li><strong>Where applicable</strong>: Metal3 v0.14.0+ (networking feature-gated; tenancy alpha). Works with any switch supported by the networking-generic-switch drivers — broadly applicable to shared bare-metal fleets for AI, edge, and sovereign platforms.</li>
+</ul>
+</div>
+<div class="pick pick-core">
+<h3 id="from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale"><a href="from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale/">From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale</a><a class="headerlink" href="#from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1247749">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/cbanvehochauco~GKVmafFAGpT4uEmyV83Arq.pdf~kubecon-na-26-from-packets-to-paychecks.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=n_Zgd7lAeqU">Recording</a></p>
+</div>
+<p>Aanchal Khandelwal (<a href="../companies/adobe/">Adobe</a>), Brian Ugie (<a href="../companies/adobe/">Adobe</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="n_Zgd7lAeqU" data-start="0" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/n_Zgd7lAeqU/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/n_Zgd7lAeqU/maxresdefault.jpg" alt="Play the recording: From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: Cloud bills show egress as one line item across 85+ multi-tenant clusters; chargeback only works if teams trust the attribution. An eBPF production pipeline making per-tenant network cost explainable — and an honest account of the scaling pain.</li>
+<li><strong>What</strong>: Retina eBPF agents (packetparser plugin, one advanced bytes-per-flow metric) capture pod-level flows across 400K pods in 31K namespaces; a classifier maps destination IPs to billing categories via most-specific-CIDR matching against VPC route-table snapshots (Local, Internet, Transit Gateway, Peering, VPC Endpoint, cross-AZ/cross-region modifiers that mirror how AWS actually bills); the billing team splits each category's bill by namespace byte share. Spend distribution from one month: Internet 45.5%, shared AWS services 20.9%, TGW 18.3%, cross-AZ 14.1%, ~0% same-AZ. Why Hubble wasn't enough: egress-only view, one-ended ownership, flow counts rather than bytes (flow-count split would charge the wrong team — 90% of flows, 1GB, vs 10% of flows, 49GB). The scaling truth: ~630 Prometheus shards, ~31 TiB memory, 1M active series per shard, a 15-minute classification budget that runs overflow when queries slow, and per-cluster hand-tuning of shard counts/memory/disk that remains open.</li>
+<li><strong>How</strong>: hashmod-sharded Prometheus scraping (1–25 shards per cluster, 2h retention, recording rules every 3 min) → classification CronJob pulling shard outputs against a topology ConfigMap → S3 → billing join. Every cost traces back to a flow and a route — explainability is a first-class design requirement.</li>
+<li><strong>Where applicable</strong>: Adobe multi-tenant AWS at fleet scale; the CIDR classifier copies the cloud's own routing logic, so the pattern ports to other providers by swapping the category map. Not a victory lap — the metrics-backend scaling problem is explicitly unsolved and community input invited.</li>
+</ul>
+</div>
+<h2 class="tier tier-adjacent" id="adjacent">Adjacent<a class="headerlink" href="#adjacent" title="Permanent link">#</a></h2>
+<div class="pick pick-adjacent">
+<h3 id="cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel"><a href="cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel/">Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel</a><a class="headerlink" href="#cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1289642">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/cpaqreophacfeyka~BxL2r3ApS8yYZuh13eBiBC.pdf~final-2026-kubecon-na-tag-infrastructure-panel.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=WQ1q68vETAY">Recording</a></p>
+</div>
+<p>Dylan Page (<a href="../companies/sfcompute/">SFCompute</a>), Kashif Khan (<a href="../companies/ericsson/">Ericsson</a>), Xing Yang (<a href="../companies/vmware-by-broadcom/">VMware by Broadcom</a>), Mesut Oezdil (<a href="../companies/mc-modern-containers-gmbh/">MC Modern Containers GmbH</a>), Alexa Griffith (<a href="../companies/red-hat/">Red Hat</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="WQ1q68vETAY" data-start="0" href="https://www.youtube.com/watch?v=WQ1q68vETAY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/WQ1q68vETAY/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/WQ1q68vETAY/maxresdefault.jpg" alt="Play the recording: Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: The frame for the whole program: AI workloads are dragging cloud native back down the stack, into GPUs, bare metal, and datacenter realities the ecosystem spent a decade abstracting away. This panel is where the community turns operator pain into priorities — useful context on which gaps become next year's projects.</li>
+<li><strong>What</strong>: TAG Infrastructure co-chairs and tech leads on where operators report the stack falling short and how that becomes community work. Current initiatives from the slides: Data Storage in Cloud Native AI (published — data lakes, caching, vector DBs for training/inference/agents), CNCF Storage Landscape V3 (published), Infrastructure Lifecycle Framework for provisioning across public/private/hybrid (in progress), Telco AI Native (new), and AI for Science reference architecture (in progress).</li>
+<li><strong>How</strong>: Panel format — bring production gaps, they become initiatives; the Infrastructure Lifecycle work is the one most directly relevant to the bare-metal/provisioning themes above.</li>
+<li><strong>Where applicable</strong>: Community-direction session, not a technique; relevant to anyone deciding where to spend upstream contribution effort.</li>
+</ul>
+</div>
+<h2 class="tier tier-wildcard" id="wildcard">Wildcard<a class="headerlink" href="#wildcard" title="Permanent link">#</a></h2>
+<div class="pick pick-wildcard">
+<h3 id="maintaining-at-agent-speed-with-hive-commons"><a href="maintaining-at-agent-speed-with-hive-commons/">Maintaining at Agent Speed with Hive Commons</a><a class="headerlink" href="#maintaining-at-agent-speed-with-hive-commons" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1331660">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/lsaqpehqazopge~LeQeKgp3v2kAyQRYBteUcK.pptx~kubecon-na-2026-cloud-native-mysql.pptx">Slides (PPTX)</a> <a class="pick-link" href="https://sessionize.com/download/cvaxvedyahzekyay~RTF6h4qbATXPmK8nvZ6Yay.pdf~slides.pdf">Slides (PDF)</a> <a class="pick-link" href="http://www.youtube.com/watch?v=TidpxLvNwFU">Recording</a></p>
+</div>
+<p>Andy Anderson (<a href="../companies/ibm/">IBM Research</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="TidpxLvNwFU" data-start="0" href="https://www.youtube.com/watch?v=TidpxLvNwFU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/TidpxLvNwFU/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/TidpxLvNwFU/maxresdefault.jpg" alt="Play the recording: Maintaining at Agent Speed with Hive Commons" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: 5,292 PRs merged in 90 days across 17 repositories —3,772 of them opened by autonomous agents that triage, fix, and merge through the same CI gates as humans. Whatever you think of AI agents, this is a data point on where open-source maintenance is heading.</li>
+<li><strong>What</strong>: A five-minute maintainer's account of what actually changes: what the agents handle well, what they consistently get wrong, and — the interesting claim — why the failures are almost never the code they write.</li>
+<li><strong>How</strong>: Agents run the full human-contributor pipeline: issue triage, fix, CI gates, merge.</li>
+<li><strong>Where applicable</strong>: One project's (Hive Commons) experience in a lightning-talk format — a signal, not a study. Relevant to anyone who maintains or consumes open-source infrastructure, which is to say everyone in this digest.</li>
+</ul>
+</div>
+<div class="pick pick-wildcard">
+<h3 id="no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-air-gapped-vpcs"><a href="no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-ai/">No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs</a><a class="headerlink" href="#no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-air-gapped-vpcs" title="Permanent link">#</a></h3>
+<div class="pick-links">
+<p><a class="pick-link" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1241594">Abstract</a> <a class="pick-link" href="https://sessionize.com/download/hjaxbepjatteno~ag3sFDMbwUYGYrMuSTEeBG.pdf~kubeconna26.pdf">Slides</a> <a class="pick-link" href="http://www.youtube.com/watch?v=vnYfzOENEDQ">Recording</a></p>
+</div>
+<p>Shachar Tal (<a href="../companies/palo-alto-networks/">Palo Alto Networks</a>)</p>
+<div class="pick-video"><a class="pick-video__thumb" data-yt="vnYfzOENEDQ" data-start="0" href="https://www.youtube.com/watch?v=vnYfzOENEDQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vnYfzOENEDQ/hqdefault.jpg" data-hd="https://i.ytimg.com/vi/vnYfzOENEDQ/maxresdefault.jpg" alt="Play the recording: No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs" loading="lazy"><span class="pick-video__play" aria-hidden="true"></span></a></div>
+<ul>
+<li><strong>Why</strong>: A genuinely surprising transport design: Kubernetes node connectivity without any network path — over cloud object storage. Not something you'd search for, but a memorable exercise in what "control-plane connectivity" actually requires.</li>
+<li><strong>What</strong>: For zero-egress VPCs running security-scanning workloads (disk side-scanning of VMs and PVs for SBOMs, malware, agent harnesses, MCP servers), Konnectivity's gRPC agent→server channel is unusable — there's no route to the API server at all. A fork replaces the gRPC link with cloud object storage accessed via private endpoints as a rendezvous medium: kubectl exec and kubectl logs sessions are multiplexed as sequenced bucket objects, with the proxy-server and proxy-agent coordinating ordered, reliable delivery with no persistent connection. Measured results from the slides: sub-second interactive latency, ~$5.20 per instance-month, ~4% of compute costs, with truncated exponential backoff and regional-bucket polling as the cost optimizations.</li>
+<li><strong>How</strong>: Store-and-forward messaging over bucket objects with polling agents per region where VMs run; the design tradeoffs (latency, cost, cluster networking) are covered explicitly.</li>
+<li><strong>Where applicable</strong>: Palo Alto Networks' air-gapped scanning use case; niche by definition, but the bucket-as-transport pattern is a legitimately novel answer for any zero-egress or highly constrained-connectivity environment. The speaker notes KEP-6313 ("hermetic pods") as the upstream future of this space.</li>
+</ul>
+</div>
+<h2 class="tier tier-themes" id="themes">Themes<a class="headerlink" href="#themes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Topology is now a scheduling requirement, and it went upstream fast.</strong> Anthropic's custom scheduler, Kueue TAS, and the Workload/PodGroup APIs (beta in 1.37) all treat the interconnect — NVLink domains, TPU torus slices, PCIe roots, rack boundaries — as the scheduling domain. Three years ago this was HPC niche; it is now core Kubernetes API surface, with placement worth 2.7x on identical NVL72 hardware.</li>
+<li><strong>DRA is replacing device plugins and Multus as the hardware integration point.</strong> NIC queues, SR-IOV VFs, GPU:NIC rail alignment, and RDMA devices are all moving into ResourceClaims with topology-aware scheduler placement — and <code>defaultNetwork: None</code> (KEP-6313) points at Pods skipping the CNI entirely. Watch this space: three of the picks are early snapshots of one architectural shift.</li>
+<li><strong>AI dragged cloud-native back down to the physical layer.</strong> NUMA-exposed GPU HBM breaking kubelet accounting, NVL72 racks as the unit of capacity/power/break-fix, ToR switch VLANs as provisioning steps, Redfish BMC quirks in CI, coolant alerting — the ecosystem is re-learning datacenter operations it spent a decade abstracting away.</li>
+<li><strong>Kernel-bypass traffic breaks Kubernetes assumptions, and hardware enforcement fills the gap.</strong> RDMA is invisible to every policy engine (solved at the NIC); coherent GPU memory breaks cgroup limits (solved in the driver with CDMM). Expect more of this pattern as accelerators and fabrics bypass the stack Kubernetes was designed around.</li>
+<li><strong>LLM serving matured into a distributed-systems discipline inside Kubernetes.</strong> KV-cache hierarchies with fleet-wide P2P sharing, cache-aware routing with measured production numbers (71.6% → 95.4% hit rate, 12.5s → 0.39s TTFT), proxy/controller inference load balancers, and routing policies that now need evaluation gates like models — plus AI-discovered serving algorithms validated in simulation before touching GPUs.</li>
+<li><strong>Control planes at 4K–65K nodes fail in unglamorous ways, and the postmortems are landing upstream.</strong> SNAT table exhaustion before etcd, one slow disk restarting two control planes, DHCP floods masquerading as outages, APF cost misestimates causing master OOMs — the fixes arrive as upstream PRs (blast-radius isolation, queue isolation, stateless controllers) or as radical exits (linked runners with no Node objects at all).</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">About this digest</p>
+<p>ToFaRev picked and wrote this digest on Nebius Token Factory, from the conference's published program. A person reviewed it in a pull request before it was published. Write-ups marked "from abstract only" had no fuller source to read. Source: <a href="https://github.com/hellt/conference-digest/blob/main/digests/kubecon-na-2026.md"><code>digests/kubecon-na-2026.md</code></a> · prompt: <a href="https://github.com/hellt/conference-digest/blob/main/prompts/kubecon-na-2026.md"><code>prompts/kubecon-na-2026.md</code></a></p>
+</div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ovscon-2026/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Open vSwitch and OVN 2026 Fall Conference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Open vSwitch and OVN 2026 Fall Conference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chnug-5/" class="md-footer__link md-footer__link--next" aria-label="Next: CHNUG #5">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                CHNUG #5
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/video.js"></script>
+      
+        <script src="../javascripts/slides.js"></script>
+      
+        <script src="../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

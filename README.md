@@ -489,17 +489,20 @@ run.
   2026" dates need the probe's own regex; earlier editions state dates in
   other formats, so the series carries an `end_date_hint` and a discovered
   date may need the expected confirming glance.
-- **Sessionize** (PyTorch Conference): the Linux Foundation's event page
-  links its Sessionize schedule, which publishes a clean per-event markdown
-  view that needs no key. The sessionize event id is new each edition and the
-  LF URL stays the same, so the fetcher finds the id on the page and checks
-  the schedule's event year against the registry key before trusting it — a
-  page still showing the previous edition is `not_published` for the next
-  one, which is also what keeps discovery from adding an edition from a
-  stale page. Talks are sessions with a named speaker and a description;
-  registration, meals and breaks are dropped by title and shape. Recordings
-  are not in the schedule — the links step finds them on the PyTorch
-  YouTube channel.
+- **Sessionize** (PyTorch Conference, KubeCon + CloudNativeCon North America
+  from 2026): the Linux Foundation's event page embeds a Sessionize schedule
+  whose event id is new each edition while the LF URL stays the same. The
+  fetcher reads the per-event markdown view when the event publishes one
+  (PyTorch), else Sessionize's JSON `view/All` schedule (KubeCon NA 2026,
+  whose `kccncna2026.sched.com` subdomain never existed — that is why the old
+  Sched template missed it). It checks the schedule's year against the
+  registry key before trusting it, so a page still showing the previous
+  edition is `not_published` for the next one and discovery won't add it
+  early. Talks are sessions with a named speaker and a description;
+  registration, meals and breaks are dropped by title and shape. The JSON view
+  carries speakers with companies, tracks, per-session schedule links and the
+  official CNCF YouTube recordings; PyTorch recordings are found by the links
+  step on its YouTube channel.
 - **MCP Dev Summit North America** uses the generic Sched fetcher: one
   `mcpdevsummitna<yy>.sched.com` programme per edition with titles, speakers
   and abstracts. Speaker-provided slide decks are attached to the Sched

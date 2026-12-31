@@ -65,9 +65,13 @@ series:
     manual_fallback_url_template: "https://www.ciscolive.com/on-demand/on-demand-library.html"
     notes: "Public on-demand abstracts and speakers; slides/recordings require login. Discovery dates are estimates: confirm against the event site."
 
-  # KubeCon EU and NA are separate series: different subdomains, different
-  # halves of the year. Sched publishes the schedule months before the event,
-  # so these get discovered early and then wait on end_date like anything else.
+  # KubeCon EU and NA are separate series: different halves of the year and,
+  # from 2026, different schedule platforms. EU still publishes a per-year Sched
+  # site; NA 2026 moved to Sessionize on the Linux Foundation's stable event
+  # page (the kccncna2026.sched.com subdomain 404s), which is why the old Sched
+  # template never saw it. The LF NA page carries the current edition's
+  # Sessionize id; the fetcher checks the schedule year against the key, so a
+  # stale page stays not_published until the next edition goes up.
   - series: kubecon-eu
     enumerate: year
     key_template: "kubecon-eu-{year}"
@@ -84,11 +88,11 @@ series:
     key_template: "kubecon-na-{year}"
     name_template: "KubeCon + CloudNativeCon North America {year}"
     description: "The Cloud Native Computing Foundation's flagship conference for Kubernetes, cloud-native infrastructure, networking, and platform engineering."
-    fetcher: sched
+    fetcher: sessionize
     end_date_hint: "11-14"
-    program_url_template: "https://kccncna{year}.sched.com/list/descriptions/"
-    manual_fallback_url_template: "https://kccncna{year}.sched.com/"
-    notes: "Networking/eBPF/identity tracks; CNCF co-located days on separate Sched instances."
+    program_url_template: "https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/"
+    manual_fallback_url_template: "https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/"
+    notes: "Networking/eBPF/identity tracks; CNCF co-located days on separate schedules. NA 2026 moved from Sched to Sessionize on the LF event page (Salt Lake City, Nov 9-12); official CNCF recordings are attached from the Sessionize schedule."
 
   - series: sigcomm
     enumerate: year

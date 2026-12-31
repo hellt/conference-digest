@@ -77,9 +77,9 @@ class IndicoFetcher(Fetcher):
             for event_id, title in events.items():
                 if _norm(title) == wanted:
                     return base, event_id, url
-        if len(events) == 1:
-            event_id, _ = next(iter(events.items()))
-            return base, event_id, url
+        # Never resolve an unmatched edition just because the listing happens
+        # to show one event: that lets discovery invent endless future editions
+        # pointing at the same event (e.g. GRNOG 22-27 all resolved to GRNOG 21).
         return None
 
     def _load(self, export_base: str, event_id: str) -> dict | None:

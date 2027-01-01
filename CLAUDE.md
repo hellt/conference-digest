@@ -300,9 +300,10 @@ talk's offset to the next pick's (or the whole day when there is no offset) and
 says where the talk starts and ends; code ignores what lies outside. A reply is
 refused when the endpoint received fewer tokens than the prompt has words. A
 model that goes round in circles over a garbled name (GLM-5.4 did on "quadrant",
-Kuadrant) is cut off at `MAX_REPLY` tokens and asked once more at low effort; low
-effort is not the default because it finds fewer projects (83% against 96% of a
-reference list, 22 KubeCon talks, 2027-01-01).
+Kuadrant) is cut off at `MAX_REPLY` tokens and asked again at low effort, then
+with thinking switched off (`TRIES`). Neither is the default: low effort found 83%
+of a reference list against 96% (22 KubeCon talks, 2027-01-01) and can loop too,
+and without thinking about 1 name in 20 was wrong.
 
 **Social cards:** Zensical's `social` plugin draws a 1200×630 card per page
 from `layouts/night.yml` (with `layouts/assets/night.svg` behind it) and writes

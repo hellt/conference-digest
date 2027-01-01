@@ -1,5 +1,6 @@
 """Transcript reading: what is cut, what is checked and what reaches the page."""
 
+import json
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -230,16 +231,19 @@ class UnattendedTests(TestCase):
     def test_a_model_that_goes_round_in_circles_is_asked_to_think_less(self):
         asked = []
 
-        def model(*_, **options):
-            asked.append(options.get("reasoning_effort"))
-            if len(asked) == 1:
+        def model(*_, max_tokens, **options):
+            asked.append(options)
+            if len(asked) < 3:
                 raise CutOff("the reply was cut off")
-            return '{"projects": [{"name": "Cilium", "heard": "silium", "at": "0:00", "use": "Routes"}]}'
+            return json.dumps({"projects": [
+                {"name": "Cilium", "heard": "silium", "at": "0:00", "use": "Routes"},
+                {"name": "Kubernetes", "heard": "at scale", "at": "0:40", "use": "A guess"}]})
         with patch("generate_tags.call_llm", model), patch("builtins.print"), \
                 patch.object(sys, "argv", ["x", "--model", "m", "--digest", "x-2026"]):
             self.assertEqual(gp.main(), 0)
-        self.assertEqual(asked, [None, "low"])
-        self.assertEqual(len(build_site.load_talk_projects("x-2026")), 1)
+        self.assertEqual(asked, list(gp.TRIES))
+        (read,) = build_site.load_talk_projects("x-2026").values()
+        self.assertEqual([p["name"] for p in read["projects"] if "at" in p], ["Cilium"])
 
     def test_failures_leave_the_talk_for_the_next_run(self):
         self.assertEqual(self.run_main("--digest", "x-2026", reply=RuntimeError("busy"))[0], 1)

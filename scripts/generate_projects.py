@@ -49,6 +49,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import requests
@@ -77,6 +78,10 @@ LANGUAGES = ("en", "es", "pt", "fr", "de", "nl", "it")   # first match wins, the
 LONGEST_TALK = 150 * 60     # a longer recording is a whole day, not one talk
 SLACK = 90                  # seconds a talk may run past the limits the model gave
 MAX_USE = 180
+# A model can think in circles over a garbled name until it is cut off. Then it is
+# asked to think less, and at last not at all, which finds more wrong names: of
+# those only the ones that sound like the quoted words are kept.
+TRIES = ({}, {"reasoning_effort": "low"}, {"chat_template_kwargs": {"enable_thinking": False}})
 MAX_REPLY = 32_768          # tokens, thinking included; the longest useful reply seen took 20,000
 HOLE = "a long stretch has no words, so the transcript may be incomplete"
 
@@ -352,6 +357,11 @@ def locate(heard: str, near: int, lines: list[list]) -> int | None:
     return min(hits, key=lambda at: abs(at - near), default=None)
 
 
+def alike(name: str, heard: str) -> bool:
+    a, b = ("".join(words(str(s or ""))) for s in (name, heard))
+    return SequenceMatcher(None, a, b).ratio() >= 0.7
+
+
 def within(reply: dict, lines: list[list]) -> list[list]:
     """The captions inside the limits the model gave for a talk in a stream."""
     start, end = (seconds(reply[k]) if reply.get(k) else None for k in ("from", "until"))
@@ -520,11 +530,17 @@ def main() -> int:
             talk, lines = pair
             prompt = compose_prompt(talk, lines, catalog)
             try:
-                try:
-                    reply = call_llm(prompt, args.model, args.base_url, max_tokens=MAX_REPLY)
-                except CutOff:   # it goes round in circles over a garbled name; thinking less, it does not
-                    reply = call_llm(prompt, args.model, args.base_url, max_tokens=MAX_REPLY, reasoning_effort="low")
-                return talk, check(parse_reply(reply), lines, catalog, extent(talk, lines))
+                for options in TRIES:
+                    try:
+                        reply = parse_reply(call_llm(prompt, args.model, args.base_url, max_tokens=MAX_REPLY, **options))
+                        break
+                    except CutOff as e:
+                        cut_off = e
+                else:
+                    raise cut_off
+                if options is TRIES[-1]:
+                    reply["projects"] = [p for p in reply["projects"] if alike(p.get("name"), p.get("heard"))]
+                return talk, check(reply, lines, catalog, extent(talk, lines))
             except Exception as e:   # one bad talk never stops the run; it stays unread and is tried again
                 return talk, e
         with ThreadPoolExecutor(args.jobs) as pool:

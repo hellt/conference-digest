@@ -580,22 +580,22 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
   list-style: none;
 }
 .md-typeset .talk-projects ul > li { margin: 0; line-height: 1.45; }
-.md-typeset .talk-projects :is(li > a:first-child, b) { font-size: .72rem; font-weight: 600; color: var(--cd-ink); text-decoration: none; }
-.md-typeset .talk-projects li > a:first-child::after {
+.md-typeset .talk-projects li > a:first-child { font-size: .72rem; font-weight: 600; color: var(--cd-ink); text-decoration: none; }
+.md-typeset .talk-projects__out { padding: .2rem .15rem; }
+.md-typeset .talk-projects__out::after {
   content: "";
   display: inline-block;
   width: .6rem;
   height: .6rem;
-  margin-left: .15rem;
   background: var(--cd-faint);
   -webkit-mask: var(--cd-arrow) center / contain no-repeat;
   mask: var(--cd-arrow) center / contain no-repeat;
 }
 .md-typeset .talk-projects a:hover { color: var(--cd-accent); }
-.md-typeset .talk-projects li > a:first-child:hover::after { background: var(--cd-accent); }
+.md-typeset .talk-projects__out:hover::after { background: var(--cd-accent); }
 .md-typeset .talk-projects__at { margin-left: .4rem; font-family: var(--cd-mono); font-size: .56rem; color: var(--cd-muted); text-decoration: none; }
 .md-typeset .talk-projects__at::before { content: "▶"; margin-right: .25em; font-size: .8em; }
-.md-typeset .talk-projects span { display: block; font-size: .62rem; color: var(--cd-muted); }
+.md-typeset :is(.talk-projects, .project-talks) span { display: block; font-size: .62rem; color: var(--cd-muted); }
 .md-typeset .talk-tags { margin: 1.4rem 0 0; }
 .md-typeset .talk-tags > p { margin: 0; }
 
@@ -685,6 +685,24 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
 .md-typeset .conf-filter input::placeholder { color: var(--cd-muted); }
 .md-typeset .conf-filter input:focus { outline: none; border-color: var(--cd-accent); box-shadow: 0 0 0 3px var(--cd-accent-soft); }
 .md-typeset .conf-filter input::-webkit-search-cancel-button { display: none; }
+.md-typeset .conf-count { margin: 0 0 .5rem; font-family: var(--cd-mono); font-size: .62rem; color: var(--cd-muted); }
+.md-typeset .conf-pager { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 1rem; }
+.md-typeset .conf-pager[hidden] { display: none; }
+.md-typeset .conf-pager button {
+  min-width: 1.6rem;
+  padding: .25rem .4rem;
+  font-family: var(--cd-mono);
+  font-size: .62rem;
+  color: var(--cd-muted);
+  background: var(--cd-surface);
+  border: 1px solid var(--cd-rule);
+  border-radius: var(--cd-radius);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.md-typeset .conf-pager button:hover { color: var(--cd-ink); border-color: var(--cd-rule-strong); }
+.md-typeset .conf-pager button:focus-visible { outline: none; border-color: var(--cd-accent); box-shadow: 0 0 0 3px var(--cd-accent-soft); }
+.md-typeset .conf-pager button[aria-current] { color: var(--cd-accent); border-color: var(--cd-accent); font-weight: 600; }
 
 .md-typeset .grid.cards > ul > li, .md-typeset .grid > .card {
   background: var(--cd-surface);

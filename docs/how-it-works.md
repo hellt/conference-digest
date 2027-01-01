@@ -92,7 +92,7 @@ Slides and recordings often arrive after the digest. Every day, Links Refresh re
 
 ## Search
 
-Digest and talk pages carry topic keywords when the writer's keywords block validates. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as `ebpf` or `Kubernetes` can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.
+Digest and talk pages carry topic keywords, and the [Tags](tags/index.md) tab lists them all. When the writer leaves some out, the proposal job asks the model for the missing ones. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as `ebpf` or `Kubernetes` can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.
 
 ## Projects mentioned
 
@@ -102,7 +102,9 @@ A talk page lists the open-source projects the talk discusses. The list is built
 2. **The digest's writer.** With each pick, the model that writes the digest also lists the projects its sources name and what the talk does with each.
 3. **The recording.** Once a talk is on YouTube, a model reads its transcript from start to end, questions included. Those entries say what the talk says about the project and link to the moment in the recording.
 
-Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog is shown without a link. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.
+Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog has no link to its own site. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.
+
+The [Projects](projects/index.md) tab lists every project from A to Z with the number of talks that mention it. A project's page shows those talks, newest conference first, with what each one says about it.
 
 ## Reading a digest
 

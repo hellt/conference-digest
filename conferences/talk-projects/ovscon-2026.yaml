@@ -263,7 +263,7 @@ Two OVN-Kubernetes, One DPU:
   - name: nftables
     at: 324
     use: Tables need separate ownership per instance, one of the shared resources the proposal partitions
-  - name: DPU simulator
+  - name: DPU Simulator
     at: 365
     use: New ovn-kubernetes project that simulates DPUs; the two-instance feature must be integrated into
       it as a new CI job
@@ -479,7 +479,7 @@ Stateless Load Balancing in OVN:
     at: 1021
     use: Upgraded alongside OVN while chasing leader flapping; schema pushes through the relays spiked
       traffic from 100 to 800 MB/s
-  - name: Nova
+  - name: OpenStack Nova
     at: 756
     use: Compute service that resumes migrated VMs before tap devices and flows exist on the destination,
       causing 20-30 second drops

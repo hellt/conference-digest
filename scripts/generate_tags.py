@@ -5,7 +5,7 @@ Zensical's search index has a `tags` field per page, filled from the page's
 front matter and weighted like `title`; the search UI also offers matching
 tags as suggestions. This script produces those tags:
 
-  1. For each digest missing from conferences/tags.yaml, it composes a prompt
+  1. For each digest with picks that have no tags, it composes a prompt
      (the digest text plus the controlled vocabulary in
      conferences/tag-vocabulary.yaml) and sends it to a local LLM through an
      OpenAI-compatible chat endpoint - Ollama (`ollama serve`, default), a
@@ -17,14 +17,11 @@ tags as suggestions. This script produces those tags:
   3. The result is merged into conferences/tags.yaml, committed like any
      other hand-curated metadata. scripts/build_site.py reads that file and
      writes the tags into the front matter of the digest post and of each
-     talk page; a hand edit of tags.yaml is kept until the digest is redone
-     with `--force`.
-
-No model call ever happens in CI - only when a person runs this locally,
-exactly like `generate_digest_prompt.py --conference <key>`.
+     talk page. Only gaps are filled: tags that are already there, hand edits
+     included, stay until the digest is redone with `--force`.
 
 Usage:
-  scripts/generate_tags.py                     # every digest not yet tagged
+  scripts/generate_tags.py                     # every pick not yet tagged
   scripts/generate_tags.py --digest <key>      # one digest
   scripts/generate_tags.py --force             # redo digests that are tagged
   scripts/generate_tags.py --print-prompt <key>   # the manual path: paste the
@@ -35,10 +32,10 @@ Usage:
                                                   # carries (prompt output)
                                                   # into tags.yaml and strip it
 
-New digests do not need this: their prompt (conferences/prompt/base.md) has
-the writer emit the same block, and propose_digest.py converts it in the
-Digest Bot's PR, before the digest is committed. This script is the backfill
-and hand-run tool."""
+New digests do not need a hand run: their prompt (conferences/prompt/base.md)
+has the writer emit the same block, and propose_digest.py converts it in the
+Digest Bot's PR, before the digest is committed. When the writer leaves the
+block or a pick out, propose_digest.py calls `fill()` here for what is missing."""
 
 from __future__ import annotations
 
@@ -48,6 +45,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 import requests
@@ -71,6 +69,7 @@ API_KEY = os.environ.get("TAGS_API_KEY")
 MODEL = os.environ.get("TAGS_MODEL")
 MAX_POST_TAGS = 8
 MAX_TALK_TAGS = 4
+MAX_REPLY = 32_768   # tokens, thinking included: a model going round in circles is cut off
 
 HEADER = """\
 # Search keywords per digest: tags for the digest post and for each pick,
@@ -119,6 +118,29 @@ def headings(key: str) -> list[str]:
     """The digest's pick headings, read from digests/<key>.md."""
     meta, body = read_digest(DIGESTS / f"{key}.md")
     return headings_of(body)
+
+
+def by_heading(entries: dict, expected: list[str]) -> dict[str, object]:
+    """A writer's per-pick `entries`, keyed by the digest's own headings. The
+    writer copies a heading with other quotes, ligatures or spaces now and then
+    ("What’s" for "What's"), so only letters and digits are compared; a heading
+    it cut short still matches when no other pick starts the same way."""
+    def bare(heading) -> str:
+        return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(heading))).casefold()
+
+    given = {bare(k): v for k, v in entries.items()}
+    found = {h: given.pop(bare(h)) for h in expected if bare(h) in given}
+    for heading in expected:
+        close = [k for k in given if k.startswith(bare(heading)[:40])] if heading not in found else []
+        if len(close) == 1:
+            found[heading] = given.pop(close[0])
+    return found
+
+
+def untagged(key: str, tags: dict) -> list[str]:
+    """The digest's pick headings that have no tags."""
+    talks = (tags.get(key) or {}).get("talks") or {}
+    return [h for h in headings(key) if not talks.get(h)]
 
 
 def compose_prompt(key: str, vocab: dict[str, str]) -> str:
@@ -209,20 +231,14 @@ def validate(key: str, reply: dict, vocab: dict[str, str], known: set[str],
     the digest text to read headings from when it is not on disk yet (the
     propose job validates the artifact before writing digests/<key>.md)."""
     expected = headings_of(body) if body is not None else headings(key)
-    by_heading = {}
     talks = reply.get("talks") or {}
     if not isinstance(talks, dict):
         raise ValueError("`talks` is not an object")
-    for heading in expected:
-        raw = talks.get(heading)
-        if raw is None:   # the LLM may have trimmed the heading - try a prefix match
-            raw = next((v for k, v in talks.items() if str(k).strip().startswith(heading[:40])), None)
-        by_heading[heading] = clean_tags(raw, MAX_TALK_TAGS, vocab, known)
-    for k in talks:
-        if k not in by_heading:
-            print(f"    dropped a key matching no pick: {str(k)[:60]}")
+    matched = by_heading(talks, expected)
+    if len(matched) < len(talks):
+        print(f"    {len(talks) - len(matched)} of {len(talks)} entries match no pick")
     post = clean_tags(reply.get("post"), MAX_POST_TAGS, vocab, known)
-    return post, by_heading
+    return post, {h: clean_tags(matched.get(h), MAX_TALK_TAGS, vocab, known) for h in expected}
 
 
 class CutOff(ValueError):
@@ -253,15 +269,32 @@ def call_llm(prompt: str, model: str, base_url: str, **options) -> str:
     return reply["choices"][0]["message"]["content"]
 
 
-def apply_reply(key: str, reply: dict, vocab: dict[str, str], tags: dict, known: set[str]) -> bool:
+def apply_reply(key: str, reply: dict, vocab: dict[str, str], tags: dict, known: set[str],
+                force: bool = False) -> bool:
+    """Put the reply's tags into `tags`; without `force`, only where none are."""
     try:
         post, talks = validate(key, reply, vocab, known)
     except (ValueError, json.JSONDecodeError) as e:
         print(f"  {key}: unusable reply ({e}); left for a rerun")
         return False
-    tags[key] = {"post": post, "talks": talks}
-    print(f"  {key}: {len(post)} post tag(s), {len(talks)} pick(s) tagged")
+    old = {} if force else tags.get(key) or {}
+    kept = old.get("talks") or {}
+    tags[key] = {"post": old.get("post") or post, "talks": {h: kept.get(h) or t for h, t in talks.items()}}
+    print(f"  {key}: {len(tags[key]['post'])} post tag(s), "
+          f"{sum(1 for t in tags[key]['talks'].values() if t)} of {len(talks)} pick(s) tagged")
     return True
+
+
+def fill(key: str, tags: dict, vocab: dict[str, str], known: set[str], model: str, base_url: str,
+         force: bool = False) -> bool:
+    """Have the model tag digests/<key>.md; False when that did not work. A
+    model or endpoint problem on one digest never kills the run."""
+    try:
+        reply = parse_reply(call_llm(compose_prompt(key, vocab), model, base_url, max_tokens=MAX_REPLY))
+    except Exception as e:
+        print(f"  {key}: LLM call failed ({e})")
+        return False
+    return apply_reply(key, reply, vocab, tags, known, force)
 
 
 def main() -> int:
@@ -318,7 +351,7 @@ def main() -> int:
             reply = yaml.safe_load(raw)
             if not isinstance(reply, dict):
                 raise SystemExit(f"{path} holds neither a JSON object nor a YAML mapping")
-        if apply_reply(key, reply, vocab, tags, known):
+        if apply_reply(key, reply, vocab, tags, known, args.force):
             save_tags(tags)
             print(f"wrote {TAGS}")
             return 0
@@ -328,21 +361,18 @@ def main() -> int:
         parser.error("a --model is needed (or set $TAGS_MODEL); e.g. --model qwen3:14b for Ollama")
 
     keys = [args.digest] if args.digest else sorted(p.stem for p in DIGESTS.glob("*.md"))
-    todo = [k for k in keys if args.force or not tags.get(k)]
+    todo = [k for k in keys if args.force or untagged(k, tags)]
     if not todo:
-        print("every digest is already tagged (use --force to redo)")
+        print("every pick is already tagged (use --force to redo)")
         return 0
 
     print(f"tagging {len(todo)} digest(s) via {args.base_url} ({args.model})")
     done = failed = 0
     for key in todo:
-        try:
-            reply = parse_reply(call_llm(compose_prompt(key, vocab), args.model, args.base_url))
-        except Exception as e:   # a model or endpoint problem on one digest never kills the run
-            print(f"  {key}: LLM call failed ({e})")
+        if fill(key, tags, vocab, known, args.model, args.base_url, args.force):
+            done += 1
+        else:
             failed += 1
-            continue
-        done += 1 if apply_reply(key, reply, vocab, tags, known) else 0
         time.sleep(0.2)   # be polite to a small local server
     if done:
         save_tags(tags)

@@ -122,8 +122,8 @@ class SpokenProjectsPageTests(TestCase):
     ]}
 
     def block(self, video):
-        return BeautifulSoup(build_site.projects_block(
-            CATALOG.find("Envoy and Kubernetes"), CATALOG, self.SPOKEN, video), "html.parser")
+        return BeautifulSoup(build_site.projects_block(build_site.mentioned(
+            CATALOG.find("Envoy and Kubernetes"), CATALOG, self.SPOKEN, video)), "html.parser")
 
     def test_recording_comes_first_with_what_was_said_and_when(self):
         rows = self.block("abcdefghijk").select("li")
@@ -133,10 +133,12 @@ class SpokenProjectsPageTests(TestCase):
         self.assertEqual((moment.text, moment["href"]), ("1:02:05", "https://www.youtube.com/watch?v=abcdefghijk&t=3725s"))
         self.assertEqual(rows[2].span.text, "Proxy")
 
-    def test_a_project_outside_the_catalog_gets_no_link(self):
-        row = self.block("abcdefghijk").select("li")[1]
-        self.assertEqual([a["class"] for a in row.select("a")], [["talk-projects__at"]])   # the moment only
-        self.assertEqual(row.b.text, "Newcomer")
+    def test_a_project_outside_the_catalog_gets_no_link_to_a_site(self):
+        known, newcomer, _ = self.block("abcdefghijk").select("li")
+        self.assertEqual(known.a["href"], "../../projects/kubernetes/")
+        self.assertEqual(len(known.select(".talk-projects__out")), 1)
+        self.assertEqual(newcomer.a["href"], "../../projects/newcomer/")
+        self.assertFalse(newcomer.select(".talk-projects__out"))
 
     def test_times_are_dropped_when_the_recording_was_replaced(self):
         self.assertFalse(self.block("zzzzzzzzzzz").select(".talk-projects__at"))

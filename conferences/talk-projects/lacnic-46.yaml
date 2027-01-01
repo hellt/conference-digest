@@ -1,0 +1,250 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'BGP in 2026: Threats, Incidents, and Solutions':
+  video: -rJxv367cE8
+  projects:
+  - name: bgpq4
+    at: 2496
+    use: Cited as a tool operators can use to generate prefix filters automatically from IRR route objects
+'Beyond RPKI Origin Validation: How to Close the Route Leak Gap with ASPA, Today.':
+  video: VIcW7bJUmSw
+  projects:
+  - name: Krill
+    at: 1170
+    use: Already supports creating ASPA objects via provider-list commands, documented, with a graphic
+      interface; publication flow mirrors ROAs
+  - name: OpenBGPD
+    at: 1336
+    use: Router software with ASPA support; a BGP role configured per session or group selects the upstream
+      or downstream algorithm
+  - name: BIRD
+    at: 1252
+    use: Already has ASPA available; runs in the controlled test lab and is widely used on IXP route servers
+  - name: Routinator
+    at: 974
+    use: Can replicate validators in a controlled environment to simulate route hijacking before real
+      ASPA deployment
+  - name: FORT Validator
+    at: 1203
+    use: ASPA validation support exists only in an experimental version, per the talk's tooling roundup
+'The BGP Analyst''s Notebook: 17 Years In':
+  video: EH-9DQ0_nTE
+  projects:
+  - name: RouteViews
+    at: 658
+    use: Public BGP route collector whose roughly 400 vantage points feed his stack plots of an event's
+      scope and duration
+  - name: RIPE RIS
+    at: 305
+    use: Public BGP repository he merges with other views to estimate how far a routing event propagated
+  - name: BGPPlay
+    at: 379
+    use: Massimo Candela's graduate-school tool that animates every announcement, offered as the wrong
+      way to analyze BGP events
+  - name: BGPStream
+    at: 1484
+    use: Once tweeted hijacks as they happened; such public reporting has pushed bad actors to change
+      tactics
+  - name: GRIP
+    at: 1492
+    use: Georgia Tech service that captures suspicious origin changes, now serving the public-reporting
+      role BGPStream once played
+  - name: NIST RPKI Monitor
+    at: 1874
+    use: Source of the graph showing about 71% of IPv4 and 79% of IPv6 routes now carry ROAs
+  - name: Cloudflare Radar
+    at: 2072
+    use: Its graph tracks ASPA record uptake per RIR; he hopes LACNIC's yellow line hockey-sticks after
+      this week's push
+'RPKI in Action: Updates and Routing Security':
+  video: YTTa9F-YIRo
+  projects:
+  - name: FORT Validator
+    at: 124
+    use: RPKI validator in C; 1.7.0 adds experimental ASPA support and OpenSSL 4, recommended for production;
+      2.0 due December 1
+  - name: Barry
+    at: 360
+    use: Generates valid and invalid RPKI repositories from a simple text file to test validators; latest
+      versions also support ASPAs
+  - name: Rapport
+    at: 517
+    use: 'Automated test suite for validators: about 20 categories, 350 tests, extensible to any validator;
+      every reported bug adds a test'
+  - name: Routinator
+    at: 545
+    use: Rapport runs proof-of-concept tests against it, but LACNIC does not claim support yet
+  - name: OpenSSL
+    at: 285
+    use: FORT 1.7.0 adds support for OpenSSL 4
+  - name: RIPEstat
+    at: 1392
+    use: MiLACNIC's ASPA form suggests the top ten upstreams by 'power' seen in RIPEstat
+  - name: OpenBGPD
+    at: 3127
+    use: Cited as the most important open-source BGP product, where ASPA route validation actually happens
+  - name: Linux kernel
+    at: 140
+    use: Named with BSD as a platform the FORT validator supports
+'From Classic L3VPN to EVPN: Mastering Type 5 Routes on the Backbone':
+  video: -CAbGJIpnfs
+  projects: []
+Latency-Based BGP Route Selection – An Intelligent Failover Engine Optimized with Supervised Learning:
+  video: a1eB6ZnUDwQ
+  projects:
+  - name: containerlab
+    at: 535
+    use: Hosts the dual-provider ISP test topology with DNS probes; its scripts and topology are published
+      on GitHub for real deployments
+  - name: TimescaleDB
+    at: 552
+    use: Stores every captured latency, jitter and packet-loss cycle so events can be labeled for supervised
+      training
+  - name: XGBoost
+    at: 762
+    use: Ranks which features matter most, revealing DNS was undervalued at 0.50 and should weigh about
+      0.75
+  - name: Visual Studio Code
+    at: 559
+    use: Integrates with the containerlab topology to simulate latency and jitter and watch how features
+      are stored
+The mystery of the routes that refused to die:
+  video: _LmqccuTYAs
+  projects:
+  - name: RouteViews
+    at: 279
+    use: Looking glass checked after the BGP session was closed to see whether the leaking AS still appeared
+      in members' AS paths
+  - name: PeeringDB
+    at: 833
+    use: Checked to find the leaking provider announces only four prefixes, so a max-prefix limit of four
+      would have stopped it
+  - name: IRR
+    at: 852
+    use: Cited as a protection mechanism that is useful but cumbersome to maintain and complex to implement
+'NTPv5 and Updated Time Security: What Changes for Network Operators':
+  video: O2yRiTr73oE
+  projects:
+  - name: chrony
+    at: 614
+    use: Recommended NTS-capable NTP implementation, run in production at NIC.br and now Ubuntu's default
+      time daemon
+  - name: NTPsec
+    at: 614
+    use: NTS-capable NTP implementation the speaker recommends and runs in production at NIC.br alongside
+      chrony
+  - name: ntpd-rs
+    at: 606
+    use: Newer implementation written to be secure, with NTS implemented; recommended even though the
+      speaker has not tested it
+  - name: ntpd
+    at: 629
+    use: Reference implementation carrying a huge legacy codebase; the least recommendable option — do
+      not use it
+  - name: NTP Pool
+    at: 884
+    use: Volunteer server pool shown vulnerable to servers lying about capacity to capture traffic; NTS
+      cannot be used with it yet
+  - name: Ubuntu
+    at: 689
+    use: Switched its default time daemon to chrony and bootstraps NTS with an auto-assigned certificate
+      valid only for NTP
+  - name: systemd-timesyncd
+    at: 665
+    use: Ubuntu's former default, activated out of the box but without NTS support, which prompted the
+      switch to chrony
+  - name: Linux kernel
+    at: 1286
+    use: Already uses 64-bit time counters even on 32-bit builds, so the 2038 overflow risk sits with
+      legacy embedded devices
+'Going IPv6-Only: From Myths to Modern Network Realities':
+  video: tXvvk5DnYaY
+  projects:
+  - name: NetworkManager
+    at: 1881
+    use: Version 1.58 adds CLAT, so IPv4-only applications work on Linux in IPv6-only mode; option 108
+      support shipped earlier
+  - name: Wireshark
+    at: 2240
+    use: Recommended running it on your own laptop during a home pilot instead of guiding remote users
+      through packet captures
+  - name: Linux kernel
+    at: 1833
+    use: Speaker had not verified whether IPv6-only operation is enabled by default on Linux laptops
+IPv6-Mostly on Campus:
+  video: DNDdFoDC014
+  projects:
+  - name: Jool
+    at: 421
+    use: NAT64 translator activated with pool6 in one line; traffic toward its prefix was measured to
+      quantify residual IPv4
+  - name: Kea
+    at: 492
+    use: Delivers DHCP option 108; about 80% of devices never took an address from its IPv4 pool, easing
+      pool pressure
+  - name: BIND
+    at: 501
+    use: Serves DNS64 so IPv6-only clients can resolve and reach IPv4-only destinations
+  - name: NetworkManager
+    at: 714
+    use: Its July update (1.58) began activating CLAT automatically on Linux, which until then required
+      manual configuration
+  - name: Wireshark
+    at: 567
+    use: Screenshot shown to verify insertion of DHCP option 108 and interruption of the client's IPv4
+      request
+Bypassing CGNAT. You Don’t Need PBR, and I Can Prove It!:
+  video: Z1Fqa-zOXK0
+  projects: []
+? 'Keynote Presentation: Lessons in Digital Resilience: Multistakeholder Response and Connectivity Recovery
+  in Venezuela Following the 2026 Earthquakes'
+: video: RX5FInLGVPo
+  projects: []
+A Network Tomography Approach to Imputing OD Traffic in an IP/MPLS Network:
+  video: GuxZLeRFLH0
+  projects: []
+'Between the Law and the Protocol: An Overview of Blocking Orders on the Brazilian Internet':
+  video: Cyl1GHusKKY
+  projects:
+  - name: RIPE Atlas
+    at: 1637
+    use: Named as a future-work tool to expand the blocking measurements beyond the single-ISP order corpus
+Monitoring to Mitigate Micro-Outages in MikroTik-Based ISP Topologies Using Natural Language:
+  video: 7342HApR9F8
+  projects:
+  - name: PostgreSQL
+    at: 405
+    use: Stores the filtered logs and telemetry, chosen for fast dashboard queries and high storage capacity
+      during log storms
+  - name: Docker
+    at: 364
+    use: Hosts the intake service that receives syslog, queries the REST API and writes processed events
+      to the database
+  - name: Zabbix
+    at: 233
+    use: Cited as the open-source alternative whose hidden engineering and training cost, up to about
+      $6,000, deters small ISPs
+'Beyond the Radio Link: Routing Dynamics in LEO Satellite Networks':
+  video: btqpBfW38wk
+  projects:
+  - name: RIPE Atlas
+    at: 698
+    use: Used to run eight days of ping and traceroute measurements comparing Starlink against fixed wireless
+      access across several countries
+  - name: PeeringDB
+    at: 583
+    use: Data source for mapping Starlink's global points of presence where its satellite network connects
+      to the terrestrial internet
+'From CLI to Autonomous Networks: How the Evolution of Protocols Made Operational AI Possible':
+  video: TtdnnsSlssQ
+  projects:
+  - name: OpenConfig
+    at: 382
+    use: Lets an AI agent follow one standard pattern across devices, with the router translating it into
+      vendor-specific commands
+  - name: Model Context Protocol
+    at: 639
+    use: Client sends events to a server whose tools trigger agents, consolidating their queries into
+      richer information for the operator

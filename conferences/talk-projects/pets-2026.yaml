@@ -1,0 +1,164 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Cryptographically-Secured Domain Validation:
+  video: YxujtIS1wdw
+  projects:
+  - name: Let's Encrypt
+    at: 436
+    use: Its roughly 401 million issued domains were crawled for CAA records and DNSSEC signing status
+      over one 90-day renewal cycle
+  - name: Tamarin Prover
+    at: 532
+    use: Modeled a network-controlling Dolev-Yao attacker to prove certificates cannot be issued without
+      meeting the owner's secure policy
+  - name: Debian
+    at: 515
+    use: Named with other high-stakes domains as already having CAA records and DNSSEC signing, ready
+      to adopt the scheme today
+  - name: Bitcoin Core
+    at: 515
+    use: Its project domain is cited among high-stakes sites that already meet both prerequisites to use
+      the secure workflow
+  - name: Tor
+    at: 515
+    use: Its torproject.org domain is listed among high-stakes domains already positioned to adopt the
+      secure issuance workflow
+'zkRevoke: Configurable Untraceability for Verifiable Credentials using ZKPs':
+  video: K_VisjaLt-w
+  projects: []
+Personalizing Agent Privacy Decisions via Logical Entailment:
+  video: azHZ2O1vAIY
+  projects:
+  - name: ARIEL
+    at: 426
+    use: Maps data-sharing requests onto per-user ontologies and reuses prior user judgments when entailment
+      holds, otherwise escalating to the user
+'CODoH: Privacy-Preserving Caching for Oblivious DNS over HTTPS':
+  video: QDFS79jciew
+  projects:
+  - name: Oblivious DNS over HTTPS (ODoH)
+    at: 100
+    use: Two-hop design the talk extends with an enclave cache; freshness encryption gives unlinkability
+      but defeats caching, 48ms versus 18ms median
+Ephemeral Network-Layer Fingerprinting Defenses:
+  video: yx3_kVBEwSc
+  projects:
+  - name: Maybenot
+    at: 152
+    use: Framework expressing defenses as probabilistic state machines; its simulator and integrations
+      drive the search and a two-year Mullvad VPN deployment
+  - name: Tor
+    at: 55
+    use: Provides the circuit and cell setting for defenses; circuit fingerprinting reads the first ~30
+      handshake cells to detect onion sites
+  - name: Arti
+    at: 595
+    use: The Maybenot framework is integrated into this Rust implementation of Tor
+  - name: LaserBeak
+    at: 499
+    use: State-of-the-art website-fingerprinting attack; when trained on ephemeral defenses it generalizes
+      to attack a wide range of other defenses
+  - name: RegulaTor
+    at: 319
+    use: Related-work defense reimplemented as a Maybenot state machine and hyperparameter-tuned; the
+      speaker found it horrible to tune
+  - name: Scrambler
+    at: 413
+    use: Custom video-fingerprinting defense that beats ephemeral defenses on accuracy, but ephemeral
+      defenses are less sensitive to network conditions
+  - name: Nym
+    at: 30
+    use: Named as an example anonymizer whose connections a local passive adversary observes for website
+      fingerprinting
+  - name: Big Enough
+    at: 310
+    use: Website-fingerprinting dataset used to evaluate tuned ephemeral defenses against related work
+      and five deep-learning attacks
+  - name: Long Enough
+    at: 396
+    use: Video-fingerprinting dataset with default and bandwidth-constrained variable-bandwidth versions,
+      used to compare against Scrambler
+Evaluating connection migration based QUIC censorship circumvention:
+  video: T4pzBfNu16o
+  projects:
+  - name: QUICstep
+    at: 305
+    use: Splits QUIC handshake and non-handshake packets across different network paths to circumvent
+      censorship, cutting proxy traffic by a median 93%
+  - name: Chromium
+    at: 57
+    use: Named as the base for browsers like Edge and Opera that support QUIC
+  - name: Firefox
+    at: 64
+    use: Named among the modern browsers that support QUIC
+'Di5Guise: 5G Privacy with vSIM':
+  video: 15suWbrOA18
+  projects: []
+Understanding Privacy and Quality Tradeoffs in Synthetic Network Data:
+  video: bsg0XeAvR_s
+  projects:
+  - name: NetShare
+    at: 452
+    use: Traffic generator that stays vulnerable to membership inference even with DP, attributed to mode
+      collapse in its GAN architecture
+  - name: NetDiffusion
+    at: 388
+    use: Image-based generator that undergeneralizes, learning a majority signal so membership inference
+      attacks cannot distinguish members
+  - name: NetSSM
+    at: 432
+    use: Generator vulnerable to membership inference without DP, but adding DP makes the attacks ineffective
+      despite low fidelity
+  - name: NetS
+    at: 194
+    use: The speaker's own token-based traffic generator, attacked in the study; shows standard overfitting
+      that DP helps and large distributional distance
+  - name: Wireshark
+    at: 185
+    use: Named as the tool for dissecting the raw pcap files that packet-level generators produce
+'SoK: Offline Finding Protocols for Lightweight Location Tracking':
+  video: TtM2m9hUluc
+  projects: []
+What-App? App usage detection using encrypted LTE/5G traffic:
+  video: A6K2DG1Xjao
+  projects: []
+More Space, Less Privacy? Measuring the Effectiveness of IP-based Website Fingerprinting in IPv6:
+  video: WTHwaKGKEQw
+  projects:
+  - name: Tranco
+    at: 176
+    use: Merged with another top-1-million domain list to seed 1.3 million sites, filtered to about 520k
+      IPv6-enabled websites
+'CensorLess: Cost-Efficient Censorship Circumvention Through Serverless Cloud Functions':
+  video: 2l7hskQ6gQQ
+  projects:
+  - name: CensorLess
+    at: 167
+    use: Circumvention proxy on serverless functions (AWS Lambda) relaying HTTPS GET/POST via rotating
+      ephemeral bridges, cutting cost 97% versus spot-instance proxies
+  - name: SpotProxy
+    at: 175
+    use: Prior least-cost circumvention tool using spot instances; CensorLess reduces cost by up to 97%
+      against its cheapest configuration
+  - name: MassBrowser
+    at: 546
+    use: Second least-cost circumvention tool used as a baseline in the operational cost evaluation
+'Privacy Pass is Anamorphic: Practical Consequences and Attacks in the Black-box Model':
+  video: 8aAXVfpTCGo
+  projects:
+  - name: Privacy Pass
+    at: 446
+    use: Shows its issuance and redemption transcripts can carry hidden anamorphic channels, letting a
+      colluding issuer covertly message or deanonymize users
+Redefining Website Fingerprinting Attacks with Multi-Agent LLMs:
+  video: -PVgLsl-pdU
+  projects:
+  - name: Puppeteer
+    at: 267
+    use: Browser-control API used to generate the scripted dataset; models trained on its traffic collapse
+      when tested on humans
+'SoK: Can Fully Homomorphic Encryption Support General AI Computation? A Functional and Cost Analysis':
+  video: q9-DixdqdCg
+  projects: []

@@ -1,0 +1,917 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'IAM, Agent: Identity for Autonomous AI':
+  video: CvGbwn5ZrFg
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 805
+    use: Issues short-lived X.509/JWT identities to agents and tools via node attestation, and acts as
+      OIDC provider Google Cloud trusts
+  - name: Envoy
+    at: 1036
+    use: Supports SPIFFE credentials over SDS out of the box, and is suggested as the gateway proxy that
+      mints transaction tokens
+  - name: LangGraph
+    at: 516
+    use: Used to build the demo customer-service agent as a graph with cycles, letting it choose and chain
+      tools per response
+  - name: Dex
+    at: 1453
+    use: Integrated so the demo user logs in with OIDC JWTs that the agent carries toward downstream tools
+  - name: Model Context Protocol
+    at: 272
+    use: Cited as the open protocol championed by Anthropic for plugging tools like APIs and databases
+      into LLMs
+  - name: Istio
+    at: 1050
+    use: Cited as obtaining identities for all its mesh workloads through Envoy's built-in SPIFFE support
+  - name: LangChain
+    at: 516
+    use: Named as the parent project that LangGraph, the demo's agent framework, comes from
+  - name: Kubernetes
+    at: 912
+    use: Its API is the source of truth SPIRE agents query to attest a workload is registered and running
+      where expected
+  - name: AutoGen
+    at: 572
+    use: Mentioned as Microsoft's alternative framework for building agents
+  - name: CrewAI
+    at: 572
+    use: Mentioned as another agent framework among the many appearing week by week
+'Beyond Classical Cryptography: Building Quantum-Resistant Cloud Native Infrastructure With SPIFFE':
+  video: LEiFzJnqU-E
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 828
+    use: Integrated Kyber hybrid key exchange into its TLS stack and Dilithium3 signatures into the X.509
+      certificates it issues
+  - name: Cilium
+    at: 1162
+    use: Its L7 network policies allow or deny HTTP requests by URL, and it retrieves SVIDs from SPIRE
+      for node-to-node mTLS
+  - name: Envoy
+    at: 1205
+    use: Carries inter-node traffic over post-quantum mTLS so applications need no knowledge of the post-quantum
+      algorithms
+  - name: Kubernetes
+    at: 1058
+    use: The demo runs as a three-node cluster on tactical edge hardware, with Cilium and the PQC-enabled
+      SPIRE deployed
+  - name: OpenSSL
+    at: 1350
+    use: Its installed version on the demo machine cannot decode the Dilithium3 signature; a near-term
+      post-quantum roadmap was just announced
+  - name: CIRCL
+    at: 1589
+    use: Cloudflare-pioneered library on which their Dilithium signature adoption is based
+  - name: Chromium
+    at: 1980
+    use: Cited as shipping experimental post-quantum algorithms from Cloudflare and Google for a number
+      of years
+  - name: cryptography
+    at: 456
+    use: Its hazmat module documentation warns it should only be used by people who know exactly what
+      they are doing
+'Zero Trust at Shopify Scale: Automating MTLS Across Thousands of Services':
+  video: T-nN86wTebM
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 309
+    use: Workload identity standard; Shopify embeds SPIFFE IDs in certificate SANs but skips SPIRE agents,
+      using Google's CA service instead
+  - name: cert-manager
+    at: 1119
+    use: Automates certificate issuance and renewal for GKE workloads via a Google CA external issuer;
+      exposes Prometheus metrics on port 9402
+  - name: Ingress NGINX
+    at: 672
+    use: Internal auth tool since 2018; verifies client certs via annotations but forwards only the full
+      PEM, not the SAN URI
+  - name: Kubernetes
+    at: 664
+    use: Hundreds of clusters and millions of pods; certificates stored as secrets, mounted by an initial
+      Job and renewed by CronJobs
+  - name: Istio
+    at: 509
+    use: Service mesh rejected for most services due to sidecar CPU/memory overhead at millions of pods
+      and another control plane
+  - name: Apache Kafka
+    at: 421
+    use: Default ACLs use distinguished names absent from reflected SPIFFE certificates, so Shopify built
+      a custom principal builder parsing SAN URIs
+  - name: Argo CD
+    at: 1345
+    use: Sync waves sequence the demo so the certificate-issuing Job runs before deployments mount the
+      secret
+  - name: kapp
+    at: 1329
+    use: Waits for the certificate loader Job to complete before creating the deployment, ensuring certs
+      exist at bootstrap
+  - name: Prometheus
+    at: 1544
+    use: Collects certificate metrics; ephemeral cert Jobs push via Pushgateway because they terminate
+      before scraping
+  - name: Grafana
+    at: 1536
+    use: Visualizes metrics and alerts; the demo finds a firing certificate-issuance alert in its alert
+      rule section
+  - name: Envoy
+    at: 581
+    use: Used as proxies only for specific use cases such as Elasticsearch, not as a mesh for most services
+  - name: HashiCorp Vault
+    at: 1134
+    use: Was cert-manager's initial issuer before Shopify transitioned to Google Certificate Authority
+      Service
+  - name: Gateway API
+    at: 664
+    use: Some teams are exploring it, but Ingress NGINX remains the primary service-to-service authentication
+      tool
+  - name: Grafana Tempo
+    at: 1536
+    use: Supplies application traces in Shopify's certificate observability stack
+  - name: kube-state-metrics
+    at: 1663
+    use: Watching kube_job_status_failed gives an early warning that a certificate-issuing Job failed
+  - name: StatsD
+    at: 1704
+    use: Instruments the in-house cert tool, pushing metrics over UDP before Job pods terminate; exporters
+      convert them for Prometheus
+  - name: kind
+    at: 1740
+    use: Hosts the demo's two services communicating over mTLS in a local cluster
+  - name: kube-prometheus-stack
+    at: 1663
+    use: Bundles kube-state-metrics out of the box for monitoring Job status
+  - name: Homebrew
+    at: 1176
+    use: Install method for Shopify's in-house certificate-minting binary used in local development
+  - name: Elasticsearch
+    at: 588
+    use: A specific use case where Shopify deploys Envoy proxies
+  - name: Teleport
+    at: 772
+    use: Cited via an engineer's post advocating zero trust access for GitHub over long-lived SSH keys
+      and tokens
+'SPIFFE in Practice: Universal Identity for WebAssembly Workloads':
+  video: c0dEL_bBRVU
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 322
+    use: Adopted as wasmCloud's workload identity; SPIRE's delegated identity API lets hosts fetch SVIDs
+      for components the agent cannot attest
+  - name: wasmCloud
+    at: 582
+    use: Speakers' platform for WebAssembly components, built on NATS and Wasmtime, now gaining SPIFFE
+      identity from concept toward production
+  - name: NATS
+    at: 582
+    use: Powers wasmCloud's control and RPC mesh layers, which must be secured so attackers cannot impersonate
+      hosts or tap traffic
+  - name: Wasmtime
+    at: 522
+    use: One of the two technologies, with NATS, that combine to run wasmCloud's small, efficient WebAssembly
+      components
+  - name: Docker
+    at: 203
+    use: Roughly a hundred images with 1,000-2,000 CVEs made FedRAMP remediation a full-time job, motivating
+      the move to WebAssembly
+  - name: Kubernetes
+    at: 484
+    use: Speaker wanted to avoid managing 30-40 separate clusters; workload identity was merely nice to
+      have versus required in wasmCloud
+  - name: Cilium
+    at: 830
+    use: Cited as the most mature of the few projects already using SPIRE's delegated identity API
+  - name: Istio
+    at: 77
+    use: Speaker ran the 1.0 release at Adobe and contracted a vendor for FIPS 140-2 compliance in a FedRAMP
+      deployment
+  - name: gRPC
+    at: 1324
+    use: SPIRE's plugin and customizability surface is gRPC-based, which made custom integrations easy
+      to implement
+  - name: curl
+    at: 1105
+    use: Pre-baked commands request a token intended for AWS STS during the live demo
+  - name: containerd
+    at: 269
+    use: Cited with Docker as typical container technology whose inefficiencies, especially for Java services,
+      motivated the move to WebAssembly
+  - name: runc
+    at: 269
+    use: Named with containerd as a typical container runtime the speaker found inefficient compared to
+      WebAssembly
+'Workload Identity for Humans: A Twelve-Factor Approach':
+  video: dNb1m84Bp4c
+  projects:
+  - name: Twelve-Factor App
+    at: 1076
+    use: Recently open-sourced manifesto defining the app-platform contract; the talk proposes adding
+      a new identity factor to it
+  - name: factor CLI
+    at: 1068
+    use: Prototype polyfill that supplies workload identity where the platform lacks it, using local OIDC
+      or Kubernetes service accounts
+  - name: SPIFFE / SPIRE
+    at: 492
+    use: Cited as the existing cloud-native workload identity standard, offering JWT/OIDC and X.509 credential
+      types platforms can reuse
+  - name: Kubernetes
+    at: 1117
+    use: Its service accounts are one of the identity sources the prototype factor CLI can use
+  - name: Open Policy Agent
+    at: 1481
+    use: Existing authorization system apps can use to decide what to do once the client identity is known
+  - name: PostgreSQL
+    at: 1440
+    use: Named as a non-HTTP service where OIDC validation requires a PAM plugin and PAM OIDC library,
+      which is janky
+  - name: cloudpipe
+    at: 1516
+    use: Prototype specification and example in the 12-factor repo for making platforms agree to automate
+      identity setup
+Simplifying the Networking and Security Stack With Cilium, Hubble, and Tetragon:
+  video: kYT7KV_Cijs
+  projects:
+  - name: Cilium
+    at: 33
+    use: Release 1.17 adds QoS classes, Multi-Cluster Services API and Gateway API 1.2 support; GKE runs
+      it on 65,000-node clusters
+  - name: Hubble
+    at: 50
+    use: Provides service maps and flow visibility; DB Schenker enriched its metrics with Kubernetes labels
+      and dropped node packet captures
+  - name: Tetragon
+    at: 1025
+    use: Adds built-in per-BPF-program CPU and memory overhead measurement, enforcement mode, CEL filters,
+      and initial Windows support in the 1.5 release
+  - name: Kubernetes
+    at: 919
+    use: Cilium began as its CNI; at 65,000 nodes its control plane, not the networking, becomes the scaling
+      bottleneck
+  - name: cilium/ebpf
+    at: 1050
+    use: Go library for loading BPF programs, used by Cilium and Tetragon, now with initial Windows support
+  - name: eBPF for Windows
+    at: 1089
+    use: Not production ready because it requires disabling Windows security features; Microsoft and Isovalent
+      are working to change that
+  - name: Gateway API
+    at: 215
+    use: Cilium 1.17 adds support for Gateway API 1.2
+  - name: Apache Kafka
+    at: 340
+    use: DB Schenker runs it in-cluster with cross-cluster topic mirroring, so network latency directly
+      hits its throughput
+  - name: Envoy
+    at: 542
+    use: In DB Schenker's former sidecar mesh, once it handled layer-7 traffic, Hubble lost HTTP visibility
+  - name: Prometheus
+    at: 1279
+    use: Tetragon exposes per-program CPU and per-map memory overhead as metrics for graphing and alerting
+  - name: Grafana
+    at: 1286
+    use: Named as the example tool for graphing Tetragon's new CPU overhead metrics
+  - name: Helm
+    at: 574
+    use: DB Schenker enabled Cilium's transparent pod-to-pod encryption by flipping one flag in its chart
+  - name: iptables
+    at: 603
+    use: Its inefficiency for service load balancing shows at thousands of services, so DB Schenker replaced
+      kube-proxy with eBPF
+'Making the Leap: What Gateway API Needs To Support Ingress-NGINX Users':
+  video: EeegJKZ_4g0
+  projects:
+  - name: Gateway API
+    at: 67
+    use: Only 35% of Ingress-NGINX functionality is implementable with v1.2 today; two temporary release
+      slots will target compatibility gaps
+  - name: Ingress NGINX
+    at: 121
+    use: Enters maintenance mode with one minor release left and patches through 2027; its 118 annotations
+      define the migration gap
+  - name: InGate
+    at: 278
+    use: New Gateway API implementation by the Ingress-NGINX maintainers; 0.1 planned for Atlanta, stable
+      once it passes conformance tests
+  - name: ingress2gateway
+    at: 1145
+    use: Converts Ingress from providers like GCE and Cilium into Gateway API resources, but supports
+      only six of the 118 annotations
+  - name: Kubernetes
+    at: 830
+    use: Gateway API CRDs install on the five most recent Kubernetes versions, so new features arrive
+      without a Kubernetes upgrade
+  - name: gwctl
+    at: 996
+    use: Drop-in kubectl replacement for Gateway API that prints resource graphs, shows connected routes
+      and policies, and validates configuration
+  - name: Gateway API Inference Extension
+    at: 756
+    use: Transforms any gateway into an inference gateway for routing LLM traffic running in a cluster
+  - name: Cilium
+    at: 1154
+    use: An ingress provider whose Ingress manifests ingress2gateway can convert to Gateway API resources
+  - name: Envoy
+    at: 1311
+    use: Named with NGINX as an example proxy; Gateway API will not accept features implementable by only
+      a single proxy
+  - name: NGINX
+    at: 1311
+    use: Named with Envoy as a proxy; Gateway API rejects features that only a single proxy can implement
+  - name: ModSecurity
+    at: 639
+    use: A WAF feature the maintainers expected to skip, but someone has proposed adding it to Gateway
+      API
+  - name: OpenTelemetry
+    at: 648
+    use: Its integration is among the Ingress-NGINX feature groups being triaged for Gateway API support
+  - name: Helm
+    at: 431
+    use: Ingress-NGINX tries to support three Helm versions, part of its heavy maintenance burden
+  - name: controller-runtime
+    at: 1432
+    use: InGate will use it, hopefully lessening the maintainers' workload
+  - name: OpenShift
+    at: 1581
+    use: Named as an environment where the migration's user experience is unknown and feedback is needed
+'Uncharted Waters: Dynamic Resource Allocation for Networking':
+  video: PgCaIyeRn6Y
+  projects:
+  - name: Kubernetes
+    at: 118
+    use: After SIG-Network rejected pod-spec KEP-3698, multi-network moves to DRA, v1beta1 in 1.32 and
+      targeting GA in 1.34
+  - name: Multus
+    at: 299
+    use: Implements today's de facto multi-network standard via NetworkAttachmentDefinition CRs and a
+      pod annotation, but JSON-encoded CNI configs are error-prone
+  - name: DRA CNI Driver
+    at: 1129
+    use: Demo deploys this driver, the cluster's only custom component, configuring pod network interfaces
+      through CNI on vanilla Kubernetes
+  - name: CNI
+    at: 1497
+    use: Drivers configure interfaces through it; the community is working on CNI 2.0 to make it more
+      Kubernetes-aware
+  - name: NRI
+    at: 926
+    use: New runtime API, available in containerd and others, lets drivers hook pod and container lifecycle
+      events to create interfaces
+  - name: containerd
+    at: 926
+    use: Cited as a container runtime exposing the Node Resource Interface API used to hook pod lifecycle
+      events
+  - name: KubeVirt
+    at: 234
+    use: VMs usually attach only a secondary network, yet still receive the cluster default network because
+      they run on pods
+  - name: kind
+    at: 1150
+    use: Hosts the demo cluster; only its worker with eth1 attracts all 15 pods requesting the macvlan
+      interface
+  - name: Gateway API
+    at: 669
+    use: Named as the route for multi-network services, one of the workstreams continuing after KEP-3698's
+      rejection
+  - name: SR-IOV Network Device Plugin
+    at: 1546
+    use: Cited as another project hosted by the network plumbing working group, which also covers multi-networking
+  - name: Alpine Linux
+    at: 1263
+    use: The demo deployment runs idle Alpine pods that request a macvlan attachment through a resource
+      claim template
+Encryption, Identities, and Everything in Between; Building Secure Kubernetes Networks:
+  video: Q15XbASxHM0
+  projects:
+  - name: Kubernetes
+    at: 270
+    use: Surveys its network policy and admin network policy APIs, their IP-based gaps, and service accounts
+      as immutable pod identity
+  - name: Cilium
+    at: 922
+    use: Its network policies add L3/L4 and L7 enforcement via node-local Envoy, with clusterwide and
+      egress variants, but still IP-based
+  - name: Istio
+    at: 995
+    use: Its authorization policies segment at L4/L7 using service-account identity in SPIFFE-format certificate
+      SANs, in sidecar or ambient modes
+  - name: Envoy
+    at: 963
+    use: A node-local instance enforces Cilium's L7 policies because the CNI level cannot enforce L7
+  - name: SPIFFE / SPIRE
+    at: 1052
+    use: Its ID format encodes service-account identity in certificate SANs; SVIDs are cited as a candidate
+      standard identity format
+  - name: Open Policy Agent
+    at: 1576
+    use: Cited as an external authorizer to delegate dynamic policy enforcement decisions to
+  - name: Kyverno
+    at: 1252
+    use: Recommended for admission control so arbitrary actors cannot change labels that policies depend
+      on
+  - name: policy-assistant
+    at: 1670
+    use: Simulates whether traffic would be allowed or denied before a network policy is deployed
+  - name: Keycloak
+    at: 1496
+    use: An attendee uses it to manage changing OAuth scopes between two microservices, prompting the
+      external-authorization advice
+  - name: Apache Struts
+    at: 182
+    use: Its vulnerability enabled the Equifax breach of 148 million records, illustrating a weak link
+      plus missing segmentation
+The Great Sidecar Debate:
+  video: lVWUCUt6ZM8
+  projects:
+  - name: Linkerd
+    at: 1604
+    use: Maintainers' benchmarks show its per-pod Rust proxy is lighter in memory and CPU and faster than
+      ambient, so they keep sidecars
+  - name: Istio
+    at: 1468
+    use: Ambient mode splits L4 into per-node ztunnel and L7 into shared waypoint proxies, creating noisy-neighbor
+      and blast-radius risks
+  - name: Kubernetes
+    at: 625
+    use: Added native sidecar containers as init containers with restartPolicy Always, so sidecars start
+      before and terminate after app containers
+  - name: Envoy
+    at: 997
+    use: Named as the proxy placed per node in node-proxy meshes and serving as ambient's L7 waypoint
+      proxies
+  - name: Kuma
+    at: 1044
+    use: Listed with Linkerd as a mesh taking the sidecar approach, running one proxy per pod
+  - name: Linux kernel
+    at: 1319
+    use: 'Held up as the fairness model: queueing disciplines and rate limiting for L4, preemption and
+      MMUs for CPU and memory'
+  - name: OpenTelemetry
+    at: 262
+    use: Cited as an example, beyond service meshes, of functionality delivered through a sidecar container
+  - name: HashiCorp Vault
+    at: 262
+    use: Mentioned as having a sidecar, one of several non-mesh examples of the sidecar pattern
+  - name: gRPC
+    at: 559
+    use: Used hypothetically as a rich client library whose resource usage would be hidden inside the
+      application
+Identity-based Trust — Till Death Do We Part?:
+  video: 26p_qvuCy-s
+  projects:
+  - name: Sigstore
+    at: 1328
+    use: Provides the identity-signing stack; its bundle format with inclusion proofs and signed timestamps
+      enables offline verification
+  - name: in-toto
+    at: 46
+    use: Attestation framework whose sub-projects Witness and Archivista record and verify every step
+      of the release pipeline
+  - name: The Update Framework (TUF)
+    at: 837
+    use: Signs metadata listing approved releases, so clients refuse compromised versions even when still
+      present in registries or CDN caches
+  - name: Witness
+    at: 514
+    use: Wraps CI steps to create attestations, and its Rego policy caught a linting bypass that all valid
+      signatures missed
+  - name: Archivista
+    at: 774
+    use: Stores and indexes attestations with their input/output relationships so the correct set is used
+      during policy verification
+  - name: Fulcio
+    at: 271
+    use: Issues OIDC-authenticated signing certificates and logs them in Rekor; a compromised OIDC provider
+      could mint certificates at will
+  - name: Rekor
+    at: 659
+    use: Append-only transparency log where entries can never be removed, so identity compromise can only
+      be detected, not erased
+  - name: Uptane
+    at: 1363
+    use: TUF variant that powers most over-the-air automobile updates, cited for cars that go months offline
+      before updating
+  - name: Harbor
+    at: 981
+    use: Named as an example registry that can store artifacts referenced by TUF metadata
+SIG Network Intro and Updates:
+  video: lBOdQHNNgEU
+  projects:
+  - name: Kubernetes
+    at: 76
+    use: SIG Network owns its networking components, interfaces and APIs; version 1.33 brings nftables
+      GA, traffic distribution and other networking changes
+  - name: Gateway API
+    at: 184
+    use: Version 1.3 adds core support, retry budgets, listener sets, percentage-based mirroring and policy
+      attachment; supports about 35% of Ingress NGINX features
+  - name: kube-proxy
+    at: 84
+    use: Reference implementation of the Service API; nftables mode goes GA in 1.33 (opt-in), conntrack
+      gets a reconciler and multiple service CIDRs go GA
+  - name: Ingress NGINX
+    at: 404
+    use: Moving to maintenance mode with archival expected in about 18 months; a survey asks users which
+      of its 118 annotations matter most
+  - name: InGate
+    at: 422
+    use: New project from the Ingress NGINX maintainers focused on Gateway API support, trading Lua-style
+      extensibility for safer explicit features
+  - name: ingress2gateway
+    at: 352
+    use: Helps users automatically migrate from the Ingress API to Gateway API
+  - name: gatewayctl
+    at: 361
+    use: Smooths over kubectl gaps for Gateway API CRDs, showing resource graphs and debugging configuration
+  - name: Network Policy API
+    at: 768
+    use: AdminNetworkPolicy and BaselineAdminNetworkPolicy are alpha; plans for beta include merging the
+      two CRDs, ICMP port matching and tenancy
+  - name: Policy Assistant
+    at: 1024
+    use: SIG Network tool to test and simulate network policies, even without a real cluster, using just
+      YAML
+  - name: Antrea
+    at: 939
+    use: One of the first implementations of the Network Policy API, alongside OVN-Kubernetes
+  - name: OVN-Kubernetes
+    at: 939
+    use: One of the first implementations of the Network Policy API, alongside Antrea
+  - name: Calico
+    at: 946
+    use: Listed as one of the new Network Policy API implementations added in the past year
+  - name: Kube-OVN
+    at: 946
+    use: Listed as one of the new Network Policy API implementations added in the past year
+  - name: Cilium
+    at: 954
+    use: Promised to implement the Network Policy API next; its Hubble logging was cited in a question
+      about inconsistent flow-log formats
+  - name: Hubble
+    at: 1249
+    use: Cited by an attendee as an example of vendor-specific network policy flow logging that lacks
+      a standard format
+  - name: Helm
+    at: 1217
+    use: HTTPRoute support was recently merged into a core Helm chart, with making Gateway API easier
+      to use in Helm a top priority
+  - name: Dynamic Resource Allocation
+    at: 1112
+    use: The Multi-Network working group is moving to a CRD approach that treats network interfaces as
+      DRA resources assigned to pods
+CNCF TAG Network and Cloud Native Network Landscape:
+  video: gMDC1zzHabk
+  projects:
+  - name: Kmesh
+    at: 720
+    use: eBPF-based service mesh data plane; demo shows header-based routing and 90/10 weighted traffic
+      splitting through a waypoint
+  - name: Sermant
+    at: 562
+    use: Sidecar-free service mesh for Java applications that modifies bytecode for very low latency and
+      overhead, working alongside Istio workloads
+  - name: Istio
+    at: 994
+    use: Existing service mesh that new projects augment rather than replace; per-application choice between
+      sidecar, ambient and Sermant patterns
+  - name: Connect
+    at: 638
+    use: New sandbox project that keeps gRPC compatibility while exposing JSON over plain HTTP APIs without
+      extra code
+  - name: KubeSlice
+    at: 520
+    use: Sandbox project that securely manages traffic between applications on different clusters and
+      enables multicluster failover
+  - name: Kuadrant
+    at: 511
+    use: Sandbox project adding connectivity and networking capabilities such as allocating IP addresses
+      in your own namespace inside the pod
+  - name: kgateway
+    at: 688
+    use: Latest sandbox submission, formerly Gloo, contributed by Solo
+  - name: OVN-Kubernetes
+    at: 688
+    use: Recent sandbox admission focused on how Kubernetes cluster networking works
+  - name: k8gb
+    at: 482
+    use: Sandbox project currently staging its application to move up to incubation
+  - name: gRPC
+    at: 446
+    use: Incubating project the speakers expect to graduate, described as very mature though not a classic
+      networking project
+  - name: CNI
+    at: 431
+    use: Listed among TAG Network's incubating projects
+  - name: NATS
+    at: 415
+    use: Incubating project described as an event bus or event management system
+  - name: Emissary-ingress
+    at: 423
+    use: Incubating project described as the API gateway project
+  - name: Envoy Gateway
+    at: 423
+    use: Named among TAG Network's incubating projects
+  - name: Cilium
+    at: 406
+    use: Named as one of TAG Network's graduated projects
+  - name: Linkerd
+    at: 406
+    use: Named as one of TAG Network's graduated service mesh projects
+  - name: CoreDNS
+    at: 406
+    use: Named as one of TAG Network's graduated projects
+  - name: Kubernetes
+    at: 545
+    use: Its clusters form the regional deployment across which KubeSlice provides failover routing
+  - name: grpcurl
+    at: 647
+    use: Named as a tool Connect removes the need for when exposing APIs
+  - name: curl
+    at: 917
+    use: Used in the demo to verify the 90/10 weighted traffic split
+'Debugging Envoy Tunnels: A Deep Dive':
+  video: vrG5tBDsdd0
+  projects:
+  - name: Envoy
+    at: 0
+    use: Adobe runs it as mTLS tunnels for dedicated egress IPs and VPN links to customer on-prem; demos
+      debug certificate failures
+  - name: Kubernetes
+    at: 198
+    use: Hosts Adobe Experience Manager cloud service across 60+ clusters with 200,000+ deployments and
+      20,000+ namespaces
+  - name: curl
+    at: 480
+    use: Test client whose 503s, mixed 503/200s and connection failures expose each broken tunnel scenario
+  - name: Docker Compose
+    at: 1706
+    use: Runs the two-Envoy demo scenarios as containers; exec raises log levels and inspects certificates
+      inside them
+  - name: Grafana
+    at: 1225
+    use: Dashboards of Envoy metrics show no connections in one failure and connection overflow behind
+      mixed 503/200 responses
+  - name: OpenSSL
+    at: 656
+    use: Its 'certificate expired' TLS error only appears in Envoy connection debug logs; its command
+      compares certificate and key moduli
+TUF-en up Your Software Supply Chain:
+  video: lIYXVIPsk_U
+  projects:
+  - name: The Update Framework (TUF)
+    at: 319
+    use: Uses root, targets, snapshot and timestamp metadata roles so compromised keys or replayed old
+      versions cannot reach consumers
+  - name: in-toto
+    at: 1433
+    use: Recommended for rich attestations like scan results; its policies can gate TUF signing, and TUF
+      distributes its metadata securely
+  - name: Repository Service for TUF (RSTUF)
+    at: 1121
+    use: OpenSSF project running a TUF repository for you, deployable via containers and Helm charts,
+      backed by S3 or shared volumes
+  - name: NGINX
+    at: 603
+    use: 'Demo dependency: new versions deploy only after signature into TUF metadata; revoking version
+      1.25.5 also requires a signature'
+  - name: Kubernetes
+    at: 305
+    use: Hosts the demo invoice service; an admission controller denying images that fail TUF verification
+      was proposed, not yet built
+  - name: Helm
+    at: 824
+    use: Charts are available to deploy the Repository Service for TUF for demonstration or production
+  - name: SLSA
+    at: 1549
+    use: Covers build provenance; TUF complements it by distributing those attestations securely and ensuring
+      consumers get current versions
+  - name: Argo CD
+    at: 1214
+    use: Named as a GitOps deployer lacking TUF support; verify images in a pipeline step before handing
+      them to it
+  - name: Flux
+    at: 1214
+    use: Grouped with Argo CD as GitOps tools without TUF verification today; integration work with such
+      projects is ongoing
+  - name: Sigstore
+    at: 1223
+    use: Audience member cited its signatures as today's common way to verify images in Kubernetes instead
+      of a TUF client
+  - name: SonarQube
+    at: 1418
+    use: Raised as an example static analysis tool whose scan reports could be captured as signed in-toto
+      attestations
+  - name: Docker
+    at: 1264
+    use: Speaker experimented with adding go-tuf verification of a TUF repository to its client via a
+      parameter
+  - name: GNU Wget
+    at: 961
+    use: Plain download of an attestation would accept a malicious replacement that the TUF client rejects
+      as untrusted
+'Istio: The Past, Present and Future of the Project and Community':
+  video: poBOYc_EkpA
+  projects:
+  - name: Istio
+    at: 163
+    use: Joined CNCF in 2022 after Google copyright concerns; ambient mode is GA, with waypoint controls
+      and inference routing coming
+  - name: Gateway API
+    at: 492
+    use: Called the future standard for ingress; Forbes migrated to it first, hitting CRD conflicts with
+      GKE and a 64-listener limit
+  - name: Envoy
+    at: 253
+    use: The same proxy used for ingress becomes Istio's waypoint for L7 mesh traffic, and is positioned
+      as an egress proxy
+  - name: Linkerd
+    at: 323
+    use: With Istio, the only meshes shown securing same-node traffic with mutual TLS in the TCP throughput
+      comparison
+  - name: Gateway API Inference Extension
+    at: 1395
+    use: Spec already published; Google contributed an implementation to Istio that routes each chat session
+      to the GPU holding its state
+  - name: kgateway
+    at: 1797
+    use: Announced and donated in the keynote; an alternate waypoint implementation and a gateway choice
+      for needs Istio's gateway doesn't meet
+  - name: Kubernetes
+    at: 1571
+    use: Istio's stated job is 'Kubernetes first but definitely not Kubernetes only', also supporting
+      VMs and Windows
+  - name: Kiali
+    at: 1037
+    use: Optional monitoring tool that shows all mesh traffic; Forbes deploys its operator as an Argo
+      CD subchart
+  - name: Argo CD
+    at: 1069
+    use: Forbes uses it and hit a sync loop when manually installed Gateway API CRDs conflicted with GKE's
+  - name: Argo Workflows
+    at: 526
+    use: Cited as a pipeline tool whose older versions had issues running with a sidecar injected
+  - name: Helm
+    at: 809
+    use: Recommended install method for Istio ambient, using the ambient wrapper chart with GKE-specific
+      values
+  - name: cert-manager
+    at: 396
+    use: Automates Forbes's certificates; Istio hooks into its secrets, avoiding manual rotation every
+      30 days
+  - name: ExternalDNS
+    at: 740
+    use: Now automates DNS for Forbes's gateways, replacing a gcloud pipeline step; a registry setting
+      can wipe out your entire DNS
+  - name: HashiCorp Vault
+    at: 1240
+    use: Its injection process was among Forbes's conflicting webhooks; connection problems ended after
+      the cluster rebuild
+  - name: Ansible
+    at: 795
+    use: Forbes's earlier install method, a playbook running kubectl, before switching to Helm for ambient
+  - name: Kustomize
+    at: 603
+    use: A small snippet shown on the slide for the first migration step to Kubernetes Gateway API
+  - name: ytt
+    at: 912
+    use: Templates Forbes's namespace labels with conditional logic so ambient enrollment could roll out
+      in phases
+  - name: Prometheus
+    at: 441
+    use: Metrics that come out of the box with Istio for troubleshooting issues
+  - name: iperf3
+    at: 315
+    use: Used for the TCP throughput test in which ambient showed the highest throughput
+Using eBPF for Non-invasive, Performant, Instant Network Monitoring:
+  video: HV3Nb_wUro4
+  projects:
+  - name: Beyla
+    at: 273
+    use: eBPF-based zero-code instrumentation providing L3-L4 network flow metrics and L7 application
+      metrics and traces, being donated to OpenTelemetry
+  - name: OpenTelemetry
+    at: 1659
+    use: Beyla emits metrics and traces following its specification, and Grafana is donating Beyla to
+      it as an eBPF auto-instrumentation project
+  - name: Kubernetes
+    at: 1230
+    use: Uses informers from its Go client to watch pods, services and nodes, enriching eBPF data with
+      namespace and service names
+  - name: OpenTelemetry Go Instrumentation
+    at: 1610
+    use: Beyla started as a fork of it covering the application layer, later evolving beyond Go to any
+      programming language
+  - name: Grafana
+    at: 1546
+    use: Receives Beyla data in a product whose entity explorer shows how services and cluster entities
+      connect to each other
+  - name: netobserv
+    at: 1641
+    use: Inspired the network side after a hackathon proof of concept; Beyla combines it with the OpenTelemetry
+      Go instrumentation fork
+  - name: OpenTelemetry Demo
+    at: 1568
+    use: E-commerce demo with many microservices, deployed in a cluster with Beyla to visualize the service
+      call topology
+  - name: Apache Kafka
+    at: 793
+    use: Instrumenting its clients requires maintaining a tree of pointers to message handlers to correlate
+      the request events
+  - name: gRPC
+    at: 307
+    use: Named with HTTP and Kafka among the services for which application-level metrics are provided
+      automatically
+  - name: Linux kernel
+    at: 64
+    use: Hosts the eBPF implementation that verifies, JIT-compiles and safely runs the probes attached
+      across the stack
+A Cloud Native Workflow for Hardware-in-the-Loop Software Development:
+  video: 40OmDwTgl1A
+  projects:
+  - name: Jumpstarter
+    at: 232
+    use: Started at Red Hat with an automotive OEM; Python client and Go server lease lab hardware to
+      developers and CI
+  - name: Kubernetes
+    at: 1419
+    use: Hosts Jumpstarter as a thin deployment whose CRDs register exporters, clients and hardware leases
+  - name: Tekton
+    at: 1543
+    use: Pipeline tasks lease hardware by selector, run commands and release it; a merge request triggers
+      the run
+  - name: GitLab
+    at: 804
+    use: Hosts the demo repositories; merge requests block until tests pass, though its runners could
+      replace Tekton
+  - name: Eclipse Che
+    at: 789
+    use: Provides the browser development workspace, mounting Jumpstarter client credentials from Kubernetes
+      secrets at start
+  - name: pytest
+    at: 583
+    use: Jumpstarter provides helpers for it; ordered execution suits stateful hardware, avoiding full
+      restarts per test
+  - name: Dex
+    at: 796
+    use: Handles authentication for the demo's cloud development environment
+  - name: probe-rs
+    at: 1090
+    use: Open-source flasher/debugger tool used by the Jumpstarter driver controlling the debug probe
+  - name: Jenkins
+    at: 337
+    use: Named among CI systems that can run Jumpstarter tests using credentials stored in secrets
+  - name: GitHub Actions runner
+    at: 337
+    use: Named among CI runners that can access Jumpstarter with credentials placed in secrets
+  - name: VS Code
+    at: 1243
+    use: Credited alongside Eclipse for the live device video stream working in the browser workspace
+'Stateful Connections in Kubernetes: The Scaling Secrets Nobody Talks About':
+  video: h1AyaAIf3HA
+  projects:
+  - name: Kubernetes
+    at: 326
+    use: Compute platform rebuilt on it; the WebSocket manager moved from stateful EC2 to stateless EKS
+      pods with graceful connection draining
+  - name: KEDA
+    at: 1222
+    use: Scales the RTC gateway on active-connection metrics, with unlimited fast scale-up and scale-down
+      capped at one pod per five minutes
+  - name: AWS Load Balancer Controller
+    at: 962
+    use: Uses its target group binding CRD to route ALB traffic to pods and trigger draining when Kubernetes
+      readiness changes
+  - name: Linux kernel
+    at: 715
+    use: Ephemeral port range (~28k default per pod, tunable via security context) and conntrack table
+      size cap connection scaling
+  - name: cert-manager
+    at: 1012
+    use: Automates cluster PKI, issuing certificates valid for a year and rotated monthly so every pod
+      starts with a fresh certificate
+  - name: Fabio
+    at: 212
+    use: Legacy reverse proxy that path-routed clients to board servers via Consul; replaced by the in-house
+      RTC gateway
+  - name: Consul
+    at: 219
+    use: Service discovery board servers registered with, letting the proxy update routing tables; could
+      drift out of sync with application logic
+  - name: Prometheus
+    at: 1647
+    use: Fed KEDA's scaler through a read endpoint; wrong data points made the HPA double pods until scale-up
+      policies were set
+  - name: Karpenter
+    at: 361
+    use: Runs as the cluster autoscaler on AWS in Miro's Kubernetes compute platform
+  - name: Kyverno
+    at: 368
+    use: Serves as the dynamic admission controller reviewing every request through the Kubernetes API
+      server
+  - name: jemalloc
+    at: 940
+    use: Swapped in as the RTC gateway's memory allocator to avoid fragmentation from packet sizes of
+      wildly differing frequencies

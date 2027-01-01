@@ -1,0 +1,300 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+WHY 400G FTTH:
+  video: 6OWZtS_BPv0
+  projects:
+  - name: Grafana
+    at: 878
+    use: Dashboards of 400G coherent optics telemetry to monitor the fiber, including a power outage and
+      missing data for receive-only optics
+Expanding Internet Routing Visibility with BMP:
+  video: _gRVy0tTxOY
+  projects:
+  - name: bgproutes.io
+    at: 85
+    use: New collection platform prioritizing AS coverage over retention; one BMP session replaces many
+      BGP sessions and yields ten vantage points
+  - name: RouteViews
+    at: 103
+    use: Historical collection platform that keeps data forever but peers with only 1% of ASes, a share
+      flat for two decades
+  - name: RIPE RIS
+    at: 898
+    use: One of the two historical collection platforms, collecting from about 1,500 routers; its data
+      is aggregated into bgproutes.io's repository
+  - name: PeeringDB
+    at: 645
+    use: Used to log in when starting to peer, making bgproutes.io onboarding fully automated
+  - name: pybgproutesapi
+    at: 883
+    use: 'Python client for building looking glasses: fetch vantage points, then RIBs, regardless of whether
+      data came from BGP or BMP'
+  - name: PCH
+    at: 898
+    use: Its route data is aggregated with RIS and bgproutes.io data, queryable transparently through
+      the same API
+  - name: NLNOG looking glass
+    at: 31
+    use: Example BGP monitoring tool used daily to verify routes to your prefixes, possible because operators
+      share their routes
+Collecting and analyzing routing information with Rotonda:
+  video: B9cEQD5Mad0
+  projects:
+  - name: Roto
+    at: 404
+    use: In-house strongly typed language for filters, custom metrics and endpoints; type-checked, then
+      compiled to native machine code via Cranelift
+  - name: Cranelift
+    at: 578
+    use: Rust compiler backend used to compile Roto scripts down to native machine code
+  - name: Routefuse
+    at: 1120
+    use: Route collection project collaborating with NLnet Labs, supplying an internal BMP feed used to
+      test and stress-test Rotonda
+  - name: Apache Kafka
+    at: 1753
+    use: Settled on for high-volume streaming out; input via Kafka is also planned, with ingress and egress
+      to be combined
+  - name: Prometheus
+    at: 1390
+    use: Rotonda exposes Prometheus-style metrics; built-ins are admittedly in bad shape, but custom counters
+      and gauges can be defined in Roto
+  - name: Routinator
+    at: 36
+    use: NLnet Labs' RPKI validator, cited as the reason most operators know the organization
+  - name: RIPE RIS
+    at: 1570
+    use: Named with Routefuse as a source of unicast routing data, while non-unicast captures remain hard
+      to obtain
+  - name: NATS
+    at: 1864
+    use: Suggested by an attendee as an alternative to Kafka that is easier to configure and maintain
+  - name: bmp-to-kafka
+    at: 1881
+    use: Cloudflare's package, based on bio-rd, that an attendee used for BMP before hitting data-store
+      scaling problems
+  - name: bio-rd
+    at: 1881
+    use: The Go routing daemon that Cloudflare's BMP-to-Kafka package is based on
+  - name: jq
+    at: 1797
+    use: Piping a full JSON dump of the store through it is impractical, motivating high-volume streaming
+      output
+  - name: curl
+    at: 1514
+    use: Named as the tool for pulling stored routes out of the HTTP API
+'The Living Source of Truth: Network Automation with Infrahub and Terraform':
+  video: 8bVhExTWtYY
+  projects:
+  - name: Infrahub
+    at: 370
+    use: 'Serves as the living source of truth: Terraform or the UI write desired state into it, and it
+      regenerates artifacts on merge'
+  - name: Terraform
+    at: 378
+    use: Used only to define and push desired state (e.g. 20 new routers) into Infrahub, not to touch
+      devices directly
+  - name: Vidra
+    at: 651
+    use: Operator that pulls Infrahub artifacts and applies them to Kubernetes, overriding manual cluster
+      changes
+  - name: SDC
+    at: 418
+    use: Kubernetes-native layer whose custom resources define the network and push config diffs to devices
+  - name: Kubernetes
+    at: 591
+    use: Hosts the right-hand side of the pipeline where the operator applies artifacts and SDC runs
+  - name: containerlab
+    at: 575
+    use: Simulates the demo network instead of a real one
+  - name: Ansible
+    at: 395
+    use: Named as an alternative to Terraform for writing into the source of truth and as a tool that
+      fits some workflows
+  - name: NetBox
+    at: 395
+    use: Mentioned as an alternative source of truth that could replace Infrahub in the same pattern
+  - name: Jinja
+    at: 618
+    use: Templates generate per-device config artifacts from source-of-truth data
+  - name: PowerDNS
+    at: 1099
+    use: 'Planned future talk: drive DNS configuration from the same source of truth'
+  - name: Grafana
+    at: 1236
+    use: Cited as a nice way for less technical people to view project progress instead of asking engineers
+  - name: Git
+    at: 47
+    use: Described as a common but problematic place where network configs are sometimes stored, sometimes
+      not
+From ISC DHCP to KEA DHCP:
+  video: AieM0YUFHIM
+  projects:
+  - name: Kea
+    at: 114
+    use: Delta Fiber migrated five DHCP clusters to it for database-backed leases, Flex-ID hooks, a 200-command
+      REST API and HA
+  - name: ISC DHCP
+    at: 73
+    use: Old server with no modern API; config changes needed a daemon reload and leases bound only to
+      MAC addresses
+  - name: Stork
+    at: 332
+    use: Open-source dashboard giving a single view of all DHCP servers; early versions were buggy until
+      moved to a separate server
+  - name: Nautobot
+    at: 731
+    use: CMDB registering all subnets and routers; a Friday permission change made provisioning receive
+      an empty dataset and delete every subnet
+  - name: PostgreSQL
+    at: 778
+    use: Database backend whose master-to-slave replication is trusted to keep every DHCP server's subnets
+      and hosts identical
+  - name: Ansible
+    at: 864
+    use: Playbooks roll out new DHCP slave servers and update existing ones
+  - name: Grafana
+    at: 1166
+    use: Dashboards track pool usage, DHCP packet anomalies and daily migration status for the project
+      manager
+  - name: Elasticsearch
+    at: 1198
+    use: Deep-dive per-customer request logs to find and block clients hammering the DHCP servers
+  - name: MySQL
+    at: 206
+    use: Named as an alternative database backend choice for Kea leases, hosts and subnets
+  - name: Dora
+    at: 436
+    use: Open-source DHCP server written in Rust, mentioned because its name matches DHCP's Discover-Offer-Request-Acknowledge
+      exchange
+  - name: Apache HTTP Server
+    at: 229
+    use: Its modules are the analogy for how Kea's hooks extend a small core with plugins
+The How and Why of Internet.nl:
+  video: ZEtglnvTSyc
+  projects:
+  - name: Internet.nl
+    at: 154
+    use: Open-source compliance tester for IPv6, DNSSEC, HTTPS and mail standards, running 1M public and
+      8M dashboard tests last year
+  - name: SSLyze
+    at: 1324
+    use: TLS test code was rewritten to use it, with upstream contributions so its checks meet the project's
+      standards
+  - name: nassl
+    at: 1324
+    use: Standard Python TLS testing tooling now used instead of self-maintained TLS code, with contributions
+      upstream
+  - name: OpenSSL
+    at: 1308
+    use: Got the speaker a one-byte first commit fixing an obscure CA/Browser Forum root-certificate rule
+      bug via a rarely used API
+  - name: DNSviz
+    at: 1342
+    use: One of several deeper single-field tools they cross-check against and refer users to instead
+      of competing
+  - name: Zonemaster
+    at: 1342
+    use: Named among deeper specialist tools whose results are cross-checked; inconsistent results sometimes
+      reveal a bug on either side
+  - name: SSL Labs
+    at: 1342
+    use: Deeper specialist tool they cross-check against and refer users to when more detail is needed
+  - name: Firefox
+    at: 601
+    use: Its behaviour, when matching Chrome's, is treated as de facto industry convention for setting
+      test criteria
+Why would anyone want to run a personal ASN?!:
+  video: 4DFNQ5vacF8
+  projects:
+  - name: BIRD
+    at: 634
+    use: All three networks run Bird2 as their BGP daemon, with configs deployed by KEES; one router's
+      VPP plus Bird stayed up for a year
+  - name: VPP
+    at: 1904
+    use: Runs as the router datapath in RHEL VMs because soft-IRQs killed Linux routing at high pps; no
+      RHEL packages existed, so he spent three months building them
+  - name: KEES
+    at: 627
+    use: Coloclue's automation stack for deploying Bird configs, RPKI and BGP communities; a fork was
+      needed for 32-bit ASNs and large communities
+  - name: NetBox
+    at: 651
+    use: Used as IPAM, holding desired-state config down to DIMMs and fans, with webhooks feeding Ansible
+  - name: Proxmox VE
+    at: 610
+    use: Hypervisor hosting VM routers and services in all three networks, replacing VMware for a fully
+      open-source stack
+  - name: Ansible
+    at: 1442
+    use: Pushes configurations to devices, driven toward full desired state via NetBox webhooks
+  - name: LibreNMS
+    at: 1434
+    use: Monitors all switch ports and traffic across the carrier network, shown on live dashboards
+  - name: RIPE Atlas
+    at: 1484
+    use: Part of the monitoring stack measuring network performance worldwide
+  - name: NLNOG RING
+    at: 1500
+    use: Listed among the monitoring and measurement tools used on the personal carrier network
+  - name: SmokePing
+    at: 1493
+    use: Three to four instances at different global locations measure latency and performance
+  - name: GitLab
+    at: 1458
+    use: Holds all code, KEES playbooks and documentation for the network
+  - name: Home Assistant
+    at: 1807
+    use: Connected to the ASN via a Node-RED flow so Alexa can query live router status over SSH
+  - name: Node-RED
+    at: 1853
+    use: Flow that SSHes to routers out-of-band, parses transit and DFZ counts, and returns answers to
+      voice queries
+  - name: bgp.tools
+    at: 235
+    use: 'Source of the personal-ASN definition and count: 1,354 listed, 61 in the Netherlands, 25 IPv6-only'
+  - name: PeeringDB
+    at: 874
+    use: Used as the login identity for the speaker's self-built peering portal
+  - name: GNS3
+    at: 410
+    use: Named as a nice alternative for learning, but speakers argue real mistakes on a personal ASN
+      teach more
+  - name: FRRouting
+    at: 1956
+    use: Audience asked why Bird instead of FRR; answer was that Coloclue already used Bird
+  - name: zebra-rs
+    at: 1990
+    use: Tried as an alternative routing engine but does not handle full tables well; not recommended
+  - name: RANCID
+    at: 1749
+    use: Planned, alongside Oxidized, for backing up configs of all managed switches and routers
+  - name: Oxidized
+    at: 1749
+    use: On the roadmap for config backup of the growing fleet
+  - name: Debian
+    at: 646
+    use: Preferred stable OS for the routers, chosen for familiarity from work
+'Hardwired for Chaos: The No-Bullsh*t Way to Build Infrastructure That Lasts':
+  video: IcnkElly1AY
+  projects: []
+'SNTPings: Abusing IPv6 for Art':
+  video: bGg6g9W2CTE
+  projects:
+  - name: DPDK
+    at: 217
+    use: Processes packets in userspace without kernel involvement, talking straight to the NIC for fast
+      pixel-ping handling
+  - name: GStreamer
+    at: 170
+    use: Handles the video encoding, where making codecs work for both Windows and Linux viewers took
+      hours
+  - name: OpenCV
+    at: 251
+    use: Turns the frame buffer, filled by copying packet address bits, into the live stream of the canvas
+  - name: MediaMTX
+    at: 170
+    use: Distributes the live video stream to the roughly hundred people watching the canvas

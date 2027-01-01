@@ -1,0 +1,115 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Network Configuration in the Real World: Standards, Surprises and ''Creative'' Implementations':
+  video: uQ3UDeY73OE
+  projects:
+  - name: NetBox
+    at: 111
+    use: Used as the OSS network inventory and single source of truth for configuration, which still cannot
+      model every real-world situation
+  - name: Ansible
+    at: 756
+    use: Fallback for pushing CLI configs; well understood and familiar to engineers, but applies are
+      non-atomic and section replacement is unreliable
+  - name: OpenConfig
+    at: 524
+    use: Tried to provide better vendor-neutral YANG models, but adding another standard solved nothing
+      and it was basically unusable
+  - name: Odoo
+    at: 118
+    use: Serves as the complete ERP package for customers and billing, glued to NetBox by a custom reconciliation
+      system
+  - name: pyang
+    at: 1038
+    use: Python library that makes it easy to analyze YANG models, one of the friendlier automation entry
+      points
+  - name: ncclient
+    at: 1038
+    use: Python library for easily executing NETCONF statements against devices, among the easier automation
+      approaches
+  - name: libyang
+    at: 1032
+    use: Very low-level C library for YANG, leaving would-be automators to program in C
+  - name: libnetconf
+    at: 1032
+    use: Very low-level C library for NETCONF, which the speaker found impractical compared to the Python
+      tooling
+'Leveraging an Open Source NetOps-Stack: A Practical Approach for Orchestration and Observability':
+  video: rCe-FaalATE
+  projects:
+  - name: Model Context Protocol
+    at: 554
+    use: Anthropic's open standard linking the chat client to self-built servers that expose tools and
+      data sources for the LLM
+  - name: NetBox
+    at: 347
+    use: Single source of truth holding sites, devices and primary management IPs, queried by the LLM
+      via an MCP server
+  - name: GitLab
+    at: 233
+    use: Hosts the config repo and runs CI/CD pipelines that deploy or roll back device configs via Ansible,
+      triggered from chat
+  - name: Ansible
+    at: 240
+    use: Deterministic automation engine applying configurations from the GitLab repo to devices, with
+      a dry run before the real deployment
+  - name: LibreChat
+    at: 385
+    use: Open-source chat interface serving as the MCP client, pluggable with local or cloud LLMs; he
+      uses Claude on AWS Bedrock
+  - name: gNMIc
+    at: 139
+    use: Collects telemetry streamed from the Cisco devices into the observability stack; one lab device
+      only supported IPFIX instead
+  - name: ClickHouse
+    at: 320
+    use: Stores the syslog data mapped in via Vector, queried through an MCP server during troubleshooting
+  - name: Vector
+    at: 331
+    use: Maps the incoming syslog data before shipping it into ClickHouse
+  - name: Grafana
+    at: 457
+    use: Dashboards visualizing the telemetry and syslog data streamed in from the devices
+  - name: HyperDX
+    at: 471
+    use: Web interface from the ClickStack stack for checking the syslog data stored in ClickHouse
+  - name: FastMCP
+    at: 610
+    use: Python library he considers the current standard for building MCP servers
+  - name: Netmiko
+    at: 716
+    use: Library used by his SSH MCP server to log into switches and run LLM-generated show commands
+  - name: Paramiko
+    at: 723
+    use: Alternative SSH library behind the MCP server for logging into network devices
+  - name: Docker
+    at: 1492
+    use: The tools in his published NetOps stack can be deployed in Docker containers
+'Optical Foundations for IP Engineers: From Fiber Basics to CWDM/DWDM and Link Budgeting':
+  video: 20qlPdcyW4Q
+  projects: []
+'Connecting Clouds over FTTH: How Easy Can CES Be?':
+  video: 9g8QD-Mjd4o
+  projects:
+  - name: Model Context Protocol
+    at: 937
+    use: Cited as what a typical on-premises customer wants to build for AI, one driver for private connectivity
+      to cloud services
+  - name: OpenClaw
+    at: 955
+    use: Named among the higher-level AI services, alongside Anthropic and Bedrock, that an on-prem customer
+      might need to reach
+  - name: Docker
+    at: 961
+    use: Identified by its logo on a slide of higher-level cloud and AI services a customer may want to
+      connect to
+  - name: tmux
+    at: 1841
+    use: Speaker's usual terminal multiplexer, which he does not run on Windows and therefore got stuck
+      during the demo
+  - name: curl
+    at: 1878
+    use: Mentioned as the way to query a web service for the public IP address of the machine you are
+      on

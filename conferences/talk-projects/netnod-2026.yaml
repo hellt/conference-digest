@@ -1,0 +1,95 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Telstra outage: The night a network decided the year was 2006':
+  video: mJWE8npJKzA
+  projects: []
+Evolution and trends of optical networks:
+  video: leS6_JonBIc
+  projects: []
+Understanding and optimising transceiver efficiency using internal metrics for improved power savings:
+  video: VuElGwCq6rY
+  projects:
+  - name: SONiC
+    at: 1600
+    use: Credited with showing DDM and VDM values together; speaker plans to test it on switches as an
+      open, hackable OS
+Prevent route leaking with ASPA and BGP roles:
+  video: vcZo32Z86LA
+  projects: []
+'StratoWeave: A New Architecture for Network Automation':
+  video: HXuK0YCMDGc
+  projects:
+  - name: StratoWeave
+    at: 1621
+    use: Open-source BSD-3 Linux Foundation orchestrator whose transaction engine derives create, update,
+      delete and migration from declarative transforms; not yet production-ready
+  - name: Ansible
+    at: 329
+    use: Cited as another form the example iBGP create script could take instead of a Python script
+  - name: Zulip
+    at: 1662
+    use: Recommended channel for asking questions, whether as a user or a contributor
+'Panel discussion - Beyond the Looking Glass: The Future of BGP Visibility':
+  video: _hkToTduwt0
+  projects:
+  - name: RouteViews
+    at: 1246
+    use: Mirrors routes from its BGP collector sessions over BMP for a near-real-time live feed, plus
+      a RIB archive since 1997
+  - name: bgproutes.io
+    at: 1501
+    use: Runs ASPA validation on all collected routes and stores the results, and plans a proxy for per-session,
+      per-prefix export control
+  - name: Rotonda
+    at: 1612
+    use: Open-source BMP collector from NLnet Labs, recommended for trialling with one router before expanding
+      to more
+  - name: BIRD
+    at: 1587
+    use: Fixed BMP bugs reported on the mailing list the week before, so its BMP support is worth trying
+      again
+  - name: RIPE RIS
+    at: 1367
+    use: RouteViews stores RIBs and updates the same way, and the two projects collaborate rather than
+      compete
+'Keynote speech: High volume AI vulnerability reports':
+  video: mmYFHkkCAV8
+  projects:
+  - name: curl
+    at: 1663
+    use: Gets a vulnerability report every 14 hours, six times the old rate, and projects four times the
+      previous CVE record
+  - name: Linux kernel
+    at: 1738
+    use: Release data from Greg Kroah-Hartman shows the same vulnerability takeoff; 2,000 new CVEs bring
+      pain to all distros
+  - name: Firefox
+    at: 1729
+    use: A developers' presentation from April shows the same rising trend in vulnerability reports
+  - name: GDB
+    at: 482
+    use: A fake AI vulnerability report contained a fabricated debugger crash session with impossible
+      registers and a nonexistent function
+Internet Resilience in Ukraine:
+  video: C5vO-bwxtVI
+  projects: []
+Surviving in the new geopolitical landscape:
+  video: NyM55Lq-TCA
+  projects: []
+AS112 Deployment Characteristics and Security:
+  video: tyvx7rbtZbE
+  projects:
+  - name: AS112
+    at: 70
+    use: Volunteer-run anycast sinkhole for junk reverse-DNS queries; 469 sites by 97 operators receive
+      hostnames and spoofable service-discovery queries
+  - name: RIPE Atlas
+    at: 315
+    use: About 12,000 volunteer probes sent identifying queries to discover AS112 sites and compare their
+      latency with root servers
+  - name: DNS-OARC
+    at: 651
+    use: Its Day in the Life dataset supplied 2.8 billion requests from three AS112 sites for the privacy
+      and security analysis

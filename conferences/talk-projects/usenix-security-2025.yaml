@@ -1,0 +1,130 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Trust Agility in an Era of Transient Ties: Rethinking TLS Trust in a Rapidly Evolving Ecosystem':
+  video: Q2ByAdSiNGI
+  projects:
+  - name: Android
+    at: 655
+    use: Introduced updatable trust stores in version 14, but adoption is so slow most devices get them
+      only around 2033
+  - name: Let's Encrypt
+    at: 1020
+    use: Named as one CA choice that certificate issuance templates abstract away, so developers no longer
+      pick it manually
+'BGP Vortex: Update Message Floods Can Create Internet Instabilities':
+  video: dd6L1mdQLmk
+  projects:
+  - name: FRRouting
+    at: 961
+    use: Open-source BGP implementation found susceptible, with the slowest oscillation speed; also ran
+      the upstream and bystander ASes in experiments
+  - name: BIRD
+    at: 969
+    use: Open-source BGP implementation found susceptible with the fastest oscillation speed; used to
+      build the vortex in convergence and outage experiments
+  - name: CAIDA AS Relationships
+    at: 789
+    use: Its AS-relationship topology dataset was used with prior work to find peering triangles and count
+      viable BGP vortices
+  - name: SCION
+    at: 1125
+    use: Cited as a path-aware future internet architecture likely immune to BGP vortices as a whole
+'Ares: Comprehensive Path Hijacking Detection via Routing Tree':
+  video: 1dLH8iMBgro
+  projects:
+  - name: Ares
+    at: 168
+    use: Detects path hijacks by comparing a prefix's new routing tree with existing trees per origin
+      AS using weighted edit distance
+  - name: BGP Watch
+    at: 917
+    use: Collaborative BGP routing analysis and diagnosis platform that now integrates Ares for real-world
+      deployment
+  - name: RIPE RIS
+    at: 878
+    use: Ares processed one collector's five-minute BGP update batches in 6.33 seconds on average, showing
+      real-time capability
+'Universal Cross-app Attacks: Exploiting and Securing OAuth 2.0 in Integration Platforms':
+  video: Mq2nYuqAbQk
+  projects: []
+? 'X.509DoS: Exploiting and Detecting Denial-of-Service Vulnerabilities in Cryptographic Libraries Using
+  Crafted X.509 Certificates'
+: video: VeO-3Pjnvpo
+  projects:
+  - name: Botan
+    at: 402
+    use: 'One of its vulnerabilities is demoed: a crafted client certificate in a mutual TLS handshake
+      drives server CPU to 100%'
+'Assessing the Aftermath: The Effects of a Global Takedown Against DDoS-for-hire Services':
+  video: fDQ80hnChOw
+  projects:
+  - name: Ampot honeypot
+    at: 336
+    use: Academic honeypot dataset used to measure weekly DDoS attack counts before and after the two
+      takedown waves
+  - name: Hopscotch honeypot
+    at: 336
+    use: Honeypot dataset showing weekly attacks dropped from about 45k to 25k after the first wave, recovering
+      in six weeks
+  - name: Cambridge Cyber Crime Center
+    at: 817
+    use: Hosted the seizure splash pages collecting 21 million visits and shares the paper's datasets
+      on request
+An Industry Interview Study of Software Signing for Supply Chain Security:
+  video: OhHwC7LXuvM
+  projects:
+  - name: Sigstore
+    at: 210
+    use: Industry-leading signing technology whose adoption across ecosystems the study examines to guide
+      improvements to the standard
+  - name: Guava
+    at: 254
+    use: Worked example of a Maven Central dependency signed with a private key and verified downstream
+      with the public key
+  - name: PyPI
+    at: 218
+    use: Named as an ecosystem that has widely adopted Sigstore for software signing in practice
+  - name: npm
+    at: 218
+    use: Named as an ecosystem that has widely adopted Sigstore for software signing in practice
+  - name: Kubernetes
+    at: 224
+    use: Named as an ecosystem that has widely adopted Sigstore for software signing in practice
+'Catch-22: Uncovering Compromised Hosts Using SSH Public Keys':
+  video: vNAth4yOdJ4
+  projects:
+  - name: OpenSSH
+    at: 367
+    use: Lab-tested across all available versions from 9.4 down to 2.1; the probe worked on every version
+      deployed after 2005
+  - name: ZMap
+    at: 270
+    use: Scans the Internet for hosts with SSH ports open before the patched client probes them for malicious
+      keys
+  - name: ZGrab2
+    at: 278
+    use: Patched to act as the SSH client that sends the public-key request and stops once the challenge
+      arrives
+  - name: Dropbear
+    at: 382
+    use: Lab-tested across its available versions as one of four SSH server implementations used to validate
+      the probe
+  - name: wolfSSH
+    at: 367
+    use: Lab-tested as one of four SSH server implementations, with only version 1.4 available to test
+  - name: Shadowserver Foundation
+    at: 631
+    use: Receives the flow of compromised IPs and runs a special report that notifies subscribing system
+      administrators
+  - name: IPv6 Hitlist Service
+    at: 567
+    use: Provided the list of IPv6 addresses scanned alongside the IPv4 address space
+'Red Bleed: A Pragmatic Near-Infrared Presentation Attack on Facial Biometric Authentication Systems':
+  video: DkzXowYO52g
+  projects:
+  - name: CASIA NIR-VIS 2.0
+    at: 541
+    use: Public visible/NIR face dataset used to train the VAE, though too small, so target NIR photos
+      were still needed

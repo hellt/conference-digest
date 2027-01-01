@@ -1,0 +1,135 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Ultra Ethernet:
+  video: fRizzhFzcEU
+  projects:
+  - name: libfabric
+    at: 1392
+    use: Developed by Open Fabrics Alliance and selected as the application API for Ultra Ethernet because
+      sockets are not rich enough
+? Analyzing network reliability up to 800G - Impact of SNR thresholds on BER for Coherent (16QAM) and
+  Non-Coherent (PAM4) high speed transceivers under environmental variations
+: video: 4_1pM6o-pD4
+  projects: []
+'SRv6 uSID: fundamental transformation of the IP stack':
+  video: -Q9JYxKOp4U
+  projects:
+  - name: SONiC
+    at: 815
+    use: Runs AI backends and Alibaba's China-wide DCI with SRv6 uSID support, developed since 2021 with
+      Alibaba, Microsoft, Broadcom, NVIDIA
+  - name: Linux kernel
+    at: 485
+    use: Named as open source with rich SRv6 uSID support, alongside VPP and SONiC
+  - name: VPP
+    at: 485
+    use: Cited as open-source software with rich SRv6 uSID support, alongside Linux and SONiC
+Building Modern and Scalable DC Fabrics:
+  video: JwlfAEgXw7o
+  projects:
+  - name: containerlab
+    at: 975
+    use: Developed inside Nokia then open-sourced; spins up virtual labs with almost any vendor's nodes,
+      firewalls and a telemetry stack
+  - name: gNMIc
+    at: 961
+    use: A gNMI client Nokia engineers built for internal use, then open-sourced so the community could
+      quickly adopt telemetry
+'Mastering Network Operations: The Power of Abstraction in Automation':
+  video: yK7xxkBPnew
+  projects:
+  - name: NetBox
+    at: 182
+    use: Single source of truth whose data flows unmodified to devices; every object change is logged
+      with who did what
+  - name: Ninja
+    at: 581
+    use: Open-source NetBox plugin that renders dynamic, clickable network diagrams from NetBox data and
+      enables lightweight integrations
+  - name: Grafana
+    at: 636
+    use: Diagrams can be turned automatically into Grafana dashboards that reflect telemetry for a newly
+      added service
+  - name: Ansible
+    at: 193
+    use: The original configuration pipeline was a playbook that grew extremely complex, expecting arbitrary
+      tags in NetBox to trigger data
+  - name: Git
+    at: 1166
+    use: Speaker says NetBox and a Git repository are not mutually exclusive; configs can flow through
+      Git to devices
+Recursive DNS in Telia Company Sweden:
+  video: zdM0jF1WGSE
+  projects:
+  - name: BIND
+    at: 1827
+    use: Runs as Telia's production recursive resolver; operators used its per-name-server cookie disable
+      option and its fetch limits
+  - name: BIRD
+    at: 2038
+    use: Runs on each resolver server to announce anycast addresses with BGP; monitoring scripts revoke
+      announcements when health tests fail
+  - name: TAPIR
+    at: 1414
+    use: Just installed to strengthen Swedish DNS security; sends test queries and surfaces events like
+      command-and-control traffic from Sweden's perspective
+  - name: Unbound
+    at: 1834
+    use: Being evaluated as a second resolver implementation to avoid depending on one software; already
+      used elsewhere inside the company
+  - name: birdwatcher
+    at: 2094
+    use: Open-source helper used with BIRD for filtering and ensuring the health-check scripts run properly;
+      a simple while loop could suffice
+Optics was instrumental in building the Internet—and will be crucial in an AI-driven world:
+  video: WhkyBnPKbDM
+  projects:
+  - name: OpenConfig
+    at: 1587
+    use: Routers speak it natively so ports can be tied to optical channels, easing IP-over-DWDM management
+      disputes
+'The Illusion of Control: Trusting Software in the Age of Compromise':
+  video: mWIxKHxxTG0
+  projects:
+  - name: FreeBSD
+    at: 626
+    use: Demoed with a one-character typosquat of its repository URL (free6sd) that could compromise an
+      entire pipeline
+  - name: Linux From Scratch
+    at: 187
+    use: A 1999 guide to manually building a full Linux system; building it taught the speaker control
+      without reproducibility is illusory
+  - name: Reproducible Builds
+    at: 957
+    use: Community effort so independent parties building the same source get identical binaries; supplies
+      guidance, tools, upstream patches and per-OS reports
+  - name: diffoscope
+    at: 930
+    use: Recommended for upstream developers to verify rebuilt binaries match byte by byte
+  - name: XZ Utils
+    at: 366
+    use: Cited with other compromises as a reminder that signed binaries don't mean safe
+  - name: reprotest
+    at: 990
+    use: Named among the Reproducible Builds project's test tools for verifying builds
+  - name: Linux kernel
+    at: 146
+    use: Released by Linus in 1991, but a kernel alone isn't an operating system without userland and
+      package management
+  - name: Git
+    at: 858
+    use: Every clone is called another act of faith, since we replicate code and dependencies faster than
+      we verify
+  - name: Gentoo
+    at: 102
+    use: Named among the DIY source-build era when every binary on your system came from your own compiling
+  - name: Debian
+    at: 161
+    use: Named among the early distributions whose package managers added convenience but took away a
+      bit of autonomy
+  - name: Slackware
+    at: 161
+    use: Named among the first distributions that arrived because a kernel alone isn't a usable operating
+      system

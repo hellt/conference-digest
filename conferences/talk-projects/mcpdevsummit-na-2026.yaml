@@ -1,0 +1,18 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+? 'Keynote: Operating MCPs at Enterprise Scale: Uber''s Journey - Meghana Somasundara, Agentic AI Lead
+  & Rush Tehrani, Head of Engineering, Agentic AI Platform, Uber Technologies, Inc.'
+: video: yVqMxBahjfA
+  projects:
+  - name: Model Context Protocol
+    at: 209
+    use: Uber's gateway and registry control plane auto-generates servers from 10,000+ service IDLs with
+      central auth, PII redaction and code scanning
+  - name: Protocol Buffers
+    at: 373
+    use: Uber's service IDLs in this format are crawled and fed to an LLM to auto-generate MCP tool descriptions
+  - name: Apache Thrift
+    at: 373
+    use: Service IDLs in this format are crawled alongside proto files to auto-generate MCP tool definitions

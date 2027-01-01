@@ -1,0 +1,194 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+VPP eVPN Controlplane:
+  video: oZUfbciI2Ww
+  projects:
+  - name: VPP
+    at: 257
+    use: 'User-space data plane supplying the eVPN building blocks: bridge domains, BVIs, VXLAN tunnels
+      and split-horizon groups, forwarding 100Mpps per PC'
+  - name: BIRD
+    at: 549
+    use: Runs as route reflector client learning thousands of MAC/IP routes via BGP eVPN, and hosts the
+      new VPP-facing protocol
+  - name: vppevpn
+    at: 549
+    use: Plugin protocol reconciling VPP with BIRD every 300 seconds, creating VXLAN tunnels from IMETs
+      and programming L2FIB from MAC routes
+  - name: vpp-evpn
+    at: 1102
+    use: Management plane with central registry and per-DPU daemon orchestrating eVPN groups, gateway
+      failover and CARP-style health checks across DPUs
+  - name: DPDK
+    at: 22
+    use: Open source project the speaker develops that, together with VPP, forms a very fast router anyone
+      can download
+  - name: Linux kernel
+    at: 1138
+    use: The DPU routers run Linux and reuse the kernel's software to drive the on-board Mellanox network
+      chip
+  - name: Debian
+    at: 1130
+    use: Runs on the VPP routers and the DPU cards, which keep routing even when the host PC is off
+  - name: Ubuntu
+    at: 1130
+    use: One of the operating systems the VPP routers and DPU cards run, alongside Debian
+  - name: gRPC
+    at: 1228
+    use: Bidirectional channel over which each DPU daemon streams events upward and receives commands
+      from the registry
+  - name: SolidJS
+    at: 1244
+    use: Used for the web UI that gives an overview of the whole network, though the talk focuses on the
+      CLI and RPCs instead
+  - name: tcpdump
+    at: 1621
+    use: Captures the multicast health-check heartbeats between DPU nodes during the failover demo
+'The Art of Making Vendors Agree: Lessons from Interoperability Testing':
+  video: M4_AoyEnGZs
+  projects:
+  - name: Wireshark
+    at: 1321
+    use: Used to inspect packet captures, comparing working and failing vendor signaling to pin down interop
+      bugs
+Lessons from 10 months of ASPA:
+  video: xII4eXXALWY
+  projects:
+  - name: OpenBGPD
+    at: 837
+    use: Calgary Internet Exchange has dropped ASPA-invalid routes with it since 2023, shown with a simple
+      deny config
+  - name: rpki-client
+    at: 837
+    use: Saves ASPA state to a file for OpenBGPD at Calgary IX, because RPKI-RTR is still being finalized
+  - name: BIRD
+    at: 880
+    use: Validated ASPA on the RIPE meeting network, receiving data over RPKI-RTR from Routinator
+  - name: Routinator
+    at: 888
+    use: Served the RPKI-RTR feed of ASPA data to BIRD for the RIPE meeting network validation
+  - name: RIPE RIS
+    at: 1059
+    use: Route collector data, downloadable as files, was analyzed for paths to AS0 networks; about 9%
+      show an invalid hop
+  - name: Krill
+    at: 677
+    use: Delegated RPKI CA where operators running their own CA can create ASPA objects
+How to change the Internet itself?:
+  video: qHV_IZJxIKE
+  projects:
+  - name: Erik Synchronisation
+    at: 1432
+    use: In-development RPKI repository protocol combining Merkle trees, content-addressable storage and
+      concurrency control; its big selling point is permissionless mirroring
+  - name: rsync
+    at: 1241
+    use: On paper efficient, but each RPKI resync transfers a 4 MB file list before the client learns
+      nothing changed
+  - name: OpenBGPD
+    at: 978
+    use: Named as the only system where IPv4 and IPv6 are not ships in the night, unlike all other operating
+      systems
+  - name: RPKIviews
+    at: 2549
+    use: Cited as the distributed monitoring that makes the RPKI ecosystem viable by showing what everyone
+      does with their key pairs
+'The Hitchhiker''s Guide to IPv6: Don''t Panic… We''ve Only Got 30 Minutes':
+  video: 3BcJobyHcag
+  projects: []
+Kubernetes for Network Engineers:
+  video: TkUj9hZs3ys
+  projects:
+  - name: Kubernetes
+    at: 0
+    use: 'Bottom-up tour of its networking: pods with disposable IPs, Services, namespaces, pod and service
+      CIDRs, then CNI plugins'
+  - name: Cilium
+    at: 754
+    use: Swapped in to announce pod-CIDR and LoadBalancer prefixes over BGP so pods are directly reachable
+      without source NAT
+  - name: MetalLB
+    at: 466
+    use: Deployed so LoadBalancer services get real IPs from an address pool, advertised to the network
+      via BGP or layer 2
+  - name: Flannel
+    at: 363
+    use: First and most basic CNI in the demo, usually VXLAN based; fine at home if you don't need network
+      policies
+  - name: Multus
+    at: 834
+    use: Meta-plugin that overrides the main CNI to attach extra interfaces, demoed by adding a VLAN interface
+      to a pod
+  - name: Calico
+    at: 1075
+    use: Recommended over Cilium when you have two big racks and want a route collector between them
+  - name: BIRD
+    at: 602
+    use: Runs as the external BGP daemon on the speaker's machine to verify that cluster routes actually
+      arrive
+  - name: Whereabouts
+    at: 965
+    use: IPAM add-on that ensures you don't get duplicate IPs across nodes for the same network definition
+  - name: KubeVirt
+    at: 958
+    use: Named for running VMs in Kubernetes on bare metal, integrating nicely with Multus
+  - name: Rook
+    at: 958
+    use: Pointed to, with Ceph, as the way to run storage inside Kubernetes
+  - name: SR-IOV CNI
+    at: 958
+    use: Mentioned as a CNI that would let you run VPP inside Kubernetes
+  - name: VPP
+    at: 965
+    use: Named as something fun to run in Kubernetes with the SR-IOV CNI
+  - name: NGINX
+    at: 564
+    use: Deployed as a simple demo web server, then exposed via a LoadBalancer service to test the announced
+      IPs
+  - name: CoreDNS
+    at: 143
+    use: Provides the DNS entry that each Service gets inside the cluster
+  - name: etcd
+    at: 79
+    use: Described as the database among the core Kubernetes components
+  - name: Home Assistant
+    at: 937
+    use: 'Example workload for Multus: running it in two networks so it also receives broadcast messages'
+Internet exchanges in space:
+  video: PW6IcB7dOW4
+  projects:
+  - name: FRRouting
+    at: 797
+    use: Virtual routers in Docker; fast external failover, BFD and proactive session shutdown left a
+      few tenths of a percent loss
+  - name: ns-3
+    at: 736
+    use: SINTEF simulated BGP over moving satellites with it and saw two to three minutes of packet loss
+      at each handover
+  - name: Docker
+    at: 788
+    use: Hosts the virtual routers for his BGP training setup reused for the space-IX handover experiments
+  - name: PeeringDB
+    at: 673
+    use: Satellite peering needs scheduled session lifetimes as satellites leave range, more than its
+      current data supports
+Networking without the Internet:
+  video: QXxfAU91Ejk
+  projects:
+  - name: MeshCore
+    at: 1400
+    use: Open-source LoRa mesh flooding tiny text packets across the Netherlands; the Dutch firmware adds
+      filtering against a weeks-long nationwide DoS
+  - name: Meshtastic
+    at: 191
+    use: Rival LoRa mesh deliberately skipped; Meshcore has the user base and reach in the Netherlands,
+      so there is no point
+  - name: Home Assistant
+    at: 1010
+    use: Integration lets you ask whether your home is alive and read the living-room temperature when
+      your own internet is down
+  - name: NLNOG RING
+    at: 1664
+    use: 'Analogy: if running a RING node matters to you, hosting a map-feeding mesh radio should too'

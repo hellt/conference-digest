@@ -1,0 +1,372 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+? 'Mosaic: Breaking the Optics versus Copper Trade-off with a Wide-and-Slow Architecture and MicroLEDs
+  — Kaoutar Benyahya et al. (Microsoft Research / Microsoft Azure) — Core'
+: video: nMJuK_3_0Hw
+  projects: []
+? 'InfiniteHBD: Datacenter-Scale High-Bandwidth Domain for LLM with Optical Circuit Switching Transceivers
+  — Chenchen Shou et al. (Peking U. / StepFun / Lightelligence) — Core'
+: video: d4PX36vVDX0
+  projects: []
+? 'Falcon: A Reliable, Low Latency Hardware Transport — Arjun Singhvi, Nandita Dukkipati et al. (Google,
+  with Meta/Nvidia/Microsoft) — Core'
+: video: nu18DsuvnlU
+  projects:
+  - name: Falcon
+    at: 1128
+    use: Open-sources its protocol specifications; a NIC hardware transport for lossy Ethernet with delay-based
+      congestion control, multipath and hardware retransmission
+  - name: Sekai
+    at: 1137
+    use: High-fidelity event-driven simulator released for developing and evaluating the Falcon protocol
+  - name: GROMACS
+    at: 971
+    use: Open-source molecular dynamics simulator run over Falcon, with simulations finished per day scaling
+      as nodes are added
+Revisiting RDMA Reliability for Lossy Fabrics (DCP) — Wenxue Li et al. (HKUST, Huawei) — Core:
+  video: 4CgsjKMJ1Ns
+  projects:
+  - name: DCP
+    at: 362
+    use: Switch and RNIC co-design making RDMA PFC-free, RTO-free and packet-spray-compatible, prototyped
+      on Tofino2 and FPGA, with 1.6x/2.1x gains over SOTA
+'Alibaba Stellar: A New Generation RDMA Network for Cloud AI — Jie Lu et al. (Alibaba Cloud) — Core':
+  video: eWjhga2d0uQ
+  projects:
+  - name: rund
+    at: 318
+    use: Secure container runtime with a standalone microkernel that adds guest physical and virtual address
+      spaces to the RDMA stack
+  - name: virtio-net
+    at: 665
+    use: Carries TCP traffic as a scalable virtual function that can be adjusted at runtime, unlike fixed
+      SR-IOV VFs
+'ByteDance Jakiro: Enabling RDMA and TCP over Virtual Private Cloud — Yirui Liu et al. (ByteDance) — Core':
+  video: gh13ILZGY1s
+  projects: []
+? 'From ATOP to ZCube: Automated Topology Optimization Pipeline and a Cost-Effective Topology for Large
+  Model Training — Zihan Yan, Dan Li et al. (Tsinghua, Zhongguancun Lab, ByteDance) — Core'
+: video: 7fVx3b1T_dc
+  projects:
+  - name: ATOP
+    at: 262
+    use: Automated topology optimization pipeline that models topologies with expert intuition, searches
+      with an optimizer, and evaluates via flow-level and end-to-end simulation
+  - name: ZCube
+    at: 467
+    use: Topology with dual-port NICs connected to different switch layers in a complete bipartite graph,
+      giving two-hop diameter and 26–46% lower hardware cost
+  - name: nccl-tests
+    at: 685
+    use: Used on a four-server, eight-switch testbed to measure all-reduce and all-to-all bus bandwidth,
+      matching rail-optimized at 25% lower cost
+  - name: NCCL
+    at: 681
+    use: Collective communication library whose all-reduce and all-to-all performance was benchmarked
+      on the ZCube testbed
+  - name: Counter
+    at: 235
+    use: Cited as a domain-specific language for topology design that still relies on human experts and
+      cannot express end-to-end performance goals
+? Unlocking Superior Performance in Reconfigurable DCNs with Credit-Based Transport (Flare) — Federico
+  De Marchi et al. (MPI-INF, Meta, NVIDIA) — Core
+: video: l_NMFMrbRGM
+  projects:
+  - name: Flare
+    at: 455
+    use: Credit-based transport for the varying expander that probabilistically admits credits by remaining
+      hop count to minimize credit waste
+  - name: Opera
+    at: 195
+    use: Reconfigurable DCN built as a time sequence of expander topologies, reconfiguring only a subset
+      of circuits at a time
+  - name: NDP
+    at: 270
+    use: Transport from Opera's original evaluation; designed for Clos networks, it left the varying expander
+      at half a cost-similar network's throughput
+  - name: Bolt
+    at: 821
+    use: Reactive baseline using sub-RTT feedback from programmable switches; second-best flow completion
+      time and best transport for the cost-similar Clos
+  - name: S+
+    at: 406
+    use: Credit-based transport with rate-limited credit queues dropping excess credits at intermediate
+      bottlenecks; the starting point for Flare's design
+  - name: ExpressPass
+    at: 568
+    use: Earlier credit-based transport that converged credit flows to fair rates via a reactive feedback
+      loop, ineffective on a fast-changing topology
+? 'Hermes: Enhancing Layer-7 Cloud Load Balancers with Userspace-Directed I/O Event Notification — Tian
+  Pan et al. (Alibaba Cloud) — Core'
+: video: J22-2PSf04M
+  projects:
+  - name: Hermes
+    at: 329
+    use: Framework using live worker status and an eBPF reuseport override to direct kernel connection
+      dispatch; cut worker hangs 99.8%
+  - name: eBPF
+    at: 369
+    use: Kernel hook program overrides reuseport socket selection, picking workers from a bitmap of userspace-selected
+      candidates
+  - name: NGINX
+    at: 133
+    use: Cited as a framework using epoll-exclusive and reuseport, whose LIFO wakeup and hash blindness
+      cause worker imbalance
+  - name: Envoy
+    at: 133
+    use: Cited as an epoll/reuseport-based proxy framework whose connection dispatch ignores worker load,
+      motivating Hermes
+  - name: HAProxy
+    at: 133
+    use: Named as another framework using reuseport and epoll-exclusive that inherits their load-imbalance
+      problems
+? 'Centralium: A Hybrid Route-Planning Framework for Large-Scale DC Network Migrations — Yikai Lin et
+  al. (Meta, UMass) — Core'
+: video: HMbq49xGDcg
+  projects: []
+? 'Fornax: A Hardware-Centric Session Management in Large Public Cloud Network — Heng Yu et al. (Zhongguancun
+  Lab, Tencent, Peking U.) — Core'
+: video: dAQuu8Oh2r8
+  projects:
+  - name: Fornax
+    at: 525
+    use: 'The presented system: session-empowered SmartNIC engine with lightweight software manager and
+      two-way hardware-driven protocols, cutting software storage 80% and CPU 77%'
+  - name: Open vSwitch
+    at: 796
+    use: Compared as existing work; current solutions' CPU usage rises quickly with table size and can
+      even crash the data plane
+Software-based Live Migration for RDMA (MigrRDMA) — Xiaoyu Li et al. (Tsinghua / Microsoft Research) — Core:
+  video: _JTZhc6wYxo
+  projects:
+  - name: MigrRDMA
+    at: 354
+    use: Open-sourced software layer that live-migrates RDMA connections on commodity RNICs by virtualizing
+      QPNs and memory-region keys, adding 3–9% datapath overhead
+  - name: CRIU
+    at: 716
+    use: Modified for the container-targeted prototype so a container's memory and RDMA state can be checkpointed,
+      restored and remapped during migration
+  - name: runc
+    at: 716
+    use: Modified alongside CRIU as part of the container live-migration prototype built over Mellanox
+      RNICs
+  - name: Apache Hadoop
+    at: 830
+    use: RDMA-based jobs migrated with the prototype finish only about 3 seconds later than jobs run without
+      any migration
+  - name: Linux kernel
+    at: 131
+    use: Its TCP repair mechanism lets live-migration tools fetch and inject socket states, making TCP
+      migration transparent to applications
+? Achieving High-Speed and Robust Encrypted Traffic Anomaly Detection with Programmable Switches (Mazu)
+  — Han Zhang et al. (Tsinghua, Peking U., Sangfor, China Telecom) — Core
+: video: u9a0ygqsgKs
+  projects:
+  - name: Mazu
+    at: 1502
+    use: Inline programmable-switch IDS for encrypted traffic; two years in ISP production caught 10+
+      critical attacks protecting 10M+ servers
+? 'SpliDT: Partitioned Decision Trees for Scalable Stateful Inference at Line Rate — Murayyiam Parvez
+  et al. (Purdue, Michigan, UCSB, Open U. Israel, NIKSUN) — Core'
+: video: u9a0ygqsgKs
+  projects: []
+? 'RevDNS: Reliable and Decentralized Certificate Revocation via DNS — Protick Bhowmick, Dave Levin, Taejoong
+  Chung (Virginia Tech, U. Maryland) — Core'
+: video: hXASMw1JL8M
+  projects:
+  - name: RevDNS
+    at: 461
+    use: 'Proposed scheme: CAs publish revoked serials in DNSSEC-signed zones; NSEC caching yields 99%
+      local answers with 470K cache entries'
+  - name: Let's Encrypt
+    at: 445
+    use: World's largest CA; began OCSP support this year and generates ~300M OCSP requests hourly, ~500K
+      for revoked certs
+  - name: CRLite
+    at: 402
+    use: Cited as prior academic work that shrinks revocation data size
+  - name: Firefox
+    at: 378
+    use: Said to use a compressed version of CRL for revocation checks
+Designing Transport-Level Encryption for Datacenter Networks (SDP) — Tianyi Gao et al. (University of Edinburgh) — Core:
+  video: u9a0ygqsgKs
+  projects:
+  - name: SDP
+    at: 1008
+    use: Encrypts emerging datacenter transports using per-message TLS record sequence numbers and a new
+      protocol number for existing NIC offload
+  - name: Homa
+    at: 1018
+    use: Cited as an emerging datacenter transport whose message abstraction avoids head-of-line blocking
+      but breaks TLS's in-order stream assumption
+'ZENITH: Towards a Formally Verified Highly-Available Control Plane — Pooria Namyar et al. (USC, Google) — Adjacent':
+  video: Q7zdDgZ3IKA
+  projects:
+  - name: Zenith
+    at: 303
+    use: Provably correct microservices SDN controller, code-generated from its specification, converging
+      an order of magnitude faster than periodic reconciliation
+  - name: TLA+
+    at: 402
+    use: Used to specify Zenith in temporal logic, model-check it with injected switch and component failures,
+      and prove correctness
+  - name: OpenDaylight
+    at: 122
+    use: Commit logs analyzed over a long period to show these subtle inconsistency-causing controller
+      bugs are real, not hypothetical
+? 'S2: A Distributed Configuration Verifier for Hyper-Scale Networks — Dan Wang et al. (Xi''an Jiaotong,
+  Northwest U., ByteDance) — Adjacent'
+: video: r6Y73NGaQBw
+  projects:
+  - name: S2
+    at: 330
+    use: Distributed configuration verifier built on Batfish that verifies 10K-router, 1000M-route networks
+      within 2 hours; to be open sourced
+  - name: Batfish
+    at: 323
+    use: S2 is built on top of it with only ~500 modifications, benefiting from its maturity; alone it
+      cannot scale past 10K switches
+  - name: Fastplane
+    at: 181
+    use: Cited as a simulation-based control-plane verifier that scales up using BGP scheduling
+  - name: Shape Shifter
+    at: 181
+    use: Cited as a simulation-based control-plane verifier among prior scale-up approaches
+  - name: Bonsai
+    at: 181
+    use: Cited as a simulation-based control-plane verifier among prior scale-up approaches
+  - name: NICE
+    at: 181
+    use: Cited as an analysis-based verifier with limited feature support, e.g. no iBGP
+  - name: Lightyear
+    at: 189
+    use: Cited as a modular control-plane verifier with limited property support and high user effort
+  - name: Kirigami
+    at: 189
+    use: Cited as a modular control-plane verifier with limited property support and high user effort
+'New Evolution of Hoyan: Alibaba''s Global WAN Verification — Yifei Yuan et al. (Alibaba Cloud) — Adjacent':
+  video: M8lJ0pIhWRY
+  projects: []
+'PreTE: Traffic Engineering with Predictive Failures — Congcong Miao et al. (Tencent, MIT, UCSB, Meta, Tsinghua) — Adjacent':
+  video: nO7oHxImwiQ
+  projects:
+  - name: PreTE
+    at: 1046
+    use: Open-sources its code on GitHub; predicts fiber cuts from optical degradation signals and pre-establishes
+      tunnels, supporting 2x demand at equal availability
+? 'Confucius: Intent-Driven Network Management with Multi-Agent LLMs — Zhaodong Wang et al. (Meta, JHU,
+  Harvard, Stony Brook) — Adjacent'
+: video: QpCXjseK0HQ
+  projects:
+  - name: LangChain
+    at: 770
+    use: Third-party API the framework leverages to access the foundation model from its southbound interface
+  - name: Apache Thrift
+    at: 542
+    use: Graph DSL example translates adding a network node into a Thrift struct with node names, edges
+      and routed traffic
+Understanding and Profiling CXL.mem Using PathFinder — Xiao Li et al. (UW-Madison/Beihang, Intel) — Adjacent:
+  video: PHqrdRGRfD4
+  projects:
+  - name: PathFinder
+    at: 629
+    use: System utility that models the end-to-end CXL.mem data path as an execution graph from PMU counters
+      to find bottlenecks
+  - name: Redis
+    at: 927
+    use: Deployed on CXL memory to show queuing degree growing about four times as traffic load rises
+      from 20% to 100%
+  - name: YCSB
+    at: 927
+    use: Drives gradually increasing traffic load against Redis on CXL memory to expose queuing and FlexBus
+      latency
+'Censys: A Map of Internet Hosts and Services — Zakir Durumeric et al. (Censys Inc.) — Adjacent':
+  video: FnqvaE6BhuQ
+  projects:
+  - name: Censys
+    at: 111
+    use: Re-architected to scan continuously from globally distributed vantage points, refreshing all
+      data daily and prioritizing accuracy over coverage
+  - name: ZMap
+    at: 28
+    use: The 2013 scanner for the entire IPv4 address space that started the project; Censys no longer
+      uses it today
+  - name: scans.io
+    at: 56
+    use: Early site posting large scan tarballs alongside HD Moore; users found downloading terabytes
+      obnoxious, prompting an email query service
+  - name: cron
+    at: 179
+    use: How Censys originally ran its scheduled ZMap scans before re-architecting to continuous scanning
+? Formalizing Dependence of Web Infrastructure — Rumaisa Habib, Kimberly Ruth, Gautam Akiwate, Zakir Durumeric
+  (Stanford) — Adjacent
+: video: JDVmpjl-u1E
+  projects:
+  - name: ZDNS
+    at: 552
+    use: Collects the DNS data for the top 10k websites in each of 150 countries
+  - name: ZGrab
+    at: 552
+    use: Collects the TLS certificate data for those sites, which is then enriched with AS organization
+      mappings
+  - name: AS2Org
+    at: 559
+    use: Maps AS numbers to organizations, the unit on which the centralization score is computed
+? 'Threading the Ocean: Mapping Digital Routes Across Submarine Cables using Calypso — Caleb Wang et al.
+  (Northwestern, U. Oregon) — Adjacent'
+: video: u9a0ygqsgKs
+  projects:
+  - name: Calypso
+    at: 1847
+    use: Maps traceroutes to submarine cables using public cable maps, geographic datasets, ownership
+      and leasing information, and speed-of-light calculations
+? Inter-domain Routing with Extensible Criteria (IREC) — Seyedali Tabaeiaghdaei et al. (Anapaya, ETH Zurich,
+  others) — Adjacent
+: video: 05Kfy4C3Ljc
+  projects:
+  - name: IREC
+    at: 913
+    use: Proposed architecture running parallel, independently deployed route computations so end domains
+      can optimize SCION paths on extensible criteria
+  - name: SCION
+    at: 921
+    use: Its control-plane service was reworked into ingress/egress gateways plus containers running eBPF
+      selection programs
+  - name: uBPF
+    at: 950
+    use: Runs the eBPF-bytecode selection programs, in static containers for preconfigured criteria and
+      dynamic ones for on-demand computations
+  - name: Kathará
+    at: 1014
+    use: Emulator used to run the proof-of-concept control service across a Kubernetes cluster for the
+      performance evaluation
+  - name: Kubernetes
+    at: 1014
+    use: The proof-of-concept emulation ran in a Kubernetes cluster on a CAIDA-derived topology with 600
+      links
+  - name: CAIDA
+    at: 1014
+    use: Its AS-level topology, with 600 links, supplied the network topology for emulating the new control
+      service
+? 'Orderlock: A New Type of Deadlock and its Implications on HPN Protocol Design — Weihao Jiang et al.
+  (SJTU, Nanjing U.) — Wildcard'
+: video: LbMFusZIgZ0
+  projects: []
+Direct-to-Cell Satellite Network without Satellite Navigation (SN²) — Wei Liu et al. (Tsinghua) — Wildcard:
+  video: G3KDDdRZYBE
+  projects:
+  - name: SN²
+    at: 491
+    use: Reuses direct-to-cell downlink signals for 'good enough' self-navigation, relaxing accuracy needs
+      for radio access and authorization when GNSS is unavailable
+? 'Firefly: Scalable, Ultra-Accurate Clock Synchronization for Datacenters — Pooria Namyar et al. (Google,
+  USC, NVIDIA) — Wildcard'
+: video: 1dMxivswX6M
+  projects:
+  - name: Firefly
+    at: 38
+    use: Software-only datacenter clock sync using distributed consensus on a random overlay graph, achieving
+      sub-10ns device-to-device and ≤1µs to UTC

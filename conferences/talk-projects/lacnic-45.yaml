@@ -1,0 +1,284 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Channelmania! Secure the Future of your DWDM Network Topology Remaining Flexible to 1.6T Technology:
+  video: Ioy-GKR0NpE
+  projects: []
+'EVPN & VXLAN: The New Language of Modern Peering':
+  video: mrgn6HbzmmY
+  projects:
+  - name: FRRouting
+    at: 170
+    use: Serves as the lab's open-source router software with a Cisco-like CLI, fully Linux-based, so
+      no vendor-brand routers are needed
+  - name: Docker
+    at: 127
+    use: Hosts the entire hands-on lab with very few resources, letting attendees deploy, destroy and
+      redeploy the topology repeatedly
+  - name: NetBox
+    at: 1313
+    use: Open-source documentation tool for racks, cables and IP addresses, where configuration templates
+      can also be developed for automation
+  - name: Jinja
+    at: 1336
+    use: Python templating for switch configuration templates whose variables are filled from loaded data
+      to generate configs
+  - name: Linux kernel
+    at: 1239
+    use: The lab is fully Linux-based, so anything doable on Linux works there, and vendors rely on it
+      too
+Impacts of LLM Traffic on Peering Strategies:
+  video: kSSug2XqAxc
+  projects: []
+Towards detecting DoS attacks in the server's NIC:
+  video: hQe2kLWE_Ew
+  projects:
+  - name: P4
+    at: 545
+    use: Compiles simple decision-tree DoS detectors into switch and SmartNIC match-action tables so packets
+      are classified at line rate
+  - name: eBPF
+    at: 962
+    use: Runs the quantized DoS-detection model on ordinary Linux hosts with traditional NICs, adding
+      only microseconds per packet
+  - name: XDP
+    at: 987
+    use: Captures packets before they climb the Linux network stack, where 16/8/4/2-bit quantized models
+      filter them
+Automation and Telemetry applied to BGP Routing Policies:
+  video: FA_p-IipxqM
+  projects:
+  - name: NetBox
+    at: 330
+    use: Source of truth with a BGP plugin and custom routing-policy fields whose updates trigger the
+      automation webhook
+  - name: containerlab
+    at: 247
+    use: 'Replicates the ISP''s BGP topology in the lab: Huawei VRP core, two Nokia provider routers,
+      published on GitHub'
+  - name: Nornir
+    at: 339
+    use: Multi-vendor orchestrator installed on the GitLab runner that applies the routing-policy changes
+      to routers over SSH
+  - name: GitLab
+    at: 339
+    use: Webhook from NetBox triggers its CI/CD pipeline, whose runner pushes the updated BGP policy to
+      the routers
+  - name: mtr
+    at: 604
+    use: Measures latency, jitter and loss to BGP peers and public DNS every 30 seconds, emitting JSON
+      the scoring script parses
+  - name: Grafana
+    at: 311
+    use: Dashboards visualize the link metrics and record each failover with its timestamp and the score
+      difference that caused it
+  - name: Elasticsearch
+    at: 303
+    use: Stores all the collected link-quality metrics that feed the Grafana dashboards
+  - name: Docker
+    at: 459
+    use: Container runtime for the telemetry stack and the NetBox deployment
+  - name: Debian
+    at: 459
+    use: Linux distribution hosting the Docker containers of the telemetry stack
+'Case Study: Route Hijacking, RPKI, and Social Engineering':
+  video: jDwbvmqJZpY
+  projects: []
+'Hands-on ASPA: Configuration and Lessons Learned':
+  video: jDwbvmqJZpY
+  projects:
+  - name: Krill
+    at: 4405
+    use: Most common delegated RPKI CA software, with an open API, already used in Brazil to generate
+      about 80 ASPA objects
+  - name: bgp.tool
+    at: 4195
+    use: Open-source-based tool showing AS peers and inferred transit relations, useful for research but
+      not for defining ASPA contents
+'Routing under siege: how traffic engineering decisions facilitate prefix hijackings':
+  video: pRq5GjlLnUI
+  projects:
+  - name: PEERING
+    at: 140
+    use: Testbed used to originate real BGP announcements from five points of presence for controlled
+      type-0 hijack experiments
+  - name: RIPE RIS
+    at: 212
+    use: Live BGP monitors used to measure control-plane impact, counting monitors that select the hijacker's
+      path over the victim's
+  - name: ANT IP Hitlist
+    at: 284
+    use: Supplies responsive data-plane ping targets, capped at five per AS, covering about 45,000 ASes
+  - name: RouteViews
+    at: 590
+    use: Routes show most ASes prepend at most once, but most address space is announced in prefixes shorter
+      than /23
+'Behind the Routes: Measuring BGP Instability on the Internet':
+  video: c51phXoslpM
+  projects:
+  - name: RIPE RIS
+    at: 135
+    use: Provides RIBs and updates from full-table monitors, used to measure how many BGP updates are
+      effective changes versus noise
+The Internet ASN graph:
+  video: EBa1wEFbnKs
+  projects:
+  - name: RIPE RIS
+    at: 425
+    use: Provides MRT full dumps four times daily plus 5-minute updates, merged into one day's data to
+      build the AS graph
+  - name: RouteViews
+    at: 267
+    use: Collectors, including the São Paulo one, add MRT data to RIS's so more AS adjacencies become
+      visible
+What Is My RPKI Validator Doing Right Now?:
+  video: k263dzMIiI4
+  projects:
+  - name: Routinator
+    at: 1010
+    use: Exposes validator metrics through a Prometheus exporter and a web page showing ROA counts, validation
+      time and update serials
+  - name: FORT Validator
+    at: 885
+    use: Treated as the best-known validator; its notification files are mined for metrics and it was
+      used to map repository locations
+  - name: rpki-client
+    at: 590
+    use: Named one of five active validator implementations that all work well; described as very well
+      known
+  - name: StayRTR
+    at: 590
+    use: Does not validate itself; fetches validated prefixes in JSON from a public place and serves them
+      to the router
+  - name: rpki-prover
+    at: 1100
+    use: Provides metrics pages with validated ROAs, deduplicates output to minimize router data, and
+      tracks ASPA objects in test phase
+  - name: RIPE Atlas
+    at: 1337
+    use: Used 20 probes in Argentina, recovered in 2024, to ping and traceroute publication points; LACNIC
+      averaged 65 ms
+  - name: Prometheus
+    at: 856
+    use: Routinator's exporter feeds it validator metrics, giving faster visualization than reading the
+      same parameters from a text file
+  - name: Grafana
+    at: 963
+    use: Visualizes Routinator's exported metrics as graphs of ROA counts per RIR and validation duration
+  - name: RTRTR
+    at: 1712
+    use: Suggested as an RTR proxy that queries validators and serves routers for large operators; the
+      speaker has not tested it
+  - name: OpenAlex
+    at: 365
+    use: Open database used to chart the rising number of RPKI research papers published in recent years
+'BGP ORIGIN in Practice: Inconsistencies Observed in LACNIC Prefixes':
+  video: t4qf4JM5GGQ
+  projects:
+  - name: RouteViews
+    at: 522
+    use: Supplied monthly RIBs from four Latin American collectors; multiple peers per collector exposed
+      mixed ORIGIN values for identical prefixes
+The annoying Noisy BGP Speakers:
+  video: 9j1Nb7MN5ew
+  projects:
+  - name: RIPE RIS
+    at: 628
+    use: Its Montevideo and São Paulo route collectors supplied 2.2 million BGP messages from 86,398 ASNs
+      for the March analysis
+  - name: NRO delegated-extended
+    at: 654
+    use: Public delegated statistics file used to map each ASN to its country and RIR region for the noise
+      breakdown
+  - name: JupyterLab
+    at: 1529
+    use: Notebooks used for the noise-index computation, so the analysis can be exported and reviewed
+      by others
+  - name: BIRD
+    at: 1136
+    use: An attendee noted companies in Brazil use it as if it were a disaggregated data plane
+'BGP Optimization for Medium-Sized ISPs: Technical and Financial Decisions Using Open-Source Tools':
+  video: cuiku_FkTPI
+  projects:
+  - name: Akvorado
+    at: 662
+    use: Ranks traffic per /24 prefix from sFlow/NetFlow/IPFIX data so prefixes can be grouped to hit
+      each provider's commit
+  - name: Observium
+    at: 602
+    use: General monthly and per-provider traffic control via its SNMP billing module using percentile
+      95, with consumption alerts
+  - name: LibreNMS
+    at: 602
+    use: Alternative SNMP-based monitor whose billing module tracks percentile-95 consumption per provider
+      and interface for the invoice
+  - name: NFSen
+    at: 654
+    use: Once best-known flow tool, now going obsolete because the community stopped developing it
+  - name: Grafana
+    at: 1060
+    use: Akvorado ships a plugin to integrate with it for detailed statistics
+  - name: Metabase
+    at: 1069
+    use: Akvorado can also integrate with it, enabling automated technical and management reporting
+  - name: Docker
+    at: 1075
+    use: Named as Akvorado's deployment method, runnable on open-source platforms
+'LightScope: Turning Unused Production Ports into Global Network Telescopes and Honeypots':
+  video: zr7wZqv1MwY
+  projects:
+  - name: LightScope
+    at: 116
+    use: Port-based telescope agent on production hosts that answers TCP SYNs to unused ports and forwards
+      some sessions to a USC ISI honeypot
+  - name: HoneyTrap
+    at: 483
+    use: Honeynet of honeypots compared with LightScope, showing very little Jaccard similarity in the
+      ports scanners probe
+Automating Technical Support at ISPs Using AI Agents and TR-369 (USP):
+  video: vwqoQCrLgFk
+  projects:
+  - name: n8n
+    at: 1050
+    use: Orchestrates the demo support agent (chat, LLM, memory, conversation logging); self-host free
+      or pay about $20/month for cloud
+  - name: Docker
+    at: 1032
+    use: Named as a deployment option for n8n on public clouds (AWS, GCP, Azure, DigitalOcean) at roughly
+      $15-16 monthly
+  - name: Kubernetes
+    at: 1032
+    use: Mentioned alongside Docker as a deployment target for the n8n automation platform in public clouds
+  - name: PostgreSQL
+    at: 1270
+    use: Listed as one option for recording the conversation flows between the agent and the user
+IP Geolocation Update:
+  video: VaxG99ELJB0
+  projects:
+  - name: IETF Datatracker
+    at: 275
+    use: Hosts the public recordings of the December IP geolocation workshop that this talk reports on
+Towards the Age of IPv6-Only:
+  video: zHTjt1dLqYI
+  projects:
+  - name: Jool
+    at: 1931
+    use: Open-source NAT64 implementation developed in Mexico, used for the tutorial's translation demos
+      and long advocated by LACNIC
+  - name: Unbound
+    at: 4255
+    use: Recursive resolver given a do-nat64 prefix line so it reaches IPv4-only authoritative servers
+      via NAT64 without breaking DNSSEC
+  - name: containerlab
+    at: 1985
+    use: Docker-based tool used to deploy the demo topologies from a YAML file, able to run vendor and
+      Linux containers
+  - name: Docker
+    at: 2487
+    use: Engine underneath containerlab; the lab pulls its Ubuntu 24.04 image from Docker Hub and connects
+      to containers with docker commands
+  - name: Ubuntu
+    at: 2497
+    use: 24.04 image runs the lab's DNS server; the minimal variant lacks syslog, which initially crashed
+      Unbound

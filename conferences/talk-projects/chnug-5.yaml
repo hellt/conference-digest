@@ -1,0 +1,111 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Let AI Break the Lab: Network as Code in the Real World':
+  video: J9vZReJpqxU
+  projects:
+  - name: Terraform
+    at: 500
+    use: 'Pipeline engine: plan preview, human review, then deploy; declarative state auto-removes config
+      like an NTP server absent from the YAML'
+  - name: Network as Code
+    at: 390
+    use: Cisco CX-built open-source toolchain of schema validators, Terraform modules and test templates;
+      free on GitHub, paid support optional
+  - name: GitLab
+    at: 485
+    use: Example CI pipeline running validate, plan, merge, deploy and test stages; the live demo merges
+      a change there
+  - name: Git
+    at: 1398
+    use: Holds the full change history, letting AI see cause and effect of small granular changes and
+      learn from past mistakes
+  - name: Ansible
+    at: 423
+    use: Used inside some modules; a dry-run is offered as an alternative to terraform plan in the pipeline
+  - name: Robot Framework
+    at: 564
+    use: Test framework whose templates are rendered from the same YAML data model used for deployment
+  - name: pyATS
+    at: 564
+    use: Named as an alternative option to Robot Framework for automated testing after deployment
+  - name: RADKit
+    at: 1430
+    use: Connects AI straight to the lab and lets it break things; worst case, restart the VMs from snapshots
+  - name: GitHub
+    at: 790
+    use: Hosts the open-source NaC repositories for free use; also named as an alternative pipeline platform
+      to GitLab
+  - name: Docker
+    at: 354
+    use: A container is spun up to run the terraform plan, which is why validating the YAML first saves
+      time
+'VPP: eVPN Control Plane':
+  video: ay8ms5fUPbg
+  projects:
+  - name: VPP
+    at: 402
+    use: Serves as the eVPN dataplane with bridge domains, BVIs and VXLAN tunnels, reaching 100Gbps on
+      commodity Dells and Bluefield DPUs
+  - name: BIRD
+    at: 661
+    use: Patched with a custom vppevpn protocol that speaks eVPN NLRI, programs VPP VXLAN tunnels and
+      reconciles the L2FIB
+  - name: vpp-evpn
+    at: 1206
+    use: Management plane with an epvnd daemon on DPUs, a central registry and gRPC client, automating
+      BVI creation and primary/standby failover
+  - name: DPDK
+    at: 417
+    use: One of the input drivers VPP uses to marshal traffic through NICs at hundreds of millions of
+      packets per second
+  - name: gRPC
+    at: 1455
+    use: The web UI integrates with the registry's gRPC endpoint to configure and show stats for the EVPN
+      groups
+  - name: SolidJS
+    at: 1455
+    use: The management web UI was written in SolidJS, mostly generated in one shot with Claude
+  - name: FRRouting
+    at: 2077
+    use: Named as one of the routing suites that could program VPP through netlink instead of bespoke
+      direct integrations
+  - name: TRex
+    at: 1830
+    use: VPP outran one instance, so two flanked the lab machine to reach a billion VXLAN packets per
+      second
+  - name: Linux kernel
+    at: 2028
+    use: Host kernel keeps a full RIB/FIB for BGP sessions and traceroute; VPP already reads its netlink
+      via the LCP plugin
+  - name: OpenBGPD
+    at: 2077
+    use: Named as another routing daemon that could program VPP through netlink rather than a custom direct
+      integration
+  - name: GoBGP
+    at: 2077
+    use: Also listed among daemons that would each need extra code if the speaker bypassed netlink to
+      program VPP directly
+  - name: OpenBSD
+    at: 1416
+    use: Hosts the small shell client that connects to the central registry to configure EVPN groups
+From Configuration Tasks to Declarative Intent with Ansible:
+  video: isj4vHPUswM
+  projects:
+  - name: Ansible
+    at: 662
+    use: Holds declared intent in inventory; a Python filter transforms it into native device configuration,
+      replacing Jinja templates
+  - name: Jinja
+    at: 296
+    use: Templates mixing data and logic become unreadable programs that engineers must trace to know
+      what will actually deploy
+  - name: Nornir
+    at: 475
+    use: Explored as an alternative giving inventory power and Python script execution, but rejected to
+      avoid running two automation tools
+  - name: NAPALM
+    at: 475
+    use: Supplies device drivers for communication, rendering, templating, loading, committing and diffing
+      configuration, paired with Nornir in the explored stack

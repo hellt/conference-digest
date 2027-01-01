@@ -1,0 +1,350 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'RNG: Flat Datacenter Networks at Scale':
+  video: AVKZmklWsAQ
+  projects: []
+Stop using 100GBASE-LR4:
+  video: 2Uz7HqLGhcs
+  projects: []
+SRv6 and MRC for AI Data Centers:
+  video: ze3ORk9sGrI
+  projects:
+  - name: MRC (Multipath Reliable Connection)
+    at: 542
+    use: OCP-proposed open standard modifying RoCEv2 with SACK/NACK reliability, packet trimming, spraying
+      and no PFC, in IP-ECMP and SRv6 transports
+  - name: Ultra Ethernet Consortium
+    at: 2592
+    use: Draft 1.1 was published about a week earlier; its NSC congestion control and packet trimming
+      are already backported into MRC
+AI Training Parallelism, From a Network Engineer's Point of View:
+  video: Xk2yoQhWPnI
+  projects:
+  - name: NCCL
+    at: 1069
+    use: 'Picks ring or tree automatically by message size and GPU count; 256 GPUs: 510 ring steps or
+      16 tree steps'
+  - name: nccl-tests
+    at: 1928
+    use: Benchmarking suite for testing collectives on the fabric; can force ring or tree to compare performance
+  - name: PyTorch
+    at: 623
+    use: Training framework where you define the model and express parallelism intent, which then requests
+      collectives from the communication library
+  - name: TensorFlow
+    at: 623
+    use: Named with PyTorch as a training framework that defines the model and requests collective operations
+  - name: Slurm
+    at: 1444
+    use: Named as a scheduler that must understand the network topology so adjacent pipeline stages land
+      on nearby GPUs
+  - name: Kubernetes
+    at: 1444
+    use: Named with Slurm as a scheduler that should be given the fabric topology to place GPUs close
+      together
+  - name: RCCL
+    at: 597
+    use: AMD's collective communication library, named alongside NVIDIA's and Intel's as the software
+      that creates the fabric traffic
+  - name: oneCCL
+    at: 597
+    use: Intel's collective communication library, listed among the vendor libraries that decide message
+      size and which GPUs communicate when
+A Journey of Accelerating and Offloading OVS with a DPU:
+  video: 3Pg7atxbx6U
+  projects:
+  - name: Open vSwitch
+    at: 317
+    use: Kernel datapath topped out near 6,000 connections/sec; hardware offload reached 52,000/sec, then
+      everything moved onto BlueField-3 DPU cores
+  - name: OVN
+    at: 259
+    use: Controller on each BlueField-3 DPU receives flows from a central controller over OpenFlow to
+      program customer VPCs
+  - name: OVS-DOCA
+    at: 992
+    use: NVIDIA's downstream OVS fork using PMD threads and DMA'd steering rules; hit 52,000 connections/sec
+      on four dedicated host cores
+  - name: Linux kernel
+    at: 2084
+    use: Its context switches, serialized TC rule programming and global conntrack locks bottleneck the
+      kernel OVS slow path
+  - name: FRRouting
+    at: 2659
+    use: Packaged as NVIDIA's HBN router on the DPU, programming the OVS data plane from routes received
+      over BGP
+  - name: HBN
+    at: 2659
+    use: EVPN router option running on the DPU, exposing a router CLI and programming OVS from BGP-learned
+      routes
+  - name: Kubernetes
+    at: 2637
+    use: Named as the cloud environment where the centralized OVN controller approach is often deployed
+  - name: Ubuntu
+    at: 3071
+    use: Runs as the operating system on the BlueField DPU, version 24.04, reachable by SSH like any server
+  - name: Open Traffic Generator
+    at: 2493
+    use: Speaker's 2022 NANOG talk subject; a Walt Disney engineer presented using it for network CI at
+      this meeting
+'Your Change Deserves a Dress Rehearsal: Digital Twins from Production State with Containerlab and OTG':
+  video: 633Z0dxvMzg
+  projects:
+  - name: containerlab
+    at: 1417
+    use: Deploys the transformed NOS images as the twin topology; chosen as container-native with an active
+      community over thicker options
+  - name: Open Traffic Generator
+    at: 469
+    use: Generates graded traffic flows via API only; the free community edition limits twins to four
+      interfaces and about ten flows
+  - name: Batfish
+    at: 823
+    use: Runs static differential analysis on pre- and post-change config snapshots without booting nodes,
+      scaling to the whole fleet
+  - name: hier_config
+    at: 852
+    use: Predicts the post-change config snapshot for Batfish from the change lines; Disney contributed
+      parser fixes upstream instead of forking
+  - name: GoBGP
+    at: 1003
+    use: Runs in Linux containers as peer twins, injecting real routes with full attributes to emulate
+      peers beyond the one-hop boundary
+  - name: vrnetlab
+    at: 1478
+    use: Wraps non-container-native NOS images so they can still run, though more clunkily than vendor
+      container images
+  - name: Clabernetes
+    at: 1881
+    use: Discovered halfway through the build and might have been adopted, but its Kubernetes base struggled
+      with the WAN impairment feature
+  - name: FRRouting
+    at: 1523
+    use: Tried for peer twins but took longer to configure large tables with full attributes, so GoBGP
+      won
+  - name: EVE-NG
+    at: 131
+    use: Existing lab pockets that became stale pets with no API and ping-only validation, replaced by
+      the new platform
+  - name: GNS3
+    at: 131
+    use: Existing lab deployments alongside EVE-NG that were pet-like and stale, which the platform replaced
+  - name: Cytoscape.js
+    at: 348
+    use: Renders a movable topology view of the twin for engineers, though everything also works through
+      the API
+  - name: Docker
+    at: 1615
+    use: Provides exec as a fallback console when a change destroys SSH; a container showing running does
+      not mean NOS readiness
+  - name: Kubernetes
+    at: 1928
+    use: Base for the Clabernetes approach that had problems with the link impairment feature, keeping
+      the platform homegrown
+  - name: RIPE RIS
+    at: 1066
+    use: Public source of full-table feeds for peer twins where BMP collection is not yet available
+  - name: iperf3
+    at: 1977
+    use: Mentioned as a possible traffic generator, but the platform needs real flows instead
+Digital coherent optics - Deployment and operation:
+  video: bRXl2WIcmZk
+  projects:
+  - name: OpenConfig
+    at: 1522
+    use: Vendor-supported for configuring and discovering optics; lacking AppSel it uses an 'operational-mode'
+      abstraction, with 6xx values agreed to represent AppSel
+  - name: T-API
+    at: 764
+    use: Single model set covering photonic service configuration, inventory, alarms and telemetry; nearly
+      every line-system vendor exposes it from their NMS/EMS
+Understanding and optimising transceiver efficiency using internal metrics for improved power savings:
+  video: GSSMEH9adUg
+  projects:
+  - name: Qt
+    at: 693
+    use: Used with Python to build drawing prototypes visualizing the power draw of each transceiver component
+Quantum-Safe Networking Starts With the Network You Already Have:
+  video: mYa-SCp2O0g
+  projects: []
+'A Blueprint for Securing Networks for AI : From Architecture to Operations':
+  video: MqnHA9hBX5M
+  projects:
+  - name: gRPC
+    at: 1321
+    use: Encrypt with TLS, use ACLs, non-default ports and separate servers per purpose, and deny unneeded
+      RPCs like gNMI Set
+  - name: containerlab
+    at: 951
+    use: Runs the talk's public GitHub lab of SR Linux containers in Codespaces, with configs for the
+      microsegmentation scenario
+When BGP Graceful Restart Wasn't Graceful:
+  video: eQM-un3K_yA
+  projects:
+  - name: BIRD
+    at: 726
+    use: Lab reference implementation; killing the daemon and restarting it after a few seconds reproduced
+      the router's TCP reset race
+'False Immunity: long prefixes that bypass ROV':
+  video: iLgvebGwlpw
+  projects:
+  - name: BIRD
+    at: 1429
+    use: 'Cited as a real implementation of loose ROV: a validation session option that ignores ROA maxLength
+      for blackhole routes'
+  - name: bgpq4
+    at: 857
+    use: Speculated tool a tier-1 uses to generate the IRR-only prefix lists that accept long prefixes
+      while skipping ROV
+Enforcing the First AS in BGP AS_PATHs:
+  video: cqA3_-aEdZ8
+  projects:
+  - name: BIRD
+    at: 407
+    use: Ships without first-AS enforcement by default, leaving networks vulnerable to the hijack unless
+      the operator configures it
+'BGP Role model: tracking the adoption of RFC 9234':
+  video: MCjUYIF2Axo
+  projects:
+  - name: RouteViews
+    at: 1462
+    use: Supplied public BGP data that, combined with Cloudflare's own BMP feeds, was used to infer which
+      ASes strip OTC
+Your Route Was Dropped—But Where and Why? Closing RPKI's Operational Feedback Gap:
+  video: LVeD2_QLZCk
+  projects:
+  - name: BIRD
+    at: 1054
+    use: Modified as the iROV prototype router that forwards invalid announcements to the relying party
+      before deciding to drop
+  - name: FORT Validator
+    at: 1054
+    use: Modified relying party that queries the prefix owner's web server and validates signed responses
+      in the prototype
+  - name: RouteViews
+    at: 1087
+    use: Five days of its traces were replayed to show the prototype adds negligible CPU and memory overhead
+  - name: CAIDA AS Relationships
+    at: 913
+    use: Its AS-relationship data fed the large-scale simulation of iROV adoption and urgent route-change
+      reachability
+'Building a Network Troubleshooting Agent: Architecture, Tools, Guardrails, and Lessons Learned':
+  video: eC-W7yGgXC4
+  projects:
+  - name: FRRouting
+    at: 162
+    use: Runs on an Azure VM as the virtual router whose BGP state the agent reads via typed tools, never
+      shell
+ASPA la vista.. Route leaks:
+  video: ZjrwHTfzRmk
+  projects:
+  - name: IRR explorer
+    at: 164
+    use: Shows all the IRR information held about you, a good way to make sure it is up to date
+  - name: RIPE Database
+    at: 138
+    use: Its route and aut-num objects bind prefixes to ASNs and describe routing policy for BGP filters,
+      but data goes stale
+Auto-bandwidth for Segment Routing:
+  video: zxytzHQHEe8
+  projects:
+  - name: srte-sampler
+    at: 870
+    use: Open-source tool that pulls SR LSP counters via gNMI and advertises traffic rates to the PCE
+      as BGP-LS type-5 routes
+'Keynote: Global Infrastructure and Layer 3 Interconnection':
+  video: elmfXcclcUE
+  projects:
+  - name: PeeringDB
+    at: 2377
+    use: Screenshot of Starlink's AS entry used to map its peering locations worldwide, which are not
+      satellite ground stations
+'One Control Plane Away: Are Cloud Providers Critical Infrastructure':
+  video: 1NiPnzC4YFk
+  projects:
+  - name: Tranco
+    at: 182
+    use: Supplies the top-10,000 domain ranking used as the measurement baseline; percentages are computed
+      over the ~8,700 responding domains
+  - name: cron
+    at: 617
+    use: Schedules the weekly Saturday run that has collected the measurement data since the end of July
+'Salvaged Silicon: Building an Open Network OS for a Switch the Industry Left for Dead':
+  video: NN5yK6MDkQo
+  projects:
+  - name: EdgeNOS
+    at: 527
+    use: From-scratch NOS on GitHub with no license key or contract, adding A/B firmware slots and current
+      kernels to decade-old switches
+  - name: Linux kernel
+    at: 546
+    use: Serves as the FIB source of truth; a userspace agent mirrors its routes into the switch ASIC's
+      tables
+  - name: FRRouting
+    at: 593
+    use: Runs as the routing daemon; IPv6 forwarding failed until the agent learned to read the second
+      kernel routing table
+  - name: SONiC
+    at: 302
+    use: Credited as genuinely open, but still needs the vendor's SAI to run the hardware, so it didn't
+      solve his problem
+  - name: SAI
+    at: 309
+    use: Vendor-supplied switch abstraction layer that SONiC still requires to drive the switch hardware
+  - name: ONIE
+    at: 1104
+    use: Boot environment that let him run plain Linux on the switch CPU; his finished OS installs via
+      ONIE
+  - name: Open Network Linux
+    at: 127
+    use: Booted on the AS5610 and got SFPs, fans and power supplies working, but none of the ports forwarded
+      packets
+Botnet.cl - Live Botnet Monitoring and BGP Feed:
+  video: VPDNg37Awm4
+  projects:
+  - name: Botnet.cl
+    at: 28
+    use: Live botnet monitoring whose software emulators register into C2 servers, producing a BGP blackhole
+      feed over 100 ISPs subscribe to
+Interplanetary Internet Architecture, Addressing, and Routing:
+  video: DW_7xwPLIT8
+  projects:
+  - name: Aalyria Spacetime
+    at: 1452
+    use: Loon-derived temporospatial SDN routing sold for deep space networks; its contact modeling and
+      APIs are open source on GitHub
+  - name: Outernet Council
+    at: 1475
+    use: Nonprofit developing interfaces for multi-operator deep space systems, with some APIs published
+      as open source
+  - name: Linux kernel
+    at: 909
+    use: Unmodified off-the-shelf hosts serve as normal IP nodes in the deep space path without any changes
+'When the World Cup Moved to YouTube: 416 Gbps and the Limits of Local Delivery in Brazil':
+  video: g7DKhsfdY2M
+  projects: []
+'Keynote: Why Do We Have Self-Driving Cars, But Not Autonomous Networks?':
+  video: Jf_2t1GF9mA
+  projects:
+  - name: ImageNet
+    at: 1433
+    use: Cited as the open labeled-image dataset that let image-recognition progress be measured quantitatively,
+      which networking lacks an equivalent of
+  - name: SWE-bench
+    at: 1459
+    use: Named as the equivalent open benchmark measuring progress in software engineering, one of several
+      fields ahead of networking
+  - name: ARC-AGI
+    at: 1470
+    use: Described as an updated equivalent of the Turing test for progressing the frontiers of intelligence
+      rather than of models
+  - name: OpenConfig
+    at: 872
+    use: Cited alongside YANG as an existing, well-defined way to model device configuration, in contrast
+      to the undefined operational process
+  - name: SAI
+    at: 872
+    use: Cited as the existing well-defined interface for ASIC forwarding, unlike the operational process
+      which lacks any definition

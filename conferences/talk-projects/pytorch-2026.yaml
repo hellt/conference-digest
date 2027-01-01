@@ -1,0 +1,434 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Future of Distributed Communication in PyTorch: New APIs for Fault Tolerance, RDMA and Extensibility':
+  video: MQJwWEfRyIU
+  projects:
+  - name: PyTorch
+    at: 1153
+    use: Gains reconfigure(), one-sided RDMA transport and window APIs, collective hooks and entry-point
+      backends, upstreamed from TorchComms into torch.distributed
+  - name: TorchComms
+    at: 231
+    use: Incubated these APIs; its reconfigure prototype and rewritten NCCL backend are being upstreamed
+      into torch.distributed so workflows stay unchanged
+  - name: NCCL
+    at: 939
+    use: Rewritten backend now maps to a single communicator with eager initialization, default from torch
+      2.15; revoke/shrink/grow add fault tolerance
+  - name: NIXL
+    at: 566
+    use: Ships out of the box in PyTorch 2.15 as the transport API's backend for one-sided RDMA reads
+      and writes
+  - name: TorchFT
+    at: 1286
+    use: Earlier fault-tolerance library hampered by lacking a reliable communication layer that keeps
+      working through failures
+  - name: TorchTitan
+    at: 1466
+    use: Hosts the prototype hot-spare fault tolerance pairing reconfigure with transport-based replicated
+      checkpoints, tested at 256 GPUs
+  - name: Gloo
+    at: 1255
+    use: Provides straightforward backend support for reconfigure, with NCCL being the bigger fault-tolerant
+      addition
+  - name: RDMA for Python
+    at: 588
+    use: Prototype exposing raw IB verbs primitives for building custom transport backends or collectives
+      directly from Python
+  - name: Mooncake
+    at: 402
+    use: Cited as an existing library for one-sided point-to-point RDMA that the new standard transport
+      API abstracts
+  - name: vLLM
+    at: 1076
+    use: Listed among major projects tested for compatibility with the rewritten single-communicator NCCL
+      backend
+  - name: SGLang
+    at: 1076
+    use: Named alongside vLLM and Megatron in compatibility testing of the new default NCCL backend
+  - name: Megatron-LM
+    at: 1076
+    use: Named with TorchTitan, vLLM and SGLang as projects the team tested against the new NCCL backend
+'Introducing NCCL Extensions: Communication Patterns for Modern AI':
+  video: wXcCKxYbgsY
+  projects:
+  - name: NCCL Extensions
+    at: 126
+    use: Ships specialized communication primitives as a single bindings package on GitHub and welcomes
+      feature requests and contributions
+  - name: NCCL-EP
+    at: 332
+    use: MoE dispatch and combine with low-latency decode and high-throughput training modes, NVFP4 quantization,
+      and up to 13% training speedup
+  - name: NCCL-M2N
+    at: 987
+    use: Resharding between disjoint device meshes sends each unique shard over the network once, replicating
+      within the NVLink domain
+  - name: NCCL
+    at: 104
+    use: Custom primitives are built on its host and device APIs, inheriting its topology awareness and
+      transport stack
+  - name: DeepEP
+    at: 579
+    use: NCCL-EP decode latency is benchmarked against it on two model configurations, with NCCL-EP faster
+      on multi-node NVLink
+  - name: Megatron-LM
+    at: 687
+    use: NCCL-EP integration via Transformer Engine yields up to 5% faster training steps in 64-way expert-parallel
+      runs
+  - name: NeMo RL
+    at: 1171
+    use: M2N reshard cuts weight-sync time 2x and improves RL step time 13% training DeepSeek V3 on 256
+      GB200 GPUs
+  - name: PyTorch
+    at: 709
+    use: NCCL-EP is exposed through it as a token switch abstraction whose backward pass runs automatically
+  - name: Transformer Engine
+    at: 702
+    use: Route through which NCCL-EP is integrated into Megatron training
+  - name: vLLM
+    at: 1201
+    use: Named alongside NeMo as a framework where the M2N reshard weight-transfer integration has landed
+Self-Healing PyTorch Training Through Live GPU Migration:
+  video: FxfZrJ9wU48
+  projects:
+  - name: NCCL
+    at: 537
+    use: Its net plugin intercepts in-flight queue pairs to reroute traffic around a failed NIC across
+      the remaining NICs
+  - name: Kubernetes
+    at: 794
+    use: A scheduler the failover plugin integrates with, alongside Slurm, to pull in replacement nodes
+      for live migration
+  - name: Slurm
+    at: 786
+    use: One of the schedulers supported through a lightweight plugin, including variants that run on
+      Kubernetes, for sourcing replacements
+  - name: Slinky
+    at: 794
+    use: Cited as a Slurm variant running on Kubernetes that the same scheduler plugin also supports
+  - name: TorchTitan
+    at: 756
+    use: Has a pre-integration so training code can get the higher-assurance mode handling sudden failures
+      and asynchronous checkpointing
+  - name: DeepSpeed
+    at: 756
+    use: Named among frameworks with pre-built integrations for the optional code-level failover mode
+  - name: Megatron-LM
+    at: 756
+    use: Also listed with a pre-integration enabling the optional code-integrated migration and faster
+      async checkpointing
+  - name: Grafana
+    at: 1175
+    use: Four of its charts tracked training steps, step rate, aggregate throughput and per-NIC traffic
+      during injected failures
+'Scaling Foundation Models: From Broken to Near-Linear Multi-Node Training':
+  video: MLOBHXpUu70
+  projects:
+  - name: TorchRec
+    at: 320
+    use: Shards embeddings across GPUs; its 2D parallelism keeps per-step embedding All-to-All inside
+      nodes and syncs replicas with AllReduce
+  - name: PyTorch
+    at: 181
+    use: Profiler traces showed the forward pass jumping from 400ms to 700ms on two nodes, extra time
+      in embedding All-to-All
+  - name: NCCL
+    at: 193
+    use: Its All-to-All collectives for distributed embedding lookups caused most of the extra step time
+      once training went to two nodes
+  - name: FBGEMM
+    at: 214
+    use: Its quantized communication sends FP8 over the wire instead of FP32, cutting bytes while GPU
+      math stays unchanged
+  - name: PyTorch Distributed Checkpoint
+    at: 302
+    use: Enables load-time resharding across world sizes and sharding layouts, so models can pretrain
+      on four nodes and finetune on one
+  - name: TorchSnapshot
+    at: 294
+    use: Existing checkpoints couldn't support the new 2D sharding layout, forcing a migration to PyTorch
+      Distributed Checkpoint
+State-of-the-Art KV Transfer for Disaggregated LLM Serving in vLLM:
+  video: B_2f_OhUWUM
+  projects:
+  - name: vLLM
+    at: 670
+    use: Gains a push-mode KV connector cutting TTFT about 3x, bidirectional KV transfer for multi-turn
+      sessions, and hybrid-model transfer support
+  - name: NIXL
+    at: 445
+    use: Backs vLLM's KV connector over RDMA networks like InfiniBand and AWS EFA; extended for push mode
+      and bidirectional transfer
+'Crossing the Divide: Co-Evolving Kubernetes and Ray for the AI Era':
+  video: 21JiuNY9_RY
+  projects:
+  - name: Kubernetes
+    at: 119
+    use: Now hosts the majority of Ray runs worldwide; evolving from VM provisioning into a distributed
+      operating system for AI
+  - name: Ray
+    at: 308
+    use: Evolved from a Python actor/task framework to scaling PyTorch training, low-latency LLM serving
+      and orchestrating RL pipelines with sandboxes
+  - name: KubeRay
+    at: 656
+    use: Bridges Ray and Kubernetes; forwards node, pod and cluster events into a persistent platform
+      events tab in Ray's dashboard
+  - name: Kueue
+    at: 707
+    use: Topology-aware scheduling groups well-connected GPU racks or TPU slices, falling back from reserved
+      to spot capacity transparently
+  - name: llm-d
+    at: 1283
+    use: A collection of projects usable piecemeal; its router inspects request bodies and routes traffic
+      to different models across Ray clusters
+  - name: PyTorch
+    at: 55
+    use: The models layer of the emerging stack, above Ray as distributed runtime and Kubernetes as cluster
+      operating system
+  - name: Agent Sandbox
+    at: 1005
+    use: Maintains warm pod pools, reclaiming a sandbox in under 200ms, with snapshotting to suspend and
+      resume workloads in seconds
+  - name: gVisor
+    at: 997
+    use: Isolates 100,000 sandboxes running untrusted code, spun up in about 17 seconds in an experimental
+      feature
+  - name: HAProxy
+    at: 828
+    use: HTTP requests now go directly through it instead of Python, lifting Ray Serve LLM throughput
+      4.4x prefill-heavy and 24x decode-heavy
+  - name: Slurm
+    at: 475
+    use: Named with Ray as a framework Kubernetes must give access to expensive hardware underneath without
+      losing performance
+  - name: veRL
+    at: 344
+    use: Cited among the RL frameworks whose complex pipelines Ray now orchestrates, spinning up gVisor
+      sandboxes directly from Python
+  - name: Istio
+    at: 422
+    use: Named with Knative as emblematic of Kubernetes' expansion phase beyond stateless container orchestration
+  - name: Knative
+    at: 422
+    use: Named with Istio as part of the expansion phase in the CNCF and Kubernetes space
+'Compute, Latency, and Safety: Architecting Stateful Guardrails for Multi-Agent Workflows':
+  video: hfCqnfdw1yk
+  projects:
+  - name: AgentDojo
+    at: 360
+    use: Public agent security benchmark supplying the simulated tools, agents and graders for the end-to-end
+      guardrail experiments
+  - name: OpenAI Agents SDK
+    at: 240
+    use: 'Cited for its control points: output guardrails, tool guardrails that inspect handoffs, and
+      human-in-the-loop approvals'
+  - name: PyTorch
+    at: 559
+    use: Its torch.compile mode fuses operations and caches compiled kernels, cutting per-call guard latency
+      after an initial compilation cost
+'Beyond Collectives: Building Fused Compute-Communication Kernels with PyTorch Symmetric Memory':
+  video: TvG9iBXNqI8
+  projects:
+  - name: PyTorch
+    at: 74
+    use: Its Symmetric Memory feature maps peers' GPU memory into one address space so kernels can load
+      and store directly across ranks
+  - name: NCCL
+    at: 1010
+    use: Its window API and allocator let existing dist.all_reduce calls transparently route to symmetric-memory
+      kernels, with copy-engine all-gather and reduce-scatter
+  - name: NVSHMEM
+    at: 1250
+    use: Its put/get/reduce transport with counted writes and error reporting extends symmetric memory
+      beyond NVL72 domains across racks
+  - name: FlashInfer
+    at: 1471
+    use: Fuses decode context-parallel all-to-all token and coefficient gathering plus softmax reduction
+      into one kernel for 10x speedups
+  - name: Triton
+    at: 398
+    use: Symmetric-memory handles can be hooked into it to write one-shot all-reduce kernels
+  - name: CuTe DSL
+    at: 398
+    use: Listed as a kernel DSL that can consume symmetric-memory handles for fused communication kernels
+rocSHMEM Symmetric Memory in PyTorch for AMD GPUs:
+  video: UhcoZs_vHn4
+  projects:
+  - name: rocSHMEM
+    at: 93
+    use: AMD's OpenSHMEM implementation, now an upstream PyTorch symmetric-memory backend letting Triton
+      kernels issue one-sided puts, gets and signals
+  - name: PyTorch
+    at: 60
+    use: Its symmetric-memory feature gains a rocSHMEM backend on AMD GPUs, selected transparently via
+      the same NVSHMEM backend setting
+  - name: Triton
+    at: 158
+    use: Kernels decorated with a require-shmem decorator get per-architecture device bitcode injected
+      so SHMEM calls execute directly on the GPU
+  - name: NVSHMEM
+    at: 136
+    use: NVIDIA's SHMEM implementation that the same backend setting selects on NVIDIA GPUs, keeping one
+      user-facing API across both vendors
+  - name: RCCL
+    at: 400
+    use: Host-driven all-to-all baseline whose device-to-host size copies leave GPU idle bubbles, about
+      56% utilization versus nearly 100% for rocSHMEM
+'MCCL: Fault-Tolerant Collective Communication for Large-Scale GPU Training':
+  video: 46uOnloZQkE
+  projects:
+  - name: MCCL
+    at: 186
+    use: Fault-tolerant collective library with reconfigurable communicators, deadlines and cooperative
+      aborts; validated on frontier training and being open-sourced soon
+  - name: PyTorch
+    at: 251
+    use: MCCL plugs into its distributed C10D process-group API, so training code calls ordinary collectives
+      like all reduce without rewriting
+  - name: NCCL
+    at: 251
+    use: A compatibility adapter layer allows transparent drop-in replacement; performance is comparable,
+      with MCCL strongest in low-SM, large-message regimes
+'EP-Overlap: Hiding Expert-Parallel Communication in MoE Training':
+  video: SAYidTmCRGM
+  projects:
+  - name: TorchTitan
+    at: 299
+    use: Its pipeline-parallel timeline shows microbatch execution order varying by schedule, which page
+      stashing must handle
+  - name: HybridEP
+    at: 164
+    use: EP backend whose padded worst-case capacity buffers enable CUDA graphing but bake worst-case
+      memory into every layer
+'Native Tiered KV Cache Offloading in vLLM: From Storage Offloading to Disaggregated Serving':
+  video: UWnbxH4rk_Y
+  projects:
+  - name: vLLM
+    at: 9
+    use: Gains a native tiering framework that routes all KV-cache transfers through CPU memory, with
+      pluggable secondary tiers
+  - name: NIXL
+    at: 819
+    use: Peer-to-peer tier offers the same functionality as this connector but uses CPU-based RDMA instead
+      of GPU-to-GPU RDMA
+  - name: llm-d
+    at: 801
+    use: Provides external orchestration that tells the peer-to-peer tier which peer instances to send
+      or receive KV data from
+  - name: NVIDIA Dynamo
+    at: 882
+    use: Integrated its new KV cache management component into vLLM as a secondary tier built on the tiering
+      framework
+  - name: LMCache
+    at: 1358
+    use: An audience member currently uses it with vLLM; the native work aimed at built-in APIs, not better
+      performance
+'Five Bottlenecks, Five Fixes: Systematic Performance Diagnosis for PyTorch Distributed Training':
+  video: yQIrBIzmeBU
+  projects:
+  - name: PyTorch
+    at: 12
+    use: Presents a repeatable checklist that classifies distributed-training bottlenecks from torch.profiler
+      trace signatures and applies matched fixes
+  - name: NCCL
+    at: 676
+    use: Cutting pipeline stages reduced its sends to 180 messages per iteration; out-of-the-box settings
+      on EFA hurt MoE runs
+  - name: TorchCodec
+    at: 562
+    use: Cut data-loading time from 140 ms to 24 ms in the V-JEPA 2.1 video training case
+  - name: Lustre
+    at: 238
+    use: Named as a storage system to tune per dataset when GPU idle time at step start signals a storage
+      bottleneck
+  - name: awesome-distributed-ai
+    at: 1174
+    use: GitHub repository of runnable workload and framework examples for self-managed machine learning
+      on AWS
+  - name: AI on SageMaker HyperPod
+    at: 1190
+    use: Shows how to bring up a cluster and run these benchmarks yourself to collect the numbers
+'XCCL: Scaling PyTorch Collectives to Exascale on Intel GPUs with TorchComms':
+  video: wXbS8nRGhmQ
+  projects:
+  - name: XCCL
+    at: 26
+    use: In-tree Intel GPU backend for TorchComms built on oneCCL, holding about 90% scaling efficiency
+      up to 2,560 Aurora nodes
+  - name: TorchComms
+    at: 116
+    use: Meta's new collective communication library succeeding legacy c10d, with a production-ready XCCL
+      implementation already upstream
+  - name: oneCCL
+    at: 145
+    use: Intel's communication library under XCCL that detects topology and handles scale-up and scale-out
+      collectives with bare-metal performance
+  - name: PyTorch
+    at: 33
+    use: Hosts the XCCL backend upstream already; used to scale from single node to exascale-class AI
+      infrastructure
+  - name: TorchTitan
+    at: 494
+    use: Its Llama 3 8B model with FSDP2 showed the TorchComms backend matches the c10d backend's loss
+      trend and scaling
+  - name: NCCL
+    at: 145
+    use: oneCCL is described as similar to it, and the Intel stack aims to give users an NCCL-like out-of-box
+      experience
+  - name: vLLM
+    at: 58
+    use: Popular serving framework supported by the XCCL backend, working out of the box by just changing
+      the backend name
+  - name: SGLang
+    at: 58
+    use: Named with vLLM as a popular serving framework the Intel GPU stack supports out of the box
+Monarch - Single-Machine DevX at Distributed Scale:
+  video: sg_9q7jjquw
+  projects:
+  - name: Monarch
+    at: 9
+    use: Cluster-as-one-machine Python API with actor meshes, RDMA buffers and debugging services; 16,000
+      actors start in 4.5 s
+  - name: Kubernetes
+    at: 681
+    use: Demo allocates four AWS hosts through a Kubernetes job spec and monarch apply, one of Monarch's
+      scheduler integrations
+  - name: Slurm
+    at: 142
+    use: Example script constructs a Slurm job to get machines, returning host objects that processes
+      and actors launch on
+  - name: WeightBridge
+    at: 597
+    use: Weight transfer service bridging separate trainer and generator codebases, pre-planning fast
+      RDMA transfers by watching how each loads tensors
+  - name: Titan RL
+    at: 333
+    use: Reinforcement learning library built on top of Monarch, covered in other talks at this conference
+  - name: NCCL
+    at: 857
+    use: Demo breaks a training run by misconfiguring its rendezvous settings, producing a hang the coding
+      agent then diagnoses
+  - name: py-spy
+    at: 912
+    use: Debugging agent requests remote stack traces with it to confirm all actors are stuck in the rendezvous
+      handler
+  - name: PyTorch
+    at: 9
+    use: Monarch is presented as its API to a supercomputer
+Who Owns Production When the Agent Does the Fixing? Governance in AI-Assisted SRE:
+  video: f1TgMHRos30
+  projects:
+  - name: Kubernetes
+    at: 932
+    use: 'Example tool in a scaling policy: replica deltas above 20% or 500% cost require human approval'
+Precompile for Training:
+  video: J4d4yD_A458
+  projects:
+  - name: PyTorch
+    at: 497
+    use: Nightly API compiles an SPMD program once; every rank loads the artifact, cutting compile time
+      80% and GPU hours 20%

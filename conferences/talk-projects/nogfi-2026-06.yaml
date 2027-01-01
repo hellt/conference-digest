@@ -1,0 +1,220 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'RFC8950 for a V4LESS(-AS) World: Diving into the magic of IPv4-with-IPv6 Next-Hops':
+  video: AWK9bjlpux0
+  projects:
+  - name: FRRouting
+    at: 743
+    use: Works with extended next-hop capability plus allowing Martian next-hops; had a bug sending router
+      advertisements on IXP LANs when enabled
+  - name: BIRD
+    at: 708
+    use: Used as route injector and route reflector; enabling extended next hop is enough to make IPv4-with-IPv6-next-hop
+      prefixes flow
+  - name: OpenBGPD
+    at: 210
+    use: Technically can do it but lacks FIB support and has weird side effects because OpenBSD itself
+      does not support v4-with-v6 next-hops
+  - name: GoBGP
+    at: 210
+    use: Named among implementations supporting IPv4 routes with IPv6 next-hops, but it has no FIB support
+  - name: containerlab
+    at: 1622
+    use: Used to spawn virtual router images to test which vendor versions support RFC 8950 for the Euro-IX
+      working group
+  - name: Puppet
+    at: 926
+    use: Automates unified host configs, route reflector configs and exported resources for the speaker's
+      production IPv4-with-IPv6-next-hop network
+  - name: netplan
+    at: 684
+    use: Lacks a feature for IPv4 routes via inet6 next-hops, so the speaker patches it in with ifupdown
+      actions
+  - name: RIPE Atlas
+    at: 1403
+    use: Hosts probes inside the V4LESS-AS test network so people can measure an RFC 8950-only network
+  - name: NLNOG RING
+    at: 1410
+    use: Has nodes inside the V4LESS-AS testbed, including one that caused a router-advertisement complaint
+      at an IXP
+ASPA - RPKI BGP Path Verification:
+  video: pAun5vP4RbY
+  projects:
+  - name: Krill
+    at: 1166
+    use: RPKI CA tool that supported ASPA signing before July 2025; its UI release drove uptake, almost
+      entirely from Brazil
+  - name: OpenBGPD
+    at: 1052
+    use: Used at the Calgary Internet Exchange for ASPA validation, including a file produced by rpki-client
+      alongside ROV config
+  - name: rpki-client
+    at: 1089
+    use: Validator whose output file OpenBGPD includes directly, since the validator-to-router protocol
+      was still being finalized
+  - name: BIRD
+    at: 1021
+    use: Software router able to do ASPA validation today; ran with Routinator on the RIPE meeting network,
+      rejecting ASPA-invalid routes
+  - name: Routinator
+    at: 1103
+    use: Validator that BIRD queried for validated ASPA data on the RIPE meeting network, where ASPA-invalid
+      routes were rejected
+  - name: RIPE RIS
+    at: 1287
+    use: 'Used to measure paths to AS0-declaring networks: of ~700,000 unique paths, 94% not covered and
+      0.5% invalid'
+  - name: OpenBSD
+    at: 1057
+    use: Ecosystem that rpki-client and OpenBGPD both come from, though they also run on other systems
+The IRR Landscape and its Implications on Global Internet Traffic:
+  video: UK058KhIZUU
+  projects:
+  - name: TC
+    at: 517
+    use: Third-party IRR database that stands out with many AS-SETs, frequent updates and route objects
+      matching what is actually routed
+  - name: RADB
+    at: 666
+    use: About a million of its route objects are conflicting, duplicate, irrelevant or not seen in the
+      default-free zone
+  - name: IRRd
+    at: 1092
+    use: Run in a test lab to store RPSL objects per scenario, feeding the route-server tool chain that
+      generates filter configs
+  - name: pandas
+    at: 371
+    use: Used to throw crawled IRR, BGP and API data into one big, ugly dataframe for the analysis
+A deep-dive into NLNOGs tools:
+  video: ZBZwsInVI3E
+  projects:
+  - name: NLNOG RING
+    at: 171
+    use: Shared shell access across 700+ nodes in 60 countries; members contribute a node and get user-level
+      access to all others for debugging
+  - name: IRR explorer
+    at: 714
+    use: Shows IRR and RPKI status of prefixes and ASNs by combining about ten data sources, with a public
+      API for automation
+  - name: OpenBGPD
+    at: 632
+    use: Powers the NLNOG looking glass, receiving routes from many networks; its developers got VM access
+      to improve the project
+  - name: Ansible
+    at: 549
+    use: Used by RING admins to manage all member-contributed nodes, with the configuration published
+      for transparency
+  - name: RIPE Atlas
+    at: 1135
+    use: Mentioned in Q&A as living in symbiosis with the RING as a complementary measurement platform
+  - name: NLNOG Rideshare
+    at: 977
+    use: Tool for offering and finding rides to NLNOG events, replacing a shared document with seat and
+      departure details
+  - name: NLNOG BGP filter guides
+    at: 178
+    use: Community-maintained GitHub guides for configuring RPKI and bogon filtering per vendor; ASPA
+      coverage is still missing
+Knowledge is the power - Network Automation beyond the vendor:
+  video: nclciVIrwsU
+  projects:
+  - name: EVE-NG
+    at: 557
+    use: Hosts the demo ISP/IXP lab with four CSR 1000v routers and an Ubuntu VM on a GCP free-tier account
+  - name: Ansible
+    at: 1079
+    use: Named as tooling that is secondary to protocol knowledge; the demo deliberately skips it for
+      plain Python
+  - name: Netmiko
+    at: 1079
+    use: Named with Ansible as tooling that matters less than understanding the protocols underneath
+  - name: Ubuntu
+    at: 575
+    use: Provides the Linux machine in the lab that hosts the web-based editor for running the three Python
+      demo scripts
+  - name: Visual Studio Code
+    at: 575
+    use: Used in the browser on the lab's Ubuntu machine to run the three Python demo files against the
+      routers
+The No-Nonsense Approach to Build Infrastructure that Lasts:
+  video: gw9mBdiob7g
+  projects: []
+'Managing Cryptographic Transitions: Crypto‑Agility as an Enabler and a Challenge':
+  video: 5SkkJdYKgj4
+  projects: []
+(Why) GPUs are awful (to virtualize):
+  video: oWQ01D2VZz0
+  projects:
+  - name: VFIO
+    at: 405
+    use: De facto standard stack for passing GPUs through to VMs; needs a fairly new kernel for fast initialization
+  - name: Linux kernel
+    at: 416
+    use: Version 6.10 sped up VFIO initialization and around 6.15 cut Blackwell VM boot from three minutes
+      to under one
+  - name: KVM
+    at: 1063
+    use: Separates tenants using different GPUs on one server; must stay updated because exploits could
+      theoretically bypass its isolation
+  - name: Ubuntu
+    at: 405
+    use: Installed as 24.04 on GPU hosts; its package repository conflicts with NVIDIA's driver update
+      repository
+  - name: Kubernetes
+    at: 934
+    use: A driver update on the Kubernetes side crashed all GPUs at once instead of a single one
+  - name: ROCm
+    at: 174
+    use: Named with CUDA as the usual GPU programming layer, with certain optimization instructions sitting
+      below it
+'Root KSK Rollover 2026: An Operator''s Readiness Checklist':
+  video: -HRXf72opIo
+  projects:
+  - name: BIND
+    at: 589
+    use: Default settings do RFC 5011 out of the box with a built-in trust anchor; keep the software up
+      to date
+  - name: Unbound
+    at: 620
+    use: A command lists its trust anchors; operators should see key tag 38696, the new KSK, in the output
+  - name: Knot
+    at: 641
+    use: Its check should also show key tag 38696, the new root KSK
+  - name: PowerDNS
+    at: 674
+    use: For the recursor, the check is simply whether the software is up to date
+About localroot:
+  video: mCNabY1tAmI
+  projects:
+  - name: BIND
+    at: 315
+    use: Named as the resolver implementation you configure to serve a local copy of the root zone
+  - name: Day in the Life of the Internet
+    at: 293
+    use: Traffic snapshots root server operators upload periodically; local root means they see fewer
+      of your queries
+Digital Networks Act and fair share update:
+  video: d-ESqu1vtCc
+  projects: []
+NAF Framework:
+  video: chbCO36XiE0
+  projects:
+  - name: NAF
+    at: 43
+    use: Defines building blocks with must/should/may requirements as a common language for assessing
+      tools, not a reference architecture
+Veeam MCP server:
+  video: G9dG-sejQuo
+  projects:
+  - name: Veeam MCP server
+    at: 30
+    use: Open-source read-only server letting AI agents query Veeam backup products for reports and troubleshooting;
+      it can never take actions
+  - name: Model Context Protocol
+    at: 43
+    use: Explained as the way AI agents talk to systems, which the Veeam server implements
+  - name: Docker
+    at: 207
+    use: The MCP server runs as a Docker container that a local AI agent connects to

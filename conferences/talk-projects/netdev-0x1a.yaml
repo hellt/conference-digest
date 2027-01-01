@@ -1,0 +1,786 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Resilient AI Supercomputer Networking using MRC and SRv6 — Christoph Paasch (OpenAI) and others — Core:
+  video: qlVweM7rLx4
+  projects: []
+'SRv6 Workshop — Chair: Stefano Salsano (Univ. of Rome Tor Vergata), with Cisco, Ericsson contributors — Core':
+  video: VWlH9D7FSCU
+  projects:
+  - name: Linux kernel
+    at: 7028
+    use: Recent patches add per-tunnel outer source addresses and lookup-table selection; L2 has only
+      the End.DX2 cross-connect and no netdevice
+  - name: FRRouting
+    at: 4197
+    use: 'SRv6 since 8.1 across 400+ PRs: BGP L3VPN and global routing table, IS-IS underlay, static SIDs,
+      traffic steering, BGP link-state'
+  - name: SONiC
+    at: 2945
+    use: SRv6 support spans static traffic engineering for AI backends, L3VPN, global routing table and
+      BGP-LS; deployed at Microsoft and Alibaba
+  - name: SAI
+    at: 3244
+    use: SONiC's hardware abstraction layer that every merchant-silicon vendor implements; agreeing on
+      it is the hardest step for adding SRv6
+  - name: tablesnoop
+    at: 4967
+    use: New open-source lookup-level tracer for policy-based routing, IPv4/IPv6 route lookups, SRv6 head-end/endpoint
+      behaviors and MPLS label operations
+  - name: XDPFRER
+    at: 6215
+    use: FRER implementation whose sequence-generation and elimination algorithms are reused for the new
+      SRv6 redundancy SID, via XDP without kernel changes
+  - name: NCCL
+    at: 2879
+    use: Collective library that gets provisioned SRv6 paths and moves flows off bad ones using packet-loss
+      or ECN signals
+  - name: Mininet
+    at: 5108
+    use: Emulates the toy provider network with network namespaces and veth interfaces for the SR-MPLS
+      and SRv6 experiments
+  - name: tcpdump
+    at: 5912
+    use: Header-level capture that needs one instance per emulated node and shows nothing when broken
+      routing generates no packets
+  - name: Wireshark
+    at: 5912
+    use: Paired with tcpdump for hop-by-hop debugging, requiring traces collected and analyzed on every
+      node of the emulated network
+  - name: pwru
+    at: 5971
+    use: Kernel function-call tracer that hooks every socket-buffer argument; a single ping can produce
+      hundreds of trace lines
+  - name: retis
+    at: 5971
+    use: Kernel tracing tool presented at an earlier netdev, grouped with pwru as verbose low-level debugging
+  - name: ipftrace2
+    at: 5980
+    use: Listed with pwru and retis as low-level kernel function tracers producing very detailed but verbose
+      output
+  - name: OVN
+    at: 7858
+    use: Named as a hyperconverged orchestrator where the sr6 pseudowire device could replace VXLAN-style
+      encapsulation
+  - name: Kubernetes
+    at: 7858
+    use: Named with OVN as a target for replacing VXLAN-style encapsulation in hyperconverged deployments
+  - name: OpenStack
+    at: 7865
+    use: Named as another cloud orchestrator where the new SRv6 Layer 2 encapsulation could replace VXLAN
+  - name: Docker
+    at: 3755
+    use: SONiC packages components in its containers, and the NETCONF container was under construction,
+      complicating controller integration
+'What''s next for the PSP Security Protocol (workshop) — Chair: Willem de Bruijn — Core':
+  video: 7rA3roMcrDg
+  projects:
+  - name: Linux kernel
+    at: 71
+    use: Merged PSP support with a netlink-based UAPI and a psp.py selftest; TSO/GRO offload test coverage
+      for PSP comes next
+  - name: packetdrill
+    at: 623
+    use: Gained PSP encapsulation syntax and netlink pseudo-syscalls to test the kernel's PSP TCP state
+      machine, including out-of-order queue cases
+  - name: OpenSSL
+    at: 761
+    use: Encrypts packets in userspace for packetdrill wire-mode tests, since packets pass through the
+      real device offload
+  - name: Caliptra
+    at: 5078
+    use: Held up as an example of rigorous threat modeling that the PSP community should emulate
+  - name: tcpdump
+    at: 1011
+    use: Its packet notation, mixed with strace-style syscall lines, is the model for packetdrill's test
+      scripts
+  - name: strace
+    at: 1017
+    use: Its syscall notation, mixed with tcpdump-style packet events, forms packetdrill's domain-specific
+      test language
+'MACsec-Protected RDMA on DPUs: From Linux Netdev State to Workload Scheduling — Alkama Hasan and Vijay Ram Inavolu — Core':
+  video: uetdaP9m11s
+  projects:
+  - name: Kubernetes
+    at: 873
+    use: Pods request MACsec-protected RDMA through DRA resource claims, and the scheduler pins them to
+      nodes advertising both capabilities
+  - name: DraNet
+    at: 1030
+    use: Extended as DRANet-Sec to add MACsec capability next to RDMA in each node's ResourceSlice, making
+      secured RDMA schedulable
+  - name: Linux kernel
+    at: 1547
+    use: Unmodified upstream rxe (SoftRoCE) runs on the DPU's ARM cores as the RDMA engine; the host adopts
+      its identifiers
+  - name: Envoy
+    at: 135
+    use: Part of the LLM inference gateway data path, with an endpoint picker, that their DPU offload
+      solution accelerates
+  - name: DPU Operator
+    at: 121
+    use: Named as the speakers' solution that accelerates network functions on DPUs, one of several workloads
+      sharing the DPU
+Toward Host-Pluggable Congestion Control for RDMA/IP Datacenter Transports — Vivek Kashyap — Core:
+  video: cCkRoczzgrM
+  projects:
+  - name: Ansible
+    at: 903
+    use: Launches the test flows for the three-server incast benchmark, explaining the small rate variation
+      between servers
+Can Homa and TCP Get Along? — John Ousterhout — Core:
+  video: K9NZL_2qm4g
+  projects:
+  - name: Homa
+    at: 133
+    use: Datacenter transport degrading 5x beside TCP from NIC queue buildup; its homa_qdisc paces both
+      protocols and nearly eliminates the penalty
+  - name: Linux kernel
+    at: 960
+    use: Its DQL module's per-NIC-channel byte statistics cap data outstanding at the NIC as a fail-safe
+      when it lags line rate
+'Linux QUIC: Bringing a Modern Secure Transport into the Kernel — Xin Long — Core':
+  video: 0opE9rssasw
+  projects:
+  - name: Linux QUIC
+    at: 0
+    use: New kernel transport with POSIX-style sockets, ALPN-based dispatch and all QUIC logic in kernel;
+      TLS handshake stays in userspace
+  - name: Linux kernel
+    at: 1186
+    use: QUIC patchset split into three parts targeting the net-next tree, with core infrastructure already
+      posted for upstream review
+  - name: Samba
+    at: 828
+    use: Integrated with kernel QUIC on both server and client sides, validating the socket API design
+      with a real production workload
+  - name: GnuTLS
+    at: 789
+    use: Handles TLS handshake messages in userspace; a proposed new API lets a standard TLS session run
+      over a QUIC socket
+  - name: ktls-utils
+    at: 847
+    use: Its tlshd service has supported the QUIC handshake for about a year, performing userspace handshakes
+      for kernel consumers
+  - name: curl
+    at: 879
+    use: Being integrated with kernel QUIC for HTTP/3 support; an HTTP/3 server built on kernel QUIC was
+      used for testing
+  - name: NFS
+    at: 868
+    use: Kernel consumer candidate; running it over QUIC is being explored through an IETF draft
+  - name: quic-interop-runner
+    at: 901
+    use: Used for functional interop tests against major QUIC implementations, showing good feature compliance,
+      plus a simple 10 Mbps throughput measurement
+  - name: syzkaller
+    at: 959
+    use: Syscall fuzzing with new QUIC test cases has run since the project's start and helped find many
+      important bugs
+  - name: msquic
+    at: 1143
+    use: In Samba tests kernel QUIC performs close to it as the server, but worse against a Windows server
+  - name: ngtcp2
+    at: 1097
+    use: Samba supports it alongside kernel QUIC, enabling cross-implementation tests in which kernel
+      QUIC performed better overall
+  - name: quiche
+    at: 8
+    use: Cited as a well-known userspace QUIC library, contrasting with the kernel approach this talk
+      presents
+Accelerating Software RDMA (RXE) with Netkit and Devmem — Yanjun Zhu — Core:
+  video: kYTYzvWC-wc
+  projects:
+  - name: netkit
+    at: 253
+    use: Provides native TX/RX hooks so RXE bypasses the IP layer, cutting same-host namespace latency
+      by 10-20%
+  - name: Soft-RoCE (RXE)
+    at: 1869
+    use: Software RDMA driver whose same-host RoCEv2 traffic is rerouted through netkit to skip routing
+      lookups, Netfilter and copies
+  - name: devmem TCP
+    at: 67
+    use: Integrated through netkit with NIC header split so payloads are DMA-written directly into bound
+      device memory, bypassing host RAM
+  - name: eBPF
+    at: 140
+    use: Attached on netkit's tcx hook to parse RDMA headers into a ring buffer streamed to user space
+      for PCAP dumping
+  - name: dma-buf
+    at: 6
+    use: Combined with devmem TCP so RDMA payloads land directly in bound device memory such as a GPU
+      without host copies
+  - name: perftest
+    at: 290
+    use: Its ib_send_lat benchmark measured the 10-20% latency reduction, varying with the complexity
+      of bypassed routing and firewall rules
+  - name: ncdevmem
+    at: 1475
+    use: Used as the end-to-end functional test tool to verify the zero-copy receive path with TCP header
+      split
+  - name: AF_XDP
+    at: 1546
+    use: Cited as an existing packet-dump approach whose application requires changes to the underlying
+      physical NIC driver
+  - name: XDP
+    at: 1615
+    use: Future work explores whether it can use hardware queue leasing, like netkit with devmem, to reach
+      physical NIC TX queues
+  - name: ftrace
+    at: 808
+    use: Receives the demo's exported packet information as a trace file for verifying the packet-parsing
+      results
+  - name: Linux kernel
+    at: 1733
+    use: Speaker plans to post the changes to the linux-rdma mailing list, saying the queue-leasing features
+      used are already merged
+  - name: iptables
+    at: 269
+    use: Its rule processing is part of the host overhead that the netkit fast path bypasses for same-host
+      traffic
+'Thrice the charm: an skb extension for BPF metadata — Jakub Sitnicki and Andrej Stender — Core':
+  video: ot2K4-PFQDc
+  projects:
+  - name: Linux kernel
+    at: 996
+    use: Proposes an skb extension with an inline, build-time-sized buffer for BPF metadata; the prototype
+      cut BPF CPU time about 2%
+  - name: Kubernetes
+    at: 1997
+    use: You don't control every loaded BPF program there, so letting metadata persist across network
+      namespaces is a problem
+  - name: netfilter
+    at: 814
+    use: Its bridge skb extension is one of the few that could be compiled out, saving about 32 bytes
+'One Layer Deeper: The 10-Layer Cake Under a Linux Network Interface — Jesse Brandeburg (Cloudflare) — Core':
+  video: Bd7ct9pPWTg
+  projects:
+  - name: Linux kernel
+    at: 1730
+    use: Tours its networking layers chasing invisible drops; his accepted patch split RX checksum errors
+      out of the ice driver's rx_errors
+  - name: XDP
+    at: 682
+    use: Used in production to drop attack traffic fast; needing to see VLAN tags is why Cloudflare disabled
+      VLAN offload
+  - name: ethtool
+    at: 497
+    use: Offers plenty of per-NIC statistics but they are not common across vendors, making fleet-wide
+      collection across three drivers hard
+  - name: Prometheus
+    at: 1528
+    use: Holds application teams' statistics, but Linux counters stay invisible to developers unless exported
+      into it
+  - name: Tokio
+    at: 1217
+    use: Launched 192 worker threads by default, one per CPU, so ten unconfigured apps left 10,000 threads
+      thrashing the machine
+  - name: Node.js
+    at: 1114
+    use: Cited with Go and Rust as a runtime whose own scheduler and thread pools fight the kernel, blind
+      to NUMA
+? DPU-Offloaded TLS Termination and Session Routing for Stateful MCP Traffic — Balakrishna Bhamidipati
+  and Vijay Ram Inavolu — Core
+: video: peHxKX72H7U
+  projects:
+  - name: Model Context Protocol
+    at: 8
+    use: Its stateful sessions are pinned to a backend via an application-layer id readable only after
+      TLS termination, defeating connection-time routing
+  - name: kTLS
+    at: 333
+    use: Handles TLS record encryption and decryption in the kernel after the userspace handshake, enabled
+      via the SSL_OP_ENABLE_KTLS flag
+  - name: OpenSSL
+    at: 300
+    use: Runs the TLS handshake in userspace on the DPU, with SSL_read and SSL_write skipping crypto once
+      kTLS is enabled
+  - name: Kubernetes
+    at: 841
+    use: Schedules MCP servers and the proxy onto matching host and DPU pairs via node selectors, fixing
+      wrong card placement
+  - name: Open vSwitch
+    at: 1536
+    use: Part of the data path in their Red Hat deployment, integrating provisioned VFs via flow rules,
+      but not a prerequisite
+  - name: ORY Hydra
+    at: 314
+    use: Runs as the OAuth2 token issuer whose JSON web keys the proxy fetches and caches to validate
+      each request's JWT
+  - name: NGINX
+    at: 1356
+    use: Earlier TLS termination tests with crypto hardware offload showed 5x single-core and 2.8x twelve-core
+      throughput over software TLS
+  - name: MongoDB
+    at: 1065
+    use: Runs as two pods on the DPU-labeled host in the demo, the database sitting behind the MCP servers
+  - name: Ubuntu
+    at: 1513
+    use: The same proxy can use hardware crypto offload on it, unlike the Red Hat deployment where drivers
+      await upstreaming
+'Tempesta xFW: open-source eBPF-based volumetric DDoS protection — Alexander Krizhanovsky — Core':
+  video: aTq9v_9CYVM
+  projects:
+  - name: xFW
+    at: 14
+    use: Presents an open-source XDP/tc volumetric DDoS filter for host and router deployments, with layered
+      filters ending in destination rate limiting
+  - name: Tempesta FW
+    at: 27
+    use: Middle stack layer handling HTTP processing and application-layer DDoS and web attacks above
+      the eBPF layer
+  - name: Tempesta Web Shield
+    at: 35
+    use: Top stack layer, a data-analytics platform that discovers advanced bots such as scrapers and
+      application-level DoS
+  - name: Linux kernel
+    at: 600
+    use: Supplies the gateway SYN-proxy implementation xFW plans to port; its syncookie socket lookups
+      cost 8-9% CPU in benchmarks
+  - name: ClickHouse
+    at: 993
+    use: Incident-log backend; a user-space daemon aggregates blocked packets per source IP in BPF maps
+      and ingests them via per-CPU threads
+  - name: LLVM
+    at: 1709
+    use: Its optimizer removed a bounds assertion the eBPF verifier needed, so the verifier rejected the
+      TCP-option parsing code
+  - name: NGINX
+    at: 82
+    use: Example HTTP server at a CDN edge host, which acts as the TCP connection endpoint in host-based
+      protection
+  - name: WordPress
+    at: 708
+    use: Example low-traffic site where 300 index-page requests can amount to a small attack, motivating
+      long-window and burst limits
+'io_uring ZCRX: Progress and Next Steps — Pavel Begunkov — Adjacent':
+  video: oXyAF_xfdUw
+  projects:
+  - name: io_uring
+    at: 776
+    use: Its zero-copy receive (ZCRX) gained a synchronous refill-flush syscall, allocation-failure notifications,
+      runtime memory provisioning and shared-queue support
+  - name: Linux kernel
+    at: 122
+    use: Zero-copy receive landed in 6.15; remaining overhead is SKB handling and fragment refcounting,
+      plus large-page and direct data placement work
+AF_XDP copy mode needs more love — Jason Xing — Adjacent:
+  video: nmyuxyIxddU
+  projects:
+  - name: AF_XDP
+    at: 22
+    use: Copy mode serves virtio-net and veth deployments where zero-copy is unavailable; correctness
+      fixes and batching optimizations approach 2x TX throughput
+  - name: XDP
+    at: 1147
+    use: Will soon coexist with devmap/io_uring zero-copy per queue; workshop also weighed deduplicating
+      driver code and a batched-program API
+  - name: io_uring
+    at: 1189
+    use: Zero-copy RX is per-queue and conflicts with interface-wide XDP programs; unreadable payload
+      buffers currently block coexistence
+  - name: xdp-tools
+    at: 3171
+    use: Hosts xdp-trafficgen, which loops simple frames to stress-test RX without hardware generators;
+      a spinlock-related regression awaits bisection
+  - name: AF_PACKET
+    at: 461
+    use: Benchmarked against AF_XDP, which grew from its TPACKET_V3 design and outperformed it
+  - name: DPDK
+    at: 31
+    use: Cited as the kernel-bypass technology that AF_XDP resembles
+  - name: perf
+    at: 286
+    use: Used to identify the hot spot that led to moving the TX lock into a different structure
+  - name: ethtool
+    at: 400
+    use: Recommended, among other tuning settings, to enlarge how many descriptors can be sent in copy
+      mode
+  - name: grubby
+    at: 394
+    use: Recommended for disabling CPU mitigations as one of several copy-mode tuning settings
+TCP State of the union (2026) — Eric Dumazet — Adjacent:
+  video: OJnu6Pts-eo
+  projects:
+  - name: Linux kernel
+    at: 1185
+    use: 'Roundup of its TCP stack: TCP-AO and PSP crypto, cache-line grouping, TSO deferral fixes, and
+      prototype zero-copy NIC data placement'
+  - name: syzbot
+    at: 849
+    use: Fuzzing bot credited alongside an AI agent with finding the TCP repair bug nobody hit in production
+  - name: KCSAN
+    at: 1332
+    use: Minor fixes; like syzbot it pushes thinking about which TCP paths can run without locks
+  - name: BPF
+    at: 1247
+    use: Saw changes to its TCP iterator and sockmap diagnostics this year
+  - name: iproute2
+    at: 1261
+    use: The ss command can now display a pending delayed-ACK timer, helping debug slow RPCs in clouds
+      with 40ms delays
+'Rakaia: Scalable In-Kernel Scheduling for TCP-Based RPCs — Rui Yang, Konstantinos Prasopoulos, Edouard Bugnion — Adjacent':
+  video: buZifwSNREM
+  projects:
+  - name: Rakaia
+    at: 42
+    use: Open-source ~3,000-line Linux 6.8 module that parses and schedules RPC messages in the TCP receive
+      path, hiding TCP from userspace
+  - name: gRPC
+    at: 1104
+    use: Its I/O-plus-worker thread pools are the overhead Rakaia removes; adapted, it gains 1.4–1.6x
+      throughput (Go) and 2.3–2.7x (C++)
+  - name: KCM
+    at: 408
+    use: 'Rakaia''s inspiration: in-kernel message parsing since 2015, but quadratic socket growth and
+      non-work-conserving scheduling; Rakaia reaches 5x its throughput-under-SLO'
+  - name: kTLS
+    at: 942
+    use: Rakaia uses it for TLS decryption via a workqueue as proof of concept; a second-pass design is
+      work in progress
+  - name: Linux kernel
+    at: 1009
+    use: 'Target platform: Rakaia runs on 6.8 and stays compatible with the default TCP/IP stack and kTLS'
+  - name: strparser
+    at: 684
+    use: In-kernel component used by KCM and kTLS, extended with a hashmap to reassemble interleaved HTTP/2
+      frames into RPC messages
+  - name: eBPF
+    at: 1298
+    use: Message parsing runs as an eBPF hook as in KCM; a listener suggests porting the rest to eBPF
+      for acceptance
+  - name: Memcached
+    at: 1047
+    use: Its protocol is the model for the plain-TCP RPC benchmark, run with synthetic 100-microsecond
+      service times
+  - name: Homa
+    at: 1772
+    use: 'Asked why not use it; answer: Rakaia targets TCP compatibility, which gRPC and other widely
+      used protocols still require'
+  - name: Protocol Buffers
+    at: 98
+    use: Its stubs give gRPC many language bindings, cited as a reason for gRPC's success in heterogeneous
+      systems
+'The CXL Fabric End-Game: Bandwidth Realities and Networked Memory for AI Scale — PJ Waskiewicz — Adjacent':
+  video: idStzK7MPTc
+  projects:
+  - name: Linux kernel
+    at: 1667
+    use: CXL drivers load for type 3 devices; memory subsystem needs a multi-host coherency model and
+      faster page promotion
+  - name: QEMU
+    at: 2015
+    use: Jonathan Cameron emulates CXL features missing from hardware, like back-invalidate, so people
+      can prototype coherency work
+? 'Securing IOAM in the Linux Kernel: Toward Trustworthy In Situ Network Telemetry — Maxime Goffart, Emilien
+  Wansart, Benoit Donnet — Adjacent'
+: video: TEM1JAgpYbg
+  projects:
+  - name: Linux kernel
+    at: 14
+    use: Receives a ~700-line patch adding AEAD encryption and authentication of IOAM telemetry, building
+      on IOAM mainlined since 5.15
+  - name: iproute2
+    at: 1016
+    use: Gets a small patch letting userspace set the private key used for the IOAM AEAD computation
+  - name: TRex
+    at: 1281
+    use: Generates the packets that measure the patched kernel's IPv6 forwarding performance in the two-server
+      testbed
+? 'Line-Rate Cybersecurity: Modern DPI and Encrypted Traffic Fingerprinting at 100 Gbps — Luca Deri, Alfredo
+  Cardigliano — Adjacent'
+: video: OrL_jLspYUc
+  projects:
+  - name: nDPI
+    at: 163
+    use: Open-source DPI library classifying about 500 protocols, extracting metadata and flow risks,
+      with a fingerprint that ignores ephemeral TLS extensions
+  - name: netfilter
+    at: 994
+    use: Sends a flow's first packets to userspace nDPI via NFQ; a conntrack mark lets the rest take the
+      fast path
+  - name: PF_RING
+    at: 1631
+    use: Packet capture framework used as the abstraction layer to the adapter, providing kernel-bypass
+      zero-copy capture for high-speed traffic
+  - name: Kryptonite
+    at: 2206
+    use: Open-source app they wrote that offloads flows on BlueField via DOCA flow CT, keeping a shadow
+      software flow table
+  - name: Linux kernel
+    at: 919
+    use: 'Running DPI inside it is discouraged: dissectors can crash or add overhead, and protocols change
+      faster than kernel modules update'
+  - name: DPDK
+    at: 1237
+    use: Named as a kernel-bypass capture technology, with PF_RING zero copy, needed to process 100 Gbps
+      traffic
+  - name: iptables
+    at: 1113
+    use: A slide shows its configuration restoring marks, queueing unmarked flows to userspace, and saving
+      verdicts in conntrack
+  - name: Zeek
+    at: 496
+    use: Named as an IDS that adopted the JA3 TLS fingerprint for malware detection
+  - name: Suricata
+    at: 496
+    use: Named as an IDS that adopted the JA3 TLS fingerprint for malware detection
+  - name: io_uring
+    at: 2982
+    use: A question asked why not use it; the answer was PF_RING provides kernel bypass and predates it
+? Performance Comparison of Transport Mechanisms for LLM Inference KVCache Transfers — Jamal Hadi Salim,
+  Nabil Bitar, Pedro Tammela, Victor Nogueira — Adjacent
+: video: 0_ZREgPkJbY
+  projects:
+  - name: io_uring
+    at: 2764
+    use: Reached wire speed but consumed up to 20% more CPU at small prompts; fixed defer-taskrun ACK
+      storms with submit-and-wait timeouts
+  - name: vLLM
+    at: 1294
+    use: 'Inference engine whose behavior is emulated: per-layer KV emission, 16-token blocks, transfers
+      that discard the token and regenerate it remotely'
+  - name: Linux kernel
+    at: 470
+    use: Its zero-copy devmem TCP is the recommended transport; receiver-side protocol processing was
+      the bottleneck and ice driver bugs surfaced
+  - name: NCCL
+    at: 2391
+    use: Attempted as a transfer engine but requires a GPU, so the team implemented its own pluggable
+      transport tool instead
+LLMs and the kernel security process (keynote) — Greg Kroah-Hartman — Adjacent:
+  video: w71JusTenBw
+  projects:
+  - name: Linux kernel
+    at: 488
+    use: Flooded by LLM security reports; its team documented a threat model, requires patches with reports,
+      and publishes CVEs as JSON
+  - name: HAProxy
+    at: 1599
+    use: Its maintainer wrote up how he ran local models on it and fixed the bugs found; Greg recommends
+      the tutorial
+  - name: OpenCode
+    at: 1608
+    use: Agent harness the HAProxy maintainer ran with a downloaded model to find more bugs; his write-up
+      includes its config files
+  - name: llama.cpp
+    at: 1585
+    use: Inference engine repo that builds, downloads, updates and serves local models on laptops or small
+      workstations
+  - name: pi
+    at: 1527
+    use: Very stripped-down, minimal open-source agent; the one Greg says he uses
+  - name: goose
+    at: 1534
+    use: Open-source agent described as Linux Foundation-owned and developed by multiple companies, listed
+      for running local models
+  - name: syzbot
+    at: 2155
+    use: Its fuzzing once made the world seem on fire; bugs were ground down, the precedent for the LLM
+      flood
+  - name: Coccinelle
+    at: 927
+    use: A rule per known bad pattern is the analogy for LLM bug-finding; Greg wants such scripts in-tree
+      against regressions
+  - name: OSS-Fuzz
+    at: 2457
+    use: LLM drove it to 100% code coverage on userspace tools, catching bugs the LLM alone missed
+  - name: Android
+    at: 1766
+    use: Enables panic-on-warn on billions of devices and blindly trusts USB devices, so kernel USB bugs
+      become its vulnerabilities
+  - name: io_uring
+    at: 2096
+    use: An LLM found bugs in its no-MMU code; when Jens doubted exploitability, it produced a RISC-V
+      exploit in a day
+  - name: XFS
+    at: 1678
+    use: Its maintainers posted patch series from running local LLM prompts, fixing bugs ahead of the
+      report flood
+  - name: KVM
+    at: 3045
+    use: Google's CTF work is finding guest-to-host escape bugs in it, so it is being hammered hard alongside
+      networking
+  - name: KUnit
+    at: 2294
+    use: Recommended for validating LLM reports; LLMs can write the tests but often claim passing tests
+      that don't pass
+  - name: ksmbd
+    at: 2433
+    use: 'Example of LLM-driven fuzzing: spin the daemon up in a VM, seed a fuzzer against it and see
+      what happens'
+  - name: eBPF
+    at: 1505
+    use: Chris Mason's review-prompt repo includes data on reviewing its code and networking drivers;
+      Greg asks for KUnit tests for it
+  - name: KernelCI
+    at: 3252
+    use: Cited as doing much of the build, boot and performance testing work around kernel patches
+  - name: 0-Day bot
+    at: 3220
+    use: Does build and boot testing and reports performance regressions picked up from the mailing list
+  - name: netfilter
+    at: 3060
+    use: Named with BPF as part of networking's much larger attack surface that draws the most exploits
+? 'Promise Networks: Why a Bilateral Link Layer Solves Congestion Control at the Source — Anjali Singhai-Jain,
+  Chihjen Chang, Paul Borrill, David Zage — Wildcard'
+: video: AzSCfNtXfJE
+  projects:
+  - name: Open Atomic Ethernet
+    at: 1932
+    use: Version 0.9 OCP spec gating every frame on a receiver-issued token, proposed first for chiplet
+      links and SmartNIC-to-top-of-rack links
+  - name: Linux kernel
+    at: 2945
+    use: Would need token accounting in the TX path, qdisc cooperation, and socket visibility exposing
+      credit and return events
+Networking Headless CXL Devices for AI Memory Services — Vijay Inavolu, Gaurav Agarwal — Wildcard:
+  video: JaqEdCahElA
+  projects:
+  - name: Kubernetes
+    at: 451
+    use: Every service needs a reachable IP, so a host proxy pod gives the CXL device cluster identity
+      with hardware-aware scheduling
+  - name: Milvus
+    at: 336
+    use: Production billion-scale vector database whose query nodes, normally pods, are moved onto the
+      CXL device for near-memory graph search
+  - name: Linux kernel
+    at: 546
+    use: A stock tunnel interface on host and device carries IP over the CXL memory window, with no new
+      kernel module
+  - name: Redis
+    at: 680
+    use: Second example service; the same proxy-pod mechanism serves it unchanged because its near-memory
+      requirement matches the vector database
+  - name: Helm
+    at: 784
+    use: The vector database's chart needs a one-line change to request CXL for a node, triggering discovery
+      and on-device deployment
+? 'Scripting Netfilter with Lua: A Cooperative Kernel-Userspace Pipeline — Lourival Vieira Neto, Md. Shehar
+  Yaar Tausif, Firas Shaari, Marcel S. A. de Moura, Arif Alam — Wildcard'
+: video: TRETKtPAWck
+  projects:
+  - name: Lunatik
+    at: 176
+    use: Modular kernel-scripting framework, developed since 2008, with 20+ bindings and isolated runtimes;
+      the whole pipeline builds on it
+  - name: luanetfilter
+    at: 704
+    use: New binding registering Lua classifiers directly as Netfilter hooks in any family, replacing
+      the old xtables plugin approach
+  - name: nftables
+    at: 1278
+    use: Caches each flow's verdict in a set so subsequent packets skip Lua; its ruleset dispatches new
+      flows to the hook
+  - name: luanftables
+    at: 1142
+    use: Userspace libnftables wrapper; the agent uses it to parse the JSON profile and install nftables
+      rules dynamically
+  - name: luaskb
+    at: 1569
+    use: Copies and modifies the socket buffer, recomputing checksums, to forge DNS, HTTP and RST block
+      replies in the AP
+  - name: OpenWiFi
+    at: 535
+    use: Cloud-managed AP stack on OpenWrt; its standardized uCentral websocket and third-party config
+      block carry Ring Zero Dome profiles
+  - name: OpenWrt
+    at: 523
+    use: The open-source AP software OpenWiFi builds on; its ubus carries the trigger to the pipeline's
+      userspace Lua agent
+  - name: NFLua
+    at: 635
+    use: Monolithic iptables-tied predecessor that ran on over 20 million ISP routers; the new pipeline
+      reaches 12x its throughput
+  - name: iptables
+    at: 654
+    use: Old NFLua was completely tied to it, IP-layer only, requiring userspace xtables plugins to parse
+      Lua parameters
+  - name: luanotifier
+    at: 1737
+    use: Taps the kernel notifier chain so the pipeline sees dynamic AP-VLAN interfaces appear and updates
+      its RCU table
+  - name: ubus
+    at: 1003
+    use: OpenWrt's IPC bus; the standard uCentral client uses it to trigger the pipeline's userspace Lua
+      agent
+  - name: wrk2
+    at: 1995
+    use: Open-loop HTTPS generator that keeps sending without waiting for responses, stressing the AP
+      over Ethernet and Wi-Fi
+  - name: Web Almanac
+    at: 1864
+    use: Its response-size distribution shaped the benchmark traffic mix to approximate real internet
+      access patterns
+  - name: WireGuard
+    at: 472
+    use: Given as an example of traffic the classifier can detect and block, like BitTorrent in schools
+  - name: CAKE
+    at: 2382
+    use: 'Roadmap: mark sessions that need QoS, then let the CAKE qdisc do the traffic scheduling'
+  - name: InfluxDB
+    at: 2571
+    use: Serves as the backend for the telemetry the pipeline sends up to the NetExperience controller
+  - name: Telegraf
+    at: 2589
+    use: Previously received kernel telemetry directly over UDP in controlled environments, before the
+      mTLS userspace path
+  - name: Prometheus
+    at: 2705
+    use: A community member built a Lunatik CPU exporter that pushes kernel CPU data straight to it
+  - name: Apache Kafka
+    at: 2688
+    use: Telemetry could alternatively be pushed straight to it, since userspace adapters can target any
+      protocol
+  - name: Wireshark
+    at: 94
+    use: Cited as an existing network tool that embeds Lua for scripting
+  - name: Nmap
+    at: 94
+    use: Named with Wireshark as a network tool that already uses Lua scripting
+  - name: FreeBSD
+    at: 102
+    use: Cited as using Lua in its bootloader
+  - name: OpenBSD
+    at: 110
+    use: Cited as using Lua's string library in its httpd server
+  - name: NetBSD
+    at: 119
+    use: Cited as running Lua inside its kernel
+'New Age Tooling BoF — Chair: Jamal Hadi Salim — Wildcard':
+  video: w-fGQuNK3pU
+  projects:
+  - name: Linux kernel
+    at: 2325
+    use: Flooded by AI-generated bug reports and patches; the BoF debates verification gates, desk rejection
+      and keeping humans in the merge loop
+  - name: Syzkaller
+    at: 215
+    use: Coverage-guided Google fuzzer used as baseline; stock runs rarely complete MPTCP's crypto handshake
+      and never reach its rejection paths
+  - name: Sashiko
+    at: 6992
+    use: AI code-review tool, four months old, asking questions instead of proposing fixes; benchmarked
+      at about 54% rediscovery of known bugs
+  - name: MPTCP
+    at: 208
+    use: Kernel subsystem fuzzed past its token-then-HMAC MP_JOIN gates; two bugs found with fixes in
+      review on its mailing list
+  - name: VEGA
+    at: 2325
+    use: LLM agent verifying bug reports by triggering kernel crashes; found 600+ valid bugs since March
+      at over $100,000 in tokens
+  - name: BRF
+    at: 245
+    use: Academic Syzkaller fork adding BPF program generation and pseudo-syscalls, extended here to fuzz
+      MPTCP past its crypto gates
+  - name: SRv6
+    at: 3873
+    use: An AI-generated 5,000-line patchset implementing an IETF mobile SRv6 RFC drew 40 review findings
+      and a month of review
+  - name: packetdrill
+    at: 5557
+    use: Suggested format for turning AI-generated PoCs into small additions to existing test suites

@@ -1,0 +1,592 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Lost in the Layers - Scaling OVN-Kubernetes User-Defined Networks from K8S API to the kernel:
+  video: Avhqxn2C0vY
+  projects:
+  - name: OVN-Kubernetes
+    at: 10
+    use: Replaced per-network controllers and short-lived exec calls with a shared node controller and
+      a persistent OVSDB client
+  - name: OVN
+    at: 928
+    use: Fixed northd and ovn-controller incremental-processing bugs, cutting northbound change processing
+      from 5.8 seconds to about 100 milliseconds
+  - name: Open vSwitch
+    at: 1727
+    use: Slow to drain the controller's Unix socket buffer, causing silent backpressure; a 100x larger
+      buffer fixed latency in tests
+  - name: Kubernetes
+    at: 346
+    use: Has just one node and pod object shared across networks, so every per-network controller reacted
+      to the same events
+  - name: Linux kernel
+    at: 640
+    use: Crashed when VRFs were churned rapidly, rebooting nodes that Kubernetes self-healing then hid
+      from test results
+  - name: kube-burner
+    at: 188
+    use: Automated object creation and metrics scraping, timing from apply until a client pod reached
+      its service
+  - name: Prometheus
+    at: 849
+    use: Scrapes of OVN metrics hit 10-second timeouts when CLI queries lagged, so scraping was made asynchronous
+  - name: NetworkManager
+    at: 709
+    use: Its OVS plugin crashed under churn, forcing port recreation and reconfiguration that added hard-to-see
+      latency
+  - name: OpenShift
+    at: 1137
+    use: Its PerfScale team reported a 6-7% CPU regression caused by OVN tracing code, which became opt-in
+      at runtime
+  - name: perf
+    at: 1337
+    use: Ten-second record runs across the 25-node cluster produced data too voluminous to locate the
+      bottleneck
+  - name: replay
+    at: 1378
+    use: Reads database transaction logs and replays them in order, even at 100x speed, to reproduce a
+      node's delays locally
+  - name: Retis
+    at: 1884
+    use: Traces the datapath today; the speakers want comparable coordinated tracing across all layers
+      to attribute latency
+  - name: ovn-heater
+    at: 2028
+    use: Still active; Red Hat runs it weekly against upstream code and reports regressions, though not
+      results publicly
+  - name: kdump
+    at: 694
+    use: Not being set up left the kernel panic hidden behind self-healed node reboots during hour-long
+      tests
+'From User Defined Networks to EVPN: Scaling OVN-Kubernetes':
+  video: GVttEEnWPaI
+  projects:
+  - name: OVN-Kubernetes
+    at: 1125
+    use: Its control plane stays manageable to 4000 CUDN local-nets, about 100x lighter than regular UDNs;
+      dynamic allocation cuts memory
+  - name: kube-burner
+    at: 180
+    use: CNCF sandbox tool that drives UDN/CUDN density, churn, BGP route and EVPN workloads, with Prometheus
+      metrics and incremental load mode
+  - name: FRRouting
+    at: 673
+    use: Node and external FRR instances peer to exchange CUDN routes; kube-burner detects received routes
+      via netlink to time advertisements
+  - name: OVN
+    at: 240
+    use: kube-burner identifies its bottlenecks along with OVS's; the talk skipped explaining how it configures
+      the node FRR
+  - name: Kubernetes
+    at: 96
+    use: Historically gives all pods one flat shared network; UDN replaces that with multiple isolated
+      per-tenant networks
+  - name: OpenShift
+    at: 240
+    use: kube-burner also exercises OpenShift core components such as the API server, not only OVS and
+      OVN networking
+  - name: Prometheus
+    at: 224
+    use: kube-burner emits custom Prometheus metrics to identify bottlenecks and compare performance across
+      releases
+  - name: Grafana
+    at: 1084
+    use: Plotted VM-ready latency across CUDN scales, connecting separate test runs into one triangle-shaped
+      graph
+  - name: kind
+    at: 224
+    use: kube-burner workloads can be run directly on Kubernetes or kind clusters
+  - name: NGINX
+    at: 853
+    use: Runs on all IP VRFs and Linux bridge interfaces on the external node as EVPN traffic targets
+  - name: Open vSwitch
+    at: 240
+    use: Named with OVN as a component whose bottlenecks kube-burner workloads expose, alongside OpenShift
+      core
+'One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes':
+  video: EsFbcXU6tCI
+  projects:
+  - name: OVN-Kubernetes
+    at: 81
+    use: Gains a no-overlay mode where inter-node pod traffic follows BGP-learned routes instead of Geneve
+      tunnels, selectable per network
+  - name: OVN
+    at: 254
+    use: Keeps handling local networking while no-overlay mode removes its transit switch and imports
+      BGP-learned routes into the gateway router
+  - name: FRRouting
+    at: 410
+    use: Unmanaged routing mode expects the cluster admin to configure it themselves, defining BGP speakers,
+      peers and subnet route advertisements
+  - name: FRR-Kubernetes
+    at: 616
+    use: Route reflectors to replace managed mode's non-scaling full mesh should be implemented here first
+  - name: kind
+    at: 728
+    use: Can spin up the most basic BGP case, where pod subnets are advertised and learned by all other
+      nodes
+A Switch, a Load Balancer, and an ACL Walk into a Pipeline…. And Conntrack Ruins Everything:
+  video: eFuXhw6urgI
+  projects:
+  - name: OVN-Kubernetes
+    at: 38
+    use: Ships the ClusterNetworkConnect admin API in v1.3, declaratively connecting isolated user-defined
+      networks with pod, service, or both connectivity
+  - name: OVN
+    at: 273
+    use: Its transit router and switch-attached load balancers implement the feature; conntrack DNATs
+      established flows before ACLs, breaking service-only rules
+  - name: Kubernetes
+    at: 1065
+    use: Its objects must apply after load balancing, so load balancers cannot simply be moved onto routers
+  - name: Open vSwitch
+    at: 47
+    use: OVN-Kubernetes uses it together with OVN to provide pod connectivity
+A Unified Networking Fabric for VMs and Multi-Cluster Kubernetes workloads:
+  video: 4uGTA_wEjlA
+  projects:
+  - name: OVN
+    at: 255
+    use: Interconnect transit switches and a shared interconnect database federate VM and Kubernetes domains;
+      an upstream patch propagates load balancer VIPs
+  - name: OVN-Kubernetes
+    at: 94
+    use: Interconnect mode gives each node its own databases; UDNs host VPCs and ARP floods are dropped
+      at the uplink bridge
+  - name: Kubernetes
+    at: 42
+    use: Pods and ClusterIP services share one VPC with VMs, extended across multiple clusters that each
+      keep their own control plane
+  - name: CoreDNS
+    at: 1117
+    use: Resolves cross-cluster service FQDNs to remote ClusterIPs using records programmed from the shared
+      DNS database, preferring local services
+  - name: KubeVirt
+    at: 1427
+    use: Suggested in Q&A for running the VMs on Kubernetes, but Nutanix manages VMs with its own scheduler
+      instead
+How we are scaling Crusoe cloud using OVN interconnect approach:
+  video: 4Z41Y8iLPgk
+  projects:
+  - name: OVN
+    at: 198
+    use: Re-architected from central relays to per-node interconnect deployments; speakers propose making
+      northd and controller pluggable to replace the Southbound DB
+  - name: OVN-Kubernetes
+    at: 173
+    use: Its interconnect model of one OVN stack per node inspired Crusoe's re-architecture, though Crusoe
+      does not run it
+  - name: Kubernetes
+    at: 430
+    use: Chose its api-server and etcd with eight custom CRDs and label-selector watches because level-triggered
+      controllers guarantee convergence
+  - name: NATS
+    at: 400
+    use: Evaluated JetStream KV as the VPC config store; 2-3x faster than Kubernetes but rejected as edge-triggered
+      with state-drift risk
+  - name: etcd
+    at: 430
+    use: Serves as the raft cluster behind the chosen Kubernetes api-server option, storing the VPC configuration
+      CRDs
+  - name: ovn-heater
+    at: 70
+    use: Crusoe integrated its controller with it to simulate thousands of fake hypervisors and measure
+      control-plane scale limits
+  - name: client-go
+    at: 1031
+    use: Its informer cache and work queues gave the network agent level-triggered reconciliation, a key
+      reason Kubernetes beat NATS
+  - name: gRPC
+    at: 239
+    use: The POC agent fetched each VM's VPC details from the central controller over gRPC, a design later
+      abandoned
+Route scope delimitation as a control plane scalability mechanism for OVN Interconnect using route tags:
+  video: mXd0k-eRtMc
+  projects:
+  - name: OVN
+    at: 123
+    use: ic-route-tag, ic-route-filter-tag and ic-route-learn-tag-rules scope OVN-IC route exchange on
+      a shared transit switch, cutting logical flows ~60% versus per-peering switches
+  - name: ovn-fake-multinode
+    at: 644
+    use: Simulates a three-AZ, fifteen-VPC all-peered setup to benchmark per-peering versus shared transit
+      switch topologies
+'One Shared Gateway, a Thousand Routers: Scaling ARP/NDP in OVN-Kubernetes':
+  video: AJynz_xjAzk
+  projects:
+  - name: OVN-Kubernetes
+    at: 845
+    use: Its shared-gateway design floods ARP/NDP to every UDN router; fixes constrain flows, steer replies
+      to one router, and share bindings
+  - name: OVN
+    at: 1046
+    use: New Shared MAC-binding scope table lets related logical router ports share learned neighbor bindings;
+      patch submitted upstream
+  - name: Open vSwitch
+    at: 372
+    use: External bridge fans ARP out to patch ports until the hardcoded recirculation limit drops packets;
+      no-flood flags constrain it
+  - name: Kubernetes
+    at: 1193
+    use: Five hundred worker nodes sharing one L2 domain would multiply MAC-binding entries to 500,500
+      without the shared scope
+Two OVN-Kubernetes, One DPU:
+  video: LHXE4lkpM6s
+  projects:
+  - name: OVN-Kubernetes
+    at: 9
+    use: Second full-mode instance on the DPU gives pods scheduled on the DPU's own node networking; changes
+      under upstream review
+  - name: OVN
+    at: 245
+    use: Co-hosted ovn-controller, experimental since 23.03 and no longer experimental in 26.09, is the
+      prerequisite for the two-instance deployment
+  - name: Kubernetes
+    at: 157
+    use: Spans two clusters, host and DPU, each with its own API server, kubelet and ovn-kubernetes instance
+  - name: Open vSwitch
+    at: 296
+    use: Its database is shared between the two instances running on the DPU
+  - name: Multus
+    at: 296
+    use: Runs on the DPU side alongside the SR-IOV device plugin to attach network resources into pods
+  - name: SR-IOV Network Device Plugin
+    at: 296
+    use: Host-side plugin plugs VFs into pods and passes an annotation the DPU-mode controller consumes;
+      also runs on the DPU side
+  - name: DPDK
+    at: 521
+    use: 'The two instances can mix datapaths: one on DPDK, the other on the software system datapath,
+      or DPDK on both'
+  - name: nftables
+    at: 324
+    use: Tables need separate ownership per instance, one of the shared resources the proposal partitions
+  - name: DPU simulator
+    at: 365
+    use: New ovn-kubernetes project that simulates DPUs; the two-instance feature must be integrated into
+      it as a new CI job
+'ovn-local: A new proposed architecture for OVN':
+  video: HHH0On8jtk8
+  projects:
+  - name: OVN
+    at: 336
+    use: Proposed 'OVN local' redesign merges northd and ovn-controller into one per-hypervisor daemon
+      and deletes the southbound database
+  - name: OVN-Kubernetes
+    at: 145
+    use: Places every OVN component on a single node and clusters via OVN IC, causing unnecessary processing
+      that motivates the redesign
+  - name: Open vSwitch
+    at: 877
+    use: Its ovsdb-server could gain auto-increment-style unique ID generation, one option for allocating
+      tunnel keys without central northd
+  - name: OpenShift
+    at: 1294
+    use: A scale test there turned an 80-90 MB northbound database into 1.2 GB of southbound data, mostly
+      logical flows
+  - name: MySQL
+    at: 865
+    use: Cited as a database with auto-increment columns that ovsdb-server could emulate to generate unique
+      IDs cluster-wide
+Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users:
+  video: 1jyohj6dfvE
+  projects:
+  - name: Open vSwitch
+    at: 849
+    use: Restarted by running a second daemon with flow-restore-wait, restoring flows, then stopping the
+      old one; small patch never upstreamed
+  - name: Kubernetes
+    at: 771
+    use: Runs vpc-agent and OVS; a separate DaemonSet pre-caches images on nodes because new containers
+      may not start promptly
+  - name: Linux kernel
+    at: 231
+    use: Keeps conntrack state and OVS flows processing traffic while userspace restarts; the OVS kernel
+      module is deliberately not hot-upgraded
+  - name: OVN
+    at: 1342
+    use: Not used by Nebius; a questioner contrasts its atomic OpenFlow-bundle flow replacement with the
+      speaker's cookie-based cleanup
+  - name: VPP
+    at: 112
+    use: Runs as the dataplane on gateways, while compute nodes use OVS with the kernel dataplane
+Targeted Megaflow Revalidation in Open vSwitch:
+  video: 2hU9Em-c0pc
+  projects:
+  - name: Open vSwitch
+    at: 94
+    use: Its revalidators retranslate every megaflow after any config change; the talk adds dependency
+      tracking so only affected megaflows are retranslated
+  - name: OVN
+    at: 1289
+    use: 'Modeled a typical pipeline: ACL changes revalidate some flows, link-state changes need zero,
+      VM migration still forces a full reconfigure'
+  - name: OVS-DOCA
+    at: 8
+    use: NVIDIA fork where the targeted revalidation is implemented; the speaker normally works on its
+      conntrack offload
+  - name: OVN-Kubernetes
+    at: 1467
+    use: Questioner says its high-churn clusters keep revalidators busy for long times, so this work would
+      be a nice improvement
+  - name: DPDK
+    at: 335
+    use: Named as the OVS variant whose PMD threads, instead of handlers, translate misses and install
+      datapath flows
+'Teaching AI to Debug OVN: Layer-Aware Troubleshooting with the ovn-kubernetes MCP Server':
+  video: ilGClp_4oqA
+  projects:
+  - name: ovn-kubernetes-mcp
+    at: 128
+    use: Community MCP server exposing read-only Kubernetes, OVN, OVS and kernel tools to AI agents; runs
+      as DaemonSet or standalone
+  - name: OVN-Kubernetes
+    at: 427
+    use: The demo cluster runs it as CNI; restarting ovnkube-node resynced the faulty Northbound address
+      set and restored connectivity
+  - name: OVN
+    at: 515
+    use: The injected fault was a missing address-set entry in its Northbound database, found by the agent's
+      layer-by-layer trace
+  - name: Open vSwitch
+    at: 299
+    use: Its switch database and flow tools are wrapped as read-only MCP tools, loadable from a live cluster
+      or offline artifacts
+  - name: Kubernetes
+    at: 427
+    use: Its network policy was the top layer the agent checked first, before descending to OVN databases
+      and the kernel
+  - name: Model Context Protocol
+    at: 31
+    use: Chosen so agents get structured, least-privilege wrapper tools per layer instead of generic exec
+      access to the cluster
+  - name: sos
+    at: 350
+    use: Its reports are one of the two offline artifact types the MCP parses for troubleshooting without
+      a live cluster
+  - name: OpenShift
+    at: 350
+    use: The must-gather and sos-report offline artifacts the MCP parses were described as quite specific
+      to it
+  - name: Retis
+    at: 312
+    use: Speakers were unsure whether it is already an exposed tool and said support may need adding
+  - name: pwru
+    at: 176
+    use: Listed among the kernel-layer tools the MCP project exposes to agents for troubleshooting
+  - name: conntrack-tools
+    at: 531
+    use: The agent asked permission to read its entries at the kernel layer while tracing the demo fault
+  - name: iptables
+    at: 176
+    use: Named among the kernel networking tools exposed through the MCP project
+  - name: nftables
+    at: 176
+    use: Listed with iptables and conntrack among kernel tools the MCP exposes
+Stateless Load Balancing in OVN:
+  video: McyIStcTexI
+  projects:
+  - name: OVN
+    at: 2
+    use: New deferred-nat load balancer option selects backends statelessly per packet and creates DNAT
+      and conntrack on the backend's hypervisor
+  - name: Open vSwitch
+    at: 1244
+    use: Supports masking hash fields for the hash method to reduce datapath flows, a feature OVN lacks
+      but could add
+  - name: OpenStack
+    at: 20
+    use: K2 Cloud doesn't use it, running its own cloud management platform instead
+'Death by Kernel locks: Hyperscalers road to DPDK':
+  video: cB6hQSuaiVc
+  projects:
+  - name: Open vSwitch
+    at: 397
+    use: Revalidator stalls on the global datapath mutex caused random flow kills, prompting the move
+      of all gateway bridges to DPDK
+  - name: DPDK
+    at: 350
+    use: Became the target datapath for all gateway chassis; benchmarks reached 50 Gbit/s versus 6 Gbit/s
+      on kernel
+  - name: OVN
+    at: 637
+    use: Gateway chassis run its controller containerized; the same deployment serves both kernel and
+      DPDK datapaths
+  - name: Linux kernel
+    at: 150
+    use: Lock contention in its OVS datapath caused 1.7-second stalls and random flow kills, motivating
+      the DPDK migration
+  - name: Kubernetes
+    at: 512
+    use: DPDK bridge rebinding made gateway nodes appear down, so a custom kubelet schedules OVS containers
+      on dedicated nodes
+  - name: Yoke
+    at: 404
+    use: Operates their OpenStack instances with OVN in Kubernetes; its image repository publishes the
+      OVS build and DPDK startup scripts
+  - name: OpenStack
+    at: 412
+    use: Their cloud environment, whose gateway nodes run containerized OVS orchestrated inside Kubernetes
+  - name: perf
+    at: 190
+    use: Recorded ten seconds of OVS lock waits, revealing 38 seconds of aggregated mutex waiting across
+      threads
+  - name: bpftrace
+    at: 296
+    use: Traced datapath operations, showing 8,000 flow creations and 8,000 deletions per second during
+      the incident
+  - name: containerd
+    at: 637
+    use: Runs the OVS database, OVS and OVN controller containers deployed by their custom container agent
+  - name: Telegraf
+    at: 898
+    use: Custom scripts write parsed OVS command output, like PMD core telemetry, into it for metrics
+      collection
+  - name: VictoriaMetrics
+    at: 906
+    use: Stores the gateway metrics forwarded from Telegraf, backing custom dashboards and alerts
+  - name: Prometheus
+    at: 889
+    use: Part of their cloud metrics stack they wanted DPDK statistics graphed in
+  - name: Terraform
+    at: 933
+    use: Small script deploys 60 VMs, 30 servers and 30 clients, for gateway throughput benchmarks
+  - name: iperf3
+    at: 928
+    use: Ran with 10 parallel streams and 8750 MSS to compare kernel and DPDK gateway throughput
+  - name: GitLab
+    at: 642
+    use: Hosts the yoke images repository where their OVS container build and DPDK startup scripts are
+      published
+'Ovens, freezers, and radiofrequency cavities: The ongoing migration of the CERN Cloud to OVN':
+  video: QpxEnAsjBlo
+  projects:
+  - name: OVN
+    at: 532
+    use: Migration target replacing LinuxBridge; at 16,000 ports they hit leader flapping, relay overload
+      and 370-second flow recomputes blocking hypervisors
+  - name: OpenStack
+    at: 263
+    use: Private cloud platform of 1.4k hypervisors and 15k VMs across two datacenters, stuck on Caracal
+      until the migration completes
+  - name: OpenStack Neutron
+    at: 660
+    use: Its OVN DB sync utility was rerun overnight against the running cloud, crashing on 16,000 ports
+      but eventually reaching consistency
+  - name: Open vSwitch
+    at: 1021
+    use: Upgraded alongside OVN while chasing leader flapping; schema pushes through the relays spiked
+      traffic from 100 to 800 MB/s
+  - name: Nova
+    at: 756
+    use: Compute service that resumes migrated VMs before tap devices and flows exist on the destination,
+      causing 20-30 second drops
+  - name: QEMU
+    at: 636
+    use: Used with libvirt to live-migrate VMs transparently while the cloud keeps running
+  - name: libvirt
+    at: 636
+    use: Named with QEMU as the mechanism for live-migrating VMs transparently during the networking migration
+  - name: Ansible
+    at: 1464
+    use: Audience question notes its script migrates ML2/OVS to OVN in place; CERN considered that path
+      but hit trouble
+'One API to Rule Them All: Reworking the OVS Hardware Offload Layers':
+  video: ksGpM-7Pnyo
+  projects:
+  - name: Open vSwitch
+    at: 2
+    use: Its new landed dpif-offload API centralizes hardware offload above TC and DPDK providers, replacing
+      the duplicated netdev-offload model
+  - name: DPDK
+    at: 328
+    use: Its rte_flow offload, thread handling and flow-mark management moved out of the userspace datapath
+      into a DPDK-specific offload provider
+  - name: DOCA
+    at: 1267
+    use: Two NVIDIA patch series under review add a DOCA netdev and offload provider as the first new
+      vendor integration
+  - name: Linux kernel
+    at: 264
+    use: Kernel-datapath offloaded flows live in its TC subsystem, alongside the OVS kernel module, in
+      a three-tier software/hardware model
+  - name: Patchwork
+    at: 1379
+    use: Named in Q&A as where the test robot pushes accumulated per-patch results for hardware vendors
+      to report against
+'Conntrack: Semantics and Scale':
+  video: 8EOa7boBU9w
+  projects:
+  - name: Open vSwitch
+    at: 155
+    use: 'Decade of conntrack: 2015 ct() action, global CT lock limiting userspace scaling, in-flight
+      per-zone locking and hardware offload patches'
+  - name: OVN
+    at: 726
+    use: Uses one conntrack zone per port; a developer asked that kernel-versus-userspace conntrack differences
+      be documented as implementation-dependent
+  - name: Netfilter
+    at: 543
+    use: The kernel datapath calls its conntrack infrastructure directly but skips the hooks, so hook-based
+      firewall rules never see the traffic
+  - name: Linux kernel
+    at: 783
+    use: Its conntrack refragments along the smallest received fragment and guarantees path-MTU support,
+      behaviors the userspace implementation omits
+  - name: nftables
+    at: 582
+    use: Rules programmed with it silently don't apply to OVS conntrack traffic because the kernel datapath
+      bypasses netfilter hooks
+  - name: iptables
+    at: 582
+    use: Legacy rules written for it also never fire for OVS traffic because the netfilter hooks are skipped
+Rebuilding an OpenFlow Controller in Rust:
+  video: H-4662nG2oM
+  projects:
+  - name: Open vSwitch
+    at: 317
+    use: Gets the controller's OpenFlow rules compiled into NIC datapath flows; speakers propose trying
+      Rust in parts like appctl or libopenvswitch
+  - name: Tokio
+    at: 716
+    use: Async runtime whose thread pool, executor and channels split the controller's OVS socket into
+      concurrent reader and writer tasks
+  - name: bindgen
+    at: 416
+    use: Generated Rust bindings from the retained C header, keeping the API binary-compatible so applications
+      need no recompilation
+  - name: OVN
+    at: 9
+    use: 'Explicitly distinguished: the rewritten controller is an OpenFlow controller that is not OVN'
+  - name: Linux kernel
+    at: 691
+    use: Cited as a major kernel considering moving some parts into Rust, driving Rust's community momentum
+  - name: FreeBSD
+    at: 691
+    use: Named as another major kernel that, as far as the speaker knows, is considering moving parts
+      into Rust
+99 Patches, but Reviews Ain't One:
+  video: Wbw5L6nE95o
+  projects:
+  - name: Open vSwitch
+    at: 235
+    use: 'Analysis of its review bottleneck: about 350 patches merged last year, only a third reviewed
+      by non-maintainers, with 70-80 patches waiting in the queue'
+  - name: OVN
+    at: 16
+    use: Noted that the review-workload findings for OVS likely apply to OVN as well, and reviewers should
+      check patches fit its architecture
+  - name: DPDK
+    at: 463
+    use: Cited as an example of CI resource waste, where someone submitted a 227-patch series that the
+      robot had to process
+  - name: Patchwork
+    at: 509
+    use: Shared patch-tracking instance where contributors should monitor review comments and patch states,
+      though it is sometimes slow
+  - name: checkpatch
+    at: 444
+    use: Style-checking script contributors should run before sending patches, since the CI robot flags
+      the same issues within minutes

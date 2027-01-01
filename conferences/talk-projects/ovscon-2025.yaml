@@ -1,0 +1,627 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+A native way of integrating OVN into the fabric through BGP-EVPN.:
+  video: KE-CF8bD1CU
+  projects:
+  - name: OVN
+    at: 344
+    use: Adds experimental native BGP-EVPN in 25.09, stretching logical L2 domains across the fabric;
+      per-VRF L3 EVPN is planned for 26.03
+  - name: Open vSwitch
+    at: 456
+    use: Hosts VXLAN termination through per-VTEP tunnel flows that OVN programs locally, making the design
+      hardware-offload friendly
+  - name: FRRouting
+    at: 501
+    use: Runs on OVN nodes as the BGP-EVPN control plane, peering with the fabric and exposing learned
+      state via the kernel
+  - name: OVN-Kubernetes
+    at: 1793
+    use: Its IC mode can replace Geneve tunnels with VXLAN, connecting clusters through EVPN to fabric
+      that is not OVN
+  - name: DPDK
+    at: 1138
+    use: Datapath option under OVS where encapsulated traffic completely bypasses the kernel
+  - name: Linux kernel
+    at: 706
+    use: Holds the per-VNI VXLAN interface whose source port must differ from OVS tunnels, plus FRR's
+      control-plane state
+Multiple NICs as Encapsulation Endpoints for Large Scale GPU Cloud:
+  video: fis9WHQ6IiY
+  projects:
+  - name: OVN
+    at: 16
+    use: Extended so one chassis holds multiple encapsulation IPs, building full-mesh tunnels and selecting
+      per-VIF endpoints via an Encap-ID register
+  - name: OVN-Kubernetes
+    at: 1090
+    use: Node agent resolves each VF's PF via sysfs to set per-VF encap-ip; a setting skips switch pinning
+      for secondary networks
+  - name: Open vSwitch
+    at: 618
+    use: DPDK-mode vswitchd ignored non-default routing tables; a patch fixes it, though an attendee said
+      it is not merged yet
+  - name: DPDK
+    at: 42
+    use: Userspace datapath mode that needed ovs-appctl route injections at startup until multi-table
+      routing support lands
+  - name: Linux kernel
+    at: 530
+    use: Source-based policy routing rules are required so Geneve packets exit the right NIC when encap
+      IPs share a subnet
+  - name: Kubernetes
+    at: 202
+    use: Service networking, including NAT and load balancing, is hardware-offloaded because pods always
+      receive switchdev SR-IOV VFs
+  - name: CoreDNS
+    at: 218
+    use: Gaming pods reach it over their primary interface, which also carries API server traffic
+'The BGP Fork in the Road: A Tale of Two Implementations':
+  video: 2kYhodVu6bM
+  projects:
+  - name: OVN
+    at: 96
+    use: 'Native BGP support is daemon-agnostic: routes are exchanged with a bring-your-own BGP daemon
+      through a kernel VRF over Netlink'
+  - name: OVN-Kubernetes
+    at: 441
+    use: Its RouteAdvertisements API is translated into FRRConfiguration for FRR-k8s; shared gateway mode
+      copies learned routes into OVN gateway routers
+  - name: FRR-k8s
+    at: 489
+    use: Consumes the FRRConfiguration objects OVN-Kubernetes generates and merges them with any user-supplied
+      configuration to drive FRR underneath
+  - name: FRRouting
+    at: 507
+    use: Serves as the BGP engine under FRR-k8s and is also an example daemon OVN users can bring for
+      peering
+  - name: Kubernetes
+    at: 27
+    use: Its pods and user-defined networks are advertised to and imported from provider networks via
+      the RouteAdvertisements custom resource
+  - name: Open vSwitch
+    at: 450
+    use: Acts as the data plane under OVN; shared gateway mode keeps pod traffic inside it so flows remain
+      hardware-offloadable
+  - name: MetalLB
+    at: 498
+    use: Named as the organization hosting FRR-k8s, the CNCF project OVN-Kubernetes leverages for BGP
+      peering and configuration
+  - name: BIRD
+    at: 112
+    use: Cited as an alternative bring-your-own BGP daemon for OVN, which never talks BGP itself
+  - name: Cilium
+    at: 466
+    use: Mentioned as another Kubernetes network plugin in the same ecosystem as OVN-Kubernetes
+  - name: Calico
+    at: 466
+    use: Mentioned as another Kubernetes network plugin alongside Cilium and OVN-Kubernetes
+  - name: etcd
+    at: 573
+    use: Mentioned in passing as where the Kubernetes API objects behind the advertisements API get stored
+Transit router - The distributed router for OVN interconnect.:
+  video: Sf-I7kgc6zo
+  projects:
+  - name: OVN
+    at: 102
+    use: Gains a distributed Transit Router across interconnect availability zones; router support shipped
+      in 25.03, ovn-ic-nbctl commands in 26.03
+  - name: OVN-Kubernetes
+    at: 208
+    use: Uses OVN IC in its own per-node way without the ovn-ic daemon; Transit Router will serve its
+      Layer2 pod networks
+  - name: Open vSwitch
+    at: 1568
+    use: Would have to send ARP-flood clones from userspace because they would overflow the kernel actions
+      limit, with unmeasured performance impact
+You Want to Upgrade WHAT? A Field Guide to Risky Network Changes:
+  video: Xwkwelz9ZBY
+  projects:
+  - name: OVN-Kubernetes
+    at: 69
+    use: Redesigned its Layer2 user-defined-network topology around a transit router and rolled the change
+      through live clusters during node upgrades
+  - name: OVN
+    at: 353
+    use: Its new transit router gave every node the same gateway IP and MAC; its flexibility allowed all
+      the upgrade workarounds
+  - name: KubeVirt
+    at: 206
+    use: Runs every VM inside a pod, so live migration broke when the per-node gateway MAC changed after
+      moving nodes
+  - name: Kubernetes
+    at: 545
+    use: Its rolling node upgrade, draining and rebooting one node at a time, provided the disruption-free
+      window to rewire the topology
+  - name: iptables
+    at: 341
+    use: Used inside every Layer2 pod to block external IPv6 router advertisements, since OVN ACLs cannot
+      block RA traffic
+'A Nightmare on Kube Street: Slicing Kubernetes Networks like Freddy Krueger':
+  video: HvmjDHWJheY
+  projects:
+  - name: OVN-Kubernetes
+    at: 337
+    use: Gains a ClusterNetworkConnect feature that groups User-Defined Networks behind a shared router,
+      slated for the 1.2 release
+  - name: OVN
+    at: 352
+    use: Its logical switches and routers isolate each network, and a router in the middle connects grouped
+      networks
+  - name: Open vSwitch
+    at: 329
+    use: Provides the native isolation layer that drops traffic when no router routes between networks
+  - name: Kubernetes
+    at: 381
+    use: Using OVS and OVN underneath lets features like VPCs be assembled from logical building blocks
+'OVN-Kubernetes Meets DPUs: Enabling Service Function Chaining and Shared OVN':
+  video: Ssm4DqJ8awc
+  projects:
+  - name: OVN-Kubernetes
+    at: 7
+    use: Moves its SDN components onto the DPU and runs a second instance for the Kubernetes cluster installed
+      on the DPU
+  - name: OVN
+    at: 1022
+    use: Gains a proposed Service_Function_Chain table (local and immutable-global modes) and a shared
+      mode serving multiple CMSs with RBAC
+  - name: Open vSwitch
+    at: 217
+    use: Serves as the service function forwarder, programmed by OVN, that steers packets through each
+      chain's service functions
+  - name: Kubernetes
+    at: 920
+    use: Runs on the host and as a second cluster across the DPUs, each DPU acting as its own node
+  - name: OpenStack
+    at: 393
+    use: Its ML2/OVS networking carries SFC metadata using MPLS instead of NSH, cited as an existing alternative
+Baremetal network isolation for cloud providers with OVN on DPUs:
+  video: wDhPPEG16bQ
+  projects:
+  - name: OVN
+    at: 161
+    use: Runs on the BlueField-3 DPU in a separate trust domain, enforcing tenant VPC isolation transparently
+      to the host
+  - name: Open vSwitch
+    at: 79
+    use: Offloaded to the DPU as OVN's dataplane, and the basis of the internal HBN router doing external
+      routing and ECMP
+  - name: Kubernetes
+    at: 214
+    use: A cluster of DPUs hosts CRDs (DPUVPC, DPUVirtualNetwork, DPUServiceInterface) that map bare-metal
+      hosts to tenants via node labels
+  - name: OVN-Kubernetes
+    at: 842
+    use: Its logical structure models the DPU topology; an optimized setup of it previously reached over
+      390 Gbit/s
+  - name: OpenStack Ironic
+    at: 317
+    use: Cited as the traditional bare-metal approach that needs switch reconfiguration for tenant isolation,
+      which this design avoids
+  - name: perftest
+    at: 708
+    use: Its ib_write_bw benchmark measured 191.9 Gbit/s node-to-node RoCE throughput with Geneve encapsulation
+      on BlueField-3
+  - name: Slurm
+    at: 161
+    use: Named as an example of software a tenant can run on the isolated bare-metal host
+Virtual Network Function integration in OVN:
+  video: -dxVEMlJlLE
+  projects:
+  - name: OVN
+    at: 20
+    use: 'Adds inline VNF insertion: ACL-matched traffic is steered through a VNF port pair, with conntrack
+      labels keeping responses symmetric'
+Revisiting checksum offloads in OVS:
+  video: q5Q8v4wY3Vw
+  projects:
+  - name: Open vSwitch
+    at: 2
+    use: '3.6 revamps the userspace datapath checksum/TSO API: four-state statuses, tunnel metadata, and
+      TSO reduced to a segment size'
+  - name: DPDK
+    at: 130
+    use: The old OVS API mirrored its mbuf Tx flags throughout packet processing; now only netdev-dpdk
+      translates statuses into them
+  - name: Linux kernel
+    at: 1220
+    use: Its datapath was studied for outer UDP checksum behavior; TSO requests should be segment-size
+      multiples but leftover packets appeared
+  - name: iperf3
+    at: 873
+    use: Generates the TCP traffic between two endpoints through a Geneve tunnel for the NIC throughput
+      benchmarks
+  - name: tcpdump
+    at: 1038
+    use: Captures showed outer UDP checksums stayed constant for given packet sizes, revealing the checksum
+      derivation optimization
+'OpenFlow Classifier: Arcane knowledge and common pitfalls':
+  video: pbr2lR1wyKc
+  projects:
+  - name: Open vSwitch
+    at: 104
+    use: Its classifier groups rules into per-mask subtables and picks the highest-priority hit; staged
+      lookup and prefix tracking cut un-wildcarded bits
+  - name: OVN
+    at: 1407
+    use: Recent fix stops its inequality matches creating single-bit masks; it now enables prefix tracking
+      for IPv4/IPv6 addresses by default
+  - name: Kubernetes
+    at: 887
+    use: A network policy with an accept block can generate many OpenFlow rules with single or few-bit
+      masks via OVN
+'Beam Me Through the Datapath: VDUSE for OpenShift Virtualization':
+  video: Tuqz3m4oH4Q
+  projects:
+  - name: VDUSE
+    at: 451
+    use: Software vDPA device run by the OVS-DPDK vhost backend, giving KubeVirt VMs a userspace datapath
+      through shared-memory virtio rings
+  - name: Open vSwitch
+    at: 524
+    use: Hosts the VDUSE device in its DPDK vhost backend; OVS-kernel still beats OVS-DPDK on large TCP
+      buffers between nodes
+  - name: DPDK
+    at: 534
+    use: Its virtio library implements the VDUSE device; a prototyped vhost IRQ-coalescing feature cuts
+      guest interrupts without PMD sleeps
+  - name: OpenShift
+    at: 704
+    use: Workload partitioning extended with a third CPU set exclusively for OVS threads; benchmarks ran
+      on 4.19 plus patches
+  - name: KubeVirt
+    at: 275
+    use: VMs move from TAP to vhost-vDPA char devices; fixed 256-descriptor virtio rings caused drops
+      until QEMU defaults were patched
+  - name: OVN-Kubernetes
+    at: 1819
+    use: Extended so VM traffic uses userspace datapaths for primary and secondary networks; the patches
+      are not yet merged
+  - name: QEMU
+    at: 667
+    use: Implements the vhost-vDPA backend for VMs; its 256-descriptor virtio ring default was patched
+      to 1K to reduce drops
+  - name: vDPA
+    at: 451
+    use: Kernel framework originally for vendor NICs; VDUSE devices attach to its bus and bind to virtio-vDPA
+      or vhost-vDPA drivers
+  - name: Linux kernel
+    at: 62
+    use: Its networking stack is what the talk replaces; the kernel datapath still wins large-buffer inter-node
+      TCP tests
+  - name: iperf3
+    at: 896
+    use: Inter-node TCP benchmark where OVS-kernel beat initial OVS-DPDK results on large buffers until
+      segmentation offload was fixed
+  - name: Node Tuning Operator
+    at: 755
+    use: Its PerformanceProfile API was enhanced to add a third CPU partition used exclusively for networking
+  - name: OVN
+    at: 1775
+    use: A planned new CNI would drop it from the datapath, trading features for performance closer to
+      SR-IOV
+  - name: iproute2
+    at: 620
+    use: Its netlink vdpa tool can manually attach an initialized VDUSE device to the vDPA bus
+Observing Open vSwitch with native prometheus metrics:
+  video: awHSbUbCNoo
+  projects:
+  - name: Open vSwitch
+    at: 356
+    use: Receives a native metrics framework in its library, with counters, gauges and histograms exposed
+      via exporter, CLI and Python bindings
+  - name: Prometheus
+    at: 131
+    use: Its data model of counters, gauges, histograms and summaries is the initial target, though the
+      framework's output stays format-agnostic
+  - name: OpenTelemetry
+    at: 203
+    use: Named as a possible future output format; the speaker noted statistics suggesting it may be more
+      active than Prometheus
+  - name: DPDK
+    at: 20
+    use: The userspace datapath the speaker worked on; exporters assuming the kernel datapath lose information
+      when OVS moves to userspace
+  - name: OVN
+    at: 1491
+    use: Can use the metrics library since any process building against the OVS library gets the framework
+  - name: systemd
+    at: 497
+    use: The ovs-exporter ships as a systemd service serving metrics over a default HTTP port
+OVS-DOCA live-upgrade:
+  video: k-4A8YF7aU0
+  projects:
+  - name: Open vSwitch
+    at: 31
+    use: Restarting its daemon loses conntrack, FDB, meters and flows; a parallel client/server upgrade
+      migrates state for a zero-time handover
+  - name: OVS-DOCA
+    at: 1302
+    use: NVIDIA's downstream OVS where this works; DOCA ports open from two processes via priority rules,
+      so upstreaming may require DOCA
+  - name: Linux kernel
+    at: 569
+    use: SCM_RIGHTS messages pass tap file descriptors from server to client; the kernel reopens them
+      inside the new process
+  - name: DPDK
+    at: 1271
+    use: Its multiprocess mode was suggested for remapping memory between OVS instances, but secondary
+      processes cannot outlive the primary
+  - name: systemd
+    at: 826
+    use: The daemon's service script maps 'systemctl reload' to live upgrade while 'restart' stays a full
+      restart
+  - name: OVN-Kubernetes
+    at: 1215
+    use: Its community's interest in syncing conntrack state across nodes makes the talk's CT migration
+      interesting as general infrastructure
+OVS-DOCA upstream roadmap:
+  video: 3QGWH54xdfE
+  projects:
+  - name: Open vSwitch
+    at: 271
+    use: NVIDIA will upstream DOCA offload into its dpif-netdev userspace framework via a new offload-provider
+      API, not a parallel datapath
+  - name: OVS-DOCA
+    at: 71
+    use: NVIDIA's downstream OVS built on DOCA libraries for its NICs and DPUs; its acceleration is now
+      being upstreamed in stages
+  - name: DPDK
+    at: 280
+    use: DOCA will run in dpif-netdev in parallel to it, and the new design will also support mixed DOCA-plus-DPDK
+      configurations
+  - name: OVN
+    at: 125
+    use: Named as an existing controller that keeps working because OVS-DOCA preserves all northbound
+      OpenFlow APIs
+  - name: Linux kernel
+    at: 488
+    use: OVS's kernel datapath fully relies on its connection-tracking modules and does not care whether
+      connections are offloaded
+Turbocharge Kubernetes with offloaded OVN-Kubernetes and OVS on DPUs:
+  video: t-BPwTzb_1I
+  projects:
+  - name: DOCA Platform Framework (DPF)
+    at: 409
+    use: NVIDIA's open-source platform that declaratively provisions and manages BlueField DPU fleets
+      via Kubernetes CRDs for DPUsets, services, chains and upgrades
+  - name: OVN-Kubernetes
+    at: 1005
+    use: Runs in DPU mode on the DPU and host mode on the host to give pods hardware-accelerated networking;
+      moving upstream-first and reviving DPU-host mode
+  - name: Open vSwitch
+    at: 1115
+    use: Provides the bridges and OpenFlow flows on the DPU that DOCA translates into hardware-accelerated
+      pipelines
+  - name: HBN
+    at: 1056
+    use: Runs as a containerized FRR-based router on the DPU for BGP, firewalling and ECMP alongside OVN-Kubernetes
+  - name: Kubernetes
+    at: 455
+    use: Its CRD and controller mechanism is the foundation DPF builds all its provisioning and orchestration
+      abstractions on
+  - name: OpenShift
+    at: 1225
+    use: Integrated with DPF by adapting its operators, security context constraints and moving from Ubuntu
+      to RHCOS on the DPU
+  - name: HyperShift
+    at: 1217
+    use: Replaces Kamaji to run the DPU clusters as hosted control planes, trimmed to about 10GB less
+      memory to fit on the DPU
+  - name: Kamaji
+    at: 683
+    use: Originally used to run the small per-1000-DPU Kubernetes clusters in the host-trusted DPF deployment
+      model
+  - name: Argo CD
+    at: 739
+    use: DPF converts DPUService CRDs into Argo CD applications that deploy services as DaemonSets on
+      the DPU clusters
+  - name: Flannel
+    at: 1498
+    use: Currently the DPU cluster's primary CNI because two OVN-Kubernetes instances could not run on
+      one host; planned to be replaced
+  - name: Multus
+    at: 988
+    use: Attaches SR-IOV virtual functions into workload pods on the host as part of the acceleration
+      use case
+  - name: SR-IOV Network Device Plugin
+    at: 996
+    use: Maintains a pool of virtual functions on the host that Multus plugs into accelerated pods
+  - name: Node Feature Discovery
+    at: 1271
+    use: Labels nodes with relevant hardware information as one of the operators needed to run DPF on
+      OpenShift
+  - name: MetalLB
+    at: 1279
+    use: Deployed to make the HyperShift hosted control plane highly available in the OpenShift integration
+  - name: Cluster Network Operator
+    at: 1341
+    use: Its dormant DPU-host-mode functionality had to be restored and given a defined feature list for
+      the OpenShift integration
+  - name: Red Hat CoreOS
+    at: 1217
+    use: Brought to BlueField via a custom image layer with OVS-DOCA drivers, replacing Ubuntu as the
+      DPU OS
+Space - building a CMS with OVN Concepts:
+  video: joVVeEklhZA
+  projects:
+  - name: OVN
+    at: 141
+    use: spaced acts as a custom northd, translating the spacebound schema into its northbound database
+      using a northd-like processing engine
+  - name: OpenStack Neutron
+    at: 27
+    use: Lacks policy-based routing and deny security-group rules; spaced coexists via per-table northbound
+      ownership and may replace it entirely
+  - name: OVN-Kubernetes
+    at: 167
+    use: Its libovsdb Go library lets spaced read the spacebound database, but proved event-driven without
+      consistent reads or change tracking
+  - name: Open vSwitch
+    at: 377
+    use: A custom OVSDB schema holds CMS resources; its C library will get a Go wrapper for change tracking,
+      possibly open-sourced
+Programming OVS bridges using OVN Bridge Controller:
+  video: MR0pG26JsoE
+  projects:
+  - name: OVN
+    at: 194
+    use: Community chose to merge the bridge controller into it; the daemon and OVN Bridge database ship
+      in the 26.03 release
+  - name: Open vSwitch
+    at: 56
+    use: The controller opens an OpenFlow connection to ovs-vswitchd for each bridge and adds physical
+      mapping flows with a NORMAL action
+  - name: OVN-Kubernetes
+    at: 709
+    use: Its br-ex flows for host forwarding and UDNs could move to the bridge controller, with missing
+      matches easy to add
+  - name: go-openvswitch
+    at: 114
+    use: Crusoe's existing provider-bridge controller uses this library, which internally execs ovs-ofctl
+      to add and delete flows
+OvS and Socket Maps - Beyond ports as endpoints:
+  video: ONVxHA9chJU
+  projects:
+  - name: Open vSwitch
+    at: 82
+    use: Proposes sock(try) action enqueuing packets to application sockets, skipping the destination
+      IP stack; cost drops from 7395ns to 6190ns
+  - name: eBPF
+    at: 1120
+    use: Prototype approach runs the forwarding as a BPF program while vswitchd updates the map, but sacrifices
+      OVS debugging and tracing
+  - name: Linux kernel
+    at: 1246
+    use: Receives preliminary RFC patches implementing the socket table and sock-try forwarding; Cong
+      Wang replied suggesting just doing BPF
+  - name: OVN
+    at: 1595
+    use: Some workflows invoke conntrack up to three times per packet, so bypassing CT actions would save
+      considerable data-path overhead
+  - name: tcpdump
+    at: 1476
+    use: Would no longer work for forwarded packets because they bypass the stack point where the skb
+      is picked up
+'When CI Shouts Back: LLMs in the OVS CI Pipeline':
+  video: JCmHuCVmOVs
+  projects:
+  - name: Open vSwitch
+    at: 114
+    use: Ran LLM review experiments on its mailing-list patches; the custom Sonnet reviewer averaged about
+      six cents per patch
+  - name: PW-CI
+    at: 268
+    use: Quick-and-dirty seven-year-old bash scripts that broke patch reporting when pull-request support
+      was added; now being reworked with UNH
+  - name: Patchwork
+    at: 53
+    use: The team wanted an integration so mailing-list patches get automatic LLM feedback beyond static
+      analysis
+  - name: Linux kernel
+    at: 546
+    use: Its community's LLM review effort uses Sonnet 4, which the speaker adopted after local models
+      evaluated worse
+  - name: DPDK
+    at: 685
+    use: CodeRabbit started gating reviews when tested on it, and it also uses the same PW-CI infrastructure
+  - name: OVN
+    at: 323
+    use: Its robot also runs on the PW-CI infrastructure being reworked with UNH
+  - name: Git
+    at: 404
+    use: The RFC's review script can run across a series of git commits or a whole mailbox of patches
+  - name: Model Context Protocol
+    at: 172
+    use: Named among CodeRabbit's extra integrations, alongside Jira and Linear
+'AI-Powered Performance Insights: Integrating OVS/OVN automatic performance regression analysis with LLMs':
+  video: LT6FQG9fR3k
+  projects:
+  - name: OVN-Kubernetes
+    at: 958
+    use: Tested with UDN and CNI-density workloads; a tool reports regressions per downstream PR, with
+      upstream CI integration planned
+  - name: Orion
+    at: 817
+    use: Python library that queries the benchmark warehouse by fingerprint and runs e-divisive change-point
+      detection to flag regressions
+  - name: Orion-MCP
+    at: 1180
+    use: MCP server that answers whether a release or PR regressed and returns payload PR lists for LLM
+      culprit analysis
+  - name: OpenShift
+    at: 1388
+    use: Its payload and nightly builds are benchmarked continuously; a demo asked whether 4.21 regressed
+      in the last 20 days
+  - name: Open vSwitch
+    at: 1052
+    use: Its CPU usage on workers is a tracked benchmark metric, shown in Orion output and PR comparisons
+  - name: OVN
+    at: 1841
+    use: Run metadata is being decorated with OVN, OVN-Kubernetes and OVS versions so developers can segment
+      results by version
+  - name: kube-burner
+    at: 482
+    use: Creates high object density to measure pod/VM latency and component CPU, with watchers pushing
+      metrics to Elasticsearch
+  - name: k8s-netperf
+    at: 638
+    use: East-west benchmarking tool that deploys client/server pods and drives netperf or iperf across
+      pod and service scenarios
+  - name: ingress-perf
+    at: 714
+    use: Benchmarks ingress controllers over both classic Ingress and Gateway API using wrk, wrk2 and
+      Vegeta drivers
+  - name: Kubernetes
+    at: 211
+    use: Performance tests run against ephemeral clusters in Prow CI, meeting developers in their own
+      pipelines
+  - name: Prow
+    at: 190
+    use: CI system where the benchmark pipelines run as jobs, though it lacks an intuitive way to host
+      a proactive bot
+  - name: Elasticsearch
+    at: 218
+    use: External instance receiving exported benchmark results and metadata for later regression analysis
+  - name: OpenSearch
+    at: 2018
+    use: Data warehouse instance that the hosted Orion-MCP connects to for regression queries
+  - name: Apache Otava
+    at: 858
+    use: Provides the e-divisive change-point detection, comparing each run against a sliding window of
+      previous runs
+  - name: Prometheus
+    at: 612
+    use: Predefined metrics are collected during benchmarks and pushed to the external index alongside
+      results
+  - name: CRI-O
+    at: 1240
+    use: Named with kubelet as downstream-merged components whose large patch sets make regressions hard
+      to isolate
+  - name: Gateway API
+    at: 762
+    use: Benchmarked with the same ingress-perf tooling as the classic Ingress API
+  - name: ovn-heater
+    at: 2094
+    use: Suggested as an upstream OVN scale test whose HTML report could become JSON payloads feeding
+      the same pipeline
+  - name: Model Context Protocol
+    at: 1260
+    use: Protocol behind Orion-MCP, letting LLMs call tools that check regressions and report on PRs
+  - name: netperf
+    at: 663
+    use: Traffic driver supported by k8s-netperf for east-west benchmarks
+  - name: iperf3
+    at: 663
+    use: Also supported as a k8s-netperf driver for east-west traffic
+  - name: Vegeta
+    at: 732
+    use: HTTP load driver supported by ingress-perf for ingress benchmarks
+  - name: wrk
+    at: 732
+    use: HTTP load driver that ingress-perf supports alongside wrk2 and Vegeta
+  - name: wrk2
+    at: 732
+    use: HTTP load driver that ingress-perf supports alongside wrk and Vegeta

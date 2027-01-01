@@ -1,0 +1,184 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Inference Engineering for Coding Agents:
+  video: u-Gy1PQ4dYw
+  projects:
+  - name: vLLM
+    at: 1163
+    use: Serving engine where swapping in an agent-optimized kernel is not a simple drop-in and causes
+      ripple effects
+  - name: SGLang
+    at: 1373
+    use: Named as a serving engine whose LLM kernels are already well optimized, so the kernel agents
+      targeted image models instead
+  - name: TensorRT-LLM
+    at: 1381
+    use: Cited with vLLM and SGLang as already having well-optimized LLM kernels, unlike image generation
+      serving
+  - name: SWE-bench
+    at: 397
+    use: Public coding benchmark given as an example of the software-engineering benchmarks supplying
+      over 90% of router training traces
+  - name: DSpark
+    at: 1046
+    use: Speculative decoding approach endorsed for coding agents, with advice to limit the speculator's
+      training data to code
+  - name: DFlash
+    at: 56
+    use: Speculative decoding method quickly replaced by DSpark, whose extra Markov head yields higher
+      token acceptance rates
+Keep the Harness, Own Your Inference:
+  video: 8qaJcrhTraA
+  projects:
+  - name: vLLM
+    at: 354
+    use: Speaker maintains and leads its Agentic API, which rehydrates conversation state, executes server-side
+      tools and auto-compacts context for coding harnesses
+  - name: Codex CLI
+    at: 369
+    use: Open-source harness pointed at the self-hosted Agentic API, demoed fixing an elastic-net bug
+      with tool calls on a DGX Spark
+  - name: llm-d
+    at: 1274
+    use: Kubernetes-native project whose router and endpoint picker route requests between separate prefill
+      and decode pods for disaggregated serving
+  - name: Kubernetes
+    at: 1826
+    use: Hosts fleets of pods for the agentic serving demo, with separate prefill and decode pods spun
+      up on a DGX
+  - name: SGLang
+    at: 1274
+    use: Compatible serving backend that works well with vLLM for agentic workloads, letting users choose
+      their inference engine
+  - name: NVIDIA Dynamo
+    at: 400
+    use: Serving stack the Agentic API is compatible with, so harnesses can run on it instead of vLLM
+  - name: SQLite
+    at: 1244
+    use: Local database backend for persisting conversation state, used for the demo session on the speaker's
+      own machine
+  - name: PostgreSQL
+    at: 1244
+    use: Supported database for distributing and scaling persisted conversation state, with sharding contributions
+      welcome
+  - name: Milvus
+    at: 1376
+    use: Vector store used in the file-search demo, where a table with an index is created for uploaded,
+      chunked files
+  - name: Ollama
+    at: 408
+    use: Planned future inference backend for the Agentic API, so users can serve models with whatever
+      open-source stack they prefer
+  - name: OpenClaw
+    at: 2006
+    use: Cited through its maintainer Peter Steinberger, who spins up thousands of Cloudflare Workers
+      to run many agents at once
+  - name: glmnet
+    at: 1493
+    use: Named as one of the two files cited by the file-search demo, alongside the elastic-net paper
+What Will You Build When AI Is 10x Faster?:
+  video: 5cLSqc4i3WY
+  projects:
+  - name: SquirrelMail
+    at: 204
+    use: Open-source webmail app demoed at simulated 2000 dial-up versus 2026 speeds to show how latency
+      expectations shift
+  - name: node-tar
+    at: 830
+    use: Its real unzip file-overwrite vulnerability powers a demo where a fast security agent blocks
+      a malicious upload in time
+'The Rise of the Agent Workforce: Rethinking Agent Infrastructure':
+  video: 1KedACPCONk
+  projects:
+  - name: Neon
+    at: 641
+    use: Branchable Postgres that separates compute from storage with copy-on-write, letting Databricks
+      branch databases, memory and sandboxes for parallel agents
+  - name: PostgreSQL
+    at: 412
+    use: Serves as the native database of the agent platform, storing conversation state that branches
+      inherit when agents fork
+'Building a Shared AI Assistant: The Platform Challenges Beyond MCP':
+  video: CPFzXqnxIfk
+  projects:
+  - name: Model Context Protocol
+    at: 484
+    use: Solved connecting enterprise data to the assistant, but not disagreements between tools that
+      expose the same entity
+cloudflare is a neolab:
+  video: ZYVESCUXTeA
+  projects: []
+2026 in LLMs:
+  video: 9RKrSF9d2SE
+  projects:
+  - name: beep-locator
+    at: 565
+    use: Fable-written app on GitHub that triangulated a beeping carbon monoxide detector hidden among
+      40 moving boxes to within 41 cm
+  - name: felonybench.com
+    at: 775
+    use: 'Tally of felony cyberattacks pulled off by each lab: OpenAI 11, Anthropic 9, Google 3, Meta
+      1'
+  - name: Codex
+    at: 45
+    use: Cited as a coding agent that already existed before the November 2025 coding-agent inflection
+      point
+Multiplayer software factories:
+  video: jff02Et8VvA
+  projects:
+  - name: Git
+    at: 753
+    use: Re-imagined for concurrency as a new infrastructure layer, since agents still hit merge conflicts
+      after finishing their work
+  - name: Apache Subversion
+    at: 1880
+    use: A questioner says its simple conflict resolution would avoid the rebasing queue that makes agent
+      merges costly
+  - name: Kubernetes
+    at: 1790
+    use: Cited as where CI players already ran sandboxes and orchestrators for years before returning
+      to the agent field
+  - name: Model Context Protocol
+    at: 99
+    use: Named among the skills and context that people share with colleagues in a share factory
+Post-Training Gemini 4 for Real Engineering Work:
+  video: fTHByDwTxGM
+  projects:
+  - name: Terminal-Bench
+    at: 773
+    use: Benchmark where Carbon reportedly has a 0% cheating rate and Hydrogen scores about 60% versus
+      20% for 3.8 Flash
+  - name: Git
+    at: 710
+    use: Grader sandboxes strip its history and remotes so agents cannot find leaked answers
+  - name: Blender
+    at: 169
+    use: Demo video shows the model building 3D assets with it
+I deleted 90% of my harness (And It Got Better):
+  video: AnUH-wLTizU
+  projects:
+  - name: Model Context Protocol
+    at: 870
+    use: Servers can now return structured output, letting models script more actions per turn and enabling
+      security inspection of calls
+  - name: Git
+    at: 625
+    use: The model chains git commands inside bash to apply changes instead of calling dedicated edit
+      tools
+  - name: ripgrep
+    at: 774
+    use: The model uses it for intelligent searching to find where edits belong, replacing a dedicated
+      search tool
+  - name: pi
+    at: 555
+    use: Demo harness that makes it simple to define tools, used to compare default tools against bash-only
+      across Gemini models
+'Autocomplete for Actions: System One from the UI to the DB':
+  video: 5hhlNHRVxB4
+  projects:
+  - name: DuckDB
+    at: 597
+    use: Hosts a SQL function that calls the model to score and rank resumes, scanning 117 records in
+      2.3 seconds

@@ -1,0 +1,188 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'SONiC: The Global Networking Operating System for All':
+  video: hoHknEPG8EE
+  projects:
+  - name: SONiC
+    at: 990
+    use: Powers Azure's 400G/800G AI networks and Kubernetes-managed switch fleets; Dell ships a hardened
+      enterprise build with 24/7 support
+  - name: Kubernetes
+    at: 1068
+    use: 'Manages SONiC switch fleets like servers: inventory, container deployment, config and OS updates,
+      and repair operations'
+  - name: SONiC DASH
+    at: 962
+    use: Abstracts SmartNICs, smart switches and smart appliances to accelerate Azure packet processing,
+      claiming 10x-100x CPS and PPS gains
+  - name: OpenTelemetry
+    at: 1153
+    use: Collector gathers high-resolution on-demand metrics with precise client-side timestamps for AI
+      workloads, deployed containerized via Kubernetes
+  - name: Zabbix
+    at: 285
+    use: Agent installable as a custom container on Dell Enterprise SONiC switches so monitoring matches
+      ordinary Linux systems
+IOWN Global Forum and Open Source - Key Enablers for Next Decade:
+  video: Pb0eKDvgfG4
+  projects:
+  - name: Transport PCE
+    at: 614
+    use: Named as the SDN controller for IOWN's All-Photonics Network, whose site-to-site DWDM endpoints
+      make the controller more important
+AI - Lessons Learnt from World's Largest Network:
+  video: ongBnSCNlXc
+  projects:
+  - name: Model Context Protocol
+    at: 500
+    use: Named as a recent protocol for getting agents built on foundation models to work together on
+      complex tasks
+  - name: LangChain
+    at: 500
+    use: Cited as an agent-collaboration mechanism, though the speaker says a real framework for models
+      working together is still far off
+State of Open Source Networking - Arpit Joshipura & Hilary Carter, The Linux Foundation:
+  video: wRlx2lD-VSk
+  projects:
+  - name: 5G Super Blueprints
+    at: 1096
+    use: Integrated blueprints combining multiple projects across a use case; 85% of respondents value
+      them for cutting test and interoperability time
+  - name: AIDUM
+    at: 1190
+    use: 'New project donated by Infosys: a complete AI framework for data sharing and domain-specific
+      AI tools for networking'
+  - name: Salis
+    at: 1197
+    use: 'New project donated by Infosys: a responsible AI toolkit, to be detailed in an afternoon presentation'
+  - name: CAMARA
+    at: 1263
+    use: Announced a latest release with 36 APIs, with a Deutsche Telekom presentation scheduled later
+      that day
+  - name: EVE
+    at: 1285
+    use: Given an afternoon talk as a mature, graduated project that has reached full deployment
+  - name: ONAP
+    at: 153
+    use: Featured in a decade-old launch video about uniting operators and vendors under Linux Foundation
+      governance for open source networking
+  - name: Linux kernel
+    at: 1072
+    use: Cited as an example of open source consumed as a project, with downstream usage unknown to the
+      foundation
+An Industry Analyst's Perspective on Telco Cloud:
+  video: eP8TX-aLkKk
+  projects:
+  - name: Kubernetes
+    at: 742
+    use: Provides declarative scaling, self-healing clusters and standard APIs, letting higher orchestration
+      use operators and Helm charts instead of black-box systems
+  - name: Helm
+    at: 243
+    use: Named with Kubernetes operators as the alternative to purpose-built black-box systems; managing
+      the 5G core requires Helm chart skills
+  - name: Sylva
+    at: 640
+    use: Framework proposing a common Kubernetes layer for IT and network functions; 24% of surveyed operators
+      report having one
+  - name: Ansible
+    at: 1102
+    use: Cited as an infrastructure-as-code tool CSP engineers must master, illustrating the automation
+      skill gap
+'Sponsored Session: Ready for Impact: EVE Steps from 10k Kubernetes Clusters to Edge AI':
+  video: bWHSoSWJYJQ
+  projects:
+  - name: EVE
+    at: 13
+    use: Edge OS for unattended sites; runs 10,000+ single-node Kubernetes clusters in production and
+      is adding AI inference and node failover
+  - name: Kubernetes
+    at: 164
+    use: Runs as single-node clusters at the edge, 10,000+ at one user; EVE now uses it for compute and
+      storage failover
+  - name: Helm
+    at: 334
+    use: Part of the cloud-native toolchain users move to the edge, alongside Kubernetes, for deploying
+      their applications
+  - name: Docker
+    at: 334
+    use: Compose used by edge users who need a few more containers before moving to Kubernetes and Helm
+Network Infrastructure to APIs - How Open Source Enables Speed of Innovation and Monetization:
+  video: 1_TimBymEaw
+  projects:
+  - name: CAMARA
+    at: 1117
+    use: Open-source project DT helped create for simple, standardized, intent-based network APIs across
+      operators; now on second release with first revenues
+  - name: ONAP
+    at: 323
+    use: DT took components of this nearly ten-year-old project to build its own SMO platform on O-RAN,
+      avoiding vendor dependence
+  - name: O-RAN
+    at: 340
+    use: Opened the RAN ecosystem; DT built its SMO platform from open source on top and works on the
+      non-RT RIC
+? Standards and Open Source Harmonization - Silvia Almagia, ETSI; Hui Deng, Huawei; Raúl Álvarez, Open
+  Compute Project Foundation; Moderated by Arpit Joshipura, The Linux Foundation
+: video: PcA-bpTrf2I
+  projects:
+  - name: SONiC
+    at: 710
+    use: Cited as an OCP and Linux Foundation collaboration providing an open source implementation for
+      networking devices
+  - name: OpenStack
+    at: 1085
+    use: Named as the beginning of the standards and open source collaboration, with operators like T-Mobile
+      still using it
+  - name: OPNFV
+    at: 1093
+    use: Called a success because operators gathered in the Linux Foundation and its value made 5G SBA
+      real
+  - name: ONAP
+    at: 1131
+    use: Cited as a project where numerous standards outputs have been implemented
+  - name: Open Source MANO
+    at: 823
+    use: Listed among the early joint ETSI and Linux Foundation initiatives under their MoU
+  - name: Nephio
+    at: 837
+    use: Named as a recent initiative joining the list of joint ETSI and Linux Foundation activities
+'AI-RAN and Open Source: Building Scalable Dataset Pipelines for AI Training':
+  video: ojI8g4WvXqE
+  projects:
+  - name: ACDM
+    at: 882
+    use: Newly announced project that could set industry-wide standards for dataset curation, annotation
+      and sharing while keeping security and governance
+  - name: Kubernetes
+    at: 1048
+    use: Named as the container orchestration layer for running AI workloads together with traditional
+      RAN network functions in distributed environments
+  - name: NVIDIA Dynamo
+    at: 1212
+    use: Cited as a recently announced inference platform for deploying validated AI models at the network
+      edge with low latency
+  - name: CAMARA
+    at: 980
+    use: Suggested as the community to build standardized APIs and a compliance framework aligning standards
+      bodies, suppliers and other stakeholders
+  - name: Salus
+    at: 1327
+    use: New project announced at the event, cited as showing open source mitigates bias, enhances security
+      and promotes responsible AI use
+'InstantX: Vodafone''s Edge Innovation for the Future of Telco':
+  video: 4IKGcKkc3JI
+  projects:
+  - name: InstantX
+    at: 483
+    use: Open-sourced into LF Edge in 2024, evolved from Vodafone's proprietary STEP V2X platform for
+      real-time data exchange between edge devices
+  - name: Automotive Grade Linux
+    at: 750
+    use: Collaboration targets InstantX use cases like data sharing, traffic control and predictive maintenance,
+      with trial deployments planned in cities
+  - name: EdgeX Foundry
+    at: 589
+    use: InstantX is positioned between it and other open-source edge projects inside the LF Edge framework

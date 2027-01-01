@@ -1,0 +1,311 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Networking for AI:
+  video: dgUppMyhffw
+  projects: []
+Beyond RPKI Origin Validation, what do we gain with RFC9234 (BGP roles) and ASPA:
+  video: ECjCo7pNnyg
+  projects:
+  - name: OpenBGPD
+    at: 838
+    use: Has supported RFC 9234 roles and OTC for a long time and now also validates ASPA provider lists
+  - name: FRRouting
+    at: 1325
+    use: Long-time RFC 9234 supporter whose ASPA code merged to mainline yesterday, shipping in the next
+      release, probably 10.9
+  - name: BIRD
+    at: 1183
+    use: Open-source router named as supporting both RFC 9234 roles and, as of now, ASPA validation
+'The Cloud-Native Advantage: Intent-based Network Automation':
+  video: WmebR1Lf5lE
+  projects:
+  - name: Schema Driven Configuration (SDC)
+    at: 405
+    use: Nokia-initiated, CNCF-owned operator reconciling prioritized config intents over NETCONF or gNMI,
+      in production for Swisscom's 5G core
+  - name: Kubernetes
+    at: 239
+    use: Its resource model, custom resources and operator control loops are the pattern SDC applies to
+      network device configuration
+  - name: Helm
+    at: 75
+    use: Deploys the network function pods, but their running configuration still had to be pushed imperatively
+      per instance via NETCONF
+  - name: Ansible
+    at: 854
+    use: Cited as a way engineers change device config out of band, which SDC then surfaces as a deviation
+  - name: NetBox
+    at: 1450
+    use: An audience member names it as a source of truth when asking how intents get generated end to
+      end
+  - name: Prometheus
+    at: 306
+    use: Named as an example of a commonly used third-party Kubernetes operator
+  - name: External Secrets Operator
+    at: 306
+    use: Named as an example of a commonly used third-party Kubernetes operator
+  - name: cert-manager
+    at: 314
+    use: Named as an example of a commonly used third-party Kubernetes operator
+Managing IP Allocation with an Open-Source DDI:
+  video: 70M_GdX4QBA
+  projects:
+  - name: Infrahub
+    at: 613
+    use: Serves as the IPAM and source of truth whose modeled dependencies dynamically generate DNS entries
+      and DHCP reservation pools
+  - name: Kea
+    at: 841
+    use: Runs DHCP with only reservations and pools defined from the source of truth; dynamic DNS updates
+      work alongside PowerDNS
+  - name: PowerDNS
+    at: 427
+    use: DNS server configured through its REST API; only A records, CNAMEs and zones are defined from
+      the source of truth
+  - name: Ansible
+    at: 544
+    use: Its event-driven variant parses Infrahub webhooks with rulebooks and runs playbooks against Kea
+      and PowerDNS, plus periodic reconciliation
+  - name: Terraform
+    at: 453
+    use: Used in the first attempt to configure PowerDNS, dropped because running separate tooling alongside
+      bash cron jobs invited drift
+  - name: ISC DHCP
+    at: 421
+    use: Named as the older ISC server whose replacement is Kea, in the speaker's first-approach component
+      list
+  - name: AWX
+    at: 584
+    use: The open-source option the speaker might migrate to later, though it lacks the event-driven Ansible
+      function for now
+  - name: NetBox
+    at: 267
+    use: The IPAM in an advanced DIY stack with Kea and BIND, lacking the unified API a commercial DDI
+      provides
+  - name: BIND
+    at: 267
+    use: Cited as the DNS server in a do-it-yourself Kea/NetBox stack that misses the unified management
+      plane of a DDI
+  - name: OPNsense
+    at: 213
+    use: Example of a firewall virtual appliance running DNS and DHCP while IP addressing lives in one
+      administrator's head
+  - name: Grafana
+    at: 953
+    use: Used with Prometheus to monitor the DDI systems, keeping telemetry out of the source of truth
+  - name: Prometheus
+    at: 953
+    use: Part of the monitoring stack with Grafana; telemetry and logs are deliberately not fed back into
+      Infrahub
+Automating Target Discovery in the gNMIc Operator:
+  video: uklb2SgRzf8
+  projects:
+  - name: gNMIc Operator
+    at: 307
+    use: Started in 2026, runs gNMIc collectors on Kubernetes; the thesis adds automatic target discovery
+      synced from a source of truth
+  - name: gNMIc
+    at: 245
+    use: Command-line client and telemetry collector that subscribes to gNMI devices; config changes need
+      downtime and it lacks high availability
+  - name: NetBox
+    at: 590
+    use: Demo source of truth; the operator pulls targets every 12 hours via REST and gets webhook pushes
+      when devices change
+  - name: Kubernetes
+    at: 376
+    use: Hosts the operator; a controller manages its custom resources and collector pods scale like any
+      other pod
+  - name: containerlab
+    at: 576
+    use: Runs the virtualized router targets that stream gNMI telemetry in the live demo
+  - name: Prometheus
+    at: 408
+    use: Part of the monitoring stack that receives telemetry output from the collector pods
+  - name: Grafana
+    at: 408
+    use: Dashboards display the collected telemetry; boxes turn green once data arrives from the targets
+  - name: OpenConfig
+    at: 227
+    use: Publishes the gNMI framework; its YANG paths define which telemetry data a subscription collects
+  - name: gRPC
+    at: 227
+    use: Framework gNMI is based on, described as the implementation of the streaming telemetry approach
+  - name: Infrahub
+    at: 520
+    use: Named as a source of truth that can sync targets to the operator, like NetBox
+  - name: Consul
+    at: 529
+    use: Mentioned as a possible future extension the target-sync mechanism could support, alongside NetBox
+      and Infrahub
+'From Lab to Production: The Hard Parts of Agentic NetOps':
+  video: MTVdgd6WK_8
+  projects:
+  - name: ClickHouse
+    at: 616
+    use: Example metrics database queried by agent-written read-only SQL, guarded by AST-level rewriting
+      that caps rows and blocks unsafe queries
+  - name: Model Context Protocol
+    at: 1257
+    use: The past way for agents to interact with tools, now shifting toward CLI use and then full code
+      generation
+  - name: iptables
+    at: 318
+    use: Failure example where the agent inspected only one chain and missed other chains that affect
+      the traffic
+  - name: LibreNMS
+    at: 1634
+    use: Monitoring tool that collects SNMP metrics and exposes APIs, letting the agent choose its own
+      API calls for data
+  - name: Zabbix
+    at: 1634
+    use: Named beside LibreNMS as an SNMP-metric tool with an API the agent can query directly
+On-prem LLM cluster for network and security analyses:
+  video: KHmfNnx535U
+  projects:
+  - name: vLLM
+    at: 882
+    use: Chosen to serve the models on the GPU cluster; gets patched for every new model during day-one
+      stabilization
+  - name: Model Context Protocol
+    at: 1221
+    use: Integration layer that lets agents talk to network data without polluting the context window;
+      enterprise-managed authorization is very new
+  - name: containerlab
+    at: 211
+    use: Builds the multi-vendor lab networks the team drives with LLMs for labbing, testing and evaluation
+  - name: Pydantic AI
+    at: 898
+    use: Requests structured JSON from the LLM; on-prem models sometimes return broken JSON, so they built
+      a normalizing proxy
+  - name: Infrahub
+    at: 323
+    use: Source of truth for network intent that the agent compares configs against during investigations
+  - name: OpenClaw
+    at: 1251
+    use: Cited as the model for netclaw-style network agents; giving them full device access is not production-ready
+  - name: PiKVM
+    at: 823
+    use: Provides the HDMI-over-IP lights-out management that the DGX Spark nodes lack
+  - name: OpenCode
+    at: 1296
+    use: Local coding harness whose web-fetch and shell tools can leak data even with an on-prem LLM
+  - name: Codex
+    at: 1296
+    use: Named with other coding harnesses that can still leak data to the internet despite the local
+      LLM
+  - name: Git
+    at: 1279
+    use: Mentioned as how team members with local LLM setups share their work and workflows
+'From Connectivity to Cyber Resilience : Defense in Depth for the connected Enterprise':
+  video: xQJpbnAkCK0
+  projects: []
+Small BNGs:
+  video: hnC82wCm0mY
+  projects: []
+'The Accidental Platform Team: Kubernetes Operators at Swisscom':
+  video: 7kWNTz5mPek
+  projects:
+  - name: Kubernetes
+    at: 17
+    use: Hosts Swisscom's 5G mobile core, about 2,000 network functions on 32 servers per core, with operators
+      reconciling high-level network intents
+  - name: NetBox
+    at: 206
+    use: Serves as the IP management system and inventory that engineers previously filled by hand, now
+      driven by an operator
+  - name: Headlamp
+    at: 767
+    use: Open-source cluster UI offered to users who prefer graphics over YAML; they added a custom-resource
+      view and plugins
+  - name: SDC
+    at: 1106
+    use: Being rolled out as the second step to configure cloud-native workloads declaratively; imperative-step
+      handling is debated in its GitHub issues
+  - name: NetBox Operator
+    at: 1191
+    use: Open-sourced because it is generic and holds no Swisscom domain knowledge, unlike the team's
+      other operators
+  - name: CRD Wizard
+    at: 726
+    use: Gives a UI with per-field documentation for custom resource definitions out of the box, helping
+      non-Kubernetes users start
+  - name: Ansible
+    at: 215
+    use: Inventory variables fed simple playbook pipelines that generated configs before the operators;
+      playbook skills also eased later template work
+  - name: MetalLB
+    at: 223
+    use: Peering for each network function required creating its custom resources on the cluster, previously
+      done by hand through pipelines
+  - name: Git
+    at: 862
+    use: Each change becomes a reviewable merge request, and the operator commits resolved configuration
+      values back to Git before applying them
+  - name: GitLab
+    at: 661
+    use: Some engineers objected they could just run changes themselves through its pipelines, an adoption
+      hurdle the team had to answer
+  - name: Kro
+    at: 1360
+    use: Templating engine tried so network engineers write CRD templates like playbooks, separating domain
+      knowledge from operator implementation
+  - name: PowerDNS
+    at: 455
+    use: Named among the open-source projects they use; attendees also heard about it in an earlier talk
+      at the event
+  - name: PHP Weathermap
+    at: 1484
+    use: An audience network engineer cited hand-building his weather maps as toil the new automation
+      could spare him
+'Internet Domain Blocking: Current Legal Situation and Outlook on the Current Revision of the Telecommunications Act':
+  video: bsemYuiTfz4
+  projects: []
+FRRouting Open Discussion:
+  video: ivgjZ7B6Xo8
+  projects:
+  - name: FRRouting
+    at: 55
+    use: Open-source routing suite forked from Quagga; the session collected operator feedback on config
+      reloads, feature pace, monitoring and YANG gaps
+  - name: Quagga
+    at: 161
+    use: Routing suite NetDEF maintained until its community process broke down; the maintainers forked
+      it to start FRRouting
+  - name: SONiC
+    at: 80
+    use: Nokia's and Cisco's 8000-series distributions ship FRRouting as their routing stack
+  - name: OpenBGPD
+    at: 120
+    use: Suggested as a better fit than FRRouting for route servers, an area where FRR lacks community
+      feedback
+  - name: BIRD
+    at: 120
+    use: Named with OpenBGPD as a stronger route-server option than FRRouting
+  - name: Prometheus
+    at: 954
+    use: Audience question on whether exporting FRR metrics straight to it is the recommended monitoring
+      approach
+  - name: OpenConfig
+    at: 1192
+    use: Its models were implemented in FRRouting but barely used, and maintainers discuss removing them
+      again
+  - name: frr_exporter
+    at: 954
+    use: Named by an audience member as the tool some use to export FRR metrics to Prometheus
+  - name: Monit
+    at: 1029
+    use: Server monitoring tool Winter likes because it can also take corrective actions on the box itself
+Retro Networks:
+  video: L4rc3l15crM
+  projects:
+  - name: TPC-3CCFGCLI
+    at: 683
+    use: Reimplemented in 8086 assembly with LLM help, letting a 3C509B be configured on a PC/XT in under
+      256 KB RAM
+  - name: Ghidra
+    at: 817
+    use: Used to examine the disassembly of 3Com's original configuration utility after Sourcer, to map
+      its call graphs

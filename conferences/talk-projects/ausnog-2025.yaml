@@ -1,0 +1,191 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'No Packet Left Behind: AWS''s approach to building and operating reliable networks':
+  video: GeE-4V7iXek
+  projects:
+  - name: Batfish
+    at: 1166
+    use: Open-source config validator that AWS acquired; checks routing-policy and ACL changes via automated
+      reasoning without running vendor OSes
+  - name: containerlab
+    at: 1258
+    use: Cited for building virtual network labs to test changes pre-deployment; AWS reinvented a proprietary
+      equivalent that works at its scale
+  - name: netlab
+    at: 1258
+    use: Named as another virtual lab tool for testing network changes before deployment; AWS uses its
+      own internal system instead
+  - name: FRRouting
+    at: 1780
+    use: 'Day-zero bug: eBGP confederation cluster lists exceeding 64 cluster IDs crash BGP repeatedly;
+      the upstream fix apparently never landed'
+'Building AI Clusters: What Network Engineers need to know':
+  video: ReuAmLGa5O8
+  projects:
+  - name: NCCL
+    at: 628
+    use: NVIDIA's collective library that builds the GPU-to-GPU topology, such as rings across servers
+      and rail switches, over which collectives run
+  - name: PyTorch
+    at: 234
+    use: Shown as a leading AI programming framework whose pseudo-code exposes the NCCL layer so users
+      can tune collective communication
+  - name: RCCL
+    at: 92
+    use: AMD's collective communication library that abstracts the distributed infrastructure; also named
+      as consuming libfabric's Ultra Ethernet work
+  - name: ROCm
+    at: 149
+    use: Named as AMD's software layer facilitating workloads running on GPUs, the counterpart to NVIDIA's
+      CUDA
+  - name: TensorFlow
+    at: 69
+    use: Named with PyTorch as one of the two biggest programming frameworks used for AI training
+  - name: DeepSpeed
+    at: 69
+    use: Named as a tool consumed alongside the main programming frameworks in the AI cluster software
+      stack
+  - name: Ray
+    at: 69
+    use: Named as another tool used alongside the major programming frameworks for distributed AI workloads
+  - name: libfabric
+    at: 1882
+    use: Linux library work underway so the Ultra Ethernet transport can be consumed directly by NCCL
+      and RCCL
+Evolution of Transport Protocols:
+  video: nc6Qb-LvPos
+  projects:
+  - name: Linux kernel
+    at: 860
+    use: Adopted CUBIC as its default TCP congestion control, which is why CUBIC dominates Internet traffic
+AARNet - Australia's Academic and Research Network:
+  video: oVw9q91Yv1w
+  projects:
+  - name: NetBox
+    at: 1536
+    use: Inventory system where a circuit designer allocates devices, interfaces and IP addresses for
+      a backbone link before orchestration
+The Scourge of Excessive AS-SETs:
+  video: 2FVJlXDPV_w
+  projects:
+  - name: bgp.tools
+    at: 465
+    use: Expands AS-MTU to about 43,000 ASNs, over half of the roughly 83,000 routed ASNs, and ranks the
+      worst AS-SETs
+  - name: bgpq4
+    at: 518
+    use: Generating a Junos filter for AS-MTU produces 1.3 million lines, or 271,000 aggregated, covering
+      1.8 billion IPv4 addresses
+  - name: PeeringDB
+    at: 605
+    use: Requires entries to declare which IRR database holds their objects, because AS-SET expansion
+      varies wildly by source IRR
+How far can you get with IX Route Servers?:
+  video: 6yapG6nV7O0
+  projects:
+  - name: bgp.tools
+    at: 223
+    use: Its BGP collector on 113 IXes, ICMP-capturing satellite machines and monthly IP map powered the
+      outbound and inbound route-server reachability measurements
+A smaller NBN Aggregation Network:
+  video: SPfKzz3Awek
+  projects:
+  - name: NetBox
+    at: 292
+    use: Held golden config and patching run sheet templates as single source of truth; documenting a
+      deployment produced its config
+'Rethinking Network Troubleshooting: Smarter Tools and Better Visibility at Nexthop':
+  video: f0u0XZHcrDs
+  projects:
+  - name: pmacct
+    at: 1102
+    use: Runs flow monitoring with BGP sessions to every router for route association and SNMP to match
+      ifIndex to interfaces
+  - name: Apache Kafka
+    at: 1133
+    use: 'Already-running queue reused for the pipeline: flow data feeds ClickHouse and the ping agent
+      fetches targets from a topic'
+  - name: ClickHouse
+    at: 1133
+    use: Consumes the queued flow data at its own rate for storage and dashboards
+  - name: Grafana
+    at: 1142
+    use: Visualizes all flow and ping data, with per-AS latency, jitter and packet-loss dashboards built
+      on demand
+  - name: NetBox
+    at: 308
+    use: Its scripts feature syncs device IP data from Observium, generates LOAs and reconciles cross-connects
+      against data center APIs
+  - name: Observium
+    at: 207
+    use: Plug-and-play SNMP poller whose device IP data is synced into NetBox; polls enough to expose
+      router SNMP memory leaks
+  - name: Zabbix
+    at: 227
+    use: Used for up/down alerts, threshold monitoring and server monitoring, also polling everything
+      by SNMP
+  - name: Akvorado
+    at: 1094
+    use: Recommended flow-monitoring stack for everyone else; the speaker instead runs a separate stack
+      reaching roughly the same result
+  - name: iperf3
+    at: 943
+    use: Ships in the Arista EOS base image; route engines reached 237Mbps, then 1.21Gbps with safeguards
+      disabled
+  - name: iptables
+    at: 951
+    use: Rules were added for iperf; clearing them barely changed throughput, so control-plane protection
+      was the real limiter
+  - name: LibreNMS
+    at: 207
+    use: Named as the equivalent plug-and-play SNMP poller other operators might be running instead
+  - name: strace
+    at: 1079
+    use: Confirmed the router's traceroute and ping tools just set socket options and bind to the device
+  - name: SmokePing
+    at: 1362
+    use: The jitter-graph style you can reproduce by pinging targets like 8.8.8.8 rapidly enough
+  - name: AlmaLinux
+    at: 893
+    use: The distribution underneath current Arista EOS route engines, version 9.4
+  - name: CentOS
+    at: 901
+    use: The distribution underneath slightly older Arista EOS versions, release 7
+  - name: netfilter
+    at: 855
+    use: Named among the familiar Linux technologies layered between the host OS and applications on Arista
+      EOS
+  - name: eBPF
+    at: 855
+    use: Named alongside netlink and netfilter as standard Linux technology inside Arista EOS
+'Network State Checking: A Case Study in Automation':
+  video: FL28XtauK7o
+  projects:
+  - name: Bender
+    at: 478
+    use: REANNZ's automation monorepo, begun as a config parser, that hosts the config generators and
+      pre/post-migration state diffing tooling
+  - name: perfSONAR
+    at: 940
+    use: Measurement toolkit on thousands of servers; its dirt-simple internet connectivity made it the
+      first service migrated to prove each cutover
+Cryptography in the Quantum Era:
+  video: hqlpCY1CUVk
+  projects: []
+Designing a mikrotik cgnat solution that scales:
+  video: 2rpbAIkkARg
+  projects: []
+The comfortable complexity of Overlays:
+  video: fbZDDJb0sdM
+  projects: []
+Transport Protocols Evolution or how to migrate your configuration today.:
+  video: O664YnFGpbQ
+  projects: []
+How geopolitics is rerouting submarine cables:
+  video: 1S9CBUmAkXs
+  projects: []
+BFD going down... from BGP timers expiring?:
+  video: Ldsz3tRvEX8
+  projects: []

@@ -1,0 +1,81 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Change with Confidence: Containerlab at Proton':
+  video: RtJqWRYKf88
+  projects:
+  - name: containerlab
+    at: 801
+    use: Runs vendor-faithful NOS containers so a whole fabric fits on a laptop; lab-validated configs
+      and scale numbers held on hardware
+  - name: Clabernetes
+    at: 1536
+    use: Next step for labbing the entire network estate, since one data center already maxes out a single
+      laptop
+  - name: gNMIc
+    at: 684
+    use: Its maintainers include Nokia staff; used to push lab-modeled configs onto 36 devices with no
+      post-deploy changes
+  - name: SONiC
+    at: 408
+    use: Evaluated as an option; no edge router meant keeping the MX304, and configs sent to FRR silently
+      did nothing
+  - name: FRRouting
+    at: 562
+    use: Under SONiC, accepted configurations that then did nothing — a real bug found during the evaluation
+  - name: Oxidized
+    at: 1418
+    use: Backs up all production device configurations into a git repo that feeds the containerlab change
+      pipeline
+  - name: Docker
+    at: 1397
+    use: Hosts the shared lab server replacing a physical lab; its network carries containerlab's out-of-band
+      management
+  - name: GNS3
+    at: 957
+    use: 'Contrasted with containerlab: labs there consume the day being built or rebuilt before any testing'
+  - name: EVE-NG
+    at: 957
+    use: Named with GNS3 as a lab tool where rebuilding the lab eats the day, unlike reproducible containerlab
+  - name: QEMU
+    at: 280
+    use: Juniper's vQFX and vMX lab images were bloated VMs on it, hard to obtain and connect correctly
+  - name: jq
+    at: 1905
+    use: Strips the out-of-band configuration block from production configs so they run in a containerlab
+      topology
+  - name: Git
+    at: 1418
+    use: Holds the repository of Oxidized configuration backups that the lab pipeline starts from
+  - name: Kubernetes
+    at: 1519
+    use: Named as the cluster where Clabernetes spreads containerlab topologies across many machines
+  - name: Debian
+    at: 1224
+    use: Became SR Linux's base OS in an upgrade that forgot to enable SSD trim, filling leaf switch disks
+  - name: CentOS
+    at: 1224
+    use: The base OS SR Linux swapped away from when moving to Debian, in the upgrade that missed SSD
+      trim
+Network Observability Innovations at the IETF:
+  video: IAJaIFwwkxA
+  projects:
+  - name: Apache Kafka
+    at: 1577
+    use: Message broker that YANG-Push telemetry is married to, carrying notifications with schema-ID
+      headers so consumers can validate and index them
+  - name: OpenConfig
+    at: 2007
+    use: Subscribable via YANG-Push like vendor models, but still YANG 1.0, not 1.1, a price of the impatience
+      detour
+Building Modern & Scalable DC Fabrics:
+  video: OuGXD0PPRnw
+  projects:
+  - name: containerlab
+    at: 1463
+    use: Came out of Nokia's data center journey in 2022, and the speaker assumed the audience already
+      knew it well
+  - name: gNMIc
+    at: 1454
+    use: Open-source Nokia contribution for getting telemetry from switches spread faster

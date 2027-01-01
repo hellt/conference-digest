@@ -1,0 +1,140 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'KEYNOTE: Demystifying RPKI: Exploring Tools to Simplify ROA Planning and Visualize Validation':
+  video: -Fwz65uQp3E
+  projects:
+  - name: RPKI-ROA Planner
+    at: 4472
+    use: Correlates IRR route objects, current routes and RIPE routing history for a prefix into candidate
+      ROAs, sequenced for safe creation
+  - name: RPKI-ROA Visualizer
+    at: 5275
+    use: Shows bit by bit how a ROA is evaluated against a BGP route, with preset Valid, Invalid and not-found
+      examples
+  - name: RPKI-ASPA Planner
+    at: 4694
+    use: Suggests an ASPA for an ASN from CAIDA AS-relationship data and routing fan-out; experimental,
+      works best at the Internet's edge
+  - name: RouteViews
+    at: 4858
+    use: Supplies a current snapshot of routes in the research and education infrastructure, where more-specifics
+      are not uncommon
+  - name: RIPE RIS
+    at: 4878
+    use: Provides the planner's current and historical routing data, with history shown as days since
+      RIPE last saw each route
+  - name: Internet Routing Registry (IRR)
+    at: 4934
+    use: Route objects feed the planner as evidence of possible origins, revealing hints like DDoS scrubbing
+      services and disaster-recovery sites
+  - name: CAIDA AS Relationships
+    at: 4721
+    use: Daily-refreshed AS-relationship dataset the ASPA planner uses to identify providers, though routing
+      data can add ones it misses
+Routing Security Update:
+  video: HGTbhKYk_0g
+  projects:
+  - name: IRR explorer
+    at: 5265
+    use: A member uses it to look up any route and see how to fix it, unlike ARIN's planned own-resources-only
+      view
+'KEYNOTE: The Nine Lives of an Early Adopter: Leading Cats to Water in the IPv6 Era':
+  video: -Fwz65uQp3E
+  projects:
+  - name: Docker
+    at: 17747
+    use: Cited as where IP addressing would stop if application designers invent their own agent addressing,
+      making networks dumb pipes
+  - name: Linux kernel
+    at: 19859
+    use: Named with Apple and Microsoft as a platform that now provides a client address translator, supporting
+      IPv6-only operation
+Engineering Update:
+  video: HGTbhKYk_0g
+  projects:
+  - name: Kubernetes
+    at: 1057
+    use: ARIN migrated its public-facing services to Kubernetes alongside its data center move, which
+      also enabled bringing ARIN Online into SOC 2 scope
+  - name: rpki-client
+    at: 1168
+    use: Already implements RPKI Trust Anchor Constraints, an ACL-like mechanism attesting which resources
+      belong in each registry
+Grant Reports:
+  video: HGTbhKYk_0g
+  projects:
+  - name: IPv6 Test Pod
+    at: 7965
+    use: Free preconfigured device giving US applicants about seven SSIDs of dual-stack, NAT64/DNS64 and
+      IPv6-mostly networks over an IPv6 tunnel
+  - name: GNU AutoGen
+    at: 7677
+    use: Grant adds native Markdown output so NTP documentation generates from one source into man pages,
+      HTML and website
+  - name: NTP
+    at: 7693
+    use: Four-decade-old project whose documentation sits in inconsistent silos; the Markdown work paves
+      the way for a full documentation upgrade
+  - name: regCtl
+    at: 9225
+    use: Command-line tool normalizing RDAP responses across RIRs; the grant added a public web UI with
+      search and normalized views
+  - name: NetworkManager
+    at: 8666
+    use: Release 1.58 will add CLAT support for IPv6-mostly networks; the speaker tested it and found
+      a few corner cases
+  - name: HPN-SSH
+    at: 8943
+    use: High-performance OpenSSH fork that the pod project helped implement Happy Eyeballs support, hoping
+      it flows back upstream
+  - name: OpenSSH
+    at: 8948
+    use: Upstream implementation that HPN-SSH hopes its Happy Eyeballs support will eventually be merged
+      into
+  - name: Hugo
+    at: 7767
+    use: Static site generator NTF migrated to in 2021, replacing WordPress and wiki sites to cut patching
+      and attack surface
+  - name: WordPress
+    at: 7787
+    use: Legacy content platform NTF moved off because it needed frequent security patching and had a
+      high attack surface
+  - name: FreeBSD
+    at: 8683
+    use: Supports CLAT in its packet filter, but you have to configure it yourself
+  - name: OpenBSD
+    at: 8683
+    use: Supports CLAT in its packet filter, but you have to configure it yourself
+  - name: PeeringDB
+    at: 9277
+    use: The new regCtl web UI links to it when you look up an ASN
+  - name: Open Pipes
+    at: 9176
+    use: New initiative 20C says it just started, listed among its open-source automation projects
+Registry Integrity and Oversight:
+  video: 3jGjPBGK03c
+  projects: []
+Policy Implementation and Experience Report:
+  video: -Fwz65uQp3E
+  projects: []
+'Policy Block: Draft Policy ARIN-2025-3: Change Section 9 Out Of Region Use Minimum Criteria':
+  video: HGTbhKYk_0g
+  projects: []
+'Policy Block: Draft Policy ARIN-2025-8: Reserve 4.10 Space for In-Region Use':
+  video: HGTbhKYk_0g
+  projects: []
+Advisory Council Working Group Updates:
+  video: -Fwz65uQp3E
+  projects: []
+'Policy Block: Draft Policy ARIN-2026-1: Taking IP To Other Planets (TIPTOP)':
+  video: HGTbhKYk_0g
+  projects: []
+Number Resource Organization Number Council and RIR Governance Document Status Update:
+  video: -Fwz65uQp3E
+  projects:
+  - name: PeeringDB
+    at: 26365
+    use: Suggested by an audience member as a helpful course topic to add to ARIN Academy's e-learning
+      modules

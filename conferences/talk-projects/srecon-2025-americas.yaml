@@ -1,0 +1,463 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Improving the SRE Experience for 10 Years as a Free, Open, and Automated Certificate Authority:
+  video: 9jfpUHwLQsU
+  projects:
+  - name: Let's Encrypt
+    at: 301
+    use: Free, open, fully automated certificate authority issuing millions of certificates daily, now
+      ending OCSP and adding six-day certificates
+  - name: Boulder
+    at: 682
+    use: Let's Encrypt's open-source CA software on GitHub, published to show its workings rather than
+      for others to run
+  - name: Certbot
+    at: 849
+    use: Python script that was Let's Encrypt's first client for issuing certificates, before ACME spread
+      into other software
+  - name: Sunlight
+    at: 2044
+    use: New certificate transparency log implementation of the static CT API, served from static object
+      storage with no custom read-path code
+  - name: Prossimo
+    at: 1409
+    use: ISRG sibling project funding memory-safe infrastructure, making ntpd-rs, Hickory, rustls and
+      River production quality
+  - name: ntpd-rs
+    at: 1418
+    use: Memory-safe Rust NTP implementation being deployed because certificate validity dates make accurate
+      time critical for a CA
+  - name: Hickory DNS
+    at: 1442
+    use: Memory-safe DNS resolver being deployed next, since validation challenges and CAA checks make
+      DNS lookups fundamental to the CA
+  - name: rustls
+    at: 1488
+    use: TLS implementation being evaluated for the NGINX front-end load balancers
+  - name: River
+    at: 1496
+    use: Reverse proxy written purely in Rust, being considered for future deployment
+  - name: Divvi Up
+    at: 1011
+    use: ISRG's privacy-preserving metrics project, one of the nonprofit's three projects
+  - name: MariaDB
+    at: 1380
+    use: Database behind Let's Encrypt, run as one large primary with four replicas to avoid horizontal
+      scaling work
+  - name: Nomad
+    at: 1372
+    use: Orchestration platform used to push jobs out across the infrastructure
+  - name: Proxmox VE
+    at: 1380
+    use: Hypervisor that all of the organization's Linux systems run on
+  - name: Vitess
+    at: 1345
+    use: Possible future way to run multiple database primaries, horizontal-scaling work the team has
+      so far avoided
+  - name: Salt
+    at: 1388
+    use: Configuration management used to configure systems
+  - name: Ansible
+    at: 1388
+    use: Used for provisioning hardware
+  - name: Prometheus
+    at: 1396
+    use: Provides the metrics and alerting for the infrastructure
+  - name: Redis
+    at: 1403
+    use: Used for some caching workloads
+  - name: NGINX
+    at: 1488
+    use: Front-end load balancers where a memory-safe TLS implementation is being evaluated
+  - name: Bugzilla
+    at: 731
+    use: Public issue tracker where Let's Encrypt files incident reports, as Mozilla's root program requires
+  - name: Firefox
+    at: 496
+    use: Browser that ships Mozilla's root program and requires certificates to be CT-logged for trust
+  - name: Android
+    at: 553
+    use: Only reached ninety-something percent of devices trusting Let's Encrypt in the last year or two
+  - name: Firesheep
+    at: 76
+    use: Firefox add-on that made stealing session cookies on shared networks trivial, illustrating why
+      the web needed encryption
+Please Give Me Back My Network Cables! On Networking Limits in AWS:
+  video: 2AehFxKlUgQ
+  projects:
+  - name: ethtool
+    at: 611
+    use: Reads the allowance-exceeded counters from the ENA driver, and can raise TX ring size to smooth
+      bursts
+  - name: Prometheus
+    at: 628
+    use: Its node exporter's ethtool collector is disabled by default and must be enabled to expose the
+      ENA counters
+  - name: ENA driver
+    at: 603
+    use: Exposes the allowance metrics that CloudWatch lacks; Ubuntu 24.04's version is too old, so they
+      compile their own
+  - name: CloudWatch agent
+    at: 619
+    use: Must be rolled out on instances with a configuration that reads ethtool output to centralize
+      these metrics
+  - name: Ubuntu
+    at: 1649
+    use: Its 24.04 LTS, shipped 15 months after the required ENA driver release, still lacks that driver
+      version
+  - name: tcpdump
+    at: 1203
+    use: Match on the IP header to find the fragmented packets behind a rising packets-per-second allowance
+      counter
+  - name: iptables
+    at: 1390
+    use: The usual way people interact with Linux connection tracking, which keeps state so returning
+      flows pass the firewall
+  - name: DPDK
+    at: 1871
+    use: Takes the interfaces completely away from the Linux kernel, so fully open security groups posed
+      no exposure risk
+  - name: OpenVPN
+    at: 1495
+    use: One of the VPN services offered to customers, over which fleet-wide port scans created the connection-tracking
+      load
+  - name: AWS CLI
+    at: 996
+    use: Has a parameter that restricts S3 upload bandwidth, smoothing the microbursts that raised the
+      allowance-exceeded counter
+  - name: iproute2
+    at: 1012
+    use: Its tc tool is one option for smoothing an application's traffic spikes to avoid microbursts
+  - name: Prowler
+    at: 1863
+    use: Auditors requested its report after security groups were opened to all addresses to disable connection
+      tracking
+  - name: XDP
+    at: 1688
+    use: Cited as a driver bug that only surfaced under high load, a caution when compiling your own network
+      driver
+'Securing Distributed Cache: Achieving Secure-by-Default with Key Challenges & Insights':
+  video: FznMXU506F4
+  projects:
+  - name: EVCache
+    at: 361
+    use: Open-source thick client (security wrapper kept internal) secures a 400M ops/sec cache with mTLS
+      and per-connection authorization
+  - name: Memcached
+    at: 119
+    use: Underlying store for EVCache, run in in-memory and disk-based flavors; workers use built-in SSL
+      buffers for TLS
+  - name: OpenSSL
+    at: 310
+    use: Its constructs are used by memcached's built-in SSL buffers to talk to EVCache workers over TLS
+  - name: Protocol Buffers
+    at: 1585
+    use: Client certificates embed a protobuf message carrying the application name that memcached reads
+      to identify callers
+Network Flow Data in the Cloud:
+  video: uIfw0FBPpaQ
+  projects:
+  - name: host-sflow
+    at: 454
+    use: Open-source agent on every Slack host that samples a tunnel interface and ships sFlow statistics
+      to a central collector
+  - name: pmacct
+    at: 477
+    use: Open-source collector with an sFlow listener that gathers sFlow logs from the fleet and writes
+      them to disk
+  - name: Kubernetes
+    at: 509
+    use: sFlow source IPs are looked up against its infrastructure data to map flows to services for annotation
+  - name: Chef
+    at: 509
+    use: One of the data sources used to look up sFlow source IPs and account flows per service
+  - name: Prometheus
+    at: 120
+    use: 'Its node exporter host network stats were the prior state: traffic magnitude only, with no direction
+      or service attribution'
+  - name: Envoy
+    at: 80
+    use: Service mesh proxy that some Slack services use to communicate, while other hosts bypass the
+      mesh entirely
+  - name: Consul
+    at: 85
+    use: Used with DNS by hosts that don't run Envoy or participate in the service mesh
+  - name: Apache Parquet
+    at: 529
+    use: Annotated flow logs are written as Parquet files to S3, matching the AWS VPC flow log format
+Chaos Experiments - Datacenter Stress Testing:
+  video: g4QLtRKinRA
+  projects:
+  - name: Kubernetes
+    at: 495
+    use: Named as the modern stack replacing the legacy WebSphere cell diagrams when picturing today's
+      single-datacenter test runs
+Handling the Largest Domains Migration, Ever!:
+  video: PEomHTcNFZs
+  projects:
+  - name: Apache Kafka
+    at: 1653
+    use: Backed the event-driven migration engine; tuning partition counts and scaling consumers raised
+      throughput from 3.2 to 9 domains per second
+'Taming the Beast: Understanding and Harnessing the Power of HTTP Proxies':
+  video: ihv5a_qIvPU
+  projects:
+  - name: Varnish Cache
+    at: 94
+    use: 'The talk''s central example: VCL configuration language, verbose in-memory logging, compression,
+      rate limiting and OpenTelemetry tracing'
+  - name: NGINX
+    at: 686
+    use: Configured with knobs rather than a language; must forward real client IP in a header so Varnish
+      purge ACLs work
+  - name: OpenTelemetry
+    at: 1816
+    use: Varnish emits traces for retries and content composition; a reverse proxy can also add tracing
+      to legacy systems
+  - name: curl
+    at: 1320
+    use: 'Recommended for HTTP debugging: -v shows DNS and TLS details, and --connect-to forces DNS resolution
+      without -k'
+  - name: varnish-gather
+    at: 1131
+    use: Generic shell script running hundreds of commands to dump machine state for offline support analysis,
+      reducing bug-handling time
+  - name: Squid
+    at: 122
+    use: The caching proxy Varnish was originally built to replace; the speaker jokes it is still around
+  - name: Grafana
+    at: 1816
+    use: Demo tool visualizing Varnish's OpenTelemetry spans as a waterfall chart; the speaker jokingly
+      calls it new
+  - name: Grafana Tempo
+    at: 1828
+    use: Used by the Grafana demo as the store for Varnish's OpenTelemetry traces
+  - name: Docker
+    at: 1828
+    use: The tracing demo runs as a Docker Compose setup with a client, Varnish and two origins
+  - name: HAProxy
+    at: 380
+    use: Named with Varnish and nginx as ready-made reverse proxies you may not need since building your
+      own is easy
+  - name: Node.js
+    at: 373
+    use: Cited with Go as making it super easy to build your own HTTP reverse proxy in minutes
+  - name: Kubernetes
+    at: 214
+    use: Its ingresses and gateways are cited as examples of HTTP reverse proxies
+  - name: FreeBSD
+    at: 101
+    use: Varnish's chief architect is one of its kernel developers, cited as evidence of the project's
+      old-school style
+  - name: Apache HTTP Server
+    at: 1493
+    use: Audience asked who remembers it, evoking the classic one-line access-log format varnishncsa produces
+Hijacking Service Discovery to Simulate Dependency Degradation:
+  video: ljrZo3j41b8
+  projects:
+  - name: Toxiproxy
+    at: 301
+    use: Shopify's open-source fault injection proxy; the operator routes dependency traffic through it
+      to inject toxics like 1000ms latency
+  - name: Kubernetes
+    at: 516
+    use: Hosts the game day operator, which uses the hostAliases field to override /etc/hosts so pods
+      resolve dependencies to Toxiproxy
+  - name: Apache ZooKeeper
+    at: 652
+    use: Clients discover dependencies via its list and get requests; a proxy rewrites get responses to
+      return Toxiproxy's IP instead
+  - name: CoreDNS
+    at: 600
+    use: 'Global hijack option: an entry redirects a dependency name to Toxiproxy, tolerated only in test
+      clusters or namespace-scoped setups'
+  - name: Envoy
+    at: 301
+    use: Alternative fault injection proxy when already running in production, so fault injection can
+      be added without installing anything new
+  - name: Vitess
+    at: 876
+    use: Its topology is discovered through ZooKeeper; one config line blocked a client from every database
+      in US Central 1
+  - name: Memcached
+    at: 659
+    use: Example dependency whose partitions, zones and regions clients enumerate with ZooKeeper list
+      requests before talking to an upstream
+  - name: Redis
+    at: 594
+    use: Example dependency redirected to Toxiproxy by adding a DNS entry that overrides its name globally
+  - name: Wireshark
+    at: 820
+    use: Used to reverse-engineer ZooKeeper's undocumented wire protocol while building the intercepting
+      proxy
+  - name: Protocol Buffers
+    at: 828
+    use: One encoding of ZooKeeper node content, alongside JSON, that the proxy's pluggable parsers must
+      handle
+'Maturing Your Data Architecture in a Week: How Bluesky Survived':
+  video: rSjcV22zx5w
+  projects:
+  - name: Bluesky
+    at: 185
+    use: Open-source microblogging network that survived 10x growth to 50,000 requests per second on fixed
+      bare-metal capacity in two data centers
+  - name: atproto
+    at: 2327
+    use: Its distributed PDS nodes feed events into one relay process that broadcasts the public firehose
+      to all subscribers
+  - name: Redis
+    at: 1753
+    use: Distributes the hot set of popular actors to data processes every 30 seconds, syncing cache config
+      rather than data
+  - name: PostgreSQL
+    at: 2181
+    use: Ran beside the Discover feed's Go binary on one machine until Go's cache starved its page cache
+      and latencies spiked
+  - name: XFS
+    at: 1234
+    use: Suffered corruption on the overloaded relay machine after repeated process crashes, something
+      the speaker had never seen before
+  - name: Apport
+    at: 838
+    use: A 700-gigabyte core dump from the crashed database node tried to write into it and failed for
+      ten minutes
+  - name: Node Exporter
+    at: 1090
+    use: Its metrics showed the relay machine's climbing CPU, network and NVMe disk usage during the firehose
+      overload
+  - name: OpenTelemetry
+    at: 2040
+    use: Dropped its traffic to an infrastructure node under load, trading tracing fidelity for internal
+      network bandwidth and CPU
+Is the S in SRE for "Security"?:
+  video: AjJdB2ZMxe0
+  projects:
+  - name: SHADOW
+    at: 958
+    use: 'Speaker''s early open-source IDS: tcpdump plus Perl scripts generating web pages, detecting
+      only at the protocol level'
+  - name: Nessus
+    at: 1722
+    use: Scanned the network for missing patches in the early 2000s, when it was still a free tool before
+      Tenable
+  - name: tcpdump
+    at: 958
+    use: Described as the packet-capture foundation of the early Shadow intrusion detection system, alongside
+      Perl scripts
+  - name: Apache Maven
+    at: 586
+    use: Its Java repository was studied in 2019 research finding projects stay secure by updating dependencies
+      frequently
+Lies Programmers Believe About Memory:
+  video: 7sjyqiMjmZk
+  projects:
+  - name: Linux kernel
+    at: 139
+    use: 'Tour of its memory management: malloc only reserves virtual space, pages arrive via page faults,
+      swap enables anonymous reclaim'
+  - name: cgroups
+    at: 1361
+    use: Version 2's memory.max limits every memory type together, while memory.low protects a workload's
+      needed memory instead of imposing tight limits
+  - name: senpai
+    at: 2200
+    use: Squeezes a cgroup via memory.high until PSI shows pressure, revealing the memory a workload needs;
+      used for Meta's workload stacking
+  - name: systemd
+    at: 1471
+    use: Supplies the slice terminology, like best-effort.slice and workload.slice, used to group services
+      for cgroup memory protection
+  - name: TCMalloc
+    at: 722
+    use: Allocator that aggressively avoids syscalls, keeping freed memory on a free list so RSS never
+      drops after free
+  - name: jemalloc
+    at: 763
+    use: Allocator that may return only some freed pages to the OS, so RSS drops partially after free
+  - name: glibc
+    at: 763
+    use: Named with jemalloc as an allocator that sometimes returns freed pages to the OS, so RSS drops
+      only partially
+  - name: top
+    at: 1963
+    use: Reports mostly RSS or PSS and ignores page caches, so it misleads about the memory a process
+      really needs
+  - name: Kubernetes
+    at: 1389
+    use: Named among container runtimes and orchestrators that all use cgroups under the hood for resource
+      control
+  - name: Docker
+    at: 1389
+    use: Cited as a container runtime that relies on cgroups under the hood for memory and resource control
+  - name: HHVM
+    at: 1502
+    use: Example of a critical web-server workload that belongs in workload.slice because the machine
+      is pointless without it
+  - name: NGINX
+    at: 1502
+    use: Example of a web-server workload to keep running in workload.slice rather than best-effort.slice
+  - name: MySQL
+    at: 1510
+    use: Example of a database-server workload that defines the machine's purpose and belongs in workload.slice
+  - name: Wikipedia
+    at: 943
+    use: Its RAM definition of location-independent access time is called a lie; DRAM row precharge and
+      activation make random access slow
+  - name: GNU Make
+    at: 1879
+    use: Its -j+1 convention illustrates slight positive pressure, the same reason swap keeps memory fully
+      utilized
+'AIOps: Prove It! An Open Letter to Vendors Selling AI for SREs':
+  video: twl_PdIpRA0
+  projects:
+  - name: MongoDB
+    at: 596
+    use: Anecdote of being paged at 3 a.m. from a Hawaii beach to restore it, illustrating the hero-bottleneck
+      anti-pattern
+  - name: MySQL
+    at: 989
+    use: Story of taking a taxi to the colo at night to flip the power switch on its primary, recalling
+      pre-remote-hands ops
+Systems Thinking with Poisoned Systems:
+  video: X_JcHQGC9u4
+  projects:
+  - name: Elasticsearch
+    at: 1303
+    use: AI-written tuning guide didn't apply; speaker cut its cost from $12k to $4k monthly using snapshots
+      and fewer replicas
+  - name: Apache Cassandra
+    at: 1221
+    use: AI tooling called it underperforming over ~90% memory use, though using the full allocated heap
+      is normal
+  - name: Apache Spark
+    at: 908
+    use: Speaker accidentally overwrote a production bucket with a job; the bucket's recovery feature
+      restored the data
+  - name: Nagios
+    at: 1916
+    use: Joked that every three years the industry invents a brand-new thing that just reinvents it
+Fully Automated HW SKU Selection System to Optimize Apache Pinot's Cost-to-Serve at LinkedIn:
+  video: emKh1bV2IyI
+  projects:
+  - name: Apache Pinot
+    at: 16
+    use: Distributed OLAP store serving LinkedIn products; migrating 20% of clusters to recommended SKUs
+      cut total cost-to-serve by 35%
+  - name: Performance Co-Pilot
+    at: 720
+    use: Collects CPU, memory and NVMe IOPS/throughput metrics every 15-50ms on each host with low overhead
+      for workload profiling
+  - name: Apache Kafka
+    at: 1123
+    use: Carries serialized t-digest metric points from each host to ingest into Pinot tables for on-the-fly
+      percentile queries
+  - name: Linux kernel
+    at: 779
+    use: Its page cache backs mmap'd data shards; lazy eviction hides real usage, so memory sizing adds
+      a headroom factor
+  - name: Apache Spark
+    at: 75
+    use: 'Mentioned as the scale boundary: Pinot handles terabytes of online analytics, not quite at Spark
+      SQL''s level'

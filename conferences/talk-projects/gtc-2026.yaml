@@ -1,0 +1,72 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Scaling Out and Across: Networking Innovations for Giga-Scale AI Systems':
+  video: FjVjaxej7Yk
+  projects:
+  - name: NCCL
+    at: 1397
+    use: Upgrading to the latest release on the same Spectrum-X fabric lifts collective operations 2x
+      to 14x, 80% of pre-training networking
+  - name: NVIDIA Dynamo
+    at: 2188
+    use: Orchestrates inference context across multiple tiers in the BlueField-based context memory storage
+      platform
+  - name: SONiC
+    at: 3491
+    use: Multiple versions can run on Spectrum-X switches alongside NVIDIA's own network operating system
+  - name: FBOSS
+    at: 3491
+    use: Runs on top of Spectrum-X switches, given as proof the platform accepts third-party network operating
+      systems
+'A New Paradigm: Verifiable AI':
+  video: _7pW1985dcs
+  projects:
+  - name: OpenClaw
+    at: 756
+    use: Demo gives it an agentic identity and notarized compliance certificate, verified at a gateway
+      before it reaches the model
+  - name: NVIDIA NeMo
+    at: 559
+    use: Agent framework whose observability, evaluation and guardrails APIs each get attestations, proving
+      how the agent was built and deployed
+'Building Sovereign AI: Scaling 100B+ Model Training on NVIDIA Blackwell Infrastructure (Presented by Lablup, Inc.)':
+  video: INlnVX4IDFY
+  projects:
+  - name: Backend.AI
+    at: 203
+    use: Software-defined AI infrastructure that schedules every workload across CPUs and GPUs, with its
+      own scheduler keeping Kubernetes API compatibility
+  - name: Kubernetes
+    at: 158
+    use: Entire GPU cluster ran on it as a virtual cluster solution, keeping the same API while using
+      VMs underneath
+  - name: PyTorch
+    at: 184
+    use: Monkey-patched because the enterprise Blackwell architecture differs from consumer GPUs and the
+      ecosystem was not yet mature
+  - name: TorchTitan
+    at: 184
+    use: Early-stage distributed training framework they used for the 100B run, which caused trouble but
+      keeps improving
+  - name: NCCL
+    at: 728
+    use: Bugs surfaced during training and were fixed with NVIDIA, which shipped two more releases found
+      via their training farm
+  - name: FastTrack
+    at: 242
+    use: Their MLOps platform on top of the orchestrator providing auto-recovery, since every failure
+      requires restarting the training job
+  - name: RSMI
+    at: 422
+    use: Open-source monitoring software they built to record everything from GPUs and the cluster, feeding
+      their failure prediction
+  - name: DCGM
+    at: 439
+    use: Used with node exporter and Backend.AI metrics to compare measurements, recording 300+ real-time
+      metrics during training
+  - name: node_exporter
+    at: 439
+    use: Used alongside DCGM and Backend.AI's own metrics to cross-compare node-level metrics across the
+      training cluster

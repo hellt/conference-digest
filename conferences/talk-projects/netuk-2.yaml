@@ -1,0 +1,106 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Slash your cloud network costs with eBPF network monitoring:
+  video: h6jysoUwyFE
+  projects:
+  - name: eBPF
+    at: 155
+    use: Kernel-shipped technology for injecting verified programs into the network stack and runtimes
+      to monitor traffic without code changes or redeploys
+  - name: Beyla
+    at: 334
+    use: Installed on Linux hosts to auto-instrument network traffic, exporting metrics and traces via
+      OpenTelemetry with pod, owner and zone attributes
+  - name: Kubernetes
+    at: 833
+    use: Its API and informers supply pod, owner, node and availability-zone metadata that enrich low-level
+      eBPF flows into per-workload traffic views
+  - name: OpenTelemetry
+    at: 413
+    use: Open standard for exporting metrics, traces and logs that avoids vendor lock-in; Beyla exports
+      its data through it
+  - name: Grafana
+    at: 473
+    use: Visualizes the exported metrics as dashboards and service graphs showing which pods and services
+      communicate
+  - name: OpenTelemetry eBPF Instrumentation
+    at: 1573
+    use: Beyla was donated to the OpenTelemetry foundation under this name and serves as the upstream
+      Beyla is maintained on
+  - name: Grafana Mimir
+    at: 454
+    use: Open-source metrics database where the Beyla network flow metrics were stored and queried with
+      PromQL
+  - name: Prometheus
+    at: 1356
+    use: Open-source time-series database whose PromQL query language summarized bytes transferred between
+      availability zones
+  - name: Grafana Tempo
+    at: 454
+    use: Open-source trace storage that Grafana provides for Beyla's exported observability data
+  - name: Jaeger
+    at: 473
+    use: Named as an alternative open-source backend for storing the exported observability data
+  - name: Apache Kafka
+    at: 1477
+    use: Named as the workload whose message-queue replication consumed 80-90% of the example cluster's
+      inter-AZ traffic
+  - name: XDP
+    at: 521
+    use: eBPF program type injected into the Linux network stack to report packets, interfaces, addresses
+      and ports
+  - name: Linux kernel
+    at: 155
+    use: Ships eBPF; verified programs are injected into it to instrument the network stack, syscalls
+      and runtimes
+Detecting Non-Spoofed Traffic at ISP Ingress Points:
+  video: T5Ys223Mt7M
+  projects:
+  - name: OpenPenny
+    at: 520
+    use: Open-source release of the Penny checker with an active mode dropping configurable TCP packets
+      and a passive traffic-mirroring mode
+How the Internet routed around Cable Damage in the Baltic Sea:
+  video: LYUe3_2-g3o
+  projects:
+  - name: RIPE Atlas
+    at: 240
+    use: Anchor-mesh ping measurements showed 10-20ms latency rises on some paths with no packet-loss
+      increase, evidence traffic rerouted around the damage
+  - name: RIPE RIS
+    at: 116
+    use: Named, alongside Atlas and RPKI data, as a source RIPE NCC data scientists mine for internet
+      insights
+Sorry we messed up:
+  video: 0YPelOFDlo0
+  projects:
+  - name: Ansible
+    at: 331
+    use: Generates the device configuration that is copied to the switch, diffed, checkpointed and committed
+      with a timer during rollouts
+  - name: bgp.tools
+    at: 757
+    use: Buzzed the speaker's phone with alerts that Inter.link's prefixes were being announced wrongly,
+      exposing the leak within seconds
+Power Consumption Considerations in Metro Optical Networks:
+  video: vo7Y4uRPPt8
+  projects: []
+High Level Perspectives on Artificial Intelligence Data Centers:
+  video: zZW_g0xr-fs
+  projects:
+  - name: Our World in Data
+    at: 348
+    use: Source of the chart showing fossil fuels fell only from 63% of electricity generation in 1985
+      to 61% in 2023
+'Carbon-Aware Routing: Metrics and Challenges':
+  video: Ikq5TOg1nwQ
+  projects:
+  - name: ns-3
+    at: 370
+    use: Simulates carbon-aware routing and CATE on BT and GEANT topologies with day and evening traffic;
+      the code is published on GitHub
+How to wash your servers (handling extremes of weather as a WISP):
+  video: miXKr6ug3_E
+  projects: []

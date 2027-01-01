@@ -1,0 +1,424 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'OverLAPS: Overriding LAPS Logic':
+  video: r-vsdcoFP2k
+  projects:
+  - name: LAPS
+    at: 29
+    use: Legacy v1 was open source and backdoorable; v2's client logic is hooked to capture or rotate
+      the admin password
+  - name: Frida
+    at: 532
+    use: Hooks LAPS DLL functions to capture the cleartext password, desynchronize it from the directory,
+      and force rotation on demand
+  - name: Microsoft Detours
+    at: 1128
+    use: Reproduces the Frida proof-of-concepts as injected DLLs hooking exported and internal LAPS functions
+      to write captured passwords to disk
+'Nightmare on NTLM street: Legacy’s Revenge':
+  video: jywvoot4bMs
+  projects: []
+'Red Team Story: Offline SCCM backup secrets decryption':
+  video: ZcMEY47npX0
+  projects:
+  - name: GOAD
+    at: 243
+    use: Public SCCM lab environment where the speakers replicated the offline backup secret decryption
+      workflow
+'What''s New in Suricata 8: Enhanced Detection and Performance':
+  video: NwWZBc1CFbM
+  projects:
+  - name: Suricata
+    at: 189
+    use: Version 8 adds six protocol parsers, bidirectional transactional rules, 107 new keywords, sandboxed
+      Lua, Rust HTTP parser and firewall mode
+  - name: libhtp
+    at: 1013
+    use: The C HTTP parsing library from 2008 was converted to Rust, with thanks to French and Canadian
+      contributors
+  - name: MISP
+    at: 743
+    use: Source of a million IOCs that Suricata 8 datasets can now load as JSON and attach to alerts as
+      context
+  - name: Kunai
+    at: 1149
+    use: Cited as a tool that could export packets from the local host into Suricata's new library mode
+'Palo Alto GlobalProtect : Remote Full Compromise Exploit Chain':
+  video: 3lQ5gxKTmw4
+  projects:
+  - name: OpenSSL
+    at: 931
+    use: Encrypts the client's local service channel with a static key repeated twice, which attackers
+      can extract to forge service messages
+  - name: ShadowMove
+    at: 1044
+    use: Abuses WSADuplicateSocket to duplicate PanGPS's socket so a separate binary can message the service
+      despite its blocking of other applications
+No way to enable SSH access to your new router? The vendor might have something to hide:
+  video: -ek5znxcMb0
+  projects:
+  - name: OpenWrt
+    at: 141
+    use: Many proprietary router OSes fork it and lock it down; the bugs found are in vendor custom code,
+      not upstream
+  - name: LuCI
+    at: 694
+    use: TP-Link's version had a 2023 unauthenticated command injection picked up by botnets; its compiled
+      Lua scripts hid another one
+  - name: WireGuard
+    at: 1008
+    use: Its private-key setting form mishandles quotes and newlines, letting an authenticated user chain
+      arbitrary OS commands as root
+'Silent Killers: Unmasking a Large-Scale Legacy Driver Exploitation Campaign':
+  video: PgowsteTZ7M
+  projects:
+  - name: TruesightKiller
+    at: 492
+    use: GitHub proof of concept terminating protected processes via the driver's IOCTL on version 3.3.0;
+      inspired the attackers' different implementation
+  - name: Gh0st RAT
+    at: 1727
+    use: Final-stage backdoor in all analyzed samples; variant HiddenGh0st, from 12-year-old public source,
+      identified by its encrypted network protocol
+  - name: LOLDrivers
+    at: 271
+    use: Community vulnerable-driver list excluded from the hunting rules, whose coverage missed the legacy
+      2.0.2 driver like the blocklist did
+  - name: IDAPython
+    at: 1184
+    use: Scripting used to automate reconstruction of the destroyed import tables in the unpacked, VMProtect-protected
+      EDR-killer DLL
+  - name: Bochs
+    at: 1184
+    use: IDA's bundled debugger plugin emulates code straight from an IDA database, so no runnable sample
+      is needed
+  - name: PowerShell
+    at: 1506
+    use: Its New-CIPolicyRule cmdlet computes a driver certificate's TBS hash, exposing that the blocklist
+      omitted the legacy driver's entry
+'LOLBlue : Living Off the Land with Blue Team tools':
+  video: XDFWsWIATxA
+  projects:
+  - name: Velociraptor
+    at: 829
+    use: Abused via VQL and FS copy to steal locked files, winpmem to dump RAM, and a rogue config as
+      C2
+  - name: DFIR-ORC
+    at: 700
+    use: Configured binaries embed extra tools and keyword-triggered collections an attacker can invoke,
+      such as a RAM dump key
+  - name: EDRSandblast
+    at: 229
+    use: Weaponizes two vulnerable drivers for kernel read access to dump LSASS; VirusTotal flags it,
+      unlike the forensic tools
+  - name: WinPmem
+    at: 1320
+    use: Velociraptor's driver whose function dumps the whole RAM to a file, sidestepping LSASS access
+      protections
+  - name: Sysmon
+    at: 1470
+    use: Preferred over Velociraptor's unreliable self-logging; event IDs 1, 6, 11, 13 aid detection,
+      while ID 9 hurts performance
+  - name: LOLDrivers
+    at: 252
+    use: Community driver list that omits the forensic tools' drivers because they are neither malicious
+      nor vulnerable
+  - name: PowerSploit
+    at: 578
+    use: Its Invoke-NinjaCopy module implemented raw-disk reading of locked files about ten years ago
+  - name: NetExec
+    at: 578
+    use: Recently gained a module bringing the raw-disk technique for dumping the NTDS file
+  - name: SharpHound
+    at: 1415
+    use: Example executable a rogue Velociraptor server can serve, though running it would trigger alerts
+      everywhere
+  - name: YARA
+    at: 1257
+    use: Powers Velociraptor's proc_yara plugin for scanning process memory, which still fails against
+      LSASS protections
+  - name: Registry Explorer
+    at: 617
+    use: Speakers believe it could also dump locked registry hives but never tested it
+  - name: Visual Studio Code
+    at: 1671
+    use: Audience member described Velociraptor used as C2 to download its remote tunnel during a real
+      intrusion
+Integrating Zeek With Third-Party Applications:
+  video: WVSzEXo1_jE
+  projects:
+  - name: Zeek
+    at: 161
+    use: Network monitor whose WebSocket pub/sub, JavaScript HTTP, input, storage and telemetry mechanisms
+      let external services integrate with it live
+  - name: MISP
+    at: 1122
+    use: Threat intel platform whose indicators Zeek pulls via JavaScript attribute searches, then reports
+      matches back as sightings
+  - name: Prometheus
+    at: 654
+    use: Scrapes Zeek cluster metrics via service discovery, fetching a services.json file that lists
+      every node's metrics endpoint
+  - name: YARA
+    at: 957
+    use: Scans files Zeek extracts, with job tasks persisted in the storage framework and a separate service
+      processing the queue
+  - name: Zeek Agent
+    at: 912
+    use: Host agent feeding per-connection user and application context into Zeek over WebSockets, producing
+      conn logs with extra columns
+  - name: SQLite
+    at: 589
+    use: Shipped backend for the Zeek 8 storage framework, giving scripts a simple key-value get/put API
+  - name: Redis
+    at: 589
+    use: Also shipped as a backend in Zeek 8's key-value storage framework
+  - name: ZeroMQ
+    at: 1363
+    use: Cluster messaging backend the speaker covered in last year's talk; the messaging layer is currently
+      being reworked
+  - name: Broker
+    at: 1394
+    use: Zeek's heavyweight in-house message-passing library; the speaker advises steering clear because
+      lighter alternatives exist
+Attacking The Developer Environment Through Drive-by Localhost Attacks:
+  video: ZHPlhhINd5o
+  projects:
+  - name: Spring Boot
+    at: 627
+    use: Actuator shutdown/restart still works on the latest Spring; Boot 1 plus Spring Cloud allowed
+      RCE via /env property writes
+  - name: Quarkus
+    at: 810
+    use: Dev-mode UI let drive-by requests swap the JDBC URL for RCE; the resulting CVE is still Quarkus's
+      highest CVSS score
+  - name: MLflow
+    at: 1085
+    use: On localhost:5000, drive-by requests can repoint training data to an attacker-controlled S3 bucket;
+      pickles enable code execution
+  - name: Togglz
+    at: 27
+    use: Java feature-toggle framework where a simple drive-by request can edit a toggle and execute JavaScript
+      inside the JVM
+  - name: Model Context Protocol
+    at: 1221
+    use: Anthropic-created protocol for LLM agents; its HTTP/SSE transport with JSON-RPC left localhost
+      MCP servers reachable by drive-by requests
+  - name: Spring AI
+    at: 1389
+    use: Its MCP server backend skipped session-ID and content-type checks, letting drive-by requests
+      trigger file-writing tools; reported and fixed
+  - name: H2 Database
+    at: 696
+    use: Its ALIAS SQL function compiles and runs arbitrary Java code, so hijacking an app's JDBC URL
+      to H2 yields RCE
+  - name: Spring Cloud
+    at: 636
+    use: Extra dependency that made the /env actuator writable, not just readable, enabling the Spring
+      Boot 1 RCE chain
+  - name: MCP Inspector
+    at: 1895
+    use: Locally run Node app for interacting with MCP servers; it has the same drive-by flaw, letting
+      websites trigger tool endpoints
+  - name: Chromium
+    at: 1841
+    use: Its Private Network Access pre-flight spec was pulled for breaking local apps; a simpler user
+      permission prompt keeps getting delayed
+  - name: Firefox
+    at: 1841
+    use: Local network access protection is only on its backlog, so the drive-by localhost technique still
+      works there
+  - name: Nashorn
+    at: 88
+    use: The JVM JavaScript engine Togglz used to evaluate toggle scripts; deprecated in Java 14
+'Wyse Management Subversion : Taking over Dell''s Wyse Management Suite':
+  video: xNY-p8J9oQc
+  projects:
+  - name: MySQL
+    at: 291
+    use: Installed alongside the WMS Java app; its user table held undocumented accounts whose hard-coded
+      password cracked in seconds
+  - name: MariaDB
+    at: 299
+    use: Alternative database that WMS installs instead of MySQL, inspected for the undocumented built-in
+      user accounts
+  - name: Spring
+    at: 507
+    use: Its configuration in the WMS Java web app was reviewed to map the server's endpoints and which
+      require authentication
+'From YAML to Root: CI/CD Pipeline Attacks and Countermeasures':
+  video: YUbN6MuiuFM
+  projects:
+  - name: Terraform
+    at: 551
+    use: Editing its files gives pipeline code execution via external data source, local-exec provisioner,
+      local provider, or a self-published custom provider
+  - name: Naabu
+    at: 874
+    use: Port scanner downloaded onto compromised pipelines, later used to scan 47 million cloud IPs for
+      SSH and WinRM
+  - name: Docker
+    at: 2231
+    use: Hosted pipelines run each task in a container that is destroyed after the run, which prevents
+      attacker persistence
+  - name: GitLab
+    at: 1677
+    use: Secrets echoed in its logs are masked with stars, but echoing the base64 of a secret is not masked
+  - name: Azure CLI
+    at: 1010
+    use: Its official pipeline task runs commands with the pipeline's rights, letting a contributor create
+      a service principal and steal credentials
+  - name: Ansible
+    at: 1642
+    use: Mentioned as another attack vector, beyond YAML and Terraform files, for compromising pipelines
+  - name: Ligolo-ng
+    at: 2273
+    use: Installed on a compromised pipeline to pivot into the network and reach domain controllers on
+      the same subnet
+  - name: Git
+    at: 2696
+    use: Used from a compromised pipeline to push persistence onto other projects' main branches, abusing
+      the pipeline's shared rights
+  - name: netcat
+    at: 885
+    use: Listens on the attacker's server for the reverse shell from the compromised pipeline
+  - name: Nmap
+    at: 874
+    use: The speaker likens the naabu port scanner to it while introducing the tool downloaded onto the
+      pipeline
+  - name: curl
+    at: 1660
+    use: Named as a way to exfiltrate secrets when the compromised pipeline has outbound internet access
+  - name: wget
+    at: 922
+    use: Used to download the naabu scanner onto the pipeline from the attacker's server
+'BoD: Bytes Over DNS':
+  video: eh3BD7v8cZQ
+  projects:
+  - name: dnspython
+    at: 251
+    use: Used as the DNS client library to send almost all byte values, failing only for the dot inside
+      labels
+CLI ambush:
+  video: 2ogJ6LkvNGw
+  projects:
+  - name: OpenSSL
+    at: 665
+    use: CLI prints raw terminal escape sequences from certificate fields, letting crafted certificates
+      inject text, hide output or spoof signed requests
+  - name: asn1template
+    at: 1039
+    use: Speaker's Perl tool converting DER files into OpenSSL configuration templates, so ASN.1 structures
+      can be edited as text and regenerated
+  - name: easy-rsa
+    at: 1597
+    use: PKI wrapper around OpenSSL; signing a crafted CSR through it tricks the admin into issuing a
+      wildcard google.com certificate
+  - name: less
+    at: 1362
+    use: Piping OpenSSL output into it exposes injected control characters; recommended mitigation since
+      it renders them visible
+  - name: ponysay
+    at: 1130
+    use: Source of the squirrel ASCII art used as payload to prove OpenSSL prints raw terminal escape
+      sequences
+  - name: GNOME Terminal
+    at: 1500
+    use: Terminal where the unterminated operating-system command suppressed remaining output; results
+      varied across the many terminals tested
+Instrumenting software builds to detect stealth backdoors and other curiosities:
+  video: 9vN_I8WbfJg
+  projects:
+  - name: XZ Utils
+    at: 650
+    use: 'Its backdoor would show as a graph anomaly: an object file no compiler or linker produced, plus
+      patched C sources'
+  - name: GNU Hello
+    at: 202
+    use: 'Worked example: its build graph from hello.c through assembly and object files to the executable
+      gets messy fast'
+  - name: GCC
+    at: 363
+    use: Described as spawning cc1, which reads hello.c and headers and emits assembly that the assembler
+      turns into object files
+  - name: Debian
+    at: 484
+    use: Its packages must build offline with all build dependencies present, so no network activity is
+      expected during builds
+  - name: OCaml
+    at: 735
+    use: Parallel bytecode and native builds can race over the interface file its compiler always writes,
+      visible in the source graph
+  - name: strace
+    at: 580
+    use: Mentioned as an alternative instrumentation approach that works if you don't care about performance
+      overhead at all
+  - name: GNU Make
+    at: 610
+    use: Spawned as a child process by the watcher tool so probes can record which process reads and writes
+      which files
+  - name: Laurel
+    at: 801
+    use: The speaker's unreleased successor project will include the build watcher tool and source-graph
+      detection signatures
+  - name: GitHub Actions
+    at: 837
+    use: Planned CI integration; support looks feasible because its VMs allow loading eBPF probes
+  - name: Reproducible Builds
+    at: 974
+    use: Would not have caught the xz backdoor; speaker is open to adding source-graph checks as an alarm
+      layer
+  - name: Autoconf
+    at: 220
+    use: Named as a GNU tool for building portable software that GNU Hello exists to showcase
+  - name: Automake
+    at: 220
+    use: Named alongside Autoconf as a GNU build tool demonstrated by the GNU Hello package
+  - name: Go
+    at: 570
+    use: Cited as a statically built tool that LD_PRELOAD-based instrumentation cannot intercept
+  - name: nm
+    at: 909
+    use: Audience suggestion for extracting symbols; speaker counters that symbols reveal nothing about
+      stealthy build-time tampering
+'Lethal Language Models: From Bit Flip to RCE in Ollama':
+  video: YjCHGWIGxbU
+  projects:
+  - name: Ollama
+    at: 121
+    use: Local LLM runner whose GGUF model-file parsing contains memory-corruption bugs, one bit-flip
+      primitive exploited into arbitrary code execution
+  - name: llama.cpp
+    at: 137
+    use: Supplies the low-level C/C++ inference code inside Ollama where the exploitable GGUF parsing
+      bugs were found
+  - name: Redis
+    at: 107
+    use: Named as one of the open-source targets in Pwn2Own Berlin 2025's new AI software category
+  - name: Docker
+    at: 168
+    use: 'Analogy for Ollama''s interface: models are pulled by name and tag from a registry, just like
+      container images'
+'Revisiting RAND’s Lost Monte Carlo Simulations: Sharla Perrine, Paul Baran, and the True Business Case for the Internet':
+  video: FCdEhYVHvzw
+  projects:
+  - name: MISP
+    at: 61
+    use: Joked that DNS could be fixed by distributing a giant list of hosts as a MISP artifact
+2038 is gonna be epoch!:
+  video: Vv4y4rrYDSM
+  projects:
+  - name: ntpd
+    at: 1042
+    use: Of about 200,000 NTP servers scanned, 120,000 still run 32-bit systems and will hit the 2038
+      rollover
+  - name: Linux kernel
+    at: 1001
+    use: SNMP leaks exact kernel version and architecture; of 20,000 systems checked this way, 14,000
+      were vulnerable to 2038 rollover
+  - name: Debian
+    at: 1299
+    use: Shares a popularity-contest package with architecture usage statistics over time, used to guess
+      if old software is 64-bit

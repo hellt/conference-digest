@@ -1,0 +1,158 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Return loss problems associated with faster optical networks:
+  video: QZF0pWCU45I
+  projects: []
+Channelmania! – future proof your DWDM network topology while keeping it flexible for 1.6T:
+  video: oB5cn_QkArk
+  projects: []
+Securing modern telco networks:
+  video: YGl8yffnySs
+  projects:
+  - name: FRRouting
+    at: 1638
+    use: Cited as having BGP enforce-first-AS on by default, though operators may have disabled it at
+      IX route servers
+  - name: BIRD
+    at: 1638
+    use: Cited alongside FRR and IOS XR as shipping BGP enforce-first-AS enabled by default, unlike Junos
+      and Nokia
+  - name: WireGuard
+    at: 1416
+    use: Listed with IPsec as a layer-3 transport encryption option that starts impacting MTU and CPU
+      performance
+Revocation:
+  video: YsH63Pr1jrw
+  projects:
+  - name: Let's Encrypt
+    at: 1013
+    use: Dropped OCSP after 340 billion monthly requests; its revoked test certificate still appeared
+      valid in Chrome and Safari
+  - name: Chrome
+    at: 1092
+    use: Disabled OCSP and Must-Staple, relies on CRLsets, and still displayed the revoked certificate
+      as valid
+  - name: Firefox
+    at: 1176
+    use: Only browser that reported the revoked certificate as invalid, despite holding roughly 2% browser
+      market share
+'Mission Possible: Disabling IPv4 on Google Enterprise Network':
+  video: mcGKJbji-OU
+  projects:
+  - name: NetworkManager
+    at: 1510
+    use: Recently learned to send DHCPv4 Option 108, one of two pieces needed to make a Linux machine
+      IPv6-only
+Migrating a Large Telco Networks IGP from OSPF/OSPFv3 to ISIS:
+  video: Rw0IUguOsAM
+  projects: []
+BGP EVPN. A view from the field:
+  video: FjdYI9RIoGM
+  projects: []
+'Rethinking Address Reality: IPv4 Utilisation and Proxy Network Exposure in Australia':
+  video: 72gu9nlu384
+  projects:
+  - name: APNIC REX
+    at: 110
+    use: Its graph claims Australia holds 65 million IPv4 addresses; the speaker's count from registry
+      delegation data is about 45 million
+  - name: tcpdump
+    at: 1116
+    use: Captured packet dumps beside HTTP requests so each proxied request could be tied to its SYN fields
+      and timestamp clock
+  - name: Linux kernel
+    at: 1584
+    use: Credited, with Android, as the likely operating system behind the dominant 1000 Hz TCP timestamp
+      clock family among proxy exits
+  - name: Android
+    at: 1584
+    use: Named with Linux as a likely source of the 1000 Hz timestamp clock family dominating proxy exits
+'...because copy+paste isn''t a network configuration strategy - automation for amateurs':
+  video: PFcfyAzgeic
+  projects:
+  - name: NetBox
+    at: 1118
+    use: Holds IPAM, hardware inventory and service state as the network source of truth, rendering templates
+      into full device configs
+  - name: AWX
+    at: 769
+    use: Orchestrates the Ansible jobs that generate configs, open pull requests on differences and deploy
+      approved configs to devices
+  - name: Ansible
+    at: 812
+    use: Playbooks deliver full config overwrites to devices, then run sanity tests alongside Juniper
+      commit-confirm
+  - name: Git
+    at: 605
+    use: Stores the Jinja templates and approved device configs, so engineers review template diffs instead
+      of config diffs
+  - name: Jinja
+    at: 564
+    use: NetBox-rendered templates with inheritance generate every device config and are what engineers
+      now edit instead of configs
+  - name: phpIPAM
+    at: 344
+    use: The old IPAM, set read-only with a banner and script-imported into NetBox, though the import
+      left IPs unassigned to devices
+'Architecture and Troubleshooting: A Guide to AWS Peering':
+  video: uaLHBiIeL5A
+  projects:
+  - name: RIPE Atlas
+    at: 1090
+    use: Used for reverse tests because AWS has no looking glass; a Nepal Telecom case was diagnosed within
+      minutes
+  - name: PeeringDB
+    at: 1312
+    use: AWS's provisioning automation reads it, so peers must keep their records accurate or peering
+      sessions will not come up
+  - name: NLNOG RING
+    at: 1097
+    use: AWS is present on it, giving peers a second self-service option for reverse-path tests similar
+      to RIPE Atlas
+Assurance on a budget:
+  video: opHGF4ylx78
+  projects:
+  - name: BNG Blaster
+    at: 527
+    use: Generates PPPoE and IPoE subscribers at scale; tested to 32k sessions and patched to zero-pad
+      VLANs in agent circuit IDs
+  - name: Wireshark
+    at: 238
+    use: Graphical utility for creating and viewing pcaps, decoding raw packet bytes into human-readable
+      protocols on Linux, Mac and Windows
+  - name: tcpdump
+    at: 266
+    use: Command-line pcap capture and viewing on Linux and Mac; run on Proxmox tap interfaces to capture
+      virtual lab traffic
+  - name: tcpreplay
+    at: 1071
+    use: Open-source application that replays pcap traffic, with playback speed and looping controls,
+      for DHCP, ICMP and crash-replication tests
+  - name: Proxmox VE
+    at: 674
+    use: Hosts the virtual lab VMs; a BNG Blaster VM on an HP T740 thin client sustained 48k pps
+  - name: iperf3
+    at: 503
+    use: Deliberately skipped because TCP testing with it only tests the TCP stack and unpaced UDP only
+      tests switch buffers
+Optimizing Traffic Flow with Akamai:
+  video: Gzf8wTkVZOI
+  projects:
+  - name: PeeringDB
+    at: 172
+    use: Publishes Akamai's infrastructure nodes and peering points; ISPs should check it when peering
+      with its CDN, mitigation and compute networks
+Our journey on "how we are modernising our network":
+  video: v7HLjDyG7E0
+  projects: []
+'The CDN Landscape Revisited: Static, Live, and AI':
+  video: QHVNPcc_7fQ
+  projects: []
+Rural Fibre Co:
+  video: 5XsAALiTEr0
+  projects: []
+'Keynote Presentation : Will Australia be all at sea on national sovereign AI connectivity by 2030?':
+  video: JfFB4jjAmAo
+  projects: []

@@ -1,0 +1,643 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+SONiC BGP Loading Optimization - Joy Qin & Eddie Ruan, Alibaba Cloud:
+  video: umt2XTQQx80
+  projects:
+  - name: SONiC
+    at: 7
+    use: Alibaba raises BGP route-loading speed from about 10K to nearly 12K routes/sec by batching Redis
+      publishes and multithreading Orchagent and syncd
+  - name: Redis
+    at: 115
+    use: Hosts SONiC's databases; Alibaba gives APP_DB and ASIC_DB separate single-threaded Redis servers
+      and batches pipeline publishes to cut traffic
+  - name: Linux kernel
+    at: 24
+    use: Routes reach the kernel first, then flow from zebra through FPMSyncD toward the switch ASIC
+Non-Minimal Path Routing for AI and Cloud Computation Networks - David Wong, Claruspon Systems, Inc.:
+  video: duKmDlJUB1s
+  projects:
+  - name: SONiC
+    at: 141
+    use: Company maintains this open-source community, builds routing technology on it, and notes its
+      limited VRF count constrains network size
+  - name: SAI
+    at: 1578
+    use: Configures switch table sizes, which limits how far the sliced non-minimal-path network can scale
+ALPINE - SONiC Switchstack Simulation - Sonika Jindal & Bhagat Janarthanan, Google:
+  video: _ueChYi1W7U
+  projects:
+  - name: Alpine
+    at: 588
+    use: Framework that runs virtual SONiC switches as Kubernetes pods across worker nodes, supporting
+      fast SAI-level or vendor ASIC-level simulation
+  - name: SONiC
+    at: 40
+    use: Its virtual switch lacks data plane support, so Alpine provides a lightweight simulated stack
+      for testing without hardware test beds
+  - name: SAI
+    at: 339
+    use: Alpine simulates it directly for speed or models the ASIC beneath it for fidelity, leaving upper
+      SONiC modules unchanged
+  - name: KNE
+    at: 619
+    use: Serves as Alpine's deployment environment, defining topologies as protobuf and networking switches
+      across hosts in the cloud
+  - name: Lemming
+    at: 392
+    use: Google's open-source Go SAI implementation with a functional data plane, used as Alpine's fast
+      simulation container
+  - name: Kubernetes
+    at: 732
+    use: Each virtual switch runs as a pod, letting fabrics spread across multiple cloud worker nodes
+      for large-scale testing
+  - name: Meshnet CNI
+    at: 644
+    use: Provides networking between virtual switches in a topology, on one host or across hosts in the
+      cloud
+  - name: VPP
+    at: 1632
+    use: The community's existing SONiC VPP SAI implementation can be plugged into the simulation container
+      in place of Lemming
+  - name: OpenConfig
+    at: 385
+    use: Google published its open-source SAI implementation, Lemming, in this organization's repository
+      directory
+  - name: gRPC
+    at: 424
+    use: Syncd in the switch stack container uses it to communicate with the separate SAI simulation container
+  - name: Docker
+    at: 758
+    use: Switch stack and simulation container images are pulled from its registry at deployment time
+P4-Based Automated Reasoning - Steffen Smolka, Google:
+  video: HqsxWUt8hhY
+  projects:
+  - name: P4 behavioral model
+    at: 577
+    use: Open-source P4 simulator, developed outside Google, that computes the expected output packets
+      in differential tests against real switches
+  - name: P4Symbolic
+    at: 670
+    use: Google's packet synthesis tool that applies symbolic execution to generate test packets for coverage
+      goals like table entries
+  - name: P4Fuzzer
+    at: 553
+    use: Fuzzes the P4Runtime control-plane API with valid requests and checks the switch behaves in a
+      spec-compliant way
+  - name: SONiC
+    at: 378
+    use: Sits on vendor-abstraction drivers in Google's switch stack, below the RPC server the SDN controller
+      talks to
+  - name: Z3
+    at: 780
+    use: Off-the-shelf SMT solver from Microsoft Research that turns collected path constraints into concrete
+      test packets
+  - name: P4Testgen
+    at: 497
+    use: Named among prior research tools that automatically generate tests from P4 programs, cited alongside
+      Google's own tools
+  - name: Open vSwitch
+    at: 1359
+    use: Audience question cites its packet-trace feature showing tables hit; the answer notes bmv2 gives
+      a similar trace as a log
+  - name: Linux kernel
+    at: 370
+    use: Runs on the switch CPU as the base of the layered stack that the automated tools validate
+How Open Programmable Infrastructure (OPI) Improves Portability of Cloud & Data Center Applications - Paul Pindell, F5:
+  video: TtMsnVS_L4U
+  projects:
+  - name: OPI
+    at: 51
+    use: Linux Foundation project standardizing DPU/IPU provisioning, APIs and offload workloads, shown
+      via its lab's telemetry, IPsec, NGINX and Kubernetes demos
+  - name: sZTP
+    at: 635
+    use: Adopted by OPI as the initial provisioning mechanism for DPU/IPU cards; its demo is on the project's
+      YouTube channel
+  - name: NGINX
+    at: 1269
+    use: Open-source proxy runs on the Intel IPU, load balancing traffic to external web servers without
+      it touching the host
+  - name: strongSwan
+    at: 663
+    use: Standardized by OPI as its IPsec mechanism; demo terminates tunnels on NVIDIA BlueField, Intel
+      and Marvell cards via OPI APIs
+  - name: OpenTelemetry
+    at: 923
+    use: Embraced to pull CPU, memory and temperature telemetry off DPU cards, with agents wired into
+      OPI's CI/CD pipeline
+  - name: Ansible
+    at: 643
+    use: Playbooks built on Redfish API calls provision operating systems and applications onto cards;
+      OPI wants more contributors with Ansible skills
+  - name: Calico
+    at: 1428
+    use: Demo offloads its CNI to an IPU; a host agent updates IPU rule sets as the CNI changes pod connections
+  - name: Kubernetes
+    at: 1420
+    use: Booth demo shows offloading pod-to-pod connectivity policy and load balancing across replica-set
+      pods to an IPU
+  - name: Prometheus
+    at: 1048
+    use: Collects telemetry from DPU cards and lab devices for display in Grafana dashboards
+  - name: Grafana
+    at: 1048
+    use: Displays DPU temperature, memory and CPU telemetry pulled via OpenTelemetry agents in the OPI
+      lab
+  - name: Open vSwitch
+    at: 603
+    use: Named among use cases deployment partners brought to OPI, alongside firewalling and NVMe storage
+      offload on the cards
+  - name: curl
+    at: 1343
+    use: A curl command tests the NGINX proxy on the IPU by fetching an address and returning a string
+Introduction to Photonic Disaggregated Computing Architecture - Shigeru Kotabe, Fujitsu:
+  video: -ID6ifondfE
+  projects: []
+Applying AI/ML Methods to Diagnose Network Issues Using Telemetry Data - Frank Brockners, Cisco:
+  video: rF03xTqYW6Y
+  projects:
+  - name: Flannel
+    at: 404
+    use: Daemonset log too large for an LLM context window is TF-IDF-filtered to ten lines; GPT-4 diagnoses
+      missing subnet environment variables
+  - name: Kubernetes
+    at: 404
+    use: GPT-4's diagnosis of the flannel log identifies the issue as coming from a Kubernetes node
+  - name: gRPC
+    at: 672
+    use: Transports the 24 subscribed model-driven telemetry models from the router to the collector
+  - name: eBPF
+    at: 1969
+    use: Questioner suggests using it to generate missing telemetry for gap analysis when an action produces
+      no observable reaction
+  - name: OpenTelemetry
+    at: 1921
+    use: Named as a schema that classic observability systems demand data be transformed into, a mapping
+      generative AI might take over
+  - name: OpenDaylight
+    at: 1429
+    use: Joked about as the community that would find it hard to believe GPT-3.5 does not know YANG
+Kubeflow & Istio, a Perfect Match! Investigating Istio’s Role in MLOps - Nina Polshakova & Peter Jausovec, Solo.io:
+  video: SAfCCpmfsTE
+  projects:
+  - name: Istio
+    at: 55
+    use: Service mesh handling security, routing and observability under KServe; demos add authorization,
+      rate limiting, Envoy filters and Wasm plugins
+  - name: KServe
+    at: 648
+    use: Model serving layer whose InferenceService resources automatically create Istio virtual services,
+      gateways and peer authentication
+  - name: Kubeflow
+    at: 580
+    use: Open-source ML platform on Kubernetes offering a standard inference protocol, pipelines, notebooks,
+      AutoML and training operators
+  - name: Envoy
+    at: 380
+    use: Sidecar and gateway proxy Istio configures; EnvoyFilter resources patch it directly, e.g. adding
+      the rate limit filter
+  - name: Kubernetes
+    at: 623
+    use: Orchestration layer running the cluster nodes that the Knative, Istio and KServe ML stack sits
+      on top of
+  - name: Knative
+    at: 631
+    use: With Istio, forms the serverless layer between Kubernetes and KServe in the demonstrated ML stack
+  - name: Keycloak
+    at: 526
+    use: Cited as an external authentication provider to integrate for user auth instead of the demo's
+      header check
+  - name: Redis
+    at: 1180
+    use: Stores the rate limit counters that the rate limit service checks in the cluster
+  - name: Grafana
+    at: 779
+    use: Installed in the demo cluster to visualize and alert on metrics collected by the mesh proxies
+  - name: Prometheus
+    at: 1573
+    use: Every Envoy proxy exposes a Prometheus stats endpoint, queried to show custom Wasm-generated
+      emotion label counters
+  - name: Jupyter
+    at: 605
+    use: Notebooks cited among the features Kubeflow supports for ML users
+  - name: gRPC
+    at: 1292
+    use: Transport the ingress gateway uses to call the rate limit service, per the Envoy filter config
+  - name: curl
+    at: 898
+    use: Sends test prediction requests to the model through the port-forwarded Istio ingress gateway
+  - name: Docker
+    at: 860
+    use: The InferenceService references the Docker image built from the model's Python predictor code
+Embracing a Data-Driven Approach to Network Automation - Jason Edelman, Network to Code:
+  video: SzMCe6HamHI
+  projects:
+  - name: Nautobot
+    at: 980
+    use: Open-source network source of truth storing inventory, IPs, VLANs and policies, with APIs, apps
+      and jobs that drive automation
+  - name: Golden Config
+    at: 1450
+    use: Open-source Nautobot app doing compliance and remediation, extensible to support more vendors
+  - name: Ansible
+    at: 379
+    use: De facto team-based automation tool with versioned YAML, Jinja templates, playbooks and custom
+      networking modules
+  - name: Terraform
+    at: 794
+    use: One of the automation tools that can fetch intended-state data from the source of truth and deploy
+      it
+  - name: Git
+    at: 1158
+    use: Stores YAML/JSON intended-state data that, once merged through CI pipelines, is integrated into
+      Nautobot via UI or API
+  - name: Jinja
+    at: 1757
+    use: Users build these templates as their golden configuration standard; Nautobot pulls them in to
+      generate and optionally deploy configs
+  - name: Django
+    at: 1216
+    use: Framework Nautobot is built on, letting developers add pages and data models through the developer
+      API
+  - name: Cookiecutter
+    at: 1300
+    use: Templates new Nautobot app projects, pre-building a directory that is ready to be versioned
+  - name: Device Lifecycle Management
+    at: 1250
+    use: Open-source Nautobot add-on app that users can optionally add
+  - name: Helm
+    at: 1674
+    use: Its charts are among the Nautobot ecosystem's open-source projects, alongside an Ansible collection
+      and Python SDKs
+  - name: Puppet
+    at: 309
+    use: Named with Chef as configuration-management tools that came after John Willis's 'Bob scripts'
+      era
+  - name: Chef
+    at: 309
+    use: Named with Puppet as configuration-management tools from the era after 'Bob scripts'
+  - name: Kubernetes
+    at: 171
+    use: Cited alongside cloud-native as the network type dominating media coverage, unlike the enterprise
+      networks this talk addresses
+'Keynote: Leveraging Open Source for Operational Excellence at Scale - Dave Temkin, Walmart':
+  video: _5s6f-JB__Q
+  projects:
+  - name: SONiC
+    at: 368
+    use: Deployed at scale in Walmart's data centers; Walmart wants Community SONiC enterprise-ready with
+      PoE, 802.1X and a uniform CLI
+  - name: L3AF
+    at: 416
+    use: Orchestrates chained eBPF programs on one interface; Walmart uses it for DSR load balancing,
+      observability, rate limiting and security
+'SDN Journey in Verizon: Experiences, Challenges and Path Forward - Yueping Zhang & Sanjay Nayak, Verizon':
+  video: BSav94evejQ
+  projects:
+  - name: OpenDaylight
+    at: 394
+    use: Powers Verizon's BNC controller for southbound device management; only ~30% is used and each
+      new version forces costly application rework
+  - name: OpenConfig
+    at: 873
+    use: Basis of Verizon's unified data model, used wherever possible, with MEF and BBF models borrowed
+      where it falls short
+  - name: Kubernetes
+    at: 1528
+    use: NEP's southbound interface modules run as stateful sets, each interface with two parts and redundant
+      device connectivity
+  - name: gRPC
+    at: 402
+    use: Underpins BNC's southbound gNMI/gNOI protocol support and the gRPC dialout telemetry collection
+      into the UCS
+'Code Vs. Data: Optimizing NFV Orchestration with Nephio - Tal Liron, Google':
+  video: CoUDp8LbfjY
+  projects:
+  - name: Nephio
+    at: 870
+    use: Forces declarative Kubernetes resources reconciled by code, with specialization code central
+      and operators running wherever the data lives
+  - name: Kubernetes
+    at: 766
+    use: An extensible orchestrator that lets operators run at the edge, right where the data they reconcile
+      lives
+  - name: Helm
+    at: 626
+    use: Named as packaging kept beside source code, tests and deployment scripts in one microservice
+      directory under a single commit
+  - name: Git
+    at: 1824
+    use: Great for storing source code but pushed to its limit for data, since cloning repositories forces
+      data to move
+  - name: Ansible
+    at: 239
+    use: Described as an imperative engine running scripts one by one; its playbooks are excluded in favor
+      of declarative data
+  - name: Terraform
+    at: 230
+    use: Cited with Kubernetes as a declarative engine that takes all the data together and decides the
+      order itself
+  - name: Node.js
+    at: 390
+    use: Credited with making interpreted JavaScript suddenly popular again, an example of editable, portable,
+      data-like code
+Lessons Learned from Using Nephio to Manage a Real-World 5G Core - István Kispál, Nokia:
+  video: rjWZQv8DkZ0
+  projects:
+  - name: Nephio
+    at: 1534
+    use: Used Release 2 to deploy a Nokia 5G core on AWS, adding automated infrastructure provisioning
+      and vendor-independent providers
+  - name: Crossplane
+    at: 140
+    use: Manages AWS infrastructure and NF lifecycles as Kubernetes resources, chosen via claim class
+      to create EKS clusters and subnets
+  - name: Porch
+    at: 484
+    use: Used with package variants to clone and specialize network function blueprints into target-specific
+      deployment packages
+  - name: Cluster API
+    at: 438
+    use: Nephio's built-in way to manage workload clusters, which had to be made replaceable to allow
+      Crossplane provisioning instead
+  - name: kind
+    at: 438
+    use: Default workload cluster type in Nephio R2, replaced because the real deployment needed cloud
+      clusters on AWS
+  - name: Kubernetes
+    at: 164
+    use: Everything is managed as Kubernetes resources; the claim/class/provider design mirrors storage
+      classes, ingress classes and Gateway API
+  - name: etcd
+    at: 1132
+    use: Stores the infrastructure inventory as plain data records without spec/status, separate from
+      lifecycle-managing resources
+  - name: Gateway API
+    at: 1281
+    use: Cited as a recent example of the class-based claim/provider pattern applied to infrastructure
+      claims
+  - name: Config Connector
+    at: 1319
+    use: Named as an example alternative provider class for provisioning GCP clusters
+  - name: DPDK
+    at: 1067
+    use: Example node requirement a nodeset claim can express, alongside specific kernel modules
+  - name: Git
+    at: 1114
+    use: Topology package hydration currently means manually adding data and pushing it to Git
+Overcoming Challenges for AI-Fabric with SONiC - Madhu Paluru, Aviz Networks:
+  video: sXuru247dZA
+  projects:
+  - name: SONiC
+    at: 732
+    use: 'Proposed as the base for AI fabrics: multi-vendor hardware choice, RoCEv2 RDMA with PFC/ECN,
+      BGP unnumbered, and 400G/800G switch platforms'
+  - name: SAI
+    at: 1028
+    use: Packet spraying, dynamic load balancing and adaptive routing features are already solved here
+      and slowly coming into SONiC
+  - name: NCCL
+    at: 308
+    use: Named as a framework whose collective operations, such as all-reduce, create many-to-one incast
+      congestion across the fabric
+Real-World Network Function Chaining - Lessons Learned - Benjamin Goldstone, Dell Technologies:
+  video: 3XJB8P81Uxw
+  projects:
+  - name: SONiC
+    at: 344
+    use: The fabric is built on Dell Enterprise SONiC; its double-tagging and VLAN-translation features
+      are being brought to community SONiC
+  - name: OpenStack
+    at: 1313
+    use: Hosted the compute side of the customer's production NFV deployment, which is common for service
+      providers
+  - name: DPDK
+    at: 1565
+    use: Alternative to SR-IOV; takes vNICs out of kernel visibility, needing ring buffers and custom
+      packet-processing code
+'Harnessing Observability with AI for Edge Applications: Innovations in APM/T - Fatih E. Nar, Red Hat':
+  video: O7EsZriRTXo
+  projects:
+  - name: eBPF
+    at: 981
+    use: Harvests kernel-level process, memory, CPU and GPU data without asking developers, even building
+      service maps with zero code changes
+  - name: OpenTelemetry
+    at: 86
+    use: Add-on instrumented data collection to fill observability gaps; Red Hat's operator for it has
+      reached GA
+  - name: Kubernetes
+    at: 536
+    use: Its declarative-state construct reconciles drift by killing and respawning pods; the platform
+      layer yields metrics, events, logs and traces
+  - name: OpenShift
+    at: 1495
+    use: Single-node deployment at the edge hosts the 5G stack in the demo, with an eBPF agent harvesting
+      data there
+  - name: Anteon
+    at: 1733
+    use: Demo partner; a large observability player offered zero to acquire it and threatened to clone
+      its code
+  - name: Ddosify
+    at: 1103
+    use: Partner tool that triggered multi-origin application performance tests against the distributed
+      CDN application from multiple geographic locations
+  - name: Apache Kafka
+    at: 1240
+    use: A tier-one European telco ships observability events through its message bus into the OSS, an
+      approach the speaker calls reactive
+  - name: Istio
+    at: 1806
+    use: Sidecar mesh called a bottleneck, single point of failure and extra attack surface; its three
+      functions are replaceable
+  - name: Edge Lake
+    at: 265
+    use: Newly launched project; speaker doubts a data lake fits edge sites with minimal rack space, power
+      and cooling
+  - name: OpenALPR
+    at: 867
+    use: License-plate detection library running a small binary in a roadside cabinet, sending extracted
+      text rather than streaming images
+  - name: Jaeger
+    at: 1564
+    use: 'Named as absent: the demo''s latency-colored service map was pure eBPF, with no tracing or instrumentation'
+  - name: Ansible
+    at: 1049
+    use: Hosted on the central management cluster to deliver automation for the edge deployment pipeline
+  - name: kube-dns
+    at: 1935
+    use: Cited as existing service discovery, one of three service mesh functions achievable without a
+      mesh
+'RAN-in-the-Cloud: Utilization and New Services Breakthroughs - Amar Kapadia, Aarna Networks & Shuvo Chowdhury, NVIDIA':
+  video: 4cMv25sRo_A
+  projects:
+  - name: EMCO
+    at: 911
+    use: First-generation orchestrator for the demo, deploying the 5G core, RAN functions and Prometheus;
+      to be deprecated for Nephio
+  - name: ONAP
+    at: 920
+    use: Provides A&AI inventory, CDS configuration, SDNC/SDNR for the O1 interface and a BPMN workflow
+      engine for the SMO
+  - name: Nephio
+    at: 980
+    use: Will replace EMCO, CDS, SDNC and SDNR in the next demo version; speakers invite community collaboration
+      on the use case
+  - name: Open Policy Agent
+    at: 944
+    use: Triggers the closed loop switching between RAN and machine learning workloads, using admin-configured
+      threshold policies
+  - name: OpenAirInterface
+    at: 966
+    use: Used as the open-source RAN in the demo alongside commercial vendors, and kept for the Nephio-based
+      next version
+  - name: Apache Kafka
+    at: 937
+    use: Used for data collection and monitoring in the SMO, and retained in the planned Nephio-based
+      version
+  - name: Prometheus
+    at: 1154
+    use: Deployed on the servers to collect 5G core metrics that trigger the closed loop
+  - name: Helm
+    at: 1315
+    use: Charts are used to orchestrate the 5G core and the CU/DU RAN functions
+  - name: Kubernetes
+    at: 1106
+    use: Clusters are created with day-zero configurations as the first step of the closed loop
+  - name: Triton
+    at: 1219
+    use: Used for inferencing on the node freed from RAN during off-peak hours
+  - name: NeMo
+    at: 1219
+    use: Used for generative AI inference demos on the server vacated by RAN workloads
+  - name: Sionna
+    at: 1766
+    use: End-to-end link-level simulator included in NVIDIA's newly released 6G developer platform
+'The Dark Side of AI: The Hidden Supply Chain Risks in Open-Source AI Models - Guy Nachshon, Checkmarx':
+  video: PpV_7ZOwMdE
+  projects:
+  - name: Hugging Face
+    at: 844
+    use: Described as the GitHub for AI; most models there are pickles, and it can detect simple reverse-shell
+      payloads but not model poisoning
+  - name: Transformers
+    at: 860
+    use: Pip package used in a live demo to download and run models, including wrapping GPT-2 in a pickle
+      with a reverse-shell payload
+  - name: XZ Utils
+    at: 552
+    use: Backdoored by an attacker who spent years building reputation to become a maintainer; called
+      the most advanced supply-chain attack known
+  - name: node-ipc
+    at: 184
+    use: Maintainer added code that geolocated users and overwrote files for IPs in Russia and Belarus,
+      showing popular packages can deliver malware
+  - name: PyTorch
+    at: 324
+    use: Cited as an example of a huge AI development package that was attacked
+  - name: PostgreSQL
+    at: 466
+    use: A contributor's benchmark on it revealed a 500ms slowdown that led to discovering the xz backdoor
+  - name: npm
+    at: 151
+    use: Its JavaScript packages can have hundreds of transitive dependencies, making manual review of
+      each one impractical
+  - name: OpenSSF
+    at: 86
+    use: Checkmarx joined with it to create a new standard for malicious packages
+  - name: OSV
+    at: 95
+    use: Where the new malicious-package standard created with OpenSSF can be read about
+  - name: SLSA
+    at: 79
+    use: A Linux Foundation project whose supply-chain attack diagram the talk uses as its framework
+  - name: safetensors
+    at: 1419
+    use: Recommended as a safe and better alternative to pickle for distributing AI models
+  - name: picklescan
+    at: 1419
+    use: MIT-licensed tool recommended for scanning pickle files if you must use them
+  - name: Debian
+    at: 641
+    use: Listed among the distributions affected by the xz backdoor
+Full Stack Explicit Confidence with Project Alvarium - Trevor Conn, Dell Technologies:
+  video: nT0fuKnfl6c
+  projects:
+  - name: Project Alvarium
+    at: 0
+    use: Captures immutable annotations at trust insertion points to compute weighted data-confidence
+      scores, now extended to host, OS and CI/CD layers
+  - name: ArangoDB
+    at: 671
+    use: Graph database holding annotation-to-data relationships and confidence scores; the populator
+      queries it to join scores to customer data
+  - name: Jenkins
+    at: 1351
+    use: CI/CD integration where every build is annotated for source integrity, dependency vulnerabilities
+      and SBOM consistency before publishing checksums
+  - name: MongoDB
+    at: 743
+    use: Customer data store in the demo lab, kept off the annotation path; its entries are hashed to
+      look up scores
+  - name: Apache Kafka
+    at: 632
+    use: One pluggable pub/sub backend that can carry annotation streams from trust insertion points to
+      the scoring subscriber
+  - name: Hedera
+    at: 632
+    use: Example distributed ledger backend whose semantics let annotations be published immutably
+  - name: IOTA
+    at: 640
+    use: Second distributed ledger example that can receive published annotations instead of a plain broker
+  - name: NATS
+    at: 648
+    use: Cited as a simple broker option for the annotation stream when no distributed ledger is wanted
+  - name: Docker
+    at: 1440
+    use: Its image is the example artifact whose published checksum an orchestrator verifies when pulling
+      the built workload
+  - name: systemd
+    at: 1481
+    use: Host DCF agent starts alongside it at boot to capture machine ID, UEFI secure boot, TPM and OS
+      annotations
+  - name: Apache Maven
+    at: 1403
+    use: One of two dependency manifests, with Go modules, that the vulnerability annotator parses before
+      querying the vulnerability database
+  - name: OSV
+    at: 1403
+    use: Database the CI/CD vulnerability annotator queries for known vulnerabilities in a build's parsed
+      dependencies
+  - name: SPDX
+    at: 1418
+    use: SBOM format the annotator uses today to check that a developer's uploaded build materials match
+      the dependency file
+  - name: CycloneDX
+    at: 1418
+    use: Alternative SBOM format the project would accept as a community-contributed annotator
+Network and Computing Infrastructure for the 2030s - Haruhisa Fukano & Inoue Reo, Fujitsu:
+  video: kdkrP0A07dI
+  projects:
+  - name: Akraino
+    at: 380
+    use: Publishes 30+ edge blueprints and OS stacks; the PoC used its ICN blueprint for the 5G RAN and
+      core
+  - name: Kubernetes
+    at: 1220
+    use: Manages the infrastructure in the joint PoC of video inference on a simulated photonic disaggregated
+      computer
+  - name: Open Horizon
+    at: 309
+    use: Provides container management and AI data management for edge devices in the user-edge area
+  - name: EdgeX Foundry
+    at: 326
+    use: Platform for IoT edge devices, placed in the user-edge area of the LF Edge project map
+  - name: Fledge
+    at: 326
+    use: Framework for industrial IoT, listed among LF Edge user-edge infrastructure projects
+  - name: EVE
+    at: 301
+    use: Lightweight OS for edge nodes, listed among LF Edge user-edge infrastructure projects

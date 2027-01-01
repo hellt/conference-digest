@@ -1,0 +1,22 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+How Meta Scaled AI Training Storage via Data Normalization:
+  video: ZyAoUSmbntI
+  projects:
+  - name: RocksDB
+    at: 833
+    use: Gained an SSTable direct-load API, native multiscan with IO coalescing, and on-demand schematized
+      decoding to serve training reads efficiently
+  - name: Apache Spark
+    at: 769
+    use: Taught to recognize SSTable files so pipelines can compact and index training data outside the
+      storage servers
+  - name: Presto
+    at: 769
+    use: Also made to recognize SSTable files for building pipelines that periodically compact, optimize
+      and index data off-server
+'Architecting Infrastructure for the AI Native Future: Scaling Autonomous Agents on Google TPUs':
+  video: MUxbhxzIMpQ
+  projects: []

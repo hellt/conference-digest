@@ -1,0 +1,302 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Keynote: Beyond the Chip: The Unprecedented Infrastructure Demands of AI and HPC':
+  video: 4LAzF7f81ws
+  projects:
+  - name: NCCL
+    at: 2618
+    use: NVIDIA's collective communication library; discovers which GPUs share a rail via a JSON file
+      or IP addressing
+  - name: ROCm
+    at: 2400
+    use: Identified as AMD's collective communication library, the counterpart to NVIDIA's for distributing
+      jobs across servers
+  - name: oneCCL
+    at: 2404
+    use: Cited as a collective communication library from the HPC world that drives distribution of data
+      across the infrastructure
+'Keynote: AI Data Center Networking: Lessons from Meta''s Evolution':
+  video: EmTP6YHovCM
+  projects:
+  - name: PyTorch
+    at: 1896
+    use: Meta announced and open-sourced library work for it, a scalable, flexible framework for GPU-to-GPU
+      communication in 100,000+ GPU clusters
+  - name: React
+    at: 2269
+    use: Cited as the UI specialist network engineers once needed just to build a dashboard, before AI-assisted
+      development
+'AI Backend: Deploying SRv6 uSID and SONiC for Deterministic Load Balancing':
+  video: yB-_4lkSsEs
+  projects:
+  - name: SONiC
+    at: 1638
+    use: Microsoft's AI backend runs on it; two added tables, MyLocators and MySID, hold static uSID values
+      and SID-to-behavior mappings
+  - name: FRRouting
+    at: 1705
+    use: Serves as the BGP routing stack inside SONiC, where a daemon renders the SRv6 configuration for
+      programming
+  - name: SAI
+    at: 1721
+    use: The standard API through which the SRv6 configuration is programmed into the switch hardware
+From Datacenter to AI Center, building the networks that build AI:
+  video: CDJZk2SjKfw
+  projects:
+  - name: NCCL
+    at: 1481
+    use: Since last summer it derives the RDMA source port from the QP ID, adding ECMP entropy without
+      RDMA-aware hashing
+  - name: RCCL
+    at: 1481
+    use: Named with NCCL as a collective that now derives the RDMA source port from the QP ID for ECMP
+      entropy
+  - name: containerlab
+    at: 2273
+    use: Speaker's GitHub hosts a topology for trying SRv6 uSID source routing; you supply a cEOS container
+      image
+  - name: Telegraf
+    at: 2756
+    use: Offered as an open-source telemetry collector option when customers bring their own tooling instead
+      of CloudVision
+  - name: Grafana
+    at: 2756
+    use: Named as an open-source telemetry option, with visualization called the most important capability
+      for these networks
+Multipath Traffic Engineering for WAN & AIDC:
+  video: nYef0pTpEgs
+  projects: []
+EVPN Interconnect Architecture for Resilient Multi-Domain Fabrics:
+  video: BvTKsAk47o8
+  projects:
+  - name: SONiC
+    at: 769
+    use: Proposed as OS for a new pod joining older gear; its community version lacked dual L3VNIs per
+      VRF and L2VNIs
+'Decentralizing Software Defined Networking: The Hidden Complexities of SDN & What We Can Do About Them':
+  video: X1n-xOrCa-k
+  projects:
+  - name: ContainerZ
+    at: 1807
+    use: Open-sourced by the team as a vendor-neutral way to deploy, start, stop, list and log containers
+      on a router
+  - name: Batfish
+    at: 2228
+    use: Simulates configs into a data plane for formal proofs, but lacks RSVP support and crashes parsing
+      Google's configs
+  - name: containerlab
+    at: 2294
+    use: Named as a tool for running router containers in emulation so the converged data plane can be
+      formally verified
+  - name: Kubernetes Network Emulator
+    at: 2294
+    use: Named alongside containerlab as an emulator where vendor containers run real configs and converge
+      to a data plane
+  - name: gRPC
+    at: 728
+    use: Node-state updates between adjacent dSDN controllers are built over gRPC connections that don't
+      rely on existing network connectivity
+  - name: OpenConfig
+    at: 1807
+    use: Named as the standard that now includes the team's vendor-neutral container orchestration for
+      network devices
+Redefining Netflix BGP architecture:
+  video: LOZDX7BlO74
+  projects:
+  - name: OpenConfig
+    at: 1370
+    use: Telemetry YANG model whose paths avoided the CPU overload the Cisco model caused at scale, and
+      shared with clients
+'Lightning Talk: Seeing Through the RDMA Fog: Monitoring RoCEv2 with sFlow':
+  video: vM-M0vtvxLI
+  projects:
+  - name: SONiC
+    at: 288
+    use: Example switch operating system where a few commands enable sFlow on all ports of every fabric
+      device
+  - name: Wireshark
+    at: 300
+    use: Its tshark decodes sampled packet headers through Ethernet, IP and InfiniBand layers to reveal
+      RDMA operations
+  - name: Linux kernel
+    at: 212
+    use: RDMA adapters bypass it to copy data directly into memory, so normal kernel-based monitoring
+      tools see nothing
+'Shaping the Future of BGP Observability: BMP Evolution at IETF':
+  video: jH_vtDDX9sQ
+  projects: []
+'RoVista+: Mapping Real ROV Deployments, Dependencies, and Delays':
+  video: dvB_Nt8z2yg
+  projects:
+  - name: RoVista+
+    at: 440
+    use: Serves test ROAs to individual relying parties, then probes to map which ASes deploy ROV and
+      depend on which RPs
+  - name: RoVista
+    at: 285
+    use: Prior platform that measures ROV by making remote hosts ping RPKI-invalid prefixes; cannot tell
+      self-deployment from upstream filtering
+Removing Barriers to RPKI Adoption:
+  video: GSG4dxbbrnw
+  projects:
+  - name: ru-RPKI-ready
+    at: 1109
+    use: Public web platform that assembles routing, WHOIS, delegation and certificate data per prefix
+      and recommends minimal ROAs matching routing intent
+Improving Routing Security for Global Research and Education:
+  video: fYwv5X4eCZw
+  projects:
+  - name: ROOTBEER
+    at: 97
+    use: Internet2/CAIDA project building an operational routing-security observatory, leak detection,
+      dashboard and a public route filter for R&E peers
+  - name: RouteViews
+    at: 303
+    use: Public BGP view that covers only about 1% of the roughly 2,700 R&E origin ASes, motivating the
+      dual-origin ping measurement
+  - name: RIPE RIS
+    at: 303
+    use: Cited alongside RouteViews as covering only about 1% of R&E ASes, too thin to infer local-pref
+      policies
+  - name: RIPE Atlas
+    at: 312
+    use: Noted as better than RouteViews/RIS for R&E visibility but still covering less than 10% of these
+      ASes
+BGP in 2025:
+  video: Sm1HjdmoeeA
+  projects:
+  - name: RouteViews
+    at: 216
+    use: Around 600 of its collected peer views are amalgamated with RIPE RIS data to count the default-free
+      zone routing tables
+  - name: RIPE RIS
+    at: 222
+    use: Its peer views are combined with Route Views data into the ~600-view amalgamation behind the
+      talk's routing table counts
+Automation for Operations -- T-Mobile Journey:
+  video: kb9DMzX9134
+  projects:
+  - name: cron
+    at: 227
+    use: A script run via cron ten times a day is dismissed as insufficient; automation must be built
+      as a scalable, supportable product
+  - name: MySQL
+    at: 3660
+    use: Local tables on a VM are what they steer away from, recommending a centralized, always-on database
+      for snapshots and KPIs
+Exodus of IPv4 from War-torn Ukraine:
+  video: 7P_ybLSEQlw
+  projects:
+  - name: RIPE Database
+    at: 707
+    use: Its version history showed UA-to-RU country-code edits on occupied Ukrainian ranges, later deleted
+      to erase those records
+  - name: bgp.tools
+    at: 945
+    use: Used to inspect AS7018's announced prefixes, whose country flags revealed years of Russian, Iranian
+      and Lithuanian routes, now gone
+  - name: RIPEstat
+    at: 857
+    use: Its graph shows AT&T's originated IPv4 routes falling from about 3,200 to 641 within one year
+  - name: bgp.he.net
+    at: 935
+    use: Cited with bgp.tools for viewing AS7018's announced prefixes and their origin countries before
+      AT&T's cleanup
+End-system controlled, dynamic multihoming and multipath transport:
+  video: 4Va3xvNleWE
+  projects:
+  - name: ILNP
+    at: 202
+    use: Splits IPv6 addresses into stable Identifiers and mutable Locators so unmodified TCP flows migrate
+      across paths with no router changes
+  - name: FreeBSD
+    at: 797
+    use: Hosts the ILNP implementation; its standard repository binaries ran the tests unmodified, and
+      updated 14.3 code is published
+  - name: iperf3
+    at: 789
+    use: Generated TCP flows that migrated and load-shared across four prefixes, using the stock binary
+      from FreeBSD repositories
+  - name: NGINX
+    at: 853
+    use: Served the DASH video stream in the application-level multipath test, unmodified straight from
+      FreeBSD repositories
+  - name: Firefox
+    at: 853
+    use: Ran as the unmodified client for DASH video streaming over multipath, with smooth playback maintained
+  - name: Wireshark
+    at: 1030
+    use: Its tshark tool analysed pcap files to extract the per-prefix throughput shown in the results
+      graphs
+'IP Geofeeds: Trust, Accuracy, and Abuse':
+  video: fip6Y2SLdvU
+  projects:
+  - name: geolocatemuch
+    at: 99
+    use: Website that lists published geofeeds and shows how quickly each IP geolocation provider picks
+      up and processes them
+  - name: ping.sx
+    at: 349
+    use: Pings a target IP from worldwide vantage points to draw speed-of-light circles proving it is
+      not in its claimed country
+  - name: H3
+    at: 770
+    use: Proposed as an unambiguous hexagonal-cell location identifier for geofeed entries, replacing
+      typo-prone location strings
+'The BGP Clock and the BGP Observatory: Hunting Stuck Routes​':
+  video: nrQppEUZJO4
+  projects:
+  - name: BGP Clock
+    at: 465
+    use: Beacon advertising a fresh time-encoded prefix every 10 minutes so operators can grep their RIBs
+      for stale stuck routes
+  - name: Stuck Route Observatory
+    at: 891
+    use: 'Free no-login web tool: enter an AS number to see whether stuck routes affect it and who likely
+      causes them'
+  - name: RouteViews
+    at: 350
+    use: Public BGP collector data used to detect which autonomous systems still hold previously withdrawn
+      beacon prefixes
+  - name: RIPE RIS
+    at: 445
+    use: Publishes RIB and update dumps on a schedule, used with other collectors to spot ASes holding
+      withdrawn BGP Clock prefixes
+  - name: BIRD
+    at: 759
+    use: Named among network operating systems with show commands to check your routing table for stuck
+      BGP Clock prefixes
+  - name: Rotonda
+    at: 767
+    use: Also named as a routing stack with show commands to check whether stuck BGP Clock routes sit
+      in your table
+'Lightning Talk: You Don''t Need The DNS Root Server System':
+  video: xog1Uerjq8g
+  projects:
+  - name: LocalRoot
+    at: 209
+    use: ISI service handing out ready-made resolver configs and root-zone change notifications; speaker
+      reports zero failure complaints since 2015
+  - name: Knot
+    at: 336
+    use: Its prefill module loads the root zone into the resolver cache, shown as one of three simple
+      deployment configs
+  - name: BIND
+    at: 344
+    use: Shown with the shortest config snippet of the three resolvers for mirroring the root zone locally
+  - name: Unbound
+    at: 352
+    use: Configured with a short auth-zone snippet telling it to fetch the root zone from IANA
+  - name: PowerDNS
+    at: 538
+    use: Audience question asks whether the LocalRoot service supports its recursor; speaker says he needs
+      to check and add it
+  - name: DNSSEC-Tools
+    at: 567
+    use: Its zone is one of the extra zones the LocalRoot service serves, added because the speaker runs
+      it
+  - name: wget
+    at: 307
+    use: Suggested as a simple way to pull the root zone file regularly from cron

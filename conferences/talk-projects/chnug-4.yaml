@@ -1,0 +1,145 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Network Monitoring with the gNMIc Operator:
+  video: Tq85WB6UK7c
+  projects:
+  - name: gNMIc Operator
+    at: 259
+    use: Open-sourced in 2026, runs the gNMIc collector as a Kubernetes operator adding declarative config,
+      HA, reconciliation and target auto-discovery
+  - name: gNMIc
+    at: 218
+    use: Open-source gNMI CLI and telemetry collector whose manual config changes force restarts and lose
+      monitoring data
+  - name: gNMI
+    at: 172
+    use: Open-source gRPC-based subscribe protocol where routers push subscribed data on their own schedule
+      instead of being polled
+  - name: Kubernetes
+    at: 267
+    use: Supplies the declarative YAML configuration, high availability and automatic reconciliation the
+      operator relies on
+  - name: NetBox
+    at: 507
+    use: Acts as the demo's source of truth, with export templates for polling and webhooks pushing target
+      changes
+  - name: containerlab
+    at: 507
+    use: Hosts the demo's four Nokia SR Linux routers, one spine and three leaves, as telemetry targets
+  - name: Prometheus
+    at: 667
+    use: Receives all metrics from the operator's output resource in the demo monitoring stack
+  - name: Grafana
+    at: 507
+    use: Provides the dashboards showing the collected telemetry at the end of the monitoring stack
+  - name: LibreNMS
+    at: 1678
+    use: An audience member reports trouble scaling it to roughly 4,000 devices with single-collector
+      SNMP
+  - name: gRPC
+    at: 179
+    use: Open-source RPC framework that gNMI is based on; the speakers note its G no longer stands for
+      Google
+  - name: kind
+    at: 626
+    use: Runs the demo cluster on the speaker's server, so only one operator replica is needed
+  - name: curl
+    at: 1797
+    use: Cited as an example client for pushing target updates to the operator's webhook interface
+'DDI: Managing IP Allocation with an Open-Source DDI':
+  video: i8VJbY-0uO4
+  projects:
+  - name: Infrahub
+    at: 661
+    use: Serves as IPAM and source of truth; DHCP reservations and DNS records are modeled there and changes
+      trigger webhooks
+  - name: Kea
+    at: 615
+    use: Chosen as the DHCP server; version 3, released end of last year, finally exposes an open API
+  - name: PowerDNS
+    at: 653
+    use: Chosen as the DNS server for its nice API and good documentation; its Terraform provider powered
+      the first prototype
+  - name: Ansible
+    at: 825
+    use: Its new EDA rulebooks turn Infrahub webhooks into playbook runs configuring Kea and PowerDNS,
+      deployed as Ansible Automation Platform
+  - name: Terraform
+    at: 702
+    use: Its PowerDNS provider glued together the first pull-based prototype running on a Linux box
+  - name: NetBox
+    at: 422
+    use: Cited as the IPAM tool in a more enterprise-grade DIY setup with BIND and DHCP, but without correlation
+      between them
+  - name: BIND
+    at: 422
+    use: Cited as the DNS server in that enterprise-grade DIY landscape, used by many big companies and
+      working really well
+  - name: OPNsense
+    at: 355
+    use: Cited as the long-running firewall where smaller shops run DNS forwarding and DHCP, with IPAM
+      only in someone's head
+  - name: ISC DHCP
+    at: 623
+    use: Named as the legacy ISC server that Kea follows as its modern successor
+  - name: Kubernetes
+    at: 249
+    use: 'Named as a dependency risk that hardware DDI appliances avoid: DNS keeps working when the cluster
+      or its quorum fails'
+'What''s Next for Nornir: Project Update and Roadmap':
+  video: U_eGZHYqObg
+  projects:
+  - name: Nornir
+    at: 51
+    use: OpsMill took stewardship; roadmap adds async, enhanced runners, typed Operations, docs overhaul
+      and agentic support, targeting 3.7 without breaking changes
+  - name: Infrahub
+    at: 27
+    use: OpsMill's next-generation source-of-truth product; Nornir can pull device inventories from it
+  - name: Ansible
+    at: 67
+    use: Nornir is pitched as a pure-Python alternative to its YAML DSL; one attendee chose it for centralized
+      Galaxy docs
+  - name: Netmiko
+    at: 252
+    use: Its creator Kirk Byers was one of Nornir's three maintainers; it is a connection library for
+      device plugins
+  - name: NAPALM
+    at: 1006
+    use: Also created by David Barroso; its plugin moved to OpsMill, and it already handled multi-vendor
+      tasks that Operations now address
+  - name: Scrapli
+    at: 816
+    use: Working with its maintainer so at least one async-capable connection plugin exists when async
+      support ships
+  - name: Spec Kit
+    at: 1264
+    use: Spec-driven development tool Nornir plans to adopt; forces agents to write specs and plans, giving
+      roughly 10x better code quality
+  - name: Model Context Protocol
+    at: 1717
+    use: Agents today reach single devices via an MCP server; Operations could be exposed through one
+      as a safer pre-validated catalog
+  - name: Temporal
+    at: 453
+    use: Cited as a generic orchestrator that cannot natively connect to thousands of devices, so it needs
+      a library like Nornir
+  - name: Prefect
+    at: 445
+    use: Named with Temporal as a generic orchestrator lacking native connectivity to hundreds or thousands
+      of network devices
+  - name: NetBox
+    at: 140
+    use: Inventory plugin source; Nornir pulls device lists from it in the same format as Ansible
+  - name: Nautobot
+    at: 140
+    use: Named as an inventory source Nornir can pull device lists from, alongside NetBox and Infrahub
+  - name: Jinja
+    at: 305
+    use: Its Nornir plugin is one of the plugins OpsMill took over maintaining, alongside NAPALM and utils
+  - name: Quint
+    at: 1770
+    use: 'Audience suggestion: a TLA+-style formal methods language to model Operations types and prove
+      causality in distributed execution'

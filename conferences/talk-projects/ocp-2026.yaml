@@ -1,0 +1,230 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Co-Designing AI Fabrics: Inside Google''s Virgo Network and the Campus-as-a-Computer':
+  video: wHoHzjxC04s
+  projects:
+  - name: SONiC
+    at: 974
+    use: Open-source NOS powering the Virgo fabric; Google groups it with Falcon as contributions driving
+      unified, scalable AI infrastructure
+  - name: Falcon
+    at: 858
+    use: Open-source RDMA transport delivering reliable Ethernet data with multipathing and per-connection
+      security; NVIDIA is implementing it in next-generation NICs
+  - name: CSIG
+    at: 816
+    use: Fine-grained capability that pulls congestion data from every switch to support congestion control,
+      load balancing and troubleshooting
+  - name: HST
+    at: 823
+    use: Switch telemetry that reveals microbursts so operators can find hot spots in the fabric
+  - name: gRPC
+    at: 130
+    use: Cited as a Google cloud-era innovation that provided microservices capabilities alongside the
+      Andromeda virtualization platform
+'MetaRoCE: Rethinking RDMA for the AI presented by Meta':
+  video: aTo7X9HT2s0
+  projects:
+  - name: MetaRoCE
+    at: 122
+    use: Open-sources the specification, software reference implementation and compliance test suite for
+      a multipath, receiver-driven RDMA transport on commodity Ethernet
+SUE-T - An Ethernet transport for Scale-Up Networking:
+  video: l7fdxJFhHsE
+  projects:
+  - name: SUE-T
+    at: 106
+    use: Newly published open spec moving memory transactions between XPUs over Ethernet, letting implementers
+      trade off packing, retransmission and die size
+  - name: Ultra Ethernet Transport (UET)
+    at: 312
+    use: SUE-T runs over its unified local profile; a 12-byte semantic header and ordered go-back-N delivery
+      keep the die small
+  - name: ESUN
+    at: 659
+    use: SUE-T runs over it with a compact wire format; ongoing work on both specs targets scale-up over
+      Ethernet
+'Tahan: An Open, Ethernet-Based Scale-Up Switch for Meta''s MTIA Accelerators':
+  video: PwuacNKEoBE
+  projects:
+  - name: Tahan
+    at: 190
+    use: Meta's first open Ethernet scale-up switch for MTIA accelerators, with its hardware spec released
+      to OCP
+  - name: FBOSS
+    at: 426
+    use: Same NOS runs the scale-up switches as the scale-out fabric, keeping deployment, monitoring and
+      operations identical
+Meta 102.4T Ethernet Switch:
+  video: 39tvEfs9LuA
+  projects:
+  - name: IceCube
+    at: 848
+    use: 102.4T Ethernet switch on Broadcom TH6C, 2OU with 64 OSFP ports and liquid-air cooling, submitted
+      to OCP with specs uploaded
+  - name: IcePack
+    at: 66
+    use: Complete rack-level unit of IceCube blades; fiber and optics choices let one rack serve GPU-switch,
+      spine, or L3 roles
+  - name: Minipack3
+    at: 205
+    use: IceCube reuses its proven unified reference design for supervisor and control module, and improves
+      power efficiency about 7% over it
+'Integrated Optics at Scale for AI Infrastructure: From 51.2T CPO Validation to Meta''s 102.4T Integrated Optics Switch':
+  video: t-ELqYbn7F0
+  projects: []
+'Operating Linear Pluggable Optics at Hyperscale: From Link Management to Production Reliability':
+  video: ZDsh2GK38qY
+  projects: []
+Lessons learned from GW-scale AI deployments:
+  video: qAPjjcVsaqY
+  projects: []
+Large-Scale Deployment of 800Gb/s Active Electrical Cables (AEC) in Meta Data Centers for AI Applications:
+  video: VtaBAmRlhrA
+  projects: []
+Srv6 powered backbone networks:
+  video: FlAk9ApT0F4
+  projects:
+  - name: FBOSS
+    at: 747
+    use: TE agent calls its native API to program SRv6 routes; its first long-haul deployment went live
+      in August
+  - name: SAI
+    at: 960
+    use: Base SRv6 spec was complete and robust, but FRR specs lack LAG concepts and no native class-based
+      forwarding exists
+Traffic Engineering in AI DCI/WAN for AI Traffic:
+  video: hkVpXFM0FAw
+  projects:
+  - name: SONiC
+    at: 601
+    use: Alibaba co-developed SRv6 support with Cisco and the community and built its cloud backbone DCI
+      on it
+'Beyond Traditional BGP: Decoupling Route Distribution for Large-Scale AI Clusters at Alibaba':
+  video: 8in3TD9vW6g
+  projects:
+  - name: FRRouting
+    at: 930
+    use: Runs in Docker containers as the virtual route reflectors that redistribute service routes, needing
+      no data-plane behavior
+  - name: SONiC
+    at: 630
+    use: Needs zero lines of code for this design; the team instead built a separate 'pivot manager' for
+      automation
+  - name: Docker
+    at: 1087
+    use: Hosts the 20-30 FRR route-reflector containers directly, chosen because Kubernetes was judged
+      too heavy
+  - name: Kubernetes
+    at: 1087
+    use: Explicitly avoided for managing the 20-30 route-reflector containers because it was judged too
+      heavy; plain Docker is used instead
+Software-Assisted Congestion Signaling and Sub-Millisecond Telemetry in SONiC:
+  video: cseYhywAQpE
+  projects:
+  - name: HST (High-Speed Switch Telemetry)
+    at: 130
+    use: New SONiC container whose DMA engine reads ASIC counters, providing sub-millisecond per-port
+      metrics, always-on streamed digests and on-switch trace logs
+  - name: CSIG (Software-Assisted Congestion Signaling)
+    at: 575
+    use: Updates congestion-signal tags on packets passing through the switch with live telemetry, giving
+      end hosts flow-based feedback at RTT granularity
+  - name: SONiC
+    at: 719
+    use: Hosts the HST container alongside existing applications; Google calls for a working group to
+      standardize and upstream the framework
+  - name: SAI
+    at: 784
+    use: Still needs a new model so the HST container can configure the high-frequency ASIC read/write
+      path
+  - name: OpenConfig
+    at: 538
+    use: Named as a telemetry framework that can consume HST histogram digests exported through the Redis
+      database in SONiC
+  - name: Redis
+    at: 522
+    use: HST histogram digests are exported into SONiC's Redis database so compatible frameworks like
+      gNMI can read them
+Open, Trusted, and Secure SONiC at Scale presented by Cisco:
+  video: 9m0jlupiLXs
+  projects:
+  - name: SONiC
+    at: 340
+    use: Gains secure boot, attestation and customer-managed keys as base primitives, with vendors layering
+      extras like shields on top
+  - name: Tetragon
+    at: 397
+    use: Powers Cisco's eBPF vulnerability shields that block exploits immediately with no traffic loss
+      or reboot, buying time until planned patches
+  - name: OpenTitan
+    at: 331
+    use: Named as an open hardware root of trust among the standards SONiC security builds on, alongside
+      vendor options
+An Introduction to Attesting Hitlessly Updatable Systems:
+  video: g61il5WLtRo
+  projects: []
+OCP Device Identity Provisioning over SPDM:
+  video: 8MRzD1kfhuM
+  projects:
+  - name: Caliptra
+    at: 1055
+    use: Named with SPDM and DICE as a foundation the device identity provisioning specification is built
+      upon
+'Achieving AI Cluster Reliability at Scale: Lessons in Reducing Workload Interruptions':
+  video: DMu9rO8Or8E
+  projects: []
+'From Fleet to Firmware: Bringing AI-Native Security to Open Hardware with Project Equilibrium presented by Google':
+  video: kzace-riYwA
+  projects:
+  - name: Project Equilibrium
+    at: 53
+    use: AI-native architecture pairing repo-colocated live threat models with autonomous pre-submit scanning
+      and patching; fixed 1,250 bugs, stops 200 monthly pre-merge
+  - name: Mantis
+    at: 594
+    use: Google's open-source harness for the agentic pre-submit scanning, working with Astra, Gemini
+      and Opus models to stop vulnerabilities before merge
+'Mitigating AI Training Power Oscillations: Utility Requirements and In-Rack Power Filtering':
+  video: NHPPJ1IW92s
+  projects: []
+'Clock-Aligned Telemetry for AI Clusters: From BMC to GPU to Fleet':
+  video: N_4_1orETrc
+  projects:
+  - name: Apache Iceberg
+    at: 515
+    use: Proposed as the centralized open-table store that per-datacenter ingestion merges into, giving
+      engine-independent hot and cold reads and schema evolution
+  - name: Prometheus
+    at: 477
+    use: Usual time-series choice that works but lacks the PostgreSQL dialect and does not store data
+      in an open table format
+  - name: DCGM
+    at: 151
+    use: GPU evidence lane for utilization counters, mapped by the source bundle contract rather than
+      replaced
+  - name: NVML
+    at: 151
+    use: Named alongside DCGM as a GPU counter source whose evidence the contracts map rather than replace
+  - name: Kubernetes
+    at: 174
+    use: Provides scheduler placement evidence for jobs, one of six evidence lanes to correlate with GPU
+      incidents
+  - name: NCCL
+    at: 182
+    use: Its network behavior is one evidence lane to correlate with GPU events on a timely, clock-aligned
+      basis
+  - name: OpenTelemetry
+    at: 780
+    use: Style of evidence that the source bundle contract maps alongside Redfish, DCGM, NVML and Kubernetes
+      rather than replaces
+  - name: OCP Time Appliances Project
+    at: 891
+    use: Community the speakers ask attendees to join to finalize the source bundle design and prove cross-fleet
+      interoperability
+  - name: PostgreSQL
+    at: 492
+    use: Its query dialect is cited as something Prometheus lacks, one inconvenience pushing toward open
+      table formats

@@ -1,0 +1,118 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'The Agentic Infrastructure Gap: In-Distribution Languages Make It a Coding Problem':
+  video: P4PpoTH9ADc
+  projects:
+  - name: Pulumi
+    at: 216
+    use: Declarative infrastructure as code in mainstream languages, with plan previews that turn infrastructure
+      tasks into coding problems for agents
+  - name: Kubernetes
+    at: 199
+    use: Named as the config era's YAML dialect, more text than code; the demo's RL training cluster also
+      runs on it
+  - name: Terraform
+    at: 189
+    use: Cited as part of the config era when infrastructure as code first appeared, before expressing
+      infrastructure in real languages
+  - name: Ansible
+    at: 189
+    use: Named among the early config-era infrastructure-as-code tools that the talk calls more text than
+      code
+  - name: Salt
+    at: 199
+    use: Named alongside Ansible and Terraform as an early config-era infrastructure-as-code tool
+  - name: Git
+    at: 827
+    use: Its diffs are the review step the speaker won't vibe code without; infrastructure changes appear
+      as ordinary diffs
+  - name: SWE-bench
+    at: 370
+    use: Coding benchmark cited as the gold standard, where frontier models rose from 33% to 86% in 21
+      months
+  - name: NVIDIA GPU Operator
+    at: 698
+    use: Given as an example of complex configuration that a reusable code component encapsulates for
+      GPU training clusters
+  - name: Airstack
+    at: 690
+    use: Demoed as the NVIDIA AI cluster runtime that a reusable component spins up, encapsulating GPU
+      scheduling setup
+  - name: pip
+    at: 960
+    use: Named as the Python package route for sharing reusable infrastructure components
+  - name: npm
+    at: 960
+    use: Named as the package route for TypeScript infrastructure components, with first-class dependency
+      versioning
+  - name: Model Context Protocol
+    at: 567
+    use: Named, via MCP servers, as one way to put out-of-distribution knowledge into an agent's context
+Extending Meta to the Public Cloud:
+  video: p08-ef0QKYQ
+  projects:
+  - name: eBPF
+    at: 791
+    use: TTLS uses its hooks to intercept outgoing connections on cloud hosts at the transport layer,
+      enabling transparent TLS tunneling
+  - name: Memcached
+    at: 678
+    use: Named among the services web depends on, part of the dependency graph that had to work from cloud
+      capacity
+  - name: HHVM
+    at: 52
+    use: Specialized PHP runtime built for efficiency, cited as technology Meta built itself instead of
+      adopting public cloud
+  - name: Apache Thrift
+    at: 60
+    use: Sophisticated RPC system Meta built during its early growth, part of the self-built stack that
+      long ignored cloud
+  - name: Apache Hive
+    at: 60
+    use: OLAP engine Meta built itself, named among the homegrown technologies behind its early on-prem
+      stack
+Experience Productionizing and Operating GB200 clusters:
+  video: 1o4emwSid78
+  projects:
+  - name: Slurm
+    at: 262
+    use: Open-source topology block plugin models each NVLink domain as a rigid scheduling block; a simulator
+      tuned segment sizes for occupancy
+  - name: NCCL
+    at: 924
+    use: All-to-all benchmarks built on it detect straggling nodes, which are then moved to a poor-performer
+      reservation for testing
+AI Storage Blueprint:
+  video: xc_BxLsijWA
+  projects:
+  - name: Linux kernel
+    at: 912
+    use: Its transparent page-cache hydration of disk data inspired the tiered dataset caching design
+      (host memory, NVMe, regional blob)
+Securing Production Debugging at Hyperscale:
+  video: UAs6-gNzFks
+  projects:
+  - name: Kubernetes
+    at: 290
+    use: Cosmic hosts M365 workloads on 12,000 clusters with hundreds of thousands of nodes, which engineers
+      debug without standing access
+  - name: OpenSSH
+    at: 397
+    use: Short-lived certificates embed the authorized command as a critical option; targets validate
+      the signature locally and no interactive shell exists
+  - name: Model Context Protocol
+    at: 687
+    use: Tools exposed to the agent allow only get, list and describe operations, with no write APIs
+  - name: Agent2Agent
+    at: 626
+    use: A central AI orchestrator uses this protocol to delegate debugging tasks dynamically to specialized
+      agents like the diagnostic agent
+Building Privacy Aware Infrastructure in the AI-Native Era:
+  video: q9RSv2ltZtU
+  projects:
+  - name: Apache Hive
+    at: 171
+    use: 'Example source asset: a single Hive table column with a 100,000-node downstream data flow graph
+      that must be classified'

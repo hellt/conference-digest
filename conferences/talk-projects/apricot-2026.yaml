@@ -1,0 +1,54 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'bgproutes.io: A Next-Generation BGP Data Collection Platform':
+  video: uktSxm_ZZs0
+  projects:
+  - name: bgproutes.io
+    at: 141
+    use: Uses BMP to turn 15 sessions into ~300 vantage points and tags every collected route with RPKI
+      and ASPA validity
+  - name: RouteViews
+    at: 589
+    use: Existing collector that now prioritizes keeping data forever; its live stream is also ingested
+      by bgproutes.io
+  - name: RIPE RIS
+    at: 490
+    use: Long-term collector whose live-stream data is ingested in real time; bgproutes.io's websocket
+      API mirrors its realtime service
+  - name: Routinator
+    at: 875
+    use: They run their own instance to validate collected routes against the latest ROAs and ASPAs at
+      receipt time
+  - name: PeeringDB
+    at: 1080
+    use: Operators authenticate with their account to register a BGP or BMP session, taking about two
+      minutes
+  - name: PostgreSQL
+    at: 1370
+    use: Backs the data store with an optimized schema returning a prefix's state across all vantage points
+      in roughly five seconds
+  - name: ExaBGP
+    at: 677
+    use: Existing collector they passed over, building their own C BGP/BMP collector from scratch instead
+  - name: Rotonda
+    at: 677
+    use: Recent NLnet Labs collector also passed over in favor of their custom collector focused only
+      on data collection
+  - name: FRRouting
+    at: 685
+    use: Software router example implementing many features, like filtering and forwarding, that a pure
+      data collector does not need
+  - name: PCH
+    at: 1347
+    use: Existing collector whose vantage points are included in the looking glass queries alongside RIS
+      and RouteViews
+  - name: CGTF
+    at: 1347
+    use: Another existing BGP collector whose collected data is aggregated into the platform's single
+      database
+  - name: AS Hegemony
+    at: 1301
+    use: Named by the host as a related effort to the platform's explainable AS-relationship inference
+      dashboard

@@ -1,0 +1,274 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+EVPN for humans:
+  video: 53cM7X9LAe4
+  projects:
+  - name: FRRouting
+    at: 435
+    use: Conflates EVI and L2VNI in documentation and code; still the de facto standard for hosts joining
+      an EVPN fabric
+  - name: Linux kernel
+    at: 1495
+    use: Its VXLAN data plane fails randomly; RP filter drops traffic because downstream VNI makes the
+      next hop the VXLAN interface
+  - name: pwru
+    at: 1524
+    use: Traces a packet through the Linux kernel, showing which interfaces and stages it passes and where
+      it is dropped
+  - name: BIRD
+    at: 1891
+    use: Doing quite some work on EVPN for hosts joining the fabric, as an alternative to FRR
+  - name: nftables
+    at: 1618
+    use: Suggested as the proper way to filter packets instead of RP filter, which should be turned off
+      on Linux
+Ethernet Won Inside the AI Data Center. Can It Cross an Operator Boundary?:
+  video: BC4g_4EpK9o
+  projects: []
+Network Automation for the Modern Age:
+  video: l9rDJdRNTR8
+  projects:
+  - name: alembic
+    at: 682
+    use: Open-source prototype that reads, maps, plans and applies between a canonical typed model and
+      other systems; some adapters are commercial
+  - name: NetBox
+    at: 828
+    use: 'Source of truth in the demo: a leaf-spine lab is deployed from its data and drift is detected
+      against it'
+  - name: containerlab
+    at: 982
+    use: Lab deploy target; it reports everything healthy after a cable is deleted, which the drift check
+      catches
+  - name: Ansible
+    at: 1091
+    use: Named as a system teams glue to their source of truth with integration scripts, and one of alembic's
+      backends
+  - name: Prometheus
+    at: 1043
+    use: Named as a deploy-time transform target and used with Grafana to stand up monitoring in the demo
+  - name: Grafana
+    at: 1049
+    use: Demo stands up its simplest possible dashboard, reachability by node, on top of Prometheus
+  - name: Infrahub
+    at: 1082
+    use: Named as a source of truth whose schema constrains you, and shown among alembic's backends
+  - name: Arista AVD
+    at: 1098
+    use: One of alembic's backends; the speaker was surprised that the integration worked
+  - name: Nautobot
+    at: 253
+    use: Named with NetBox and Infrahub as a source of truth whose model you must fit or extend with custom
+      fields
+  - name: Salt
+    at: 210
+    use: Cited as an early automation tool that is not around that much anymore
+  - name: NixOS
+    at: 1437
+    use: An audience member built a similar validated data model using Nix and the NixOS module system
+  - name: PeeringDB
+    at: 1082
+    use: Named among alembic's available backends during the demo
+  - name: Git
+    at: 1413
+    use: Cited in Q&A as where teams dump intermediate state that Ansible then reads
+  - name: Docker
+    at: 972
+    use: Used to delete a link, simulating a pulled cable that Containerlab itself does not report
+  - name: Alpine Linux
+    at: 963
+    use: Runs on the two leaf nodes of the demo lab, opposite Nokia SR Linux spines
+You can't make everybody equally happy - Measuring Anycast with AI as the Third Member of a Two-Person Team:
+  video: 32MDdrgAgKQ
+  projects:
+  - name: YARRP
+    at: 285
+    use: Rising-TTL probes whose ICMP errors return to the 'wrong' node map BGP catchments; its busy-wait
+      limiter was replaced with nanosleep
+  - name: fping
+    at: 648
+    use: Measures RTT, loss and jitter with five probes per target across 2.3 million addresses in minutes
+  - name: RIPE Atlas
+    at: 768
+    use: Used only as a control to check that the platform's own measurements are correct
+  - name: BIRD
+    at: 199
+    use: Runs version 2.14 on all anycast nodes, kept on the old release because it works
+  - name: Dublin Traceroute
+    at: 866
+    use: Run only against the fifty worst anomalies found in the database, not across the whole target
+      set
+  - name: mtr
+    at: 866
+    use: Traceroute tool applied only to the fifty worst anomalies, not the whole target set
+  - name: RouteViews
+    at: 907
+    use: BGP routing data source used to match measured paths against AS paths
+  - name: bgproutes.io
+    at: 907
+    use: Another BGP data source used to match measurements against AS paths
+  - name: RIPE RIS
+    at: 907
+    use: Also a BGP data source the measurements are matched against to correlate paths with ASes
+  - name: Linux kernel
+    at: 1336
+    use: A netlink bug in versions 6.9 and newer is still broken, so their prober keeps a workaround patch
+  - name: Wireshark
+    at: 1519
+    use: Cited as part of thirty years of packet inspection that supplies the intuition to catch confidently
+      wrong AI results
+  - name: iptables
+    at: 1127
+    use: Named as exhaustive trivia the AI teammate retains, remembering every flag ever made
+IPv4 as a service on an IPv6-only network:
+  video: bJka_8xe89Q
+  projects:
+  - name: FRRouting
+    at: 1101
+    use: Needs 'allow martian next-hop' for recursive resolution; redistributes but cannot inject RFC
+      8950 routes; older versions sent stray router advertisements
+  - name: BIRD
+    at: 1076
+    use: Works for RFC 8950 once extended next hop is enabled, and can even inject v4-with-v6 routes
+  - name: Linux kernel
+    at: 1044
+    use: Supports v4 routes with IPv6 link-local or global next hops via a simple ip route add
+  - name: OpenBGPD
+    at: 728
+    use: Can do v4-with-v6 next hops even on OpenBSD, where the speaker otherwise finds support difficult
+  - name: OpenBSD
+    at: 728
+    use: Support for v4-with-v6 next hops is difficult there; the speaker suggests treating it as a legacy
+      service behind a router
+  - name: systemd
+    at: 1060
+    use: Its networkd needs patches to configure v4-with-v6 routes, and a networkd patch implements the
+      sentinel-gateway host behavior
+  - name: FreeBSD
+    at: 1587
+    use: Passes the unmodified-host sentinel-gateway test, and a userspace daemon implements the updated-host
+      behavior
+  - name: ifupdown
+    at: 1052
+    use: On Debian, a post-up adds the v4-with-v6 route and pre-down removes it
+  - name: netplan
+    at: 1060
+    use: Needs patches before it can configure v4-with-v6-next-hop routes, unlike plain ifupdown
+  - name: Debian
+    at: 1052
+    use: The distribution where ifupdown's post-up and pre-down hooks easily install the v4-with-v6 route
+  - name: RIPE Atlas
+    at: 1698
+    use: Nodes run inside the test AS to give introspection into the v4-via-v6 network
+  - name: NLNOG RING
+    at: 1698
+    use: Its nodes also sit inside the test AS for introspection, alongside a RIPE Atlas node
+  - name: Android
+    at: 1587
+    use: Listed among seven unmodified operating systems that accept the off-subnet sentinel gateway
+IPv6 routing loops -- A call to fix router configurations.:
+  video: 9wUAC3nNn50
+  projects:
+  - name: ipv6-sra.realmv6.org/routingloops
+    at: 399
+    use: Publishes weekly routing-loop measurements plus a submission form so operators can check whether
+      their AS is affected
+ICMP trickery in "reduced-IPv4" networks:
+  video: EbkX_kLxczg
+  projects:
+  - name: traceroute
+    at: 312
+    use: Had to be patched to decode ICMP extensions on NAT64 paths because the stock tool cannot decode
+      them correctly
+  - name: mtr
+    at: 94
+    use: Shows ICMP extension data only when run with the -E option; without it the extensions are silently
+      ignored
+  - name: Linux kernel
+    at: 276
+    use: Does not yet implement the draft node-identification extension, so its routers can only add interface
+      information to ICMP errors
+  - name: Wireshark
+    at: 339
+    use: Recommended for viewing the ICMP extensions on the native IPv6 middle part of a NAT64 network
+Carrier-Scale TWAMP Monitoring with DPDK and Commodity x86 Servers:
+  video: jauO1IjThAc
+  projects:
+  - name: DPDK
+    at: 603
+    use: Moves TWAMP packet handling and timestamping outside the kernel, reaching 1 Mpps across 20,000
+      destinations with under 50 µs offset
+  - name: Linux kernel
+    at: 450
+    use: Kernel forwarding kept packets moving but UDP timing precision suffered, with offsets over 2
+      ms, so the probe bypasses it
+Route Filtering at Scale:
+  video: JH_7p2kUC0c
+  projects:
+  - name: RQSpec
+    at: 1350
+    use: Human-readable route query format behind their filter tooling, naming route sets and specifying
+      the RPKI, IRR and AS-Set sources
+  - name: RADB
+    at: 782
+    use: Read as the source for customer AS-Sets and route objects; customers moving documentation to
+      another registry must notify them
+  - name: PeeringDB
+    at: 880
+    use: Their entry is kept current with the max-prefix limit so others can automatically import it into
+      routing policy
+  - name: RIPE Database
+    at: 349
+    use: Named among the IRRs where customers document prefixes and AS-Sets that feed automated filter
+      generation
+'SRv6 in the Data Center: Crazy Ideas or Real Use Cases?':
+  video: -3QXLZjK9L0
+  projects: []
+Maybe it is time to consider layer 3 internet exchanges:
+  video: R6Y8XBjJMnQ
+  projects:
+  - name: Linux kernel
+    at: 316
+    use: Has skipped neighbour-entry refreshes when TCP/UDP forward progress confirms reachability since
+      the late 1990s, letting stale entries persist
+FSO essentials:
+  video: ySEgmuK2sx0
+  projects: []
+'The New Botnet Era: Rethinking Your DDoS Strategy':
+  video: N8djU59vVTQ
+  projects:
+  - name: Netdata
+    at: 254
+    use: Its monitoring port 19999 is left open on attack targets so attackers can measure the attack
+      size themselves
+Geoinformation Systems & Internet Infrastructure:
+  video: PO9ryOzbNiI
+  projects:
+  - name: GDAL
+    at: 507
+    use: Shows which coordinate system a supplier file uses, reprojects it, and combines multiple KMZ
+      route files into one GeoPackage layer
+  - name: PostGIS
+    at: 1059
+    use: Answers proximity queries on stored routes, e.g. warns that a newly ordered circuit would run
+      alongside three existing fibers
+  - name: QGIS
+    at: 1344
+    use: Open-source GIS for visualizing imported routes and overlaying web feature services like current
+      city construction works
+  - name: NetBox
+    at: 168
+    use: Where circuit KMZ files typically get attached and forgotten instead of becoming queryable geo
+      data
+  - name: OpenStreetMap
+    at: 1523
+    use: Suggested as the tile layer beneath circuit routes in QGIS, as an alternative to viewing KMZ
+      files in Google Earth
+  - name: PostgreSQL
+    at: 1059
+    use: The database you run PostGIS in to query which fibers run within ten meters of each other
+A Prosecutor in Another Country Wants Your Data in 8 Hours — Now What?:
+  video: 0SKWsKBLGqg
+  projects: []

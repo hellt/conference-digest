@@ -1,0 +1,178 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+? Analyzing network reliability up to 800G - Impact of SNR thresholds on BER for Coherent (16QAM) and
+  Non-Coherent (PAM4) high speed transceivers under environmental variations
+: video: cl9tBfiPNZk
+  projects: []
+AI Networking, UltraEthernet, the road to 1.6T and beyond.:
+  video: Q-sPQ7p5n9c
+  projects:
+  - name: NCCL
+    at: 3858
+    use: Dominant GPU communication library, open-sourced in the last few years, that programs PCIe, shared
+      memory, NVLink and network resources
+  - name: TensorFlow
+    at: 3873
+    use: Cited as an open-source framework among a fragmented range of libraries for programming GPU communication
+      resources
+Implementing Precision Timing / Sync as a Service in a Telecommunications Network:
+  video: Q-sPQ7p5n9c
+  projects: []
+? 'DNSSEC for .nz: post-incident recovery and improvement (or, how to see the train coming down the tunnel
+  next time. For Sure.)'
+: video: cl9tBfiPNZk
+  projects:
+  - name: OpenDNSSEC
+    at: 9076
+    use: Signing software whose deep configuration knobs no other ccTLD operator felt confident changing,
+      so configs get set in stone
+  - name: DNSViz
+    at: 9531
+    use: Deployed internally against the fake root to validate DNSSEC chains, producing diagrams and JSON
+      that catch syntax and semantic errors
+  - name: Rollovermon
+    at: 9767
+    use: SIDN-written tool giving a timeline view of key rollovers, showing a recent KSK rollover with
+      a five-day gap between new and old keys
+  - name: Drill
+    at: 9830
+    use: DNSSEC tracing tool whose tracing never worked over IPv6 for 19 years; the speaker fixed the
+      bug and got a PR merged
+  - name: BIND
+    at: 9585
+    use: One of the server software options trialed in the signing pipeline and checked with the adapted
+      reply and RRSIG expiry scripts
+  - name: NSD
+    at: 9585
+    use: Trialed against BIND and OpenDNSSEC in the pipeline, with the same server reply and RRSIG expiry
+      checks applied
+  - name: Docker
+    at: 9417
+    use: Each fake root environment runs everything except the base VM in Docker containers, one VM per
+      site per registry environment
+  - name: Nagios
+    at: 9642
+    use: Checks that all servers reply as expected, DNSSEC validation works for all zones, and RRSIG records
+      have not expired
+DNS Resolvers and Nameservers in New Zealand:
+  video: cl9tBfiPNZk
+  projects:
+  - name: BIND
+    at: 10338
+    use: In a test against four unicast authoritative servers, it latched onto the closest one (Singapore)
+      as expected
+  - name: Unbound
+    at: 10371
+    use: Shows no clear server preference, avoids Europe, and treats any latency under 300 milliseconds
+      as the same band
+  - name: Tranco
+    at: 11337
+    use: Supplied the top 1 million list from which roughly 1,400 popular .nz domains were pulled for
+      nameserver analysis
+  - name: FreeBSD
+    at: 10371
+    use: Ships Unbound as its default recursive resolver, which explains why many users run it
+Communications Resilience:
+  video: Q-sPQ7p5n9c
+  projects:
+  - name: OpenLI
+    at: 24051
+    use: Open-source lawful interception; a European mobile carrier deployment now intercepts 3G/LTE calls
+      and SMS, with 4G data intercept added
+  - name: Kubernetes
+    at: 25325
+    use: NZIX's new compute stack is mostly driven by it, with three control nodes, three workers and
+      a smaller staging cluster
+  - name: NetBox
+    at: 25355
+    use: Serves as NZIX's IPAM, hosted on the exchange's new Kubernetes compute stack
+  - name: BIRD
+    at: 24903
+    use: NZIX route servers run version 2.0.7 with RPKI validation, dropping invalids and updating twice
+      daily
+  - name: Terraform
+    at: 25592
+    use: Megaport fully supports it for infrastructure as code, with examples published for every use
+      case
+  - name: AWX
+    at: 25362
+    use: Provides asset management automation for NZIX's route servers
+  - name: Oxidized
+    at: 25369
+    use: Handles device configuration backups within NZIX's new compute stack
+  - name: Alice-LG
+    at: 25355
+    use: Serves as NZIX's looking glass, hosted on the new compute stack
+  - name: Jinja
+    at: 24954
+    use: Templates generate the configuration for NZIX provisioning orders placed through the member portal
+  - name: OpenRefine
+    at: 19249
+    use: Used for cleaning downloaded datasets when turning them into useful geodata for the infrastructure
+      maps
+  - name: PostgreSQL
+    at: 19258
+    use: Used with Python for the heavy data processing behind the infrastructure maps
+IP Quirks and Features:
+  video: Q-sPQ7p5n9c
+  projects:
+  - name: NCSA Telnet
+    at: 11724
+    use: MS-DOS Telnet client that also supplied the IP stack because MS-DOS had none
+  - name: Fedora
+    at: 13169
+    use: Where you used to be able to get a client for ICMP router discovery
+? Chorus is going boost fibre plans for over 700,000 Kiwi homes – find out how we will technically deliver
+  the upgrade and how you can get the best performance out of Chorus' services 😮‍💨
+: video: Q-sPQ7p5n9c
+  projects: []
+'KINDNS: Promoting DNS Security Best Practices':
+  video: cl9tBfiPNZk
+  projects:
+  - name: KINDNS
+    at: 12204
+    use: ICANN framework of DNS security checklists with a self-assessment tool that scores operators
+      and generates reports used to justify budgets
+  - name: MANRS
+    at: 12224
+    use: Routing-security norms framework that KINDNS is modeled on; it and BCP 38 are listed under core
+      network hardening
+Passive Optical Networking:
+  video: cl9tBfiPNZk
+  projects: []
+Challenges in simulating LEO satellite networks like Starlink:
+  video: Q-sPQ7p5n9c
+  projects:
+  - name: netem
+    at: 10595
+    use: Delays packets on the emulated satellite link using the standard qdisc, with latency values updated
+      every second
+  - name: iproute2
+    at: 10657
+    use: Its tc utility rewrites qdisc rate and delay parameters in real time while packets flow through
+      the emulator
+  - name: Linux kernel
+    at: 10686
+    use: Qdiscs can also be modified and updated directly through netlink sockets in the kernel, which
+      works the same as tc
+  - name: Docker
+    at: 10120
+    use: Existing container-based LEO simulators lack real network libraries and hardware offloading,
+      and show erratic timing with delay queues
+  - name: iperf3
+    at: 10924
+    use: Run alongside ping during each experiment to measure data rates from the servers to the island
+      clients
+'We''re not in Kansas anymore: my experiences with IP geolocation':
+  video: cl9tBfiPNZk
+  projects:
+  - name: IODA
+    at: 21037
+    use: Uses IP geolocation to attribute measured Internet outages to countries, subnational regions
+      and ASes, and to colour outage maps
+  - name: Natural Earth
+    at: 21400
+    use: Supplies volunteer-maintained vector map boundaries for the outage maps; upgraded from version
+      3 to 5 for finer polygons

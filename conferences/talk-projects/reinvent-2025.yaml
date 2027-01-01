@@ -1,0 +1,789 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Powering your success through AWS Infrastructure innovations:
+  video: YQOuYK23VEI
+  projects:
+  - name: s2n-tls
+    at: 402
+    use: AWS's open-source, secure-by-default TLS library with defensive coding, formal verification and
+      saner defaults, developed after Heartbleed
+  - name: AWS-LC
+    at: 534
+    use: AWS's open-source cryptographic library, which received quantum-safe algorithm implementations
+      in 2019 alongside s2n
+  - name: ZFS
+    at: 2968
+    use: 'Analogy for UltraSwitch failover: it acts like a hot spare drive in a ZFS pool, taking over
+      on network failure'
+'Hybrid connectivity at scale: A deep dive into AWS Direct Connect':
+  video: OXfOwjDd6lY
+  projects:
+  - name: AWS Networking Pricing Calculator
+    at: 2817
+    use: Open-source tool AWS published that you deploy yourself to compute networking costs, pulling
+      rates from AWS pricing APIs
+  - name: iperf3
+    at: 2404
+    use: Single-flow benchmark runs cap at 5 Gbps over Direct Connect, so spread test traffic across multiple
+      flows
+'Load balancing evolved: ALB Target Optimizer':
+  video: v--Pa6gNVQ0
+  projects: []
+'Deep dive: The evolution of AWS load balancing and new capabilities':
+  video: 0sg7KtCuhh0
+  projects:
+  - name: AWS Load Balancer Controller
+    at: 1731
+    use: 'Recommended for EKS: configures ALB or NLB from Kubernetes config and handles QUIC server-ID
+      assignment automatically'
+  - name: Kubernetes
+    at: 1793
+    use: EKS pods are fronted by ALB ingress or NLB direct-to-pod IP targets, all set through Kubernetes
+      configuration
+  - name: NGINX
+    at: 1103
+    use: Front-end fleet of the demo three-tier web app, run as EC2 instances behind the ALB
+  - name: Xen
+    at: 667
+    use: Pre-Nitro AWS hypervisor that did network operations in software on allocated CPU cores before
+      those moved onto the Nitro card
+  - name: KVM
+    at: 707
+    use: Runs as a very small shim serving as the hypervisor firmware on Nitro cards
+  - name: HAProxy
+    at: 208
+    use: Cited as a typical application running on commodity on-premises servers behind a hardware load
+      balancer
+  - name: Apache HTTP Server
+    at: 208
+    use: Named as another typical application running on the commodity servers that on-prem load balancers
+      target
+  - name: Linux kernel
+    at: 200
+    use: The typical operating system on the commodity servers that on-prem load balancers spread traffic
+      across
+Deep Dive into the AWS Nitro System:
+  video: cD1mNQ9YbeA
+  projects:
+  - name: Xen
+    at: 359
+    use: Ran pre-Nitro EC2 instances with CPU scheduling, device simulation and security-group enforcement
+      on the host CPU, plus a privileged Dom0
+  - name: KVM
+    at: 1437
+    use: Commodity hypervisor on which researchers' L1TF Reloaded attack exfiltrated web-server private
+      keys between instances, an attack that failed on Nitro
+  - name: Amazon Linux 2023
+    at: 2307
+    use: Named as an OS for building UEFI Secure Boot and Nitro TPM-enabled Attestable AMIs on Graviton,
+      AMD and Intel instances
+  - name: NixOS
+    at: 2307
+    use: Named with Amazon Linux 2023 as an OS for building UEFI Secure Boot and Nitro TPM-enabled Attestable
+      AMIs
+  - name: Linux kernel
+    at: 373
+    use: Xen's privileged Dom0 ran a full-blown Linux user space, part of the host-CPU overhead Nitro
+      removed
+  - name: LUKS
+    at: 2147
+    use: Named with BitLocker as a solution that uses TPM-extended measurements to unlock an EC2 instance's
+      local storage
+It's About Time! Improving Distributed Systems with Amazon Time Sync:
+  video: PecK_inxe5Y
+  projects:
+  - name: AWS ClockBound
+    at: 2772
+    use: Open-source Rust software returning current time, uncertainty window and clock status in one
+      call; now ships a standalone time daemon
+  - name: YugabyteDB
+    at: 3026
+    use: Open-source database combining its Hybrid Logical Clock with ClockBound, cutting latency 3x,
+      doubling throughput and reducing retries a thousandfold
+  - name: Linux kernel
+    at: 3508
+    use: AWS contributed the VMClock feature, passing time directly from the Nitro clock into instances
+      so workloads roll smoothly through maintenance
+  - name: chrony
+    at: 697
+    use: Guest time daemon that corrects the system clock and reports the uncertainty window size at the
+      software layer
+  - name: DPDK
+    at: 1047
+    use: Toolkit that bypasses the kernel so applications can read the ENA driver's nanosecond hardware
+      timestamps on received packets
+  - name: ENA driver
+    at: 1032
+    use: The driver where hardware packet timestamping is built in, giving instances nanosecond-resolution
+      receive timestamps for all network packets
+'Under the hood: Architecting Amazon EKS for scale and performance':
+  video: eFrSL5efkk0
+  projects:
+  - name: Kubernetes
+    at: 1587
+    use: EKS runs single clusters of 100,000 nodes and 8 million pods without changing core Kubernetes
+      semantics
+  - name: etcd
+    at: 1356
+    use: Consensus offloaded to a multi-AZ transaction journal, state moved to tmpfs memory, and hot keys
+      partitioned for 100k-node scale
+  - name: Karpenter
+    at: 205
+    use: AWS-built autoscaler donated to CNCF; bin-packs GPU nodes and Anthropic wants it for capacity
+      reservations over ASGs
+  - name: CoreDNS
+    at: 3178
+    use: Hundreds of replicas lowered cache hits; an upstream change lets Anthropic vertically scale fewer
+      instances with warm caches
+  - name: SOCI Snapshotter
+    at: 949
+    use: Parallel pull of large images cut Anthropic's P50 pull time by almost five minutes across thousands
+      of servers
+  - name: Apache Spark
+    at: 3042
+    use: Anthropic runs extremely large Spark workloads, tens of thousands of nodes, scheduled by the
+      default Kubernetes scheduler
+  - name: LeaderWorkerSet
+    at: 1641
+    use: Used to serve real-time inference on Llama 3.2 while stress-testing one 100,000-node ultra-scale
+      cluster
+  - name: Mountpoint for Amazon S3
+    at: 1022
+    use: Gives pods local-filesystem access to S3 training data; Anthropic is evaluating its CSI driver
+      for implicit prefetch
+  - name: BoltDB
+    at: 1489
+    use: etcd's disk engine became the I/O bottleneck at millions of objects, so EKS moved cluster state
+      into tmpfs
+  - name: Ray
+    at: 1152
+    use: Named among frameworks customers run on EKS for model training, evaluation and validation workflows
+  - name: MLflow
+    at: 1152
+    use: Cited with Ray and Kubeflow as frameworks customers use on EKS for model training and validation
+  - name: Kubeflow
+    at: 1152
+    use: Named with Ray and MLflow as a framework customers run on EKS for model training and validation
+  - name: Jupyter
+    at: 3366
+    use: Anthropic's many notebook users get multi-pod workflows via EFS multi-attach instead of syncing
+      code between pods
+  - name: Lustre
+    at: 3328
+    use: Anthropic avoided it and other parallel filesystems by prefetching from S3 object storage to
+      job workers
+  - name: Cluster Autoscaler
+    at: 198
+    use: Reference point for Karpenter, which AWS built as its own version and donated to CNCF
+  - name: Amazon EFS CSI Driver
+    at: 3388
+    use: Anthropic uses it with EFS multi-attach for Jupyter's multi-pod workflows, replacing code sync
+      for better consistency
+Networking and observability strategies for Kubernetes:
+  video: 9HTSa_JsoAQ
+  projects:
+  - name: Kubernetes
+    at: 37
+    use: 'The environment the whole session targets: multi-tenant clusters where teams otherwise bounce
+      between overly permissive and overly restrictive policies'
+  - name: Amazon VPC CNI
+    at: 1576
+    use: Enforces network policies with eBPF through an endpoint CRD, with default allow or deny configured
+      per Karpenter node class
+  - name: Karpenter
+    at: 1002
+    use: Scales nodes from pending pods in seconds inside Auto Mode, and its node pools roll out network
+      policy changes gradually
+  - name: CoreDNS
+    at: 1074
+    use: Runs as an Auto Mode managed component for in-cluster name resolution; its bandwidth is visible
+      in the new observability metrics
+  - name: kube-proxy
+    at: 1074
+    use: Auto Mode managed component that directs ingress and egress communication to the right pods across
+      node ENIs
+  - name: Grafana
+    at: 2465
+    use: 'Demoed dashboard of new metrics: top ten pods by ingress and egress bandwidth, packet rates
+      and TCP flow counts'
+  - name: Prometheus
+    at: 2374
+    use: Scrapes the new pod- and node-level network metrics, which are exposed in open metrics format
+      from the flow monitor agent
+  - name: Istio
+    at: 508
+    use: Cited for locality-based routing and as a mesh adopted mainly for observability, a role the new
+      native feature now covers
+  - name: Envoy
+    at: 508
+    use: Named as an option for locality-based routing; emits rich statistics that service mesh users
+      rely on for observability
+  - name: Argo CD
+    at: 3341
+    use: Open-source tooling leveraged by the newly announced EKS managed capabilities for platform and
+      application lifecycle management
+  - name: KRO
+    at: 3341
+    use: Named among the open-source tools underlying the new EKS managed capabilities announced the day
+      before the talk
+  - name: ACK
+    at: 3350
+    use: Named with Argo CD and KRO as open-source tooling behind the new EKS managed capabilities
+  - name: tcpdump
+    at: 2207
+    use: Called out as the lengthy, painful in-cluster investigation method that the new service map and
+      flow table replace
+  - name: Metrics Server
+    at: 1381
+    use: The only add-on not embedded in Auto Mode clusters; still required for the scalability and cost
+      optimization discussed
+  - name: Linux kernel
+    at: 1550
+    use: Its eBPF engine inspects syscalls and packets in kernel, powering both network policy enforcement
+      and the flow-capturing agent
+  - name: Kustomize
+    at: 1671
+    use: Used to quickly deploy the demo application's namespaces and deployments during the network policy
+      demo
+Generative and Agentic AI on Amazon EKS:
+  video: 2T4aYAoDOkk
+  projects:
+  - name: Kubernetes
+    at: 212
+    use: Chosen for AI workloads for infrastructure control, portability across clouds and on-prem, and
+      as one platform for all workloads
+  - name: Karpenter
+    at: 1174
+    use: Provisions GPU nodes, picking the most cost-efficient G-series spot instance across AZs; added
+      capacity reservations, static capacity and Node Overlay
+  - name: Strands Agents
+    at: 448
+    use: AWS-open-sourced Python library used to build the demo weather agent in five lines, adding tools
+      and MCP server integration
+  - name: Model Context Protocol
+    at: 586
+    use: Wraps agent tools in servers to consolidate API and database calls; AWS launched a hosted EKS
+      MCP server in preview
+  - name: vLLM
+    at: 1368
+    use: Its container image is copied into ECR near the cluster and deployed so the model loads onto
+      the GPU
+  - name: Seekable OCI
+    at: 2372
+    use: Parallel Pull and Unpack mode makes image pulls and unpacking concurrent; default in Auto Mode
+      for GPU and Trainium instances
+  - name: KEDA
+    at: 1674
+    use: Passes a custom GPU metric into the HPA because Kubernetes has no out-of-the-box GPU scaling
+      metric
+  - name: NVIDIA Dynamo
+    at: 1696
+    use: Named among the most common inference frameworks for distributing load over multiple GPUs, exposing
+      a metric for HPA scaling
+  - name: Ray
+    at: 1696
+    use: Named among the most common inference frameworks seen for distributing load across GPUs, with
+      a metric usable for HPA scaling
+  - name: AIBrix
+    at: 1696
+    use: Listed among the most common inference frameworks customers use on EKS to distribute load over
+      multiple GPUs
+  - name: Ragas
+    at: 708
+    use: Open-source library for checking the quality of an agent's responses
+  - name: Langfuse
+    at: 708
+    use: Feeds agent logs and metrics into traces, showing the round trip and other metrics
+  - name: RunAI Model Streamer
+    at: 1438
+    use: Caches model weights and streams them into the GPU to shorten the instance-to-inference cycle
+  - name: Bottlerocket
+    at: 1302
+    use: AMI variant that Auto Mode uses by default, shipping everything needed to hook GPUs into the
+      cluster
+  - name: Node Health Monitoring Agent
+    at: 1573
+    use: Detects GPU hardware failures and remediates within ten minutes by restarting or replacing the
+      node; built into Auto Mode
+  - name: containerd
+    at: 2259
+    use: Bumped to version 2.1 in the EKS AMIs alongside kernel 6.12 and the NVIDIA 580 driver
+  - name: Linux kernel
+    at: 2251
+    use: EKS AMIs updated this year to the latest kernel version, 6.12
+  - name: SGLang
+    at: 2395
+    use: Cited as a large inference framework whose images make container pulls slow, motivating Seekable
+      OCI
+  - name: PyTorch
+    at: 2395
+    use: Named as a very large inference framework whose container images take minutes to pull
+  - name: Terraform
+    at: 3380
+    use: Blueprints offered, ready to create a cluster with optimizations for AI workloads
+'SageMaker HyperPod: Checkpointless & elastic training for AI models':
+  video: r9J10L2K0F4
+  projects:
+  - name: PyTorch
+    at: 2164
+    use: Custom adoption swaps its checkpointing strategy for HyperPod's checkpointless one and wraps
+      the training loop with a provided annotation
+  - name: SGLang
+    at: 2355
+    use: Salesforce runs batch inference as simple SGLang server worker nodes behind a lightweight load-balancing
+      job script
+  - name: NCCL
+    at: 215
+    use: Runs under the hood on HyperPod as the collective communication library for GPU-based training
+      instances
+  - name: Slurm
+    at: 204
+    use: Offered alongside Amazon EKS as one of two orchestration choices for HyperPod clusters
+  - name: Kubernetes
+    at: 1082
+    use: Elastic training jobs launch via the kubectl command or the HyperPod CLI once minimum and maximum
+      node counts are set
+  - name: TensorFlow
+    at: 209
+    use: Named among the training frameworks compatible with HyperPod
+  - name: NeMo
+    at: 209
+    use: Named among the training frameworks compatible with HyperPod clusters
+'AWS Trn3 UltraServers: Power next-generation enterprise AI performance(AIM3335)':
+  video: c_1FhdXNUSE
+  projects:
+  - name: PyTorch
+    at: 1705
+    use: Trainium becomes a native backend via PrivateUseOne, so identical code runs on CPU, GPU or Trainium;
+      GA planned for Q1
+  - name: Neuron Kernel Interface (NKI)
+    at: 1847
+    use: Python-embedded DSL for programming Trainium whose compiler AWS will open source in the next
+      couple of months
+  - name: vLLM
+    at: 1665
+    use: One of the third-party libraries Neuron deeply integrates with, so developers run its models
+      seamlessly on Trainium
+  - name: PyTorch Lightning
+    at: 1665
+    use: Listed as a third-party library that Neuron integrates with so ML developers can run models seamlessly
+      on Trainium
+  - name: Hugging Face
+    at: 1665
+    use: Models from it can be fine-tuned and served on Trainium, as in a hackathon fine-tuning models
+      to play chess
+  - name: JAX
+    at: 1705
+    use: Has deep Neuron integration aimed at researchers who need quick, frictionless iteration on new
+      models and operators
+  - name: TorchTitan
+    at: 1781
+    use: Named as a library for large-scale training that runs seamlessly on Trainium via the PyTorch-native
+      support
+  - name: Triton
+    at: 1911
+    use: Cited as a background that makes NKI's tile-based language easy to ramp up on
+  - name: NumPy
+    at: 1911
+    use: Named as a background that makes NKI's tile-based language easy to ramp up on
+  - name: VS Code
+    at: 2098
+    use: Neuron Explorer integrates with it, highlighting the profiler instructions that map to a selected
+      line of NKI code
+  - name: SWE-bench
+    at: 170
+    use: Cited as a hard benchmark where some models complete up to 50% of real GitHub issues with full
+      correctness
+  - name: Lustre
+    at: 251
+    use: AWS offers it as FSx for Lustre, high-throughput storage for keeping GPUs fed in AI clusters
+Accelerate AI workloads with UltraServers on Amazon SageMaker HyperPod:
+  video: 4LR7wkddw1o
+  projects:
+  - name: Kubernetes
+    at: 1998
+    use: Orchestrates HyperPod clusters on Amazon EKS, while the HyperPod CLI hides it so users can submit
+      training jobs without expertise
+  - name: PyTorch
+    at: 1195
+    use: Supported by the Neuron SDK; setting the device to neuron compiles graphs and runs model training
+      on Trainium devices
+  - name: SageMaker HyperPod CLI
+    at: 1998
+    use: Wraps job submission so commands like hyp create launch multi-node PyTorch jobs on the EKS-backed
+      cluster
+  - name: AWS Neuron SDK
+    at: 1195
+    use: Integrates with frameworks like PyTorch; setting the device to neuron instead of CUDA compiles
+      graphs to run on Trainium
+  - name: Slurm
+    at: 1732
+    use: Named with EKS as an orchestrator option for HyperPod instance groups, granted permissions through
+      an IAM role
+  - name: Lustre
+    at: 2572
+    use: Attached to UltraClusters as Amazon FSx for Lustre on the single network spine, keeping datasets
+      and checkpoints close to GPUs
+Building agentic workflows for augmented observability:
+  video: fLDjHr6eEIw
+  projects:
+  - name: Strands Agents
+    at: 505
+    use: Open-source SDK used to build the agent in about ten lines, annotate Python methods as tools,
+      and accept OpenAI or other model keys
+  - name: Model Context Protocol
+    at: 1320
+    use: Servers expose LLM-friendly tools and a security boundary; token cost is cut with narrow prompts
+      and bulk tools
+  - name: CloudWatch MCP Server
+    at: 1427
+    use: AWS Labs server supplying metrics, logs and alarm tools, including best-practice alarm recommendations
+      and Metrics Insights query building
+  - name: CloudWatch Application Signals MCP Server
+    at: 1427
+    use: AWS Labs server the agent calls to audit application services and their metrics during analysis
+  - name: CloudTrail MCP Server
+    at: 1401
+    use: AWS Labs server used so the agent can read account activity logs while investigating
+  - name: observability agent
+    at: 1176
+    use: This talk's open-source demo code; run it only against pre-production because it creates real
+      alarms and artifacts
+  - name: OpenTelemetry
+    at: 83
+    use: Credited with making metrics, logs and traces easy to produce, shifting the problem to data overload
+  - name: Terraform
+    at: 97
+    use: A single module can now provision all the observability data an application needs
+  - name: Prometheus
+    at: 265
+    use: Example backend an MCP tool queries so thousands of agents never hold direct data-source permissions
+  - name: Jinja
+    at: 2487
+    use: HTML template fills agent-extracted sections and metric JSON to render a stable, correctly styled
+      report
+  - name: Boto3
+    at: 2707
+    use: Client inside the custom alarm tool that validates parameters then calls CloudWatch's PutMetricAlarm
+      API
+  - name: AWS CDK
+    at: 2940
+    use: Named as one option for deploying the agent to run automatically on events or schedules
+  - name: Docker
+    at: 3165
+    use: Container image format for packaging the agent for easy deployment to Bedrock Agent Core
+  - name: WordPress
+    at: 1083
+    use: Demo scans probed its login paths; the agent linked them to a 2022 vulnerability and recommended
+      WAF rules
+'Behind the scenes: How AWS drives operational excellence & reliability':
+  video: Z-eo1FMhksg
+  projects:
+  - name: OpenTelemetry
+    at: 1238
+    use: CloudWatch accepts OTLP logs and traces from any environment, and an OpenTelemetry Lambda layer
+      auto-instruments serverless workloads
+  - name: Model Context Protocol
+    at: 2253
+    use: CloudWatch exposes MCP servers so IDE agents like Kiro can list SLOs and investigate breaches
+      without opening the console
+  - name: AWS Distro for OpenTelemetry
+    at: 1246
+    use: AWS's distribution whose SDK and auto-instrumentation agent capture RED metrics and faults automatically
+Scaling foundation model inference on Amazon SageMaker AI:
+  video: nHaLbyLPK7s
+  projects:
+  - name: vLLM
+    at: 2022
+    use: Supports new models on day zero, fits most use cases, and underlies AWS's LMI container with
+      added SageMaker optimizations
+  - name: LangGraph
+    at: 2220
+    use: Used to write agent workflows that call SageMaker endpoints through a SageMaker connector, then
+      deploy to AgentCore Runtime as containers
+  - name: SGLang
+    at: 2037
+    use: Sometimes performs better for Mixture-of-Experts models and extremely long context lengths, so
+      benchmark it against vLLM
+  - name: TensorRT-LLM
+    at: 3031
+    use: Salesforce names it alongside vLLM as one of the inference frameworks it chooses between when
+      serving models
+  - name: Docker
+    at: 2272
+    use: Agent scripts get a Dockerfile and container image pushed to a registry for deployment on AgentCore
+      Runtime
+'Accelerating Engineering: Cross-Industry HPC Cloud Transformations':
+  video: MyJLTJvAmHY
+  projects:
+  - name: AWS ParallelCluster
+    at: 809
+    use: Legacy but open-source service most AWS HPC customers use; DTN runs hpc6/7a weather jobs through
+      it
+  - name: Lustre
+    at: 766
+    use: Described as the most commonly used high-speed storage for HPC and AI customers; DTN uses it
+      for weather-model file I/O
+  - name: WRF
+    at: 2410
+    use: CFD weather model DTN runs in-house on ParallelCluster for utility customers making wildfire-risk
+      decisions like public safety power shutoffs
+  - name: MPAS
+    at: 2492
+    use: DTN's scaling tests simulating Hurricane Laura went from 32 to 128 instances, finding 64 instances
+      the price-performance sweet spot
+  - name: Slurm
+    at: 815
+    use: Underlies the fully managed AWS Parallel Computing Service, launched about a year and a half
+      ago and now fully featured
+  - name: Earth2Studio
+    at: 2926
+    use: Deployed by AWS Batch on G6es GPU instances to run FourCastNet inference in DTN's production
+      AI weather pipeline
+  - name: OpenZFS
+    at: 774
+    use: Named only as the FSx for OpenZFS file-storage option in AWS's portfolio, with no further detail
+Hassle-free multicloud connectivity with AWS Interconnect - Multicloud:
+  video: yfxS9Lizu5M
+  projects: []
+'Secure Global DNS resolution: Introducing Route 53 Global Resolver':
+  video: liTvX2zeKDo
+  projects:
+  - name: Unbound
+    at: 1587
+    use: Named as common DNS server software supporting DNS-over-TLS, a good option for a centralized
+      forwarder egressing to Global Resolver
+  - name: CoreDNS
+    at: 1587
+    use: Named with Unbound as DNS server software supporting DoT for a centralized forwarder before Global
+      Resolver
+  - name: Knot
+    at: 2562
+    use: Its kdig tool sends the demo's DoH and DoT queries, injecting an EDNS0 option carrying the access
+      token
+  - name: BIND
+    at: 2419
+    use: Its dig command performs the plain DNS lookups against the resolver's anycast IPs during the
+      demo
+'AWS Cloud WAN MCP Server: Transform network operations with GenAI':
+  video: 7e4UeHMMOXo
+  projects:
+  - name: AWS Network MCP Server
+    at: 1709
+    use: Open source in AWS Labs' GitHub; its tools let agents trace paths, explain policies and find
+      IPs across regions and accounts
+  - name: Model Context Protocol
+    at: 603
+    use: Open-source protocol from Anthropic standardizing how AI models connect to external data sources
+      and tools; implemented by this server
+  - name: FastMCP
+    at: 840
+    use: Framework all the server's tools are built with; its tool-error type raises failures and next-step
+      hints back to the LLM
+  - name: Mermaid
+    at: 2606
+    use: Diagrams the agent embeds in Markdown reports to visualize path traces, segment connectivity
+      and network function group configurations
+  - name: Pydantic
+    at: 951
+    use: Defines tool arguments; its description fields go to the LLM to guide tool choice and usage
+  - name: Boto3
+    at: 258
+    use: AWS SDK for Python used inside the tools to call AWS APIs across regions and named profiles
+  - name: AWS CLI
+    at: 231
+    use: Scripting it was brittle; named profiles let tools switch accounts, and reports include CLI commands
+      to verify each hop
+  - name: Rich
+    at: 381
+    use: Python library used to print colorized route tables for every core network and region in the
+      prototype scripts
+  - name: AWS Knowledge MCP Server
+    at: 787
+    use: Second MCP server initialized in the demo agent alongside the network MCP server
+  - name: Visual Studio Code
+    at: 1764
+    use: One of the common coding agents the MCP server was tested with to confirm it works
+'Fortifying encryption in transit: speed, security and AWS Nitro Power':
+  video: KISi6OjXla8
+  projects:
+  - name: WireGuard
+    at: 1690
+    use: Listed as a layer-3 tunneling technology, alongside IPsec and OpenVPN, in the encryption layering
+      walkthrough matched to the OSI model
+  - name: OpenVPN
+    at: 1697
+    use: Named with IPsec as a tunnel option for encrypting traffic between on-premises or end-user locations
+      and an AWS VPC
+  - name: Terraform
+    at: 2232
+    use: Cited as a place where enabling post-quantum cryptography on AWS services is a checkbox, a line
+      or two of code
+  - name: Pulumi
+    at: 2232
+    use: Named among infrastructure-as-code tools where turning on post-quantum encryption support takes
+      just a line or two of code
+  - name: OpenTofu
+    at: 2232
+    use: Listed with other infrastructure-as-code tools as needing only a checkbox or couple of lines
+      to enable post-quantum encryption
+'Amazon EKS Auto Mode: Evolving Kubernetes ops to enable innovation':
+  video: v9i5L37PmtE
+  projects:
+  - name: Kubernetes
+    at: 335
+    use: Its cluster operations are what Auto Mode automates; 93% of surveyed organizations run it in
+      production or are evaluating it
+  - name: Karpenter
+    at: 1098
+    use: Powers Auto Mode's node autoscaling, selecting instances by requirements like spot, G5/G6 class
+      and architecture instead of fixed lists
+  - name: SOCI
+    at: 1534
+    use: Parallel pull and unpack, auto-enabled on GPU and NVMe instances, pulled a 14GB model image in
+      about a minute
+  - name: Amazon VPC CNI plugin
+    at: 1462
+    use: Provides pod-to-pod networking, run and upgraded by Auto Mode rather than by teams in the data
+      plane
+  - name: CoreDNS
+    at: 1462
+    use: Ships managed in Auto Mode clusters, one of the core add-ons teams no longer patch or upgrade
+      themselves
+  - name: Amazon EBS CSI driver
+    at: 1391
+    use: Comes out of the box for stateful block storage; Capital One stopped troubleshooting its crash
+      loops and upgrading it
+  - name: AWS Load Balancer Controller
+    at: 2161
+    use: Creates ALBs and NLBs from Kubernetes objects; Capital One's team no longer spends hours upgrading
+      it
+  - name: NVIDIA device plugin for Kubernetes
+    at: 1445
+    use: Normally installed manually with matching driver and kernel versions; Auto Mode includes GPU
+      support out of the box
+  - name: DCGM Exporter
+    at: 1448
+    use: Ships NVIDIA GPU metrics to Prometheus and comes out of the box in Auto Mode clusters
+  - name: Prometheus
+    at: 1448
+    use: Receives GPU metrics via DCGM exporter, streaming out of the box in the LLM demo
+  - name: Bottlerocket
+    at: 2901
+    use: Chosen as Auto Mode's operating system, part of its security-by-default posture since launch
+  - name: Cluster Autoscaler
+    at: 1092
+    use: Part of the managed node group and ASG setup that Karpenter's requirement-based instance selection
+      replaces
+  - name: eksctl
+    at: 1336
+    use: The console's create-recommended-role flow now does the cluster and node IAM role setup it automates
+  - name: EKS Node Viewer
+    at: 153
+    use: Used in the demo to watch nodes appear, scale and consolidate in the Auto Mode cluster
+  - name: Kro
+    at: 503
+    use: Named with Karpenter and ACK as a brand-new AWS-created open-source project that became an industry
+      standard
+  - name: AWS Controllers for Kubernetes (ACK)
+    at: 503
+    use: Named with Karpenter and Kro as an AWS-created open-source project that has become an industry
+      standard
+  - name: jq
+    at: 1648
+    use: Piped the LLM's response through it to pretty-print the JSON output in the demo
+  - name: curl
+    at: 1639
+    use: Queries the port-forwarded GPT-OSS service on localhost:8000 with a machine-learning question
+      in the demo
+'Performance engineering on Neuron: How to optimize your LLM with NKI':
+  video: e09mW8e8G-s
+  projects:
+  - name: NKI
+    at: 446
+    use: Python-based DSL emitting Neuron ISA instructions; its flash-attention kernel replaced Qwen3's
+      naive attention for a 6-8x speedup
+  - name: NKI Library
+    at: 2530
+    use: Open-source GitHub project launched at the show with pre-optimized, tested NKI kernels, starting
+      with dense models and adding mixture-of-experts
+  - name: AWS Neuron SDK
+    at: 426
+    use: Its compiler, runtime and driver compile and run the model on Trainium; its Neuron Profile tool
+      exports Perfetto-format system traces
+  - name: Hugging Face Transformers
+    at: 542
+    use: Supplies the Qwen3-0.6B model whose eager attention forward is swapped for the NKI flash-attention
+      kernel in the modeling file
+  - name: PyTorch
+    at: 496
+    use: Hosts the benchmark; torch_neuronx.trace sends the model to the Neuron compiler and NKI integrates
+      directly with it
+  - name: Perfetto
+    at: 1114
+    use: Open-source trace viewer where the Neuron system profile shows execution latency falling from
+      about three seconds to a quarter second
+  - name: Triton
+    at: 484
+    use: 'Cited as the closest analogue: NKI is not quite Triton but AWS''s own flavor of writing low-level
+      accelerator kernels'
+  - name: JAX
+    at: 496
+    use: Named as a framework customers write models in before Neuron compilation and one that NKI integrates
+      with directly
+  - name: NumPy
+    at: 496
+    use: Named as integrating with NKI; NumPy-style permute and reshape calls reformat QKV tensors for
+      the attention kernel
+'Introducing Nitro Isolation Engine: Transparency through Mathematics':
+  video: hqqKi3E-oG8
+  projects:
+  - name: KVM
+    at: 97
+    use: Basis for the Nitro Hypervisor, which AWS deliberately minimized and customized for its cloud
+      security bar
+  - name: Isabelle
+    at: 2362
+    use: Proof assistant in which every isolation engine proof is machine-checked, rejecting any invalid
+      reasoning step
+  - name: Xen
+    at: 133
+    use: Earlier EC2 virtualization ran on it with Dom0 until AWS pushed it to its limits and replaced
+      it
+  - name: Linux kernel
+    at: 985
+    use: Given as a familiar example of user applications requesting services from the kernel via system
+      calls
+'State of the Art: AWS data protection in 2025 (ft. Vanguard)':
+  video: MMdXKVcSH-o
+  projects:
+  - name: AWS-LC
+    at: 1301
+    use: Open-source AWS cryptographic library with ML-KEM and ML-DSA implementations, optimized for x86
+      and ARM64, now being submitted for FIPS validation
+  - name: s2n-tls
+    at: 1353
+    use: AWS's open-source TLS implementation, built on AWS-LC, that minimizes connection latency and
+      already supports ML-KEM
+  - name: CBOMkit
+    at: 3009
+    use: Open-source Post Quantum Cryptography Alliance tool, covering Java and Python, that Vanguard
+      tried for finding cryptography in source code
+  - name: CodeQL
+    at: 3026
+    use: Static analysis tool Vanguard experimented with to discover which ciphers application source
+      code actually configures
+  - name: AWS SDK
+    at: 1664
+    use: Several SDK flavors gained ML-KEM support because the SDK is the number-one client customers
+      use to call AWS
+  - name: Kubernetes
+    at: 549
+    use: Cited as a driver of Private CA integrations because every cluster and node needs its own PKI
+      identity certificate
+  - name: NGINX
+    at: 1438
+    use: Example of running your own web server on EC2 to terminate TLS, the pattern AWS load-balancing
+      services replace

@@ -1,0 +1,361 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'From Clicks to Code: Optical Network Automation Journey at GARR':
+  video: 5ZhNN28xgmo
+  projects:
+  - name: Workflow Orchestrator
+    at: 38
+    use: Framework from SURF and ESnet, open-sourced under Commons Conservancy, that GARR adopted to model
+      optical services and run Python workflows
+  - name: Ansible
+    at: 64
+    use: Upgraded all transponders of one type, but complex logic like restarting cards one by one needed
+      three nested YAML files
+  - name: AWX
+    at: 85
+    use: Provided a UI to schedule the transponder upgrades outside normal working hours
+  - name: FastAPI
+    at: 504
+    use: The framework's basic backend implementation is written in it, with everything stored and audited
+      in a database
+  - name: NetBox
+    at: 636
+    use: A workflow step can reserve resources in it with a simple API call
+  - name: Kubernetes
+    at: 1680
+    use: Named as part of the deployment work a colleague handled while the speaker built the models and
+      workflows
+Coding for infrastructure is just coding, on how we moved from a script based model to an object oriented architecture:
+  video: rtzYbAPlkAs
+  projects:
+  - name: Ansible
+    at: 280
+    use: Built backups, compliance checks and OS upgrades with it, but performance and debugging problems
+      forced a move to Python
+  - name: Nautobot
+    at: 1558
+    use: Chosen over NetBox for the system of record and extended with a custom plugin because built-in
+      modeling was not enough
+  - name: NetBox
+    at: 1541
+    use: Evaluated for the system of record but passed over because its modeling could not handle Roche's
+      complex network
+  - name: Jinja
+    at: 796
+    use: Templates network engineers fill in alongside JSON files to define massive changes, submitted
+      as merge requests
+  - name: Nornir
+    at: 552
+    use: Evaluated during the shift to Python before the team built its own model/controller/view framework
+  - name: Kubernetes
+    at: 479
+    use: Hosted the automation workers whose memory graphs revealed a serialization spike that broke overnight
+      backups
+  - name: Django
+    at: 1637
+    use: Used by the team too, while the model/view/controller automation code was built entirely in-house
+Going beyond show commands and screen scraping with BMP:
+  video: MgK2YSfTvD8
+  projects:
+  - name: Apache Kafka
+    at: 432
+    use: Carries BMP protobuf messages; a pool of asynchronous producers raised throughput from 30 to
+      45,000 messages per second
+  - name: GoBMP
+    at: 261
+    use: Go collector built on the gobmp-to-Kafka wrapper; out of the box it lacked Kafka TLS and peer-down
+      notifications, requiring patches
+  - name: PostgreSQL
+    at: 279
+    use: The consumer stores BMP data in a Postgres-alike database on AWS; billions of unfiltered entries
+      quickly killed it
+  - name: Prometheus
+    at: 480
+    use: Stores non-customer BMP data as metrics so the NOC sees peer-downs and flaps; these metrics come
+      out of the box
+  - name: Protocol Buffers
+    at: 271
+    use: Serialization format the collector produces from BMP messages before publishing them over Kafka
+'The Road to EVPN: Automated Service Migrations':
+  video: dyeclGDa6yU
+  projects: []
+'An Epic Journey: Automating networks with Terraform':
+  video: xlacAhxHQgM
+  projects:
+  - name: Terraform
+    at: 111
+    use: Primary automation tool for a 550-leaf fabric; moving data transformation to Python cut plan
+      time from 45 to 19 minutes
+  - name: Ansible
+    at: 128
+    use: Compared as the top-to-bottom tool without state; its collections are the analogy used for Terraform
+      providers
+  - name: containerlab
+    at: 1634
+    use: Named as an easy way to virtualize devices for create, edit and delete tests of Terraform resources
+  - name: Docker
+    at: 294
+    use: Listed among platform pieces like clusters that must be planned before building the automation
+      tool
+Using a SONiC Abstraction API (for fun and profit):
+  video: Mf6uLZZtwFs
+  projects:
+  - name: SONiC
+    at: 139
+    use: Open-source NOS from Microsoft Azure that runs across vendors but ships as per-vendor distributions
+      with differing features and config methods
+  - name: OpenConfig
+    at: 539
+    use: The abstraction API's single endpoint programs devices over gNMI using these models, which look
+      cryptic to CLI-oriented engineers
+  - name: Redis
+    at: 365
+    use: Some nerd-knob features on SONiC switches can only be enabled by writing directly to the switch's
+      Redis database
+Pls stop exposing your... secrets:
+  video: -_qMVdsOq8g
+  projects:
+  - name: HashiCorp Vault
+    at: 529
+    use: PoC uses its built-in engines for a root and issuing CA, KV secret stores and transit encryption
+      as a service
+  - name: OpenBao
+    at: 222
+    use: The open-source newcomer; everything demonstrated works if you symlink the bao binary to vault
+  - name: Terraform
+    at: 382
+    use: Provisions the demo stack; the shown apply added 12 resources, after what he says were about
+      200 failed attempts
+  - name: containerlab
+    at: 375
+    use: Hosts the lab devices that receive Vault-issued certificates, removing the untrusted-certificate
+      warnings from automation calls
+  - name: Nornir
+    at: 464
+    use: Batches fetch lab metadata, request certificates from Vault and template them onto devices, splitting
+      gNMI from JSON-RPC configuration
+  - name: NATS
+    at: 568
+    use: Message bus for the transit-encryption demo; a Python publisher sends Vault-encrypted text so
+      the eavesdropper sees only garbage
+  - name: TruffleHog
+    at: 167
+    use: Recommended scanner to run against your repos; he says you'll be amazed at the secrets buried
+      inside
+  - name: Git
+    at: 167
+    use: Never forgets; private keys he uploaded drew an alert email within five minutes
+  - name: Apache Kafka
+    at: 568
+    use: The 'think Kafka' comparison offered to the audience when introducing the NATS messaging demo
+Automation Transforms $70 APs into Enterprise-Grade Networks:
+  video: vVrjvB6QTYQ
+  projects:
+  - name: TIP OpenWiFi
+    at: 139
+    use: Open-source firmware and controller that run commodity access points with a disaggregated control
+      plane, removing controller licensing fees
+  - name: Linux kernel
+    at: 72
+    use: Access points are described as just Linux computers with three radios attached, like the phones
+      in our pockets
+Start at the Beginning; Automating Network Design:
+  video: PoQUA3dgmkQ
+  projects: []
+Building Trustworthy Network Automation, From Principles to Practice:
+  video: G3XqT-UhQ6Q
+  projects:
+  - name: Ansible
+    at: 936
+    use: Credited with making idempotency a built-in must while dry-run stayed optional; critics hate
+      it because they use it imperatively
+  - name: Terraform
+    at: 601
+    use: Rapid adoption attributed to dry-run being a must-have from day one; also cited as declarative
+      from the beginning
+  - name: Infrahub
+    at: 1251
+    use: Version control everywhere is its main design principle; its team also replaced a homegrown orchestrator
+      with Prefect
+  - name: Temporal
+    at: 1699
+    use: Named as an existing orchestrator not to rebuild; evaluated for Infrahub but Prefect was chosen
+      instead
+  - name: Prefect
+    at: 1706
+    use: Chosen over Temporal because it is 100% Python and easiest to integrate into the testing framework
+  - name: NetBox
+    at: 1243
+    use: Cited as now bringing version control to the source of truth, beyond Git's text files
+  - name: Kubernetes
+    at: 626
+    use: Named as another tool with dry-run built in
+  - name: Git
+    at: 1235
+    use: Described as having confined version control to text files until recent projects extended it
+      across the stack
+  - name: Netmiko
+    at: 902
+    use: Grouped with CLI-driven tools as usually imperative, unlike declarative tools such as Terraform
+Transforming Network Automation with Temporal:
+  video: 1PqbtACGW80
+  projects:
+  - name: Temporal
+    at: 101
+    use: Durable workflow engine that resumes network automation workflows after failures, with retries,
+      human-in-the-loop pauses and built-in tracing
+  - name: Cadence
+    at: 93
+    use: Open-source workflow engine from two Uber engineers that was forked to create Temporal
+  - name: NetBox
+    at: 1102
+    use: Provisioning workflows set a device's status to active in it; rack decommissioning reads rack
+      information from it
+  - name: Prometheus
+    at: 928
+    use: Its link-flap alert triggers an event-driven workflow that drains the link and updates an ops
+      ticket
+  - name: containerlab
+    at: 1558
+    use: The giveaway GitHub repo runs a Temporal workflow with it in GitHub Codespaces so attendees can
+      try Temporal
+  - name: Netmiko
+    at: 140
+    use: Example of a Python-only task that can run as an activity inside a Go workflow via cross-language
+      support
+  - name: Apache Airflow
+    at: 1650
+    use: Compared as a Python-only orchestrator built for data engineering pipelines, lacking Temporal's
+      general-purpose and human-in-the-loop features
+  - name: Dagster
+    at: 1641
+    use: Named alongside Airflow as a data-pipeline orchestrator the speaker considers narrower than Temporal's
+      general-purpose model
+  - name: StackStorm
+    at: 1636
+    use: An audience question asks how Temporal compares to it; the speaker admits he has not done a direct
+      comparison
+  - name: Homebrew
+    at: 670
+    use: The Mac quick start uses 'brew install temporal' to install the CLI before starting a dev server
+  - name: React
+    at: 417
+    use: Mentioned only to clarify that Temporal's 'frontend' is a routing gateway, not a web UI built
+      with it
+'Mastering Network Operations: The Power of Abstraction':
+  video: gDBvYY6pBng
+  projects:
+  - name: NetBox
+    at: 309
+    use: Holds the detailed network state; abstract services implemented as plugins populate its native
+      models with automatically allocated data
+  - name: Ninja
+    at: 628
+    use: Newly open-sourced NetBox plugin that renders interactive, clickable diagrams straight from NetBox
+      data on page refresh
+  - name: Ansible
+    at: 206
+    use: Ran the earlier configuration pipeline, whose playbook grew extremely complex reacting to arbitrary
+      tags from NetBox
+  - name: Django
+    at: 1127
+    use: Audience question asks whether its documentation filled the gap when NetBox plugin docs covered
+      only basic cases
+The Why, What, and How about Design-Driven Automation:
+  video: 0sQPqpohEuo
+  projects:
+  - name: Nautobot
+    at: 1264
+    use: Hosts the demoed Design Builder app; the speaker's employer develops it as a NetBox competitor
+      and runs designs as jobs
+  - name: Design Builder
+    at: 1272
+    use: Open-source app the speaker contributes to, demoed creating a PoP, VRF, prefix and cable, then
+      updating and decommissioning them
+  - name: Ansible
+    at: 1032
+    use: Named as one engine orchestration can trigger to change infrastructure, using data drawn from
+      the service
+  - name: Terraform
+    at: 1032
+    use: Named as another automation engine orchestration can trigger, alongside Ansible or any controller
+  - name: Jinja
+    at: 780
+    use: Given as one option for expressing a design's template logic, alongside Python or Go
+  - name: NetBox
+    at: 28
+    use: The speaker's employer competes with it; the talk's concepts are said to apply beyond its users
+'Taking Automation to next level: Drive your network with Microservices':
+  video: ab0QTB7xTOk
+  projects:
+  - name: Ansible
+    at: 90
+    use: Service provisioning and CPE install playbooks were centralized into it, but the approach quickly
+      hit a scaling wall
+  - name: Apache Kafka
+    at: 1135
+    use: Acts as the event bus; the service manager layer holds request state as a fallback when the connection
+      to it fails
+  - name: Kubernetes
+    at: 465
+    use: Given as an example platform where a microservice hit by heavy API traffic scales out without
+      other functions scaling
+  - name: Prometheus
+    at: 1640
+    use: Cited as an example monitoring system that ingests microservice logs so teams can build trends
+      and locate failures
+  - name: Git
+    at: 76
+    use: Early step moved engineers' scattered scripts from individual laptops into centralized Git-based
+      scripting platforms
+'A Marathon and Not a Sprint: Lessons Learnt from Trying (and sometimes succeeding!) to Automate Enterprise Campus Networks':
+  video: 1k-3oECPaK8
+  projects:
+  - name: NetBox
+    at: 942
+    use: Adopted as the network's 'source of record', not 'source of truth'; its scripts generate device
+      configs and management IPs
+  - name: Jinja
+    at: 1395
+    use: Device configs for the Los Angeles campus refresh were generated from these templates, matching
+      their best-practice design
+  - name: Git
+    at: 1395
+    use: Config templates were stashed in it so any changes to them could be tracked
+  - name: Oxidized
+    at: 1592
+    use: Config backups run fully automatically, unlike their manual-push processes that need a human
+      to trigger them
+  - name: Kea
+    at: 1524
+    use: Newer sites auto-generate DHCP scope configs from source-of-record data, but changes stay non-event-driven
+      until tooling is trusted
+  - name: containerlab
+    at: 1980
+    use: Ideal for testing automation, but physical kit is used instead because virtual Catalyst 9000
+      images need 18GB RAM
+Teaching "old" LLMs new tricks:
+  video: X073YnquOho
+  projects:
+  - name: Unsloth
+    at: 784
+    use: Fine-tuning library the speaker used for the project, described as really easy and worth checking
+      out
+  - name: vLLM
+    at: 363
+    use: Serves the base model with LoRA adapter layers added, letting one shared base model run multiple
+      fine-tuned tasks
+  - name: MLflow
+    at: 791
+    use: Used for benchmarking and seeing how well the fine-tuned model performs
+  - name: Infrahub
+    at: 567
+    use: Pipeline target that the fine-tuned LLM populates in a branch, followed by a change request
+  - name: Model Context Protocol
+    at: 738
+    use: Suggested so a function can compute IP-to-CIDR conversions instead of the LLM guessing
+Network Event Correlation. Stories to keep you awake:
+  video: FaCafKfnQ_4
+  projects: []

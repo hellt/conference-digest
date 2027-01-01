@@ -1,0 +1,477 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Spectron: network orchestration in practice at scale; what works, what hurts':
+  video: RbBlNKj2IW8
+  projects:
+  - name: SONiC
+    at: 66
+    use: Open-source network OS deployed at eBay for five years; per-vendor flavor and API discrepancies
+      drove Spectron's adapter abstractions
+  - name: GNS3
+    at: 556
+    use: Emulates spec-defined topologies as a digital twin so engineers verify layouts and assumptions
+      before touching physical hardware
+  - name: MongoDB
+    at: 324
+    use: Cited as a cautionary example of an open-source project whose license terms changed, shaping
+      Spectron's dependency choices
+'Overhauling Data Center Network Automation: Intel''s Data-Centric Journey':
+  video: wl1STXalmEQ
+  projects:
+  - name: Nautobot
+    at: 659
+    use: Open-source network source of truth chosen for the rebuild; speaker advises enabling its log
+      cleaner from the start
+  - name: Golden Config
+    at: 1031
+    use: Most popular Nautobot app; hosts their template definitions and renders intended configs, with
+      drift detection planned next
+  - name: Kubernetes
+    at: 702
+    use: Intel's internal CaaS provides self-service Kubernetes hosting for Nautobot, scaling jobs by
+      adding worker containers
+  - name: Ansible
+    at: 1207
+    use: Their MLAG auditor is an Ansible playbook that now gets its device inventory from a ten-line
+      GraphQL query
+  - name: Jinja
+    at: 943
+    use: Previous system rendered configs with Jinja templates; they rebuilt templating from scratch instead
+      of porting them
+  - name: MySQL
+    at: 381
+    use: Example database that Intel's in-house DBaaS provisions with a connection string for the custom
+      automation system
+ESnet's new Micro-Service based Discovery Service:
+  video: AxSFCr7zo40
+  projects:
+  - name: Apache Kafka
+    at: 481
+    use: Carries discovery control messages to agents and document-update notifications so applications
+      subscribe instead of polling devices
+  - name: Kubernetes
+    at: 1164
+    use: Hosts the microservices on two production clusters, one opened to the management network, plus
+      a new staging cluster
+  - name: Argo CD
+    at: 1156
+    use: Monitors the Helm charts, notices version changes, pulls images from Harbor and rolls out releases
+      without service interruption
+  - name: GitLab
+    at: 1102
+    use: Holds the private source repository and runs CI that builds, tests and pushes artifacts to Harbor
+  - name: Harbor
+    at: 1110
+    use: Stores generated artifacts and caches container images so Docker Hub's pull limit is avoided
+  - name: Helm
+    at: 1129
+    use: Charts sit in GitLab; updating a chart version triggers Argo CD to deploy the new release
+  - name: Rancher
+    at: 1231
+    use: Provides the Kubernetes UI for viewing services and stateful sets; access will be restricted
+      to platform engineers
+  - name: Docker
+    at: 1119
+    use: Introduced a maximum image pull limit, so images are now cached in Harbor
+  - name: Swagger
+    at: 1334
+    use: Documents the controller API with three raw document endpoints plus one abstracted unified endpoint
+'Scaling Network Operations with Modular Ansible: A Multi-Environment Automation Framework':
+  video: mVq5bdkiskg
+  projects:
+  - name: Ansible
+    at: 1617
+    use: Runs router upgrades, snapshots, traffic updates and circuit tests through shared task files,
+      with include versus import chosen deliberately
+  - name: AWX
+    at: 1088
+    use: Hourly pipeline pushes inventory updates and OS revision variables through its API; speaker regrets
+      not adopting the API sooner
+  - name: GitLab
+    at: 454
+    use: Hosts the playbooks repository; its pipeline blocks merges containing FIXME tags and runs on
+      a secured custom runner
+  - name: containerlab
+    at: 2048
+    use: Considered for testing playbooks with router images in the pipeline, though router upgrades are
+      hard to reproduce in containers
+  - name: Molecule
+    at: 2034
+    use: Not used; speaker has been considering it for about six months for better playbook testing
+  - name: RANCID
+    at: 1044
+    use: Dynamic inventory exposes a per-device flag for whether it is still collecting configs from that
+      device
+  - name: NetBox
+    at: 1854
+    use: Named as a source-of-truth the dynamic inventory approach could pull from instead of GUMS
+  - name: Nautobot
+    at: 1847
+    use: Cited as an example source-of-truth that the same dynamic inventory method works with
+  - name: Infrahub
+    at: 1854
+    use: Listed among source-of-truth systems the dynamic inventory script approach can query
+  - name: Git
+    at: 332
+    use: Engineers keep repository clones in home directories, and teaching them git pull was very challenging
+  - name: VS Code
+    at: 620
+    use: Its to-do extension highlights FIXME comments, inspiring a pipeline stage that blocks merges
+      containing them
+  - name: Kubernetes
+    at: 2691
+    use: Speaker had to learn it to install AWX as its instructions require, finding that painful as a
+      non-sysadmin
+'From Band-Aids to Best Practices: USAA''s Network Automation Journey':
+  video: MEDwtGy99jQ
+  projects:
+  - name: Arista AVD
+    at: 696
+    use: Generates switch config from YAML intent; a few-hundred-device fabric rebuilds in under five
+      minutes, replacing the old provisioning pipeline
+  - name: Ansible
+    at: 433
+    use: Standalone playbooks pushed straight to switches, causing drift from CloudVision's designed config
+      and demanding heavy per-playbook testing
+  - name: ANTA
+    at: 1127
+    use: Planned for pre- and post-deploy validation captures that will be compared, hopefully automatically,
+      after AVD deployments
+  - name: GitLab
+    at: 1160
+    use: Will kick off the v0 AVD CI/CD pipeline's build and deploy, calling AAP to do the heavy lifting
+  - name: Jinja
+    at: 802
+    use: A little Jinja knowledge, plus running a playbook and variable precedence, gets engineers most
+      of the way with AVD
+The Secret to Network Config & Security Compliance at Scale:
+  video: nSlSDb8B2Ks
+  projects:
+  - name: Open Policy Agent
+    at: 936
+    use: Serves as the compliance engine; auto-generated Rego policies evaluate 7,000 devices against
+      70 policies in about one second
+  - name: TextFSM
+    at: 720
+    use: Parses device command output into structured data; speaker found nothing more generic, and AI
+      is too slow and costly
+  - name: Git
+    at: 927
+    use: One repository of device data broke at 3.5 million objects and 20GB, when clones could no longer
+      complete
+  - name: Ansible
+    at: 1142
+    use: One of the tools that gathers device data feeding the TextFSM-parsed digital twin of the network
+  - name: Netmiko
+    at: 1134
+    use: Named alongside Ansible as a source of gathered device data for the compliance pipeline
+  - name: React
+    at: 1240
+    use: Framework behind the internal tool that displays JSON policy reports so engineers avoid reading
+      raw JSON
+  - name: pandas
+    at: 1838
+    use: Reading the security team's Excel files directly in Python so nobody has to convert them to CSV
+  - name: Jinja
+    at: 1114
+    use: Named with YAML as a format network engineers should adopt only when ready, not be forced into
+  - name: Kubernetes
+    at: 946
+    use: Cited as the ecosystem where the policy compliance engine is commonly used
+Is MCP just an API Abstraction?:
+  video: -SKWJhKseEE
+  projects:
+  - name: Model Context Protocol
+    at: 408
+    use: 'Compared point-by-point with REST: stateful, session-based JSON-RPC with resources, prompts
+      and tools, built for models rather than human developers'
+  - name: FastMCP
+    at: 1464
+    use: Named as a framework that makes building MCP servers easy, so you are not starting from the ground
+      floor
+  - name: FastAPI
+    at: 1464
+    use: Named alongside FastMCP as a well-documented project that helps you build MCP servers without
+      starting from scratch
+  - name: Terraform
+    at: 1580
+    use: 'MCP-versus-REST analogy: which is better is the wrong question; it is the stateful one with
+      big state files'
+  - name: Ansible
+    at: 1589
+    use: 'Counterpart in the same analogy: not better or worse than Terraform, just the stateless one
+      without big state files'
+  - name: Kubernetes
+    at: 2677
+    use: Predicted home for private MCP servers in enterprise data centers, clustered the same way things
+      are architected today
+  - name: talks
+    at: 1109
+    use: Speaker's pinned GitHub repository containing this talk's code examples in a 2025 AutoCon folder
+  - name: requests
+    at: 1171
+    use: Python library used in the demo for an HTTP GET with headers and timeouts against the NHL API
+'From Manual to Marathon: My Automation Journey at HEB':
+  video: jhxgJNrWeY0
+  projects:
+  - name: Arista AVD
+    at: 363
+    use: Ansible collection that turns high-level YAML intent into switch CLI configs; adding a VRF takes
+      about 12 lines
+  - name: GitLab
+    at: 565
+    use: Hosts the repo; merge requests trigger webhooks to AWX and CI/CD stages that post config diffs
+      into the MR
+  - name: AWX
+    at: 557
+    use: Runs deployment jobs triggered by GitLab webhooks, storing credentials locally; its secret management
+      is disliked and may be removed
+  - name: Nautobot
+    at: 880
+    use: Served as access-port config front-end; a data cleanup dropped DNS servers from generated config,
+      so the unguarded integration was removed
+  - name: Batfish
+    at: 1226
+    use: Validate stage runs compliance checks (logging, DNS servers set) on the feature-branch config
+      and reports failures into the merge request
+  - name: Ansible
+    at: 380
+    use: Foundation for AVD; speaker went from installing it once to deploying full switch configs from
+      blank EOS in minutes
+  - name: containerlab
+    at: 1458
+    use: Replaced EVE-NG in his home lab, running 16+ EOS VMs easily; planned as a pipeline digital twin
+      for pre-deploy validation
+  - name: EVE-NG
+    at: 483
+    use: Home-lab simulator on an eBay HP DL380 hosting a CloudVision lab instance and 16 EOS VMs for
+      a dual-DC fabric
+  - name: ANTA
+    at: 1483
+    use: Arista's network testing automation framework he wants to run against containerlab digital twins
+      to verify pushed configs work
+  - name: Jinja
+    at: 911
+    use: His Python script rendered Nautobot data through a Jinja template to emit AVD-friendly YAML for
+      connected devices
+  - name: nuts
+    at: 1449
+    use: Learned at Network to Code training; considering it for additional validation, possibly replacing
+      Batfish
+  - name: HashiCorp Vault
+    at: 1413
+    use: Planned secret store for on-prem GitLab runners, replacing AWX credential handling he doesn't
+      like
+  - name: Git
+    at: 252
+    use: IaC mandate requires intended state in a git repository so every environment change goes through
+      code review
+Toward Autonomy:
+  video: esVkHChgSg8
+  projects:
+  - name: Model Context Protocol
+    at: 1570
+    use: Cited among new AI-era tools operators must figure out; speaker points to William Collins's concurrent
+      talk on its state
+  - name: Linux kernel
+    at: 2200
+    use: Questioner builds an autonomous self-healing perimeter natively on it because firewall and switch
+      vendors resisted
+2025 State of Network Automation Survey Results:
+  video: DihuRAAXA0A
+  projects:
+  - name: Ansible
+    at: 905
+    use: Most-used open-source tool, named by over half of respondents, and also the number one paid tool
+  - name: NetBox
+    at: 905
+    use: Second most-used open-source tool among survey respondents
+  - name: Nautobot
+    at: 905
+    use: Third most-used open-source tool, with numbers close behind NetBox
+  - name: Nornir
+    at: 910
+    use: Named among the most popular open-source tools respondents use for network automation
+  - name: Terraform
+    at: 947
+    use: Listed among popular open-source tools and also rounding out the top twelve paid tools respondents
+      named
+  - name: AWX
+    at: 913
+    use: Named among the most popular open-source tools in the survey results
+  - name: Oxidized
+    at: 916
+    use: Among the most popular open-source tools named by survey respondents
+  - name: RANCID
+    at: 920
+    use: Among the most popular open-source tools named by survey respondents
+  - name: GitLab
+    at: 944
+    use: Rounds out the top twelve paid tools respondents reported using for network automation
+'HAWAT: An AI Assistant for Network Troubleshooting':
+  video: nEWnIYK3koI
+  projects:
+  - name: HAWAT
+    at: 132
+    use: Agentic chatbot that logs into routers, runs show commands and diagnoses faults such as an OSPF
+      hello-timer mismatch
+  - name: Streamlit
+    at: 467
+    use: Front end for the chatbot, picked for quick UI builds and its built-in LLM chat workflow integrations
+  - name: Pydantic AI
+    at: 484
+    use: Current backend that talks to the LLM, defines the tools and drives the tool-calling loop
+  - name: containerlab
+    at: 500
+    use: Provides lab topologies that are deliberately broken so workshop attendees can troubleshoot them
+      with the chatbot
+  - name: FastAPI
+    at: 1066
+    use: Backend of the Insight Console and looking glass, exposing curated router commands as REST endpoints
+      the chatbot calls
+  - name: Model Context Protocol
+    at: 1502
+    use: Looking glass is also wrapped in an MCP server, but the hand-written API-spec tools currently
+      give better results
+  - name: LangChain
+    at: 524
+    use: Original backend before the switch to Pydantic AI, which happened mostly because the team already
+      likes Pydantic
+  - name: LangGraph
+    at: 532
+    use: Original agent framework alongside LangChain, swapped out for Pydantic AI with Claude Code doing
+      the refactor
+  - name: Docker
+    at: 1394
+    use: Packages the looking glass code so member networks can deploy the same container and be queried
+      by one chatbot
+  - name: Mermaid
+    at: 781
+    use: Suggested as the target for an MCP server that would turn topology data into nicer diagrams
+  - name: Pydantic
+    at: 532
+    use: Library the team already uses and likes, given as the reason for trying Pydantic AI as the backend
+'The NetDevOps Journey: Manual Firefighting to Agentic Autonomy':
+  video: woGsjPS7cro
+  projects:
+  - name: Ansible
+    at: 1654
+    use: Standardized as the southbound way to reach all four networks, with forward-deployed VMs covering
+      roughly 100,000 nodes
+  - name: Model Context Protocol
+    at: 2344
+    use: Connects over a thousand internal APIs and 350 workflows to agents, with a supervisor agent coordinating
+      above them
+  - name: Pydantic AI
+    at: 2300
+    use: The internal Ask Greg agent app is built on its logic to call the existing human-built workflows
+  - name: CAIDA AS Rank
+    at: 352
+    use: Cited as the report showing AS3356 as the most interconnected network by cones and prefixes for
+      15 years
+'From CLI to Model: Building a Foundational Source of Truth for Brownfield Networks':
+  video: 5iIx-PYqbBI
+  projects:
+  - name: Revelo
+    at: 241
+    use: Bootstraps an inventory, builds a versioned JSON source of truth from live brownfield devices,
+      and validates state with automated diffs
+  - name: NAPALM
+    at: 707
+    use: Vendor-agnostic getters for facts, interface IPs and LLDP neighbors, but old, poorly maintained
+      and missing some commands
+  - name: Netmiko
+    at: 736
+    use: Connects to devices and runs raw show commands for data that NAPALM's getters don't cover
+  - name: pyATS
+    at: 742
+    use: Parses show-command output with ready-made templates, chosen over TextFSM to avoid hand-building
+      parsers, though command coverage is limited
+  - name: Nmap
+    at: 355
+    use: Scans a subnet to discover unknown devices and estimate their vendor when no inventory exists
+  - name: TextFSM
+    at: 784
+    use: The manual template-building alternative to Genie; an AI chatbot generated working templates
+      from a sample config with tweaks
+  - name: GitLab
+    at: 550
+    use: Skipped in favor of local numbered folders so beginners avoid setting up a Git server
+  - name: Ansible
+    at: 146
+    use: Named as one possible first automation tool, alongside Python scripts, for engineers starting
+      from scratch
+Bridging Infrastructure and Data:
+  video: eU6-fYqch8Y
+  projects:
+  - name: Infrahub
+    at: 306
+    use: Dynamic-schema source of truth with no Go SDK; the generated provider lets Terraform request
+      unused IPs and standard configs
+  - name: Terraform
+    at: 616
+    use: Extended with a generated custom provider so plans read and write Infrahub data instead of hardcoded
+      values or .tfvars files
+  - name: OpenTofu
+    at: 1621
+    use: Named as Terraform's open-source fork; the generated provider works with it by just switching
+      the binary
+  - name: genqlient
+    at: 1084
+    use: Khan Academy's library turns the GraphQL queries into a statically typed Go SDK with deterministic
+      names for templating
+  - name: NetBox
+    at: 412
+    use: Its custom-fields pattern was examined for reuse but didn't fit because its fields are known
+      while Infrahub's schema is dynamic
+  - name: Kubernetes
+    at: 428
+    use: Its Terraform provider was studied as a dynamic, modern example but didn't help solve the dynamic-schema
+      problem
+  - name: Nautobot
+    at: 172
+    use: Cited with NetBox as evidence that the network source-of-truth space is flourishing
+  - name: Ansible
+    at: 1662
+    use: Mentioned as an alternative that remains usable; engineers should pick whichever tool fits the
+      task best
+  - name: Grafana
+    at: 1452
+    use: Given as an example dashboard in the mix of automation tools that can be coupled to Infrahub
+      data
+  - name: Make
+    at: 1223
+    use: 'Build entry point: one target generates the SDK, builds the provider and publishes it to a private
+      registry'
+  - name: GnuPG
+    at: 1151
+    use: Needed to sign the generated provider releases; the registry manifest carries the public key
+      for verification
+A Harmonized, Standards-based Ontology for Telco-grade Agents:
+  video: LydZQboIm5E
+  projects:
+  - name: GraphRAG
+    at: 467
+    use: Dismissed as a glorified document highlighter for LLMs; the talk's knowledge graph instead serves
+      as a control language over models
+  - name: Neo4j
+    at: 587
+    use: Named as a labeled-property graph that lacks real ontologies, offering only a schema over graph
+      data and light inference
+  - name: Nestful
+    at: 90
+    use: IBM benchmark report cited to show LLM accuracy on complex multi-step nested API-call tasks falls
+      to 25%
+'Battle of the Bots: Which AI Models Actually Work for Network Engineering Tasks':
+  video: 77doPhGapwE
+  projects:
+  - name: Arize Phoenix
+    at: 435
+    use: Shown as a tracing tool where each AI request/response can be opened to inspect the prompt, reply
+      and decision points behind a result
+  - name: Model Context Protocol
+    at: 384
+    use: Named as what gentic tools call; buyers should require vendors to surface each decision point
+      and how conclusions were reached

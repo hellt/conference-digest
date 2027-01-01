@@ -1,0 +1,254 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'From Platform Baseline to Platform Handoff: Automating DPU Onboarding with sZTP - Anssi Söderena, Fusionlayer, Inc':
+  video: QFNrSKinfYY
+  projects:
+  - name: fl-sztp
+    at: 459
+    use: Discovers the server via DHCPv4 option 43, executes pre/post scripts and reports progress, but
+      cannot yet install boot images
+  - name: Kubernetes
+    at: 485
+    use: Scripts join the BlueField-3 to a running vanilla cluster as a worker; BIG-IP Next deployment
+      continues from the control plane
+  - name: OPI
+    at: 50
+    use: This onboarding workflow is being published as an OPI Blueprint, and the speaker wants common
+      DPU lifecycle APIs through OPI
+  - name: OpenShift
+    at: 259
+    use: Excluded from this blueprint because BIG-IP Next 2.4 supports only vanilla Kubernetes for DPU
+      deployments; still on the roadmap
+  - name: containerd
+    at: 472
+    use: Onboarding scripts update Kubernetes components and configure containerd on the BlueField-3 during
+      worker preparation
+  - name: Open vSwitch
+    at: 485
+    use: Onboarding scripts configure Open vSwitch on the BlueField-3 as part of preparing DPU networking
+  - name: KVM
+    at: 350
+    use: The lab server DH5 runs KVM, hosting the two virtual-machine nodes of the Kubernetes cluster
+  - name: Ubuntu
+    at: 633
+    use: Scripts are smoke-tested in an Ubuntu VM to catch basic errors, though it does not simulate BlueField
+      hardware
+  - name: NGINX
+    at: 182
+    use: Last year's sZTP scripts installed and started it on a server already running Ubuntu
+  - name: curl
+    at: 740
+    use: A Python script and curl sent HTTP requests from an external traffic generator through the BIG-IP
+      Next service VIP
+Network Engine's Hardware Matrix Problem, and Why DPUs Solve What NICs Can't - Josh Brooks, WorldTech IT/Network Engine:
+  video: s2UsuWlTCWg
+  projects:
+  - name: OPI
+    at: 463
+    use: Sponsors Blueprint 003 to standardize OVS offload onto DPUs as an abstraction layer for operationalizing
+      any supported card
+  - name: Open vSwitch
+    at: 247
+    use: Not shipped today; the blueprint moves the OVS switch onto the DPU so host CPUs stop handling
+      switching entirely
+  - name: DPDK
+    at: 132
+    use: Appliances like F5 BIG-IP already run a DPDK fast path, so host OVS-DPDK burns CPU cores twice
+  - name: KVM
+    at: 254
+    use: Blueprint 003 targets OVS offload for KVM guests; Network Engine itself is built on the Linux
+      kernel and KVM
+  - name: KubeVirt
+    at: 254
+    use: Named alongside KVM as a target for generalizing the DPU OVS-offload blueprint across the ecosystem
+  - name: Linux kernel
+    at: 463
+    use: Provides the Linux bridges with NIC hardware offload that Network Engine uses instead of OVS,
+      plus KVM as the hypervisor
+  - name: VPP
+    at: 140
+    use: Named as the fast path some network virtual appliances run instead, itself running on DPDK
+  - name: OpenShift
+    at: 349
+    use: Cited as a modern infrastructure move, alongside virtualization and AI, where customers hit the
+      same host networking problems
+  - name: SONiC
+    at: 606
+    use: Named as one of the fabrics, with Cisco and Arista, that the DPU-backed hypervisor switch can
+      join as a leaf
+? 'One Control Plane, Many DPU/IPUs: SONiC DASH and Open DSE Powered by OPI - Serey Kong, Intel Corporation
+  & Mounire El Houmaidi, BE-NET'
+: video: lekF_DDMKNA
+  projects:
+  - name: OPI
+    at: 796
+    use: Serves as the vendor-neutral layer whose gRPC API and on-DPU vendor bridges keep proprietary
+      SDKs off the host
+  - name: Open DSE
+    at: 32
+    use: Offloads virtual switch from host CPUs to DPUs via vendor plugins, keeping separate records of
+      requested intent and DPU-side flows
+  - name: SONiC DASH
+    at: 734
+    use: Supports CRUD for ENI, VNet, routes and ACL objects, translated from SAI calls into OPI gRPC,
+      with HA objects planned
+  - name: SAI
+    at: 1135
+    use: Object attributes for ENI, VNet, routing and ACL are mapped onto OPI fields, with more objects
+      planned for high availability
+  - name: SONiC
+    at: 849
+    use: Runs the gNMI service that receives DASH config from the cloud controller and feeds the DASH
+      orchestrator on the host
+  - name: SAI Challenger
+    at: 960
+    use: Used in the lab as the cloud controller that writes DASH config to SONiC over gNMI for this use
+      case
+  - name: gRPC
+    at: 804
+    use: Carries the northbound API between the host-side adapter and the vendor bridges running on the
+      DPU
+  - name: Kubernetes
+    at: 575
+    use: Named as a next target for applying the same offload framework to pods, beyond the current VM-to-VM
+      case
+  - name: OpenStack
+    at: 575
+    use: Also named as a future target for the same intent-driven offload framework
+Reimagining DPUs for Storage Control and End-to-End Confidential AI - Jitendra Singh & Anshuman Ghosh, Microsoft:
+  video: ydaEIXprp-Q
+  projects:
+  - name: OPI
+    at: 473
+    use: API sets DPU policies and requests model retrieval; the DPU software stack is customized, not
+      stock, OPI
+  - name: SPDK
+    at: 894
+    use: Powers the software storage gateway that stands in for the DPU and enforces policies in the demo
+  - name: Key Broker Service (KBS)
+    at: 490
+    use: Open-source service holding model and storage-encryption keys, releasing them only after verification;
+      keys never stored on the DPU
+  - name: Open Policy Agent
+    at: 656
+    use: Its policy objects define the access controls the verifier checks and the DPU enforces
+  - name: Kubernetes
+    at: 1060
+    use: Named as a place where comparable key services are already used, same pattern as the demo's key
+      broker
+  - name: OpenShift
+    at: 1060
+    use: Cited alongside Kubernetes as an environment where the same kind of key service is already used
+? 'Feeding the AI Factory: The Role of DPU/IPUs in AI Infrastructure - Tina Tsou, Board Chair, LF Edge;
+  Rajalaxmi Angadi, Senior Engineering Manager, Intel & Moderated by Paul Pindell, F5 Networks'
+: video: RMVzDWcRIZI
+  projects:
+  - name: OPI
+    at: 635
+    use: Its generic DPU APIs should carry Ultra Ethernet-defined structures; its secure provisioning
+      and lifecycle work is valuable for AI clusters
+  - name: Ultra Ethernet
+    at: 238
+    use: Clean-slate end-to-end Ethernet stack for AI; UEC 1.1 adds in-network collectives and multipathing,
+      and DPUs/IPUs can offload its transport
+  - name: libfabric
+    at: 557
+    use: Cited as the model of one abstraction API over many fabric transports that OPI's generic DPU
+      APIs should emulate
+  - name: OpenTelemetry
+    at: 1271
+    use: Called a useful integration foundation for tying DPU telemetry to workload outcomes like step
+      time and time to first token
+  - name: SONiC
+    at: 2756
+    use: Its community specs are said to outline DPU failure-containment techniques such as state mirroring
+      and traffic rerouting
+  - name: SONiC DASH
+    at: 2805
+    use: Said to hold details on mirroring DPU state across devices and signaling mechanisms that contain
+      failures
+  - name: Kubernetes
+    at: 1054
+    use: Named only as the platform for F5's BIG-IP Next, which with a DPU showed 2x GPU utilization gains
+? 'KV Cache in the Agentic Era: The Five Forces that Decide Where the Cache Lives, and What a DPU Can
+  Do About It - Jigar Kuverji Savla, Tensordyne'
+: video: noXNOdN-rsA
+  projects:
+  - name: NVIDIA Dynamo
+    at: 1239
+    use: Named an open orchestrator that routes each request to the machine nearest its KV cache and prefetches
+      it across tiers
+  - name: Mooncake
+    at: 1239
+    use: Named an open orchestrator that keeps accelerators busy by co-locating each request with its
+      KV cache
+  - name: SGLang
+    at: 1239
+    use: Named an open orchestrator that also decides whether a request reuses or rebuilds its KV cache
+  - name: Kubernetes
+    at: 1079
+    use: Freed HBM only pays off if replicas gain more accelerator value and deliver more tokens per dollar
+How Open Hardware Access Builds the Next Generation of Infrastructure Engineers - Sam Dasilva, Red Hat:
+  video: FCtZUv8rmcg
+  projects:
+  - name: DPU Operator
+    at: 657
+    use: Reconciles DPU lifecycle across a two-tier host/DPU cluster topology; upstreamed from OpenShift
+      into the OPI project
+  - name: OPI
+    at: 419
+    use: Hosts the upstreamed DPU Operator and provides shared labs and mentorship that turn hardware
+      access from luck into a path
+  - name: Kubernetes
+    at: 642
+    use: The operator was decoupled from OpenShift to run on vanilla clusters, including ones not using
+      OVN-Kubernetes
+  - name: OpenShift
+    at: 797
+    use: The DPU Operator was originally built against it, needing a Red Hat license and internal build
+      sources
+  - name: SR-IOV Network Operator
+    at: 860
+    use: Maintained by the speaker and studied as the template for moving an OpenShift-built operator
+      fully upstream
+  - name: MicroShift
+    at: 1002
+    use: Runs on the DPU as the OpenShift edge distribution; its OKD build avoids needing Red Hat entitlements
+  - name: Flannel
+    at: 1089
+    use: Deployed as the demo cluster's CNI to prove the operator works beyond OpenShift's default networking
+  - name: OVN-Kubernetes
+    at: 1097
+    use: The OpenShift default CNI whose presence the operator previously assumed and can no longer require
+  - name: Multus
+    at: 892
+    use: Secondary-network interface support OpenShift supplied, which the upstreaming work had to account
+      for
+  - name: Whereabouts
+    at: 892
+    use: IP management that OpenShift provided, added as a cluster add-on in the vanilla Kubernetes demo
+  - name: Fedora
+    at: 1112
+    use: Ran on every system in the OPI lab demo and is one of the image-mode validated distributions
+  - name: CentOS Stream
+    at: 1358
+    use: One of the distributions, alongside Fedora and AlmaLinux, validated for the operator using image
+      mode
+  - name: AlmaLinux
+    at: 1358
+    use: Listed with Fedora and CentOS as an OS the upstreamed DPU Operator was tested on via image mode
+  - name: DPU Simulator
+    at: 1130
+    use: Used like lightweight CI in the demo before an actual bare-metal node with a DPU was onboarded
+  - name: NGINX
+    at: 1254
+    use: Deployed as a network function on the DPU running simple inferencing, mirroring the earlier OpenShift
+      demo
+  - name: SONiC
+    at: 435
+    use: Cited as switch software falling within OPI's scope alongside SuperNICs, DPUs and IPUs
+  - name: gRPC
+    at: 779
+    use: How vendor plugins written in Go or other languages communicate with the DPU Operator

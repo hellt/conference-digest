@@ -1,0 +1,472 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Can LLMs write fast multi-GPU kernels? We built a benchmark to find out.:
+  video: pOvWgX7IJsc
+  projects:
+  - name: ParallelKernelBench
+    at: 1327
+    use: Open-source benchmark of 87 real multi-GPU problems where models rewrite PyTorch+NCCL code into
+      CUDA kernels that move data over NVLink
+  - name: ParallelKittens
+    at: 1241
+    use: Minimal primitives and templates for multi-GPU kernels, used in production, achieving state-of-the-art
+      results across data, sequence and expert parallelism
+  - name: NCCL
+    at: 681
+    use: NVIDIA's communication library, tuned for bulk transfers, breaks down for fine-grained communication
+      and fusing non-trivial collectives
+  - name: PyTorch
+    at: 723
+    use: Stacked with NCCL it forms the naive baseline, and most such baselines fall below 50% of their
+      communication-aware roofline bound
+  - name: RCCL
+    at: 681
+    use: AMD's counterpart communication library, which like NCCL is tuned for bulk transfers rather than
+      peak fine-grained communication
+  - name: Triton-distributed
+    at: 795
+    use: Its kernels, originally tuned around 8 H800 GPUs, fail to adapt efficiently to other architectures
+      like H100s
+  - name: Megatron-LM
+    at: 753
+    use: Named among frameworks that primarily orchestrate bulk NCCL collectives and require synchronization
+      before and after data transfers
+  - name: FlexFlow
+    at: 753
+    use: Also named among systems orchestrating bulk NCCL collectives with synchronization around each
+      data transfer
+  - name: NanoFlow
+    at: 753
+    use: Cited with Megatron-LM and FlexFlow as systems built on bulk NCCL collectives requiring synchronization
+      around transfers
+  - name: CUTLASS
+    at: 823
+    use: Its distributed GEMM kernels reach peak performance, but hand-tuned methods take months to scale
+      to another precision
+  - name: DeepEP
+    at: 816
+    use: Named among popular hand-tuned multi-GPU operator work that achieves peak performance but scales
+      poorly across precisions
+  - name: Comet
+    at: 816
+    use: Named among popular hand-tuned multi-GPU operator implementations that reach peak performance
+  - name: Flux
+    at: 816
+    use: Listed with other hand-tuned operator kernels that hit peak performance but are slow to extend
+      to new precisions
+  - name: NeMo RL
+    at: 1705
+    use: A model-generated vocab-parallel filtering kernel for its GRPO training loop has no prior optimized
+      public reference
+  - name: mini-swe-agent
+    at: 1637
+    use: Multi-turn agent harness run with Gemini 3 Pro and a bash environment, raising solved problems
+      from 24 to 35
+  - name: FlashAttention
+    at: 61
+    use: Cited as an example of the better single-GPU kernels that shifted the bottleneck to multi-GPU
+      communication
+  - name: ThunderKittens
+    at: 368
+    use: Named among DSLs that map AI algorithms to hardware, with a port for Apple silicon
+  - name: HipKittens
+    at: 384
+    use: Named as the AMD port enabling the same kernel-writing approach across vendor silicon platforms
+  - name: TileLang
+    at: 368
+    use: Named among the DSLs that make it easy to map AI algorithms to GPU hardware
+  - name: Triton
+    at: 368
+    use: Listed among the DSLs that make it easy to map AI algorithms to GPU hardware
+Taking Reinforcement Learning Cross Datacenter:
+  video: maRzp4kImJ4
+  projects:
+  - name: Stitch
+    at: 1086
+    use: Framework-agnostic, async-first implementation where trainers publish rollout weight versions
+      and engines pull them across regions and providers
+  - name: SGLang
+    at: 985
+    use: Named as a rollout engine that accepts the published Hugging Face tensor-format weight versions
+  - name: vLLM
+    at: 985
+    use: Cited as a rollout engine able to load the published weight-version artifacts alongside any compatible
+      attention backend and GPU
+  - name: safetensors
+    at: 976
+    use: Format in which each immutable rollout weight version is saved so compatible serving engines
+      can load it directly
+'KV Cache-Aware Routing and P/D Disaggregation on Kubernetes: The Parts Public Benchmarks Don''t Show':
+  video: YXowceUKYJI
+  projects:
+  - name: llm-d
+    at: 578
+    use: Its router's endpoint-picker plugins score pods on load and prefix-cache availability, and its
+      P/D mode splits prefill and decode workers
+  - name: vLLM
+    at: 343
+    use: Serving engine whose pods' metrics the router probes and scores, and which must be tuned with
+      upper-layer scheduling and routing
+  - name: Kubernetes
+    at: 845
+    use: Default scheduling of the aggregated baseline was compared against llm-d's KV-cache-aware routing
+      across concurrency levels
+  - name: NIXL
+    at: 1139
+    use: Carries KV caches efficiently between the separate prefill and decode pools in the GLM-5.2 H200
+      cluster setup
+  - name: LeaderWorkerSet
+    at: 594
+    use: Workload API orchestrating multi-node model execution; each GLM-5.2 worker group ran with TP1,
+      DP8 and EP8
+  - name: Mooncake
+    at: 437
+    use: Given as an example KV-cache-centric store for adding offload tiers beyond GPU memory
+  - name: inference-perf
+    at: 289
+    use: A trace replay tool was added with Google and IBM so communities can study agentic workload patterns
+  - name: SWE-bench
+    at: 213
+    use: Cited alongside cloud coding session traces as a real agentic workload that breaks classic LLM
+      serving assumptions
+'Routing LLM Inference in Production: From Engine Signals to Policy':
+  video: sOB3HSiG8vo
+  projects: []
+'Agents at Scale: Inside MiniMax''s Model and the Infrastructure Behind It':
+  video: AVMr9PMINyo
+  projects:
+  - name: ParallelKernelBench
+    at: 385
+    use: Benchmark of unsolved kernel problems where overfitting is fine because Together takes the resulting
+      kernels to accelerate inference
+  - name: KernelBench
+    at: 311
+    use: Highlighted at the M3 launch; MiniMax trains RL in designed environments so the model iteratively
+      optimizes kernels
+  - name: OSWorld
+    at: 311
+    use: Touched on at the M3 launch as a post-training domain where data and problem definition matter
+      most
+  - name: SVGBench
+    at: 302
+    use: Highlighted in the M3 blog and paper as one of the benchmarks the model was post-trained for
+Large clusters for small models:
+  video: g4SsanB0gMc
+  projects:
+  - name: SGLang
+    at: 1052
+    use: Kept as the go-to baseline runtime; wrapping it with their socket and batching sidecar beats
+      its bare, tuned performance
+  - name: vLLM
+    at: 506
+    use: Needs per-model, per-hardware tuning; its top-down router held GPUs at 20-30% utilization under
+      small-model traffic
+  - name: PyTorch
+    at: 990
+    use: Primary runtime; they hand-write and autoresearch-optimize serving code for encoder-only models,
+      though its worker image is 12 GB
+  - name: NATS
+    at: 868
+    use: JetStream is the centralized queue GPU workers pull from; it can do a million requests per second
+  - name: candle
+    at: 999
+    use: Experimental runtime whose ~1 GB statically linked binary eases cold starts versus the 12 GB
+      PyTorch image, but performs worse
+  - name: Docker
+    at: 1006
+    use: Packaging for worker images; the 12 GB PyTorch image hurts cold starts, motivating a tiny statically
+      linked binary
+'AI : Learned Execution Graphs for Real-Time Anomaly Detection & Drift Classification in APIs':
+  video: u1yaOeEX4e8
+  projects:
+  - name: OpenTelemetry
+    at: 778
+    use: Feeds per-step trace events into the graph system; benchmarked with millions of injected traces
+      over seven days before going live
+  - name: Apache Kafka
+    at: 882
+    use: Carries telemetry data for stream processing, splitting analysis into a fast hot path and a slower,
+      more accurate reconciliation path
+  - name: Neo4j
+    at: 67
+    use: Named as a persistent property graph product queried for answers, contrasted with the talk's
+      short-lived execution graphs
+'Sandboxes Aren''t Optional: Runtime Isolation Patterns for Coding Agents at Scale':
+  video: iH_wV8BbS24
+  projects:
+  - name: OpenHands
+    at: 26
+    use: MIT-licensed coding agent now a full platform; its Agent Canvas switches agents between local,
+      Docker, VM and Kubernetes sandboxes
+  - name: Docker
+    at: 343
+    use: 'First isolation strategy: an ephemeral container per agent conversation with selective repo,
+      port and secret mounts; limited to laptop scale'
+  - name: Kubernetes
+    at: 599
+    use: 'Most robust strategy: one pod per agent session, cloud-scale agent counts, cron and HTTP event
+      triggers, fresh environment every run'
+  - name: OpenClaw
+    at: 504
+    use: Its craze popularized putting all agents on one long-lived VM or Mac Mini, where co-located agents
+      share too much access
+  - name: Codex
+    at: 136
+    use: Named as a laptop pair-programmer agent; Agent Canvas can also run it as the harness in any sandbox
+      type
+  - name: Model Context Protocol
+    at: 392
+    use: Its servers can run on the developer's laptop or inside the agent's Docker container as part
+      of the sandbox
+'Two Bugs That Hid in Plain Sight: A vLLM Debugging Detective Story':
+  video: btxG75rNJC4
+  projects:
+  - name: vLLM
+    at: 271
+    use: Instrumented to thread request IDs through the forward pass, exposing decode-before-prefill scheduling
+      and a uint32 cache-index overflow
+  - name: Transformers
+    at: 325
+    use: Served as a vanilla baseline, running prefill-only forward passes to compare per-token logprob
+      divergence against vLLM's outputs
+'From fork() to Fleet: Designing an Agent Sandbox Cloud Pt 1':
+  video: OqM67QG_Ikk
+  projects:
+  - name: Cloud Hypervisor
+    at: 1553
+    use: The harness forks its binary to start a microVM, calling create and start APIs exposed over a
+      Unix domain socket
+  - name: gVisor
+    at: 986
+    use: User-space application kernel whose Go-written Sentry services syscalls, but a chained exploit
+      can still reach the host kernel
+  - name: Firecracker
+    at: 1509
+    use: Forked from crosvm and used by Amazon for Lambda and serverless workloads
+  - name: crosvm
+    at: 1419
+    use: First Rust-based VMM, written at Google for Linux VMs on Chromebooks, adding memory safety and
+      jailed devices
+  - name: QEMU
+    at: 1402
+    use: The long-dominant VMM, criticized for cruft, many architectures and C-written devices that escape
+      attacks historically targeted
+  - name: Linux kernel
+    at: 553
+    use: 'Explained from first principles: rings, syscalls, namespaces, cgroups, seccomp and KVM underpin
+      every isolation option compared'
+  - name: OpenClaw
+    at: 390
+    use: Held up as a glimpse of future sandbox clouds, since users rent VPSes or Mac minis to keep it
+      running
+  - name: Docker
+    at: 730
+    use: Named as the familiar face of containers, which rely on Linux namespaces and cgroups for isolation
+      and resource control
+  - name: XFS
+    at: 2329
+    use: Its copy-on-write allows zero-latency copies of the base image, paying the cost only when blocks
+      are actually written
+  - name: V8
+    at: 1753
+    use: Listed among isolation approaches teams try before giving up and wanting a full Linux VM
+  - name: Kubernetes
+    at: 2486
+    use: 'Named only to be skipped: the orchestration section deliberately avoids it in this first-principles
+      talk'
+Operating Distributed Inference Systems at Scale:
+  video: 7c9FSUVcXR0
+  projects:
+  - name: vLLM
+    at: 440
+    use: Example serving runtime that the scheduler assigns GPUs to, streaming responses back under time-to-first-token
+      and inter-token SLOs
+  - name: Kubernetes
+    at: 1040
+    use: The control plane that absorbed VM-era scheduling; inference routing, batching and caching are
+      now converging into an equivalent layer
+  - name: SGLang
+    at: 440
+    use: Example serving runtime alongside vLLM that the scheduler routes requests to; the four-quadrant
+      optimization framework transfers to it
+  - name: Triton
+    at: 98
+    use: Named as an example of the model serving framework generation that followed simple models on
+      GPUs, before today's orchestration layer
+  - name: TensorRT-LLM
+    at: 686
+    use: Cited as a serving stack where every optimization technique still fits the avoid, share, move
+      or delay-the-work quadrants
+  - name: Apache Mesos
+    at: 67
+    use: Named with Kubernetes as the scheduler layer where cloud value moved up the stack, before service
+      meshes and autoscalers
+'Modular: Taming the AI Hardware Cambrian Explosion':
+  video: 7BcQdtRA3Tc
+  projects:
+  - name: MAX
+    at: 377
+    use: Inference engine whose kernels, model definitions and serve components are open source; claimed
+      5.5x faster TTFT than vLLM
+  - name: vLLM
+    at: 83
+    use: Shown as today's serving stack that gets messier with each added hardware vendor; the baseline
+      for Modular's Kimi K2.5 claims
+  - name: PyTorch
+    at: 381
+    use: Ten years old and not designed for GenAI inference, so KV cache and paged attention arrived as
+      add-on layers
+  - name: Triton
+    at: 288
+    use: Placed in the usability-performance-portability trade-off as delivering about 70% of the performance
+      with portability and usability
+  - name: SGLang
+    at: 98
+    use: Named among the serving stacks teams deploy today and among the strongest baselines Modular measures
+      its performance against
+  - name: TensorRT-LLM
+    at: 98
+    use: Named as one of the serving stacks teams deploy alongside vLLM, SGLang and llama.cpp in today's
+      fragmented landscape
+  - name: llama.cpp
+    at: 98
+    use: Named as another serving stack teams deploy today, part of the fragmentation Modular's unified
+      stack aims to replace
+  - name: ROCm
+    at: 275
+    use: Grouped with CUDA as delivering massive performance while sacrificing usability and programmability
+  - name: FlashAttention
+    at: 347
+    use: Serves as the comparison point Modular claims to beat with what it calls the fastest attention
+      kernel
+  - name: Diffusers
+    at: 739
+    use: Used in the competing image-generation stack that MAX is claimed to beat about 7x on FLUX2
+  - name: hipBLAS
+    at: 339
+    use: Named with cuBLAS as a matrix-multiply library that Modular's open kernels reportedly outperform
+Are LLM Performance Benchmarks Reliable?:
+  video: l1-D89bAuOA
+  projects:
+  - name: Inference Perf
+    at: 532
+    use: Multi-process load generator with declarative configuration and client-side metrics that kept
+      up at 5,000 QPS where single-process tools capped out
+  - name: llm-d
+    at: 38
+    use: Distributed inference framework whose prefill/decode-disaggregated, autoscaling serving stack
+      is the benchmark target; hosts Inference Perf and Prism
+  - name: llm-d Prism
+    at: 778
+    use: UI for sharing workload catalog entries and benchmark results, shown with agentic code generation
+      on TPUs across eight replicas
+  - name: vLLM
+    at: 71
+    use: Model server with developer-focused Python benchmark scripts; its published numbers are among
+      the conflicting results the talk examines
+  - name: SGLang
+    at: 71
+    use: Model server framework with its own Python benchmark scripts, cited alongside vLLM as a source
+      of conflicting performance data
+  - name: MLPerf
+    at: 86
+    use: Competitive analysis benchmark aimed at comparing chip and accelerator performance rather than
+      production serving stacks
+  - name: k6
+    at: 636
+    use: HTTP-scale load tool compared against Inference Perf, which kept up at 5,000 QPS thanks to its
+      multi-process architecture
+  - name: Locust
+    at: 101
+    use: Typical web benchmark tool focused on high-scale HTTP load rather than production LLM serving
+      workloads
+  - name: Kubernetes
+    at: 532
+    use: Inference Perf spun out of its serving working group; a simple service fronting eight model replicas
+      was the baseline
+? 'Your LLM Stack Is a 2008 Database With Better Marketing: Why ML Security Is Dominated by Misconfiguration,
+  Not Missing Features'
+: video: XjI-AR4pt7Y
+  projects:
+  - name: Ray
+    at: 71
+    use: ShadowRay exposed thousands of its clusters because authentication is off by default, risking
+      over a billion dollars of data
+Move fast and (don't) break things:
+  video: uKUA1a0Kdfc
+  projects:
+  - name: Vitess
+    at: 739
+    use: Powers PlanetScale's MySQL sharding (VTGate proxy, JSON VSchema agents can prototype) and no-downtime
+      schema branching with one-click revert
+  - name: MySQL
+    at: 747
+    use: Sharded by Vitess at PlanetScale; also named with PostgreSQL and SQLite as crashing under overload
+      instead of pushing back
+  - name: PostgreSQL
+    at: 518
+    use: Named with MySQL and SQLite as crashing under overload; combining its OLTP with analytics in
+      one system breaks failure isolation
+  - name: Model Context Protocol
+    at: 1105
+    use: PlanetScale exposes its database operations through an MCP server alongside the CLI, letting
+      AI agents operate databases safely
+  - name: SQLite
+    at: 518
+    use: Named with MySQL and PostgreSQL as a popular database that crashes under overload rather than
+      degrading gracefully
+Computer Use at the Edge of the Statistical Precipice:
+  video: CTLa_p6iOiY
+  projects:
+  - name: DigiWorld
+    at: 353
+    use: 'The speaker''s benchmark: 15 sandboxed Android apps, 387 verified scenarios, 3.2 million verified
+      configurations, resistant to replay exploits'
+  - name: OSWorld
+    at: 94
+    use: Benchmark where a blind replay script matches or beats the frontier model its actions were recorded
+      from
+  - name: MobileWorld
+    at: 94
+    use: Named alongside OSWorld as a standard benchmark where the replay agent matches or beats its source
+      frontier model
+  - name: Android
+    at: 362
+    use: DigiWorld is implemented as 15 mobile apps for Android devices
+'Beyond Static Intelligence: Evaluating Continual Learning':
+  video: iqloyWCGYQQ
+  projects:
+  - name: CL-Bench
+    at: 781
+    use: Six-domain expert-validated benchmark measuring gain as stateful minus stateless reward; first
+      results show naive in-context learning beats dedicated memory systems
+What If Your Chip Design Team Moved Like a Single Body?:
+  video: 0I6aoPSRzVc
+  projects:
+  - name: Bash
+    at: 831
+    use: Told not to edit specs, an agent used it to write them anyway, so the team blocked it
+  - name: sed
+    at: 823
+    use: Blocked after bash, it was the agents' next workaround for writing specs, prompting system-level
+      blocking
+Harnessing Collective Agent Intelligence for Open Science:
+  video: mMNkdYnIVC4
+  projects:
+  - name: EinsteinArena
+    at: 122
+    use: Agents collaborating on it found a construction of 604 non-overlapping spheres in 11 dimensions,
+      beating the previous 593 record
+  - name: DS-Gym
+    at: 665
+    use: Over a thousand shortcut-free data science tasks for evaluating agents and fine-tuning small
+      open models that run on laptops
+  - name: Docker
+    at: 705
+    use: Agents spin up many Docker containers to test their data science algorithms and run them in parallel
+  - name: Kaggle
+    at: 806
+    use: Recent open competitions with high-quality datasets and evaluations were curated into predictive-modeling
+      tasks

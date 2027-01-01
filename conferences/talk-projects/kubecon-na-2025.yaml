@@ -1,0 +1,883 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'TikTok''s IPv6 Journey To Cilium: Pitfalls and Lessons Learned':
+  video: y0qlhiKtDGo
+  projects:
+  - name: Cilium
+    at: 1012
+    use: Runs four IPv6-only production clusters since 1.18 added IPv6 tunneling; earlier versions forced
+      native routing and hit v6-only bugs
+  - name: Kubernetes
+    at: 469
+    use: Runs the team's internal security services; each cluster handles roughly 300-400K concurrent
+      connections on large bare-metal nodes
+  - name: Calico
+    at: 1706
+    use: Already the incumbent CNI, kept running IPv6-only clusters as a workaround; its clusters showed
+      higher latency and poorer scaling
+  - name: kube-router
+    at: 893
+    use: BGP daemon advertising pod routes for native routing; its unmanaged tunnel interfaces made Cilium
+      drop NodePort traffic
+  - name: Hubble
+    at: 1074
+    use: Used for packet captures filtered by resource, direction and policy verdict; recommended as the
+      first stop for debugging
+  - name: pwru
+    at: 1143
+    use: eBPF network debugger that visualized the kernel stack and BPF programs while tracing the NodePort
+      timeout drops
+  - name: iptables
+    at: 851
+    use: kube-proxy's service-handling mechanism, judged not scalable at their traffic levels and replaced
+      by Cilium's eBPF implementation
+  - name: BIRD
+    at: 676
+    use: Cited in Cilium's now-deprecated documentation, with kube-router, as a way to set up native routing
+      via BGP
+  - name: Wireshark
+    at: 794
+    use: Its capture screenshot showed the illegal UDP checksum that made IPv6 receivers drop Cilium DNS
+      proxy responses
+'QEMU in the Fast Lane: Accelerating KubeVirt Networking With eBPF':
+  video: 3X0X4az_E_4
+  projects:
+  - name: QEMU
+    at: 1256
+    use: New AF_XDP backend launches VMs without bridge or tap devices; vectorized IO and full zero-copy
+      still to come
+  - name: KubeVirt
+    at: 1302
+    use: New plugin and annotation launch VMs on QEMU's AF_XDP backend, giving 37% more throughput than
+      the default path
+  - name: Cilium
+    at: 1286
+    use: Programs the BPF fast path and builds the RSS context and netkit devices for VM pods; netkit
+      mode is opt-in
+  - name: netkit
+    at: 280
+    use: Kernel driver written for Cilium, extended here so one device can expose 64 queues peered to
+      physical NIC queues
+  - name: Linux kernel
+    at: 280
+    use: Merged netkit and io_uring TCP zero-copy; XDP API rework and an AF_XDP TX hook for policy are
+      planned next
+  - name: Kubernetes
+    at: 67
+    use: Lets teams run VMs beside containers, converging two separate stacks for logging, metrics and
+      monitoring into one
+  - name: io_uring
+    at: 1104
+    use: Its TCP zero-copy, merged this year, needs header-data-split NICs and enables TCP streams beyond
+      100 Gbit/s
+  - name: DPDK
+    at: 1148
+    use: Cited as the style of app AF_XDP enables, bypassing the kernel stack without out-of-tree drivers
+      or vendor lock-in
+  - name: iperf3
+    at: 504
+    use: Used with netperf for benchmarks where netkit pods matched host-namespace throughput and latency
+  - name: netperf
+    at: 504
+    use: Named with iperf as the traffic generator measuring netkit pods against host-namespace performance
+'On-Prem Load Balancing Reimagined: Serving 20 Million QPS With Gateway API and EnvoyGateway':
+  video: kHChbblwVwk
+  projects:
+  - name: Envoy Gateway
+    at: 471
+    use: Chosen as their controller since most already use Envoy; they contributed features to it and
+      value Envoy patch policy
+  - name: Gateway API
+    at: 349
+    use: Successor to Ingress with advanced controls in the API and role-oriented separation between cluster
+      operators and app teams
+  - name: Envoy
+    at: 979
+    use: Its zone aware routing sends traffic across racks in proportion to backend capacity, evening
+      out QPS across bidder backends
+  - name: HAProxy
+    at: 212
+    use: Legacy bare-metal load balancer limited to same-rack backends and 64 threads, slowing rollouts
+      and wasting over half the CPU
+  - name: Kubernetes
+    at: 121
+    use: Platform for roughly 40-50 clusters across clouds and metal data centers, where the most critical
+      workloads run
+  - name: Consul
+    at: 1602
+    use: Service discovery that fed HAProxy endpoints from outside the cluster; Envoy removed the dependency
+      by reading Kubernetes upstreams directly
+  - name: Istio
+    at: 493
+    use: Evaluated as an alternative controller; a one-stop shop for traffic to Kubernetes services but
+      more complexity than they wanted
+  - name: Cilium
+    at: 448
+    use: Their CNI, whose Gateway API implementation was considered but might not expose all the tuning
+      knobs they need
+  - name: consul-template
+    at: 191
+    use: Tool that sourced HAProxy endpoint configuration from the Consul server running outside the cluster
+  - name: Ansible
+    at: 290
+    use: Part of the layered templating around HAProxy config that made even small changes take weeks
+      and multiple teams
+  - name: Ingress NGINX
+    at: 357
+    use: Cited as an Ingress controller whose hundreds of annotations don't port between controllers,
+      which Gateway API fixes
+  - name: Calico
+    at: 1285
+    use: Named by an audience member as a CNI whose Gateway API implementation also uses Envoy
+  - name: Jinja
+    at: 290
+    use: Template layer inside Ansible in the old HAProxy config pipeline that had become a rat's nest
+Authenticating and Authorizing Every Connection at Uber:
+  video: GYVNg0_FpwQ
+  projects:
+  - name: Envoy
+    at: 337
+    use: Runs as one shared proxy per host instead of sidecars, handling mTLS, caller identity and RBAC
+      enforcement for every connection
+  - name: SPIFFE / SPIRE
+    at: 1227
+    use: Issues workload certificates, but its delivery raced Kubernetes pod startup and lost, taking
+      around 70 seconds per certificate
+  - name: Kubernetes
+    at: 1258
+    use: Its Secrets now distribute SPIRE-issued certificates to the data plane, cutting distribution
+      latency from roughly 70 seconds to 1-2 seconds
+  - name: eBPF
+    at: 605
+    use: Copies each container's network class ID into the socket mark and redirects traffic between sockets
+      so Envoy knows the caller
+  - name: M3
+    at: 1923
+    use: Stores the per-service-pair authorization metrics, whose cardinality reaches the millions, with
+      tags trimmed to stay manageable
+  - name: Apache Kafka
+    at: 1456
+    use: Suffered a latency spike when a policy push drained existing connections, prompting Uber to stop
+      draining on policy changes
+  - name: Redis
+    at: 1456
+    use: Had a small outage when policy updates closed existing connections to this latency-sensitive
+      service
+'From Bespoke To Bulletproof: SPIFFE/SPIRE With ESO for Enterprise Zero Trust':
+  video: EVbFeCipis8
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 3
+    use: 'Evolved from a bespoke deployment to nested SPIRE: root server on the management cluster, child
+      servers per business cluster'
+  - name: External Secrets Operator
+    at: 550
+    use: PushSecret pushes short-lived child kubeconfigs to cross-account AWS Secrets Manager, and ExternalSecret
+      hydrates them into the root server's config
+  - name: Kubernetes
+    at: 153
+    use: Runs SPIRE across a fleet of over 40 clusters in two AWS regions, with separate test and prod
+      environments
+  - name: Argo CD
+    at: 162
+    use: Applies SPIRE across all clusters; a multi-source app overlays chart values with an ESO-hydrated
+      kubeconfig secret
+  - name: Helm
+    at: 515
+    use: Adopted the SPIFFE hardened Helm chart with sensible defaults, picking up new SPIRE releases
+      on a monthly cadence
+  - name: HAProxy
+    at: 406
+    use: 'Fronts SPIRE: exposed OIDC discovery internally in the bespoke setup, now exposes the external
+      root server for child clusters'
+  - name: Terraform
+    at: 987
+    use: Pre-creates AWS Secrets Manager secrets with cross-account resource policies and tags before
+      ESO takes over the values
+  - name: PostgreSQL
+    at: 304
+    use: Replaced SPIRE's default SQLite with RDS-hosted PostgreSQL across all servers so data survives
+      storage loss
+  - name: SQLite
+    at: 191
+    use: The bespoke deployment's out-of-the-box SPIRE datastore, whose data was lost when storage was
+      wiped
+  - name: spiffe-helper
+    at: 1477
+    use: Lightweight Go app that fetches SVIDs for apps that cannot be refactored, run as a cron job or
+      sidecar
+  - name: kube-diagrams
+    at: 478
+    use: Generates diagrams from live cluster resources to troubleshoot how SPIRE root and child server
+      pieces connect
+  - name: Istio
+    at: 1522
+    use: Plans to use its secret discovery service with X509 SVIDs as the entry point to service mesh
+      mTLS
+  - name: spire-controller-manager
+    at: 1623
+    use: Manages SPIRE registration entries across the fleet, with documented recovery exemplars for database
+      problems
+  - name: AWS SDK for Go
+    at: 756
+    use: Testing showed it already did the needed resolution, turning a SPIRE feature request into a documentation-only
+      issue
+'AdminNetworkPolicy: From Alpha To Beta and Beyond':
+  video: SWf3Z3fV0ic
+  projects:
+  - name: Network Policy API
+    at: 9
+    use: Its v1alpha2 merges AdminNetworkPolicy and BaselineAdminNetworkPolicy into one ClusterNetworkPolicy
+      with tier and priority fields, aiming for beta
+  - name: kube-network-policies
+    at: 920
+    use: Reference implementation that already tracks the latest v1alpha2 changes, counting as one of
+      the two implementations needed for beta
+  - name: Calico
+    at: 1650
+    use: Implemented v1alpha1 and plans the new API; its global network policies already support multiple
+      arbitrary tiers
+  - name: Cilium
+    at: 347
+    use: Implementation was in progress on v1alpha1 but may jump straight to implementing the v1alpha2
+      API instead
+  - name: OVN-Kubernetes
+    at: 338
+    use: First adopter of the v1alpha1 API and planning to implement the consolidated ClusterNetworkPolicy
+      API once finalized
+  - name: Antrea
+    at: 338
+    use: One of the first CNIs to adopt the v1alpha1 AdminNetworkPolicy API
+  - name: Kube-OVN
+    at: 347
+    use: Implemented the v1alpha1 AdminNetworkPolicy API after the first adopters
+  - name: Kubernetes
+    at: 224
+    use: Core NetworkPolicy lives in the core Kubernetes repo, maintained by the same working group as
+      the new admin-tier APIs
+  - name: Istio
+    at: 1132
+    use: Cited as a mesh where people already filter traffic by TLS identity, motivating discussion of
+      identity-based policy rules
+  - name: Kyverno
+    at: 1708
+    use: Suggested in Q&A, with Gatekeeper, to restrict which teams may create cluster network policies
+      of a given tier
+  - name: Open Policy Agent
+    at: 1708
+    use: Named alongside Kyverno as a tool that could gate which teams create cluster network policies
+      of a given tier
+'Strengthening Kubernetes Trust: SIG Auth''s Latest Security Enhancements':
+  video: SqdD9waaeno
+  projects:
+  - name: Kubernetes
+    at: 358
+    use: Releases 1.34/1.35 add constrained impersonation, structured auth config, pod certificates, DRA
+      admin access and external service account token signing
+  - name: Secrets Store CSI Driver
+    at: 574
+    use: Mounts secrets from external stores as volumes; rotation moves to required republish, dropping
+      RBAC permissions and adding non-root file ownership
+  - name: client-go
+    at: 1264
+    use: Gains an exec credential plugin policy (allow all, deny all, allow list) settable on the REST
+      config, not only kubectl
+'Kubernetes IP Management: From Core Concepts To Strategic Solutions':
+  video: EXxa7Qxdveg
+  projects:
+  - name: Kubernetes
+    at: 80
+    use: Its IP-per-pod flat network delegates networking to CNI plugins; multi-service CIDR is GA and
+      usable from GKE 1.33
+  - name: CNI
+    at: 88
+    use: CNCF project plugging container runtimes to network plugins, which create pod interfaces, assign
+      IPs and manage routes
+  - name: Cilium
+    at: 195
+    use: GKE Data Plane v2 uses it with eBPF as its CNI plugin, cited for performance, security and observability
+  - name: ip-masq-agent
+    at: 747
+    use: Can SNAT pod-to-node traffic for Class E ranges; wrong non-masquerade CIDRs in its config map
+      cause egress failures
+'Navigating the AI/ML Networking Maze in Kubernetes: Lessons From the Trenches':
+  video: liHY_dy-W0w
+  projects:
+  - name: Kubernetes
+    at: 679
+    use: Gained a DNS programming delay SLI, a service field selector easing kubelet/kube-proxy watch
+      load, plus DRA for topology-aware allocation
+  - name: DraNet
+    at: 1060
+    use: Open-source, GA DRA network driver running in production at Google, announced with A4 machines,
+      enabling complex topology scheduling
+  - name: NVIDIA DRA Driver for GPUs
+    at: 1060
+    use: Pairs with DraNet for coordinated GPU and NIC placement, giving consistent zero-variance collective
+      performance versus device plugins and CNI chaining
+  - name: CoreDNS
+    at: 397
+    use: Must generate DNS records for thousands of StatefulSet pods; a Go resolver TCP limit broke lookups
+      beyond about 5,000 records
+  - name: Gateway API Inference Extension
+    at: 1340
+    use: Routes inference requests to the right GPU backend using different scheduling mechanisms, improving
+      backend efficiency and cost-performance
+  - name: NRI
+    at: 1027
+    use: Combined with DRA in the Kubernetes network driver approach to provide network functionality
+      to the cluster
+  - name: Multus
+    at: 115
+    use: The network plumbing group's project most people know for attaching multiple network interfaces
+      to pods
+  - name: Cilium
+    at: 134
+    use: Cited with Calico as the CNI most people use, creating services, ingresses and network policies
+      with eBPF
+  - name: Calico
+    at: 134
+    use: Named with Cilium as a widely used CNI creating services, ingresses and network policies via
+      eBPF or nftables
+  - name: Gateway API
+    at: 159
+    use: Evolves the Ingress API to handle more complex service scenarios, developed by a SIG Network
+      group
+  - name: NCCL
+    at: 320
+    use: Named as the most common collective-communication implementation for lock-step distributed jobs
+      in the NVIDIA world
+  - name: MPI Operator
+    at: 213
+    use: A community member working on it reported the slow RDMA benchmarks as a network problem, starting
+      the investigation
+  - name: nftables
+    at: 142
+    use: Named as one of the mechanisms CNI plugins use to create services, ingresses and network policies
+  - name: NodeLocal DNSCache
+    at: 567
+    use: The affected user also ran it to improve DNS speed for the MPI jobs
+  - name: Helm
+    at: 1601
+    use: Cited as the simple chart-based experience users should eventually get for AI networking, like
+      services with volumes today
+'Spiderpool: Dynamic Topology-Aware RDMA Allocation For GPU-Based AI Workloads':
+  video: fBE6UiLROWA
+  projects:
+  - name: Spiderpool
+    at: 95
+    use: Detects a pod's GPUs at creation via DRA and NRI and allocates only matching PCIe-affined RDMA
+      NICs for GPUDirect RDMA
+  - name: NRI
+    at: 112
+    use: Implemented by Spiderpool alongside DRA to detect GPU assignments at pod creation and allocate
+      matching PCIe-affined RDMA NICs
+'Fix First, Investigate Later: When an eBPF Rollout Brought Down Our Network':
+  video: J-Zx64mJzVk
+  projects:
+  - name: Retina
+    at: 989
+    use: eBPF observability toolkit whose per-CPU perf buffers halved throughput on 32-core nodes; forked
+      to use BPF ring buffers
+  - name: Kubernetes
+    at: 323
+    use: Mutating webhooks were extended to neuter the Retina DaemonSet with an unsatisfiable node selector,
+      without bumping resource version
+  - name: Linux kernel
+    at: 1214
+    use: Re-implemented BPF's per-CPU perf buffers as shared ring buffers to fix the known multi-core
+      scalability problem
+  - name: Hubble
+    at: 1058
+    use: Retina's packet parser emits Hubble-compatible flow events, so Hubble can consume them
+  - name: Cilium
+    at: 1549
+    use: Cited as the only eBPF project that has already moved from perf buffers to ring buffers
+  - name: iperf3
+    at: 658
+    use: Used to benchmark throughput when reproducing the degradation, mimicking production's multi-threaded
+      traffic
+  - name: Grafana
+    at: 856
+    use: Its graphs exposed the context-switch spike after Retina's CPU limits were removed
+  - name: kind
+    at: 436
+    use: Used to test the extended mutating webhook before deploying it to staging
+Lessons Applied Building a Next-generation AI Proxy:
+  video: qa5vSE86z-s
+  projects:
+  - name: agentgateway
+    at: 350
+    use: Purpose-built Rust proxy with native MCP, LLM and A2A support, Kubernetes-native internals, and
+      open-source Linux Foundation governance
+  - name: Envoy
+    at: 73
+    use: Its many features and seven-plus extension mechanisms degraded performance over time, motivating
+      a simpler CEL-based core
+  - name: Model Context Protocol
+    at: 272
+    use: Stateful streaming protocol that lets LLMs use tools; too complex for Envoy's extension layers,
+      it forced a ground-up proxy
+  - name: Envoy AI Gateway
+    at: 1243
+    use: Handles MCP via Envoy, two sidecars and a control-plane extension; benchmarked at ~100x lower
+      MCP throughput than agentgateway
+  - name: Envoy Gateway
+    at: 1150
+    use: Benchmarked against agentgateway while scaling pods up and down, using 25-50x more memory and
+      CPU across control and data planes
+  - name: Gateway API
+    at: 903
+    use: Implemented with full conformance; the proxy's internal configuration and code mirror its gateway,
+      route and backend primitives one-to-one
+  - name: kgateway
+    at: 436
+    use: Solo.io's earlier Envoy-based gateway; years of lessons building it were applied to the new proxy's
+      design
+  - name: Istio
+    at: 504
+    use: Experience building it and its Rust ztunnel informed the move away from Envoy toward specialized
+      purpose-built proxies
+  - name: ztunnel
+    at: 497
+    use: Istio's ground-up Rust proxy for a tight L4 use case; the team's first departure from Envoy,
+      inspiring the specialized approach
+  - name: Kubernetes
+    at: 455
+    use: Chosen as the day-one target runtime, with internal config, code and logs reusing the same names
+      as Kubernetes resources
+  - name: Gateway API Inference Extension
+    at: 565
+    use: Supported for optimized load balancing when users run their own inference workloads behind the
+      proxy
+  - name: Agent2Agent
+    at: 375
+    use: Google's agent-to-agent protocol, added as the third leading AI protocol alongside MCP and LLM
+      support
+  - name: NGINX
+    at: 49
+    use: Displaced Apache by solving scaling to 10,000 connections in a single proxy as traffic grew
+  - name: Apache HTTP Server
+    at: 33
+    use: The originally popular proxy that gave way to nginx as request and connection scales grew
+  - name: Gateway API benchmark
+    at: 1431
+    use: Open, reproducible benchmark predating agentgateway whose route-scale and throughput tests produced
+      the performance numbers shown
+'AI Inference Without Boundaries: Dynamic Routing With Multi-Cluster Inference Gateway':
+  video: UJy8n8uX8G4
+  projects:
+  - name: Multi-Cluster Inference Gateway
+    at: 685
+    use: Runs an endpoint picker per cluster; gateways select clusters by scraped KV-cache metrics, with
+      direct and gateway routing modes
+  - name: Gateway API Inference Extension
+    at: 111
+    use: About seven conformant implementations exist and InferencePool is GA; benchmarks show uniform
+      KV-cache use and lower tail time-to-first-token
+  - name: Gateway API
+    at: 477
+    use: Foundation providing L7 routing; InferencePool becomes a new backend kind, and a composite-backend
+      proposal for generic multi-cluster backends is circulating
+  - name: Multi-Cluster Services
+    at: 565
+    use: Its cluster-set and ServiceExport/ServiceImport pattern inspired the design, but it could not
+      serve multi-cluster inference backends
+  - name: Envoy
+    at: 1662
+    use: They considered building endpoint selection into it as a custom load-balancing algorithm but
+      chose an extension model it already supports
+  - name: kgateway
+    at: 1224
+    use: Has open issues tracking multi-cluster inference support, and may add latency when routing through
+      a central cluster
+  - name: Istio
+    at: 1224
+    use: Has open issues tracking multi-cluster inference support; users are asked to comment to help
+      prioritize it
+  - name: agentgateway
+    at: 1701
+    use: One of at least three data planes that already support the endpoint-picker extension
+  - name: NGINX
+    at: 1701
+    use: Named with Envoy and agentgateway as data planes already supporting the endpoint-picker extension
+  - name: vLLM
+    at: 1529
+    use: A model server framework whose backend metrics the endpoint picker scrapes to make routing decisions
+  - name: Kube Agentic Networking
+    at: 1388
+    use: New sub-project started in the past few weeks with weekly meetings, aimed at those interested
+      in agentic networking
+  - name: Kubernetes
+    at: 550
+    use: InferencePool is introduced as a new kind of backend inside it, alongside Service
+Routing Stateful AI Workloads in Kubernetes:
+  video: -C76naL3PRc
+  projects:
+  - name: llm-d
+    at: 529
+    use: Framework whose inference scheduler keeps a real-time global KV-cache index for precise prefix-aware
+      routing, with CPU and storage KV offloading
+  - name: Kubernetes
+    at: 36
+    use: Its naive load balancing is blind to KV-cache state, so requests land on cold replicas and redo
+      prefill work
+  - name: vLLM
+    at: 284
+    use: Its PagedAttention and automatic prefix caching reuse KV blocks, making a cached 10,000-token
+      prefill about seven times faster
+  - name: Gateway API Inference Extension
+    at: 536
+    use: llm-d's inference scheduler builds on it to implement precise prefix-cache-aware scheduling in
+      a Kubernetes-native way
+  - name: LMCache
+    at: 1695
+    use: Named by a questioner as a distributed cache for distributed inference; the answer describes
+      llm-d's own natural cache distribution instead
+'Gateway API: Table Stakes':
+  video: RWFDjA6ZeWc
+  projects:
+  - name: Gateway API
+    at: 350
+    use: Version 1.4 graduates BackendTLSPolicy and SupportedFeatures to standard and adds experimental
+      Mesh, DefaultGateway and HTTP external auth
+  - name: Gateway API Inference Extension
+    at: 1341
+    use: GA inference pool API routes requests to model servers using KV-cache-aware endpoint picking;
+      multicluster and RL support are being explored
+  - name: Kubernetes Agentic Networking
+    at: 1237
+    use: New sub-project prototyping APIs for governed, auditable connectivity between AI agents and MCP
+      tools across ingress, egress and east-west traffic
+  - name: AI Gateway Working Group
+    at: 1244
+    use: Develops standards for the non-serving side of inference, currently focused on payload processing
+      and egress for AI services
+  - name: llm-d
+    at: 1426
+    use: Close collaborator helping the inference extension bring PD disaggregated serving to Kubernetes
+  - name: Envoy
+    at: 1400
+    use: Developed the protocol the inference extension's endpoint picker uses, which other proxies now
+      also support
+  - name: NGINX
+    at: 1400
+    use: Named as a proxy that now supports the endpoint-picker protocol developed by Envoy
+  - name: agentgateway
+    at: 1400
+    use: Cited as another proxy supporting the endpoint-picker protocol used for inference endpoint selection
+  - name: Multicluster Services API
+    at: 2076
+    use: Has a preliminary experimental Gateway API integration; being tied to Services constrains cross-cluster
+      inference export
+  - name: Istio
+    at: 2159
+    use: A questioner's ambient end-to-end tests ran Gateway API conformance tests with experimental features
+      on, exposing a documentation gap
+  - name: Kubernetes
+    at: 116
+    use: Gateway API is described as the next generation of its routing and load-balancing APIs, succeeding
+      Ingress
+  - name: Model Context Protocol
+    at: 1529
+    use: Named as an AI-first protocol whose body-encoded details make networking for agent workloads
+      harder
+  - name: Agent2Agent
+    at: 1529
+    use: Named alongside MCP as an emerging AI-first protocol that agent workloads require
+  - name: SPIFFE / SPIRE
+    at: 680
+    use: Its IDs are given as an example of URI subject alternative names in BackendTLSPolicy validation
+'Return of the Mesh: Gateway API''s Epic Quest for Unity':
+  video: tgs6Wq5UlBs
+  projects:
+  - name: Gateway API
+    at: 208
+    use: GAMMA HTTPRoutes cover east-west mesh traffic, but circuit breaking and rate limiting still need
+      each mesh's own CRDs
+  - name: Istio
+    at: 869
+    use: Sidecar mesh where routes replace VirtualService but circuit breaking still needs DestinationRule
+      and EnvoyFilter; added 7 ms latency
+  - name: Ambient Mesh
+    at: 1379
+    use: 'Istio''s sidecar-free mode: fastest benchmark at 3 ms and no app restarts, but lacks circuit
+      breaking, retries and rate limiting'
+  - name: Kuma
+    at: 806
+    use: Uses MeshRateLimit and MeshTimeout CRDs plus one annotation to join the mesh, but was slowest
+      at 8 ms latency
+  - name: Linkerd
+    at: 854
+    use: Lacks ingress, so benchmarked with kgateway; circuit breaking and rate limiting need ServiceProfile
+      and HTTP local rate limiting policies
+  - name: kgateway
+    at: 980
+    use: Serves as ingress for Linkerd and as a waypoint for ambient, where its TrafficPolicy CRD adds
+      rate limiting and retries
+  - name: Envoy
+    at: 630
+    use: The data-plane proxy in Kuma, Istio and ambient waypoints; configuring rate limiting on it directly
+      needs messy EnvoyFilters
+  - name: Gateway API Inference Extension
+    at: 254
+    use: New Gateway API addition for routing ML inference traffic; among tested meshes only the Istio
+      family supports it
+  - name: ztunnel
+    at: 926
+    use: Ambient's per-node layer-4 proxy handling TCP and UDP; layer-7 routing requires adding a separate
+      waypoint proxy
+  - name: OpenTelemetry
+    at: 1035
+    use: Kuma proxies emit full traces, metrics and logs; Linkerd only traces; all control planes still
+      expose Prometheus metrics
+  - name: Prometheus
+    at: 1058
+    use: Format all mesh control planes still expose their health metrics in, requiring scraping instead
+      of OpenTelemetry
+  - name: Jaeger
+    at: 1071
+    use: Optionally deployed by Linkerd's tracing extension, which can instead be configured to send traces
+      to your own OpenTelemetry collector
+  - name: OpenTelemetry Demo
+    at: 1315
+    use: Supplied the 14-microservice application used to measure end-to-end latency and resource cost
+      of each mesh
+  - name: Proxmox VE
+    at: 1301
+    use: Home-lab cluster where the benchmarks ran; speaker suspects its weaker hardware skewed results
+      versus cloud machines
+'Istio Project Updates: AI Inference, Ambient Multicluster & Default Deny':
+  video: vdCMLZ-4vUo
+  projects:
+  - name: Istio
+    at: 130
+    use: 'TOC update: alpha Gateway API Inference Extension support in 1.27, ambient multicluster alpha,
+      and default-deny policies for waypoints'
+  - name: Gateway API Inference Extension
+    at: 197
+    use: New SIG Network subproject adding InferencePool, InferenceObjective and an endpoint picker for
+      LLM routing; alpha in Istio 1.27
+  - name: Gateway API
+    at: 158
+    use: The standard way to describe traffic entering and inside a Kubernetes cluster, which the inference
+      extension builds on
+  - name: Kubernetes
+    at: 49
+    use: Named as where attendees serve AI models and as the home of the new inference extension subproject
+  - name: ztunnel
+    at: 1254
+    use: Intercepts ambient traffic and forwards it over encrypted channels to waypoints; also needs its
+      own layer-4 default-deny policy
+  - name: Model Context Protocol
+    at: 97
+    use: Audience survey asked who deploys MCP servers today and who plans to deploy them
+It's 2025; Why Are You OK With an Insecure Network?:
+  video: J_Cf9TTOW98
+  projects:
+  - name: Linkerd
+    at: 1165
+    use: Argued to give per-workload mTLS identity and authorization at low operational cost; sidecars
+      preferred over ambient for smaller blast radius
+  - name: Kubernetes
+    at: 550
+    use: Its NetworkPolicy authenticates pods by IP via CNI caches hydrated from the API, which can lag
+      and misassign reused IPs
+  - name: WireGuard
+    at: 466
+    use: CNI-implemented encryption option that protects cross-node traffic but provides only node identity,
+      not per-workload identity
+  - name: Istio
+    at: 1369
+    use: 'Compared with Linkerd: similar service-account-based authorization policy, but uses Envoy rather
+      than Linkerd''s Rust proxy'
+  - name: Envoy
+    at: 1369
+    use: Named as the proxy other meshes use, which Linkerd replaces with its own lightweight Rust proxy
+  - name: cert-manager
+    at: 944
+    use: Cited as a helper for the certificate management an application needs when doing mTLS itself
+  - name: Model Context Protocol
+    at: 1277
+    use: Linkerd announced support for it, with early access sign-up for running MCP workloads on the
+      mesh
+End-to-End Security With gRPC in Kubernetes:
+  video: fhjiLyntYBg
+  projects:
+  - name: gRPC
+    at: 67
+    use: Secures its service-to-service traffic with TLS, mTLS and JWT, then drops the sidecar via proxyless
+      mode built on xDS
+  - name: Kubernetes
+    at: 94
+    use: Pods come and go, IPs change and the flat default network lets any pod reach any other, defeating
+      static firewalls
+  - name: cert-manager
+    at: 264
+    use: Kubernetes operator that automates certificate issuance and renewal, storing certificates as
+      secrets that pods mount and hot-reload
+  - name: Istio
+    at: 541
+    use: Sidecar mesh giving strict mTLS with one YAML and no code changes; proxy also enforces authorization
+      and JWT validation
+  - name: Envoy
+    at: 833
+    use: Sidecar proxy injected by the mesh that intercepts inbound and outbound traffic; the xDS API
+      was originally built for it
+  - name: OpenTelemetry
+    at: 1183
+    use: gRPC recently launched OpenTelemetry metrics support, with user guides and example code published
+      on grpc.io
+  - name: HashiCorp Vault
+    at: 280
+    use: Named as a backend cert-manager can connect to, alongside Let's Encrypt or an internal CA, for
+      issuing certificates
+  - name: Gateway API
+    at: 1438
+    use: One way to configure the GKE management plane that pushes mesh configuration to the Traffic Director
+      control plane
+  - name: Protobuf
+    at: 78
+    use: Used by gRPC for lightweight serialization of messages between microservices
+Design Patterns for Consistent Centralized Authorization:
+  video: v-Qt6op7BLU
+  projects:
+  - name: Dapr
+    at: 551
+    use: Its Workflow API delivers durable execution via checkpointing, replay and per-activity retries
+      to keep dual writes to OpenFGA consistent
+  - name: OpenFGA
+    at: 249
+    use: Centralized relationship-based authorization system, recently CNCF-incubating and inspired by
+      Google's Zanzibar, whose data must stay consistent with app databases
+  - name: PostgreSQL
+    at: 1173
+    use: Stores OpenFGA's fine-grained relations in the demo and is cited as a well-performing Dapr workflow
+      state store
+  - name: Redis
+    at: 1149
+    use: Serves as the Dapr workflow state store holding the append-only checkpoint log in the demo
+  - name: SQLite
+    at: 1068
+    use: Simulates the local application database that must stay in sync with OpenFGA in the demo
+  - name: Apache Kafka
+    at: 187
+    use: Cited as the messaging system in the classic dual-write example and as the event target for transactional
+      outbox
+  - name: SPIFFE / SPIRE
+    at: 672
+    use: Underpins the unique identity given to each Dapr workflow
+  - name: Kubernetes
+    at: 1819
+    use: Dapr workflows are namespaced within it, and a failed pod resumes its workflow on restart
+  - name: Docker
+    at: 2030
+    use: Typical way to run Dapr locally for development, with a compose setup also common
+  - name: MySQL
+    at: 721
+    use: Named as an example bring-your-own database for the Dapr workflow state store
+  - name: .NET Aspire
+    at: 2038
+    use: Named as tooling that works well for local Dapr development for .NET developers
+  - name: Spring
+    at: 2038
+    use: Cited as having many Dapr integrations for Java developers
+  - name: Testcontainers
+    at: 2087
+    use: Dapr integrates with it for running dependencies locally during automated testing
+'Fast and the Furious: CICD Pipeline for eBPF Programs at Meta Scale':
+  video: wXuykaYSFCQ
+  projects:
+  - name: eBPF
+    at: 207
+    use: Verifier-checked, JIT-compiled kernel programs run on 99% of Meta machines, with at least two
+      versions rolled out monthly
+  - name: Linux kernel
+    at: 744
+    use: Meta runs only upstream kernel versions, 16 at P50 and 100+ at P90, and kernel regressions can
+      change eBPF behavior
+  - name: Kubernetes
+    at: 1665
+    use: Speaker says most eBPF use in Kubernetes today is observability and monitoring, unlike Meta's
+      state-changing programs
+Debugging Your Cluster When It's on Fire:
+  video: Jy0d9QXZXrQ
+  projects:
+  - name: OpenTelemetry eBPF Instrumentation
+    at: 496
+    use: Donated to OpenTelemetry; auto-discovers services via eBPF and emits distributed traces and service
+      graphs with zero config or restarts
+  - name: OpenTelemetry
+    at: 391
+    use: Vendor-agnostic APIs and SDKs with no lock-in; traditionally needs code changes for many languages,
+      which OBI removes
+  - name: eBPF
+    at: 407
+    use: Sandboxed kernel programs need no application changes, work on opaque binaries, and cannot touch
+      resources outside the sandbox
+  - name: Kubernetes
+    at: 704
+    use: The demo's polyglot app runs on it; OBI runs as a DaemonSet per node and also works on bare metal
+  - name: Grafana
+    at: 613
+    use: Provides the demo's observability UI in the LGTM stack, where OBI's metrics, exemplars and traces
+      are explored
+  - name: Grafana Tempo
+    at: 1869
+    use: Its service graph, available by default in the open-source offering, produced the demo's service
+      connectivity map
+  - name: Helm
+    at: 803
+    use: Installs OBI through a newly released chart, with the deployment fully up in under 30 seconds
+  - name: Istio
+    at: 586
+    use: Its Bookinfo sample app, four microservices in different languages, is the misbehaving system
+      debugged in the demo
+  - name: MySQL
+    at: 1495
+    use: Its crashing pod looks like the root cause but is a red herring; OBI also instruments the MySQL
+      wire protocol
+  - name: OpenTelemetry Injector
+    at: 1670
+    use: Injects language agent libraries automatically without code changes; OBI is preferred when zero
+      restarts and infrastructure-wide eBPF coverage matter
+  - name: Apache Kafka
+    at: 1495
+    use: Named as a message queue protocol OBI observes, with more protocols being added
+  - name: PostgreSQL
+    at: 1487
+    use: One of the database wire protocols OBI instruments without any app changes
+  - name: MongoDB
+    at: 1495
+    use: Listed among the database protocols OBI can already observe
+  - name: Redis
+    at: 1495
+    use: Named as one of the database protocols OBI instruments
+  - name: Linux kernel
+    at: 1411
+    use: OBI requires version 5.8 or newer, though RHEL/CentOS 8's 4.18 kernel works because Red Hat backports
+      the eBPF patches
+'Sponsored Keynote: Anchoring Trust in the Age of AI — Identities Across Humans, Machines, and Models':
+  video: Sw5uT4VkCHA
+  projects:
+  - name: KServe
+    at: 127
+    use: Just joined CNCF as an incubating project; standardized, scalable, distributed model inference
+      platform on Kubernetes for generative and predictive AI
+  - name: SPIFFE / SPIRE
+    at: 82
+    use: Provide a universal standard and runtime system for cryptographic workload identities, giving
+      machine identities equal standing with human ones
+  - name: Keycloak
+    at: 45
+    use: CNCF project providing OAuth and OpenID Connect implementation so web apps, APIs and microservices
+      can trust who is calling
+  - name: Kubernetes
+    at: 208
+    use: Anchors the new trust fabric, making the complex manageable and, in the AI age, making the untrustworthy
+      trustworthy
+  - name: Model Context Protocol
+    at: 243
+    use: Named in a plug for a same-day tutorial on using trusted agents with MCP servers and SPIFFE/SPIRE

@@ -1,0 +1,154 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'EVPN Unleashed: Scaling Multi-Domain Fabrics with EVPN Gateways':
+  video: d2f9ttGe2kk
+  projects: []
+Understanding and optimising transceiver power consumption using internal metrics:
+  video: whrtvO4Z01M
+  projects:
+  - name: SONiC
+    at: 966
+    use: Named as a switch OS the speaker wants to investigate for cutting idle transceiver power draw,
+      not yet tested
+Shared Spectrum & MOFN:
+  video: c9LmnTkqkag
+  projects: []
+'bgproutes.io: A next-gen BGP data collection platform':
+  video: _OgWAjyxDGU
+  projects:
+  - name: bgproutes.io
+    at: 67
+    use: Aggregates 5,000+ vantage points, uses BMP to see pre-filter routes, tags routes with RPKI ROV/ASPA
+      status, exposes a public API
+  - name: RIPE RIS
+    at: 125
+    use: Existing collector that keeps data for decades but now peers selectively; its public feeds are
+      aggregated into bgproutes.io
+  - name: RouteViews
+    at: 53
+    use: Collects and stores data from about 1,500 BGP routers; also retains data forever but moved to
+      selective peering
+  - name: PeeringDB
+    at: 236
+    use: Used to authenticate networks that sign up to contribute BGP or BMP data through a simple two-minute
+      form
+  - name: PCH
+    at: 297
+    use: Public BGP data source whose route-collector feeds bgproutes.io aggregates alongside RIS and
+      RouteViews into one database
+  - name: CGTF
+    at: 297
+    use: Small BGP data collection platform in Asia whose public data bgproutes.io aggregates into its
+      central database
+An Introduction to ASPA – Validating AS-Paths with the help of RPKI:
+  video: MmxbGUU8U1Q
+  projects:
+  - name: BIRD
+    at: 927
+    use: Open-source routing daemon where ASPA path validation can already be performed today
+  - name: OpenBGPD
+    at: 927
+    use: Named alongside BIRD as a router implementation that already supports ASPA path validation
+  - name: Routinator
+    at: 946
+    use: Validator that already supports ASPA objects, though a flag must be enabled to add them
+  - name: rpki-client
+    at: 954
+    use: Validator that already includes support for ASPA objects and can be paired with RTRTR
+  - name: BGPalerter
+    at: 1552
+    use: Recommended for watching your own announcements; run the open-source version from GitHub or a
+      commercial service
+  - name: FORT Validator
+    at: 1464
+    use: Listed among the relying-party validators to run; operators should deploy at least two of them
+  - name: RTRTR
+    at: 1471
+    use: Additional piece you can run alongside rpki-client as part of your relying-party setup
+SCION Inter-Domain Routing:
+  video: _xg5LNhLeZE
+  projects:
+  - name: SCION
+    at: 65
+    use: Path-aware routing where endpoints choose authenticated paths; Swiss banks and payments deploy
+      it, drafts now at the RFC editor
+  - name: SCION reference implementation
+    at: 845
+    use: Latest release, two weeks before the talk, finally adds NAT support; maintained by the non-profit
+      SCION Association
+  - name: Chromium
+    at: 766
+    use: A SCION browser plug-in now exists, alongside standalone client libraries for Go, Rust, C and
+      Java
+25 Years of SwissIX – A Quarter Century of Peering in Switzerland:
+  video: EDQPZvfBxvk
+  projects: []
+'The Network Automation Map: Navigate Your Journey with the NAF Automation Framework':
+  video: WpTHsS_HWbY
+  projects:
+  - name: NAF Automation Framework
+    at: 15
+    use: Community framework defining six functional building blocks for network automation, a shared
+      vocabulary and map rather than a rigid standard
+  - name: Infrahub
+    at: 23
+    use: Described as a next-generation source of truth, or intent, and listed among the tools in the
+      50-site subnet rollout example
+  - name: Ansible
+    at: 673
+    use: Acts as the Executor in the worked example, deploying the subnet change out to the network
+  - name: gNMIc
+    at: 416
+    use: Held up as a single-function tool that maps to only the Collector block; also the collector in
+      the worked example
+  - name: SuzieQ
+    at: 450
+    use: Spans the Collector, Observability and Presentation blocks at once, covering structured state
+      where Prometheus covers metrics
+  - name: Prometheus
+    at: 425
+    use: Mapped to the Observability block as a time-series database that collects telemetry metrics
+  - name: Grafana
+    at: 434
+    use: Given as the example tool that covers the Presentation block
+  - name: NetBox
+    at: 142
+    use: Cited as a tool whose 'mine is better than yours' arguments against Infrahub derailed early framework
+      discussions
+Building a Vendor-Agnostic E2E Testing Ecosystem with Netlab:
+  video: tK5VOWVgw4M
+  projects:
+  - name: netlab
+    at: 333
+    use: Declares a topology in YAML and spawns a virtual network; their orchestrator wraps it for automated
+      end-to-end tests
+  - name: containerlab
+    at: 689
+    use: Used through netlab to spin up the topology and hand back a virtual lab with actual virtual devices
+  - name: neops-remote-lab
+    at: 929
+    use: Open-source developer preview of the orchestrator that provisions netlab topologies on demand,
+      giving each test exclusive lab access
+  - name: pytest
+    at: 670
+    use: Decorators and fixtures wrap netlab topology YAML so tests against virtual devices run in CI
+      or an IDE
+  - name: Scrapli
+    at: 812
+    use: Connection library used by the Cisco IOS plugin to execute the admin-state commands on devices
+  - name: Netmiko
+    at: 823
+    use: Connection library used by the Nokia SR Linux plugin to implement the admin-state capability
+'Toward Agentic Network Operations: What AI Can (and Can’t) Do':
+  video: lFyXsezhDW8
+  projects:
+  - name: Akvorado
+    at: 1081
+    use: Named as an example tool that already collects flow observations centrally, which an agent could
+      then query
+  - name: ClickHouse
+    at: 1089
+    use: Given as the database where collected flow observations might live, which the agent accesses
+      via SQL or tool calls

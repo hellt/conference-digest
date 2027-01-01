@@ -1,0 +1,249 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+Radius Futures:
+  video: _qzUslAh9M8
+  projects:
+  - name: FreeRADIUS
+    at: 4851
+    use: Its GitHub repository is the closest thing to a global registry of RADIUS vendor dictionaries
+  - name: radsecproxy
+    at: 4381
+    use: Already implements the new Protocol Error packet in alpha after a group coding session at the
+      Montreal IETF
+  - name: hostapd
+    at: 3630
+    use: Likely ships in a $100 access point, showing why RADIUS is embedded in too much cheap equipment
+      to die
+  - name: Open Diameter
+    at: 3662
+    use: Open-source Diameter server that implemented the protocol but lacked policies and database integration,
+      so was useless
+  - name: freeDiameter
+    at: 3670
+    use: Also implemented Diameter without policies or database support, remaining theoretical and completely
+      useless
+'Evolving Optical Transport: 400G, Network Design, and Regional Diversity':
+  video: zHCJov9WM-c
+  projects: []
+Channelmania! – future proof your DWDM network topology while keeping it flexible for 1.6T:
+  video: zHCJov9WM-c
+  projects: []
+Options for Data Centre Interconnect:
+  video: zHCJov9WM-c
+  projects: []
+Experiments in Topology Visualization using BGP-LS (RFC-8571):
+  video: zHCJov9WM-c
+  projects:
+  - name: GoBGP
+    at: 11531
+    use: Run as a small consumer that dumps link-state transactions to XML via its API, since it lacks
+      native BGP-LS support
+  - name: Graphviz
+    at: 11599
+    use: They dumped link-state updates into it to draw the topology, watching the graph redraw and repair
+      after a link admin-down
+Using Open Rack V3 to Enhance your Data Centre Infrastructure:
+  video: zHCJov9WM-c
+  projects:
+  - name: Open Rack V3
+    at: 18572
+    use: 48V DC busbar, touch-safe blind-mate connectors and liquid-cooling manifolds; two racks match
+      ten of Weta FX's previous racks
+  - name: Open Compute Project
+    at: 18461
+    use: Started by Facebook and joined by other hyperscalers; publishes open hardware specs for racks,
+      servers and networking
+  - name: ORv3N
+    at: 19405
+    use: Networking variant that moves the busbar aside, opening up the back of the rack; Google and Meta
+      use it
+  - name: XPO
+    at: 19525
+    use: Open MSA optical module with integrated cold plate; sixteen per OU give 200 Tbps, quartering
+      network racks for AI clusters
+  - name: Open Rack Wide
+    at: 19664
+    use: 1.2m by 2.4m format doubling accelerators per rack for AI scale-up; AMD's Helios and Meta's BFR
+      adopt it
+  - name: Mount Diablo
+    at: 19647
+    use: Open rack format from Microsoft, now in OCP, using 400V DC with power and compute in separate
+      racks
+'Automated Network State Checking: Insights from the Field':
+  video: _qzUslAh9M8
+  projects:
+  - name: Roma
+    at: 19525
+    use: Open-source network weather map renderer built by a REANNZ engineer and published on GitHub,
+      replacing their ageing PHP weather map
+  - name: Argus
+    at: 19901
+    use: Open-source alarm aggregation tool created by their Norwegian counterpart, which receives alerts
+      when monitoring detects a change or out-of-profile state
+  - name: PHP Weathermap
+    at: 19510
+    use: The long-in-the-tooth weather map tool REANNZ previously used for its public network map before
+      building its own renderer
+  - name: netlint
+    at: 19894
+    use: Monitoring agent fed by the parsed network state that flags when something has changed or is
+      out of profile
+The Evolution of TCP Transport Protocols:
+  video: _qzUslAh9M8
+  projects:
+  - name: Linux kernel
+    at: 7152
+    use: Ships cubic as its default TCP congestion control, which is why most servers run cubic
+  - name: WireGuard
+    at: 8340
+    use: Users can wrap it in tunnels that look like TCP to the operator, who then cannot meddle with
+      the traffic
+Optimizing Traffic Flow with Akamai:
+  video: _qzUslAh9M8
+  projects:
+  - name: PeeringDB
+    at: 1494
+    use: Named as where Akamai publishes its peering information for networks that want to peer with it
+'Tuatahi First Fibre: Network Update':
+  video: _qzUslAh9M8
+  projects: []
+Routeviews Update:
+  video: zHCJov9WM-c
+  projects:
+  - name: RouteViews
+    at: 12944
+    use: Now operated by NSRC with about 55 collectors, gaining an API to replace rate-limited telnet
+      and a new BMP processor
+  - name: FRRouting
+    at: 13178
+    use: Runs on every collector as software on VMs; version 10.5.1 roughly halved BGP convergence time
+  - name: Bimper
+    at: 13502
+    use: In-house BMP collector that replaced OpenBMP, crashing far less and giving more visibility into
+      peer behaviour
+  - name: OpenBMP
+    at: 13520
+    use: Dropped because it crashed too often, replaced by the in-house Bimper collector
+  - name: Apache Kafka
+    at: 13483
+    use: Cluster feeding the live BMP streaming service at stream.routeviews.org, available on request
+  - name: Stampede
+    at: 13822
+    use: Minute-by-minute analysis of the busiest collectors' Kafka streams to identify noisy peers and
+      BGP attribute churn
+  - name: PeeringDB
+    at: 14266
+    use: Bilateral and multihop peering now requires an entry, and the planned peering portal will be
+      populated from it
+  - name: CentOS
+    at: 13616
+    use: End-of-life OS on many collectors, prompting replacement with Ubuntu VMs
+  - name: Ubuntu
+    at: 13623
+    use: Target OS for all collectors as old hardware is replaced by VMs
+  - name: Linux kernel
+    at: 13661
+    use: Default buffer settings were too small for 1G/10G links, so ESnet's tuning guidance greatly sped
+      up BGP session loads
+  - name: Quagga
+    at: 13206
+    use: Original collector routing software before FRR, no longer developed
+Open Fibre Standards:
+  video: zHCJov9WM-c
+  projects:
+  - name: Open Fibre Data Standard
+    at: 4185
+    use: Open schema for terrestrial fibre routes, nodes and ownership, published as JSON and GeoJSON,
+      covering national and middle-mile networks only
+  - name: Cove
+    at: 4250
+    use: Open-source convert, validate and explore tool that checks converted KML data complies with the
+      OFDS schema and code lists
+  - name: QGIS
+    at: 4638
+    use: Open-source GIS tool shown in a linked 24-minute demo for setting up and exploring the converted
+      fibre data
+  - name: Internet Society Pulse
+    at: 4558
+    use: Internet Society tool that tracks network resiliency and outages, cited as part of its wider
+      internet resilience work
+Designing a Mikrotik CGNAT Solution that Scales:
+  video: _qzUslAh9M8
+  projects:
+  - name: NetBox
+    at: 5823
+    use: Credited with ending the speaker's habit of using Excel spreadsheets for everything
+Comfortable Complexity of Network Overlays:
+  video: _qzUslAh9M8
+  projects: []
+The Evolution of Network Configuration Management:
+  video: _qzUslAh9M8
+  projects:
+  - name: Kubernetes
+    at: 18457
+    use: Example of declarative operation via the operator pattern, but lacks the atomic commits and rollback
+      networks expect
+  - name: gRPC
+    at: 18072
+    use: Open-sourced by Google in 2015; does RPCs with protocol buffers over HTTP and underpins standardized
+      network device interfaces
+  - name: OpenConfig
+    at: 18058
+    use: A standard set of YANG models describing device configuration and internal state, also applicable
+      to gRPC interfaces
+  - name: Terraform
+    at: 18366
+    use: Cited with Puppet and Salt as a declarative platform where you define the wanted result and it
+      gets there
+  - name: Puppet
+    at: 18366
+    use: 'Named as a declarative platform: you define the result you want and the platform works out how
+      to reach it'
+  - name: Salt
+    at: 18366
+    use: Grouped with Puppet and Terraform as declarative platforms that derive the how from a defined
+      end state
+  - name: Expect
+    at: 17852
+    use: Tcl extension that watched for router prompts to automate logins and push configuration, driving
+      much 1990s and 2000s provisioning
+  - name: Git
+    at: 18593
+    use: Version control for infrastructure as code, giving rollbacks, reviews and diffs of network state
+  - name: Model Context Protocol
+    at: 18707
+    use: Cited as tooling that makes LLM agents useful, since agents are only as good as the tools given
+'Datagrid: Unlocking the Potential of New Zealand''s South Island':
+  video: zHCJov9WM-c
+  projects: []
+Rethinking NetOps with Open-Source LLMs & RAG:
+  video: _qzUslAh9M8
+  projects:
+  - name: Ollama
+    at: 16588
+    use: Gets an open-source LLM running on a machine in under five minutes; the choice for going from
+      zero to demo
+  - name: vLLM
+    at: 16614
+    use: Production-grade, faster inference engine; the choice for taking a demo to production
+  - name: Chroma
+    at: 16395
+    use: Open-source vector database that is one of the easiest to start with and good for proofs of concept
+  - name: llama.cpp
+    at: 16875
+    use: Inference engine suited to very constrained hardware requirements such as edge or weak compute
+  - name: LangChain
+    at: 16657
+    use: Orchestration framework that gives a good starting point for the workflow and tool-execution
+      layer
+  - name: LlamaIndex
+    at: 16657
+    use: Named with LangChain as an orchestration framework that helps get started building solutions
+AST Space Mobile:
+  video: zHCJov9WM-c
+  projects: []
+Defending Multistakeholder Internet Governance:
+  video: zHCJov9WM-c
+  projects: []

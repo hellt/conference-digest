@@ -1,0 +1,825 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Multi-Network Step-by-Step: Enabling SR-IOV Support From Kubernetes Network (DRA) Drivers':
+  video: vINwfpvvpKI
+  projects:
+  - name: Kubernetes
+    at: 300
+    use: Its multi-network subproject builds first-class multi-network support on DRA, with KEPs for consumable
+      capacity, partitionable devices and a proposed shared-capacity KEP 5941
+  - name: CNI DRA Driver
+    at: 790
+    use: Reference implementation that reads per-VF bandwidth from a config map and advertises each SR-IOV
+      VF as a partitionable device in DRA
+  - name: Multus
+    at: 1525
+    use: The traditional annotation-based multi-network method this DRA-based model replaces; the demo
+      needs no Multus at all
+  - name: DraNet
+    at: 1495
+    use: Google-donated DRA driver already running in production for RDMA NICs, and it does not use CNI
+      at all
+  - name: dra-driver-sriov
+    at: 1960
+    use: Kubernetes plumbing working group driver for SR-IOV VFs, with a possible migration path from
+      the SR-IOV device plugin via extended resources
+  - name: SR-IOV Network Device Plugin
+    at: 1611
+    use: Existing device plugin ecosystem the new DRA driver may offer a migration path away from
+  - name: NRI
+    at: 453
+    use: Container runtime extension hooks used by the new network driver model for pod interface configuration
+'Kubernetes Network Driver Unpacked: Modularity, Trade-offs and the Road Ahead':
+  video: xJ9R7NNZMyQ
+  projects:
+  - name: Kubernetes
+    at: 4
+    use: Its DRA framework moves network allocation into the scheduler, making placement NUMA/PCI-topology-aware
+      and exposing devices as extended resources
+  - name: DraNet
+    at: 947
+    use: DRA driver for RDMA interfaces in AI workflows, created at Google, in production with Azure and
+      planned AWS support
+  - name: CNI-DRA-Driver
+    at: 333
+    use: Attempt to wrap all CNIs in one DRA driver; judged too complex because CNI is an old, scheduler-unaware
+      API
+  - name: Multus
+    at: 1066
+    use: Plumbing working group component that connects multiple interfaces inside a container; the CNI-DRA
+      driver aimed to be its evolution
+  - name: dra-driver-sriov
+    at: 1281
+    use: Models PF bandwidth as shared consumable capacity and will replace the device plugin using extended
+      resources
+  - name: SR-IOV Network Device Plugin
+    at: 1290
+    use: Runs in production at many sites, especially Intel customers; planned to be replaced by the DRA
+      SR-IOV driver
+  - name: SR-IOV Network Operator
+    at: 1272
+    use: Orchestrates the whole SR-IOV setup; the device plugin can run standalone or on top of it
+  - name: Whereabouts
+    at: 444
+    use: Cited as IPAM that chains with any CNI today; separate DRA drivers would each have to reimplement
+      such IPAM
+  - name: Cilium
+    at: 1362
+    use: 'Audience asked how hyperscaler standardization on it interacts with DRA; answer: two separate
+      tracks, DRA is additive'
+  - name: Calico
+    at: 394
+    use: Named among overlay CNIs running the primary network, illustrating the range one monolithic DRA
+      driver would cover
+  - name: NVIDIA DRA Driver for GPUs
+    at: 512
+    use: 'Contrast case: one vendor owns the device and its driver, unlike networks where every infrastructure
+      configures differently'
+  - name: SR-IOV CNI
+    at: 378
+    use: One of the many secondary-network CNIs whose variety made a single all-encompassing DRA driver
+      impractical
+  - name: network-device-api
+    at: 1338
+    use: Repo Antonio created for experimenting and proposing new network driver API ideas to help the
+      community evolve
+  - name: OpenStack
+    at: 1642
+    use: 'Audience asked about passing SR-IOV VFs through OpenStack VMs; answer: VFs moved into the VM
+      appear as ordinary devices'
+  - name: gRPC
+    at: 1594
+    use: Suggested as the connection mechanism between a DRA driver and a separate global IPAM driver
+The Latest in GPU, TPU, NIC and Other Device Support — WG Device Management:
+  video: MAwL8A1WCjw
+  projects:
+  - name: Kubernetes
+    at: 82
+    use: DRA is GA since 1.34; 1.36 brings partitionable devices to beta, and DRA pod preemption is targeted
+      for 1.37
+  - name: NVIDIA DRA Driver for GPUs
+    at: 685
+    use: Being donated to Kubernetes together with a compute domain driver; claim parameters may configure
+      MIG, time-slicing and MPS
+  - name: dra-driver-cpu
+    at: 706
+    use: Announced as bringing CPUs under DRA management, enabling GPU, NIC and CPU alignment within a
+      node for optimal performance
+  - name: TPU DRA driver
+    at: 689
+    use: Google is donating it to the Kubernetes project, as announced on the Google Cloud blog and at
+      this talk
+  - name: DraNet
+    at: 218
+    use: Cited as a DRA driver that barely depends on CDI, using NRI for node-internal device setup instead
+  - name: NRI
+    at: 218
+    use: Alternative to CDI for making the scheduler-selected device available inside the node
+  - name: LeaderWorkerSet
+    at: 436
+    use: Resource claims that program inter-node fabric should come and go with its replica groups, not
+      individual pods
+  - name: Karpenter
+    at: 1470
+    use: Named as a downstream project still adapting to a world where more workloads use DRA
+  - name: cluster-autoscaler
+    at: 1446
+    use: DRA-aware autoscaling is already solved for it because it reuses the scheduler logic from Kubernetes
+      source
+  - name: etcd
+    at: 1143
+    use: Its object size limits forced a redesign of the partitionable-devices API so partitions scale
+      arbitrarily
+  - name: Slurm
+    at: 1634
+    use: Cited as a native-resources use case because it wants hyper control over which CPUs are used
+  - name: Node Feature Discovery
+    at: 1533
+    use: Audience asked whether DRA native resources could replace its node labels; GPU-type labels are
+      already replaceable via claims
+  - name: Elasticsearch
+    at: 1547
+    use: Given as a workload needing node labels to schedule onto nodes with a required CPU feature
+  - name: KubeVirt
+    at: 859
+    use: Named as a consumer of new device metadata injected into containers so it can work with the devices
+  - name: DRA example driver
+    at: 1376
+    use: Will gain profiles, including one showing consumable capacity, to help vendors see how to model
+      hardware
+'Bridging Islands: EVPN Overlays for Multi-Cluster KubeVirt':
+  video: P0V_IiI3Qh4
+  projects:
+  - name: KubeVirt
+    at: 182
+    use: Runs VMs on the same network as pods and containers; the demo migrates a VM between clusters
+      keeping its MAC/IP
+  - name: OpenPERouter
+    at: 508
+    use: Runs on every node; its declarative API generates FRR config, Linux VRFs and VXLAN interfaces
+      to stretch L2 between clusters
+  - name: FRRouting
+    at: 627
+    use: Used as the router implementation, learning MAC-to-port bindings via netlink and advertising
+      them as EVPN type-2 routes
+  - name: Kubernetes
+    at: 651
+    use: Users throw YAML at the cluster to express intent, which generates the FRR, VRF and VXLAN configuration
+  - name: kind
+    at: 803
+    use: Two interconnected kind clusters host the recorded demo of cross-cluster live migration, reproducible
+      via repository scripts
+  - name: ovs-cni
+    at: 491
+    use: One of two CNIs the architecture points at for plugging the router's veth pair into VMs via an
+      OVS bridge
+  - name: bridge CNI
+    at: 491
+    use: The other pointed-at CNI, attaching workloads to a Linux bridge connected to the router's dangling
+      veth pair
+  - name: Open vSwitch
+    at: 566
+    use: Its bridge is one attachment option for the router's veth pair, required if you then use the
+      ovs CNI
+  - name: OVN-Kubernetes
+    at: 500
+    use: Named as a CNI that probably could work with the solution, though the team has not checked it
+  - name: Kube-OVN
+    at: 500
+    use: Mentioned alongside OVN-Kubernetes as a CNI that probably could work but has not been tested
+  - name: bandwidth CNI
+    at: 461
+    use: Given as an example CNI you can chain on top of the EVPN interconnect to keep bandwidth control
+'Making Topology-Aware Scheduling Practical for AI Workloads: From Discovery to Simulation at Scale':
+  video: Jj8DNLA5hYc
+  projects:
+  - name: Kueue
+    at: 568
+    use: Gatekeeper that reads topology from node labels, checks remaining capacity per domain, and injects
+      node selectors or affinity into pods
+  - name: Kwok
+    at: 1254
+    use: Simulates thousands of virtual nodes with arbitrary GPU resources and topology labels, marking
+      scheduled pods running without starting containers
+  - name: KAI Scheduler
+    at: 717
+    use: NVIDIA's default-scheduler replacement whose Topology CRD and PodGroup subgroups allow required
+      or preferred constraints, fitting PD disaggregation
+  - name: Volcano
+    at: 645
+    use: Replaces the default scheduler, builds HyperNode CRs from node labels, and probes InfiniBand
+      via UFM to auto-discover topology
+  - name: Kubernetes
+    at: 344
+    use: 'Native scheduler with node labels and pod affinity fails for AI: manual labeling, topology drift,
+      flat view, no gang scheduling'
+  - name: TopoGraph
+    at: 1028
+    use: Automatically discovers fabric topology across Spectrum, Quantum InfiniBand and NVSwitch, applying
+      synchronized per-level labels like super pod, rack, spine
+  - name: SONiC
+    at: 1120
+    use: Switches running it can be queried over gNMI for neighbor information to build scale-out topology
+      maps
+  - name: kind
+    at: 1268
+    use: Runs the cluster where Kwok creates virtual nodes and KAI Scheduler's topology placement gets
+      validated
+'When DNS Blinks: Scaling and Hardening CoreDNS in Critical Cloud Infrastructure':
+  video: 9UIPskZ07dY
+  projects:
+  - name: CoreDNS
+    at: 61
+    use: Plugin-based Go DNS server, Kubernetes' default since 2017; new multisocket mode (SO_REUSEPORT)
+      lifts scaling to 300,000+ QPS per instance
+  - name: Kubernetes
+    at: 98
+    use: CoreDNS has been its default DNS since 2017; talk recommends replacing node-proportional CoreDNS
+      autoscaling with CPU-based scaling
+  - name: NodeLocal DNSCache
+    at: 717
+    use: Per-node DaemonSet of stripped-down CoreDNS that caches locally, short-circuits corporate DNS
+      and upgrades node-to-cluster DNS links to TCP
+  - name: Linux kernel
+    at: 891
+    use: Early Kubernetes DNS failures came from its conntrack table filling with UDP entries that only
+      time out after five seconds
+  - name: Nomad
+    at: 252
+    use: New CoreDNS plugin released this year adds support for HashiCorp's workload orchestrator
+'Smart Routing at Scale: How Spotify''s xDS Control Plane Cut 75% of Cross-Zone Traffic':
+  video: oFdW1yAoaHc
+  projects:
+  - name: Envoy
+    at: 520
+    use: xDS originated for its proxies; its fill-local-spill-rest zone-aware heuristic and load reports
+      underpin Spotify's algorithm
+  - name: Kubernetes
+    at: 885
+    use: Its API supplies endpoint slices to the control plane; an HPA scale-up into a small zone triggered
+      the overload incident
+  - name: gRPC
+    at: 1098
+    use: Bidirectional streaming chosen over Pub/Sub for the aggregator; proxyless gRPC clients also support
+      load reports
+  - name: Docker
+    at: 745
+    use: 'Cited as a reason server instances have equal capacity: same code, same image, same hardware'
+'From NLB Sprawl to Mesh Efficiency: How Skyscanner Handles 60M Requests Per Minute With Istio':
+  video: 2ZvvGdHfknM
+  projects:
+  - name: Istio
+    at: 109
+    use: Powers the mesh since 1.4 in 2019; multicluster removed east-west NLBs and Ambient replaces sidecars,
+      one waypoint per cluster
+  - name: Kubernetes
+    at: 148
+    use: Runs 24 production clusters across four AWS regions, serving about 600 services and 35,000 pods
+      at 60M requests per minute
+  - name: Envoy
+    at: 148
+    use: Sidecars and waypoints receive generated configs and certificates from istiod over xDS; sidecar
+      upgrades forced whole application pods to restart
+  - name: OpenTelemetry
+    at: 986
+    use: Sidecar spans are piped in and converted to metrics for dashboards, alerts and SLOs; ambient
+      moves span generation to waypoints
+  - name: Karpenter
+    at: 46
+    use: Runs all clusters fully on Spot instances across isolated availability zones
+  - name: Argo CD
+    at: 1609
+    use: Syncs all chart-built manifests, driven by a pipeline that calls components in order rather than
+      plain autosync
+  - name: Argo Workflows
+    at: 1616
+    use: Being adopted to run the ordered pipeline of component syncs during rollouts
+  - name: PostgreSQL
+    at: 1361
+    use: Calls to it are wrapped in mTLS between the waypoint and a gateway in the data-store account,
+      then unwrapped
+  - name: gRPC
+    at: 1017
+    use: Named with HTTP as a duration metric family that sidecar spans are converted into, including
+      status and response codes
+'WIT Happens: Exploring the Latest Evolution of the SPIFFE and WIMSE Workload Identity Standards':
+  video: bwCYG6NWh44
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 36
+    use: Open workload-identity standards; SPIRE's workload API now returns WIT credentials in preview
+      alongside JWT and X.509 SVIDs
+  - name: Kubernetes
+    at: 974
+    use: Its service account tokens are bearer tokens that remain usable once stolen, helping motivate
+      the key-bound WIT
+  - name: Istio
+    at: 1247
+    use: Deploying it today already uses SPIFFE under the hood, and SPIFFE is a potential solution for
+      running it across clusters
+  - name: Envoy
+    at: 1240
+    use: SPIRE's agent socket exposes its SDS API, and it uses SPIFFE under the hood alongside Istio
+  - name: gRPC
+    at: 828
+    use: Named alongside HTTP as a protocol where request headers carry the JWT SVID bearer token
+'From Static Tokens to Attestation: The Evolution of Secure Node Joining':
+  video: MIO3tDk0GnI
+  projects:
+  - name: Kubernetes
+    at: 729
+    use: Its join token was a convenience that is not secure enough across clouds, and the project has
+      no attestation standard
+  - name: Karpenter
+    at: 568
+    use: Its IBM Cloud implementation does bare-minimum attestation via the metadata service and an operator
+      token service that mints bootstrap tokens
+  - name: Cluster API
+    at: 330
+    use: Users pair it with Karpenter, giving nodes multiple join paths and a wider attack surface; a
+      standardization proposal sits unimplemented
+  - name: kOps
+    at: 1412
+    use: It replaced the join token with a handshake, but that code is per-cloud, unshared with other
+      installers, and little audited
+  - name: cloud-init
+    at: 532
+    use: One of the two most popular ways to start nodes; Karpenter hands the bootstrap token to new nodes
+      through it
+  - name: Ignition
+    at: 532
+    use: The other popular way to start nodes; Red Hat's CoreOS-based operating system boots with it instead
+      of cloud-init
+  - name: Rancher
+    at: 262
+    use: Customers run it on bare IBM Cloud instances via user-data scripts that, unlocked, allow arbitrary
+      code execution as root
+  - name: OSTree
+    at: 1077
+    use: A Red Hat design encrypts the join token into an OSTree layer unlocked at boot by an external
+      attestation service
+  - name: CoreOS
+    at: 1060
+    use: Red Hat uses a CoreOS-based operating system built on OSTree, booted with Ignition rather than
+      cloud-init
+  - name: OpenStack
+    at: 103
+    use: A panelist says the secure node-joining problem was never solved there either, from his time
+      working on it
+'SIG Network: The State of Networking for AI on Kubernetes':
+  video: DO1PVnly9cU
+  projects:
+  - name: Kubernetes
+    at: 79
+    use: SIG Network maintains its networking components and APIs to keep it a tier-one platform for AI
+      workloads
+  - name: Gateway API
+    at: 416
+    use: Models service networking with Gateway, HTTPRoute and TLSRoute resources; AI extensions build
+      on it and some CRDs may merge upstream
+  - name: Gateway API Inference Extension
+    at: 505
+    use: Adds InferencePool and InferenceObjective CRDs for inference-aware, prefix-cache-aware routing;
+      new flow control buffers requests and mixes priorities
+  - name: Kube Agentic Networking
+    at: 634
+    use: Standard API for secure, governed agent-to-agent, agent-to-tool and agent-to-LLM traffic, with
+      alpha access-policy and telemetry-policy CRDs
+  - name: DraNet
+    at: 204
+    use: DRA-based driver delivering RDMA networking in one plugin, with device discovery and node-wide
+      PCI-topology-aware scheduling for GPUs
+  - name: Envoy
+    at: 1666
+    use: Its HTTP filters parse tool names from request bodies into dynamic metadata for authorization
+      in the agentic reference implementation
+  - name: OpenTelemetry
+    at: 1326
+    use: Agentic observability reuses its existing spans and traces rather than inventing new signals,
+      with W3C context propagation
+  - name: Slurm
+    at: 396
+    use: Named as an external AI workload scheduler replacing the Kubernetes default; some placement work
+      is moving into core Kubernetes
+  - name: NVIDIA GPU Operator
+    at: 326
+    use: Must expose matching DRA attributes so pods can co-locate NICs and GPUs on the same PCI path
+      for performance
+  - name: Model Context Protocol
+    at: 754
+    use: Platform engineers want agentic policies controlling which agents can access tools on MCP servers
+'SPIFFE Meets OAuth: Federated Identity for Cloud Native Workloads':
+  video: _qVWLU2sLnw
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 637
+    use: Issues JWT-SVIDs that workloads present as OAuth client credentials; two federated servers let
+      identities be verified across trust domains
+  - name: Keycloak
+    at: 579
+    use: Serves as authorization server in each trust domain, performing token exchange, JWT authorization
+      grants and SPIFFE client authentication
+  - name: Envoy
+    at: 777
+    use: Authorization filters validate access tokens by introspection and convert tokens for cross-domain
+      calls via token exchange
+  - name: Kubernetes
+    at: 118
+    use: Modern applications span multiple clusters, each acting as its own trust domain; the demo runs
+      two of them
+  - name: minikube
+    at: 698
+    use: Two instances, A and B, act as separate trust domains, each running Keycloak, SPIRE and a sample
+      API server
+  - name: curl
+    at: 705
+    use: Used as the client to obtain an access token through the authorization code grant and call the
+      sample APIs
+  - name: Open Policy Agent
+    at: 1776
+    use: Suggested by a questioner to centralize authorization policy; speaker says the talk only covers
+      propagating authorization data
+When an Agent Acts on Your Behalf, Who Holds the Keys?:
+  video: kc2NuTUt5Os
+  projects:
+  - name: SPIFFE / SPIRE
+    at: 1522
+    use: Workload attestation extended with new stackable attesters, proposed upstream, to bind agent
+      semantic attributes into the signed identity
+  - name: Keycloak
+    at: 410
+    use: Acts as the OAuth 2.0 server for delegated identity and token exchange; login with SPIRE-issued
+      credentials became a preview feature
+  - name: MCP Gateway
+    at: 2139
+    use: Sits between agents and tools enforcing policy and audit, adding tool-level permissions and guardrail
+      plugins under Keycloak's coarse user permissions
+  - name: Kagenti
+    at: 340
+    use: Pluggable platform blueprint built entirely from open-source blocks, covering agent lifecycle,
+      networking, security and observability via standards
+  - name: Obridge
+    at: 534
+    use: Injects sidecars so agents get automatic SPIFFE identity, Keycloak registration, inbound JWT
+      validation and outbound token exchange without code changes
+  - name: Envoy
+    at: 750
+    use: Runs as the injected sidecars that validate inbound JWTs and perform outbound token exchange
+      on the agent's calls
+  - name: Model Context Protocol
+    at: 436
+    use: Cited as the emerging standard for connecting agents to tools, which the team targeted with its
+      gateway implementation
+  - name: Agent2Agent
+    at: 1370
+    use: Its self-describing agent card was rejected as an identity source because it is self-asserted
+      and the standard is young
+  - name: HashiCorp Vault
+    at: 324
+    use: Bridges to non-OAuth applications by issuing stored API keys or personal access tokens at the
+      trust-domain boundary
+  - name: Kuadrant
+    at: 452
+    use: Organization that now hosts the open-source MCP Gateway the speakers started
+  - name: Kubernetes
+    at: 1473
+    use: SPIRE interrogates the kubelet for attestation attributes; long-lived API keys would otherwise
+      sit in its secrets
+  - name: iptables
+    at: 744
+    use: Init container configures its rules to route agent traffic through the sidecars for validation
+      and token exchange
+  - name: MCP Inspector
+    at: 937
+    use: Appears in the demo's tool list alongside the weather tool
+Let Your Network Speak!:
+  video: PHLfqvgaYq4
+  projects:
+  - name: netobserv
+    at: 38
+    use: Open-source eBPF-based Kubernetes operator collecting network flows; its agent hooks OVS sampling
+      to show which policy allowed or dropped traffic
+  - name: OVN-Kubernetes
+    at: 636
+    use: Networking plugin that translates Kubernetes network policies into OVN ACLs and maps sampled
+      ACL IDs back to the originating policies
+  - name: OVN
+    at: 652
+    use: Turns its database entries into Open vSwitch flows; its ACL sampling primitives could be set
+      by OVN users like OpenStack
+  - name: Open vSwitch
+    at: 659
+    use: Its kernel module handles packets; a recent sampling action sends the matched packet and ACL
+      to listeners via netlink multicast
+  - name: Kubernetes
+    at: 523
+    use: Its NetworkPolicy API isolates pods; the newer cluster-scoped AdminNetworkPolicy adds admin rules
+      namespace owners may not even know exist
+  - name: Linux kernel
+    at: 908
+    use: The eBPF agent aggregates sample data into kernel hashmaps to minimize copies to user space;
+      kernel drop reasons enrich flows
+  - name: Cilium
+    at: 1756
+    use: Named as another CNI that could adopt the integration; it already has its own solution for explaining
+      policy decisions
+  - name: OpenStack
+    at: 1849
+    use: Its Red Hat team already uses netobserv and could add samples to OVN database ACLs; no timeline
+      was given
+  - name: DPDK
+    at: 1801
+    use: Asked whether the OVS DPDK datapath works; it is untested but they will probably move in that
+      direction
+  - name: Loki
+    at: 1658
+    use: Stores exported flows as structured logs, with retention configured by users, for example via
+      the Loki operator
+  - name: Grafana
+    at: 1651
+    use: Named with Loki as the main destination where all flow details are available as structured logs
+  - name: Prometheus
+    at: 1665
+    use: Flow information is also derived as Prometheus metrics, with storage not managed by netobserv
+      itself
+  - name: OpenTelemetry
+    at: 1680
+    use: Flows can be exported to custom exporters as OpenTelemetry logs or metrics
+  - name: Apache Kafka
+    at: 1688
+    use: Flows can be exported to Kafka as a producer, letting you plug in whatever consumer you want
+  - name: Mesh Arena
+    at: 398
+    use: Demo application whose intentional DNS typo produced NXDOMAIN errors surfaced by netobserv's
+      network health alerts
+'Evolving Baremetal-as-a-Service: Secure Multi-Cluster Networking and Service Identity Automation':
+  video: MgerB2Tl0MQ
+  projects:
+  - name: Kubernetes
+    at: 951
+    use: Hosts the entire control plane; custom controllers reconcile per-rack compute managers, cutting
+      deployment from two hours to ten minutes
+  - name: OpenStack
+    at: 437
+    use: Provides the unified API where one server-create command provisions both virtual machines and
+      baremetal, hiding different drivers and boot paths
+  - name: OpenStack Nova
+    at: 1451
+    use: Extended with an in-house baremetal driver and Kubernetes custom controllers; its metadata API
+      serves user scripts to booting instances
+  - name: AthenZ
+    at: 1564
+    use: Issues X.509 certificates during baremetal instance creation, so inter-service communication
+      is trusted and encrypted from first boot
+  - name: Ansible
+    at: 851
+    use: Previously deployed 6,000-plus compute managers sequentially, taking over two hours and 55 worker
+      nodes before controllers replaced it
+  - name: OpenStack Neutron
+    at: 1490
+    use: Proxies metadata API access for virtual machines at 169.254.169.254, a pattern replicated for
+      baremetal by an in-house agent
+  - name: nftables
+    at: 1380
+    use: In-house VPC agent renders ACL policies as nftables rules on each baremetal server and keeps
+      them synced to desired state
+  - name: Git
+    at: 1002
+    use: Holds all server configuration as single source of truth; adding a server means one YAML entry
+      and a pull request
+  - name: OpenStack Ironic
+    at: 1834
+    use: Speaker wanted to adopt it but reused existing in-house installer and IPMI tooling; an attendee
+      runs it at smaller scale
+  - name: Metal3
+    at: 1986
+    use: Recommended in Q&A as the CNCF project managing baremetal provisioning through Cluster API, with
+      a session the next day
+  - name: Cluster API
+    at: 1888
+    use: An attendee builds clusters with it and autoscales VMs and baremetal, noting baremetal takes
+      ten minutes versus thirty seconds
+  - name: KEDA
+    at: 1964
+    use: Named as the usual Kubernetes tool for smooth load-based scaling from Prometheus metrics, but
+      unsure it fits baremetal nodes
+  - name: Prometheus
+    at: 1971
+    use: Its metrics are checked to trigger scaling decisions smoothly in Kubernetes, per the autoscaling
+      answer
+  - name: OpenTofu
+    at: 1778
+    use: Asked why not used for provisioning; speaker said existing in-house OS installer and IPMI tooling
+      had to be reused
+  - name: Terraform
+    at: 1778
+    use: Named alongside OpenTofu as an unused infrastructure-as-code option; in-house provisioning tools
+      had to be reused instead
+'KubeVirt on GB200: Virtualizing a Rack-Scale Supercomputer':
+  video: jtnRFgu4tdI
+  projects:
+  - name: KubeVirt
+    at: 578
+    use: Runs one VM per GB200 compute tray via an in-tree NUMA planner, EGM memory backing and guest
+      topology mirroring
+  - name: Kubernetes
+    at: 716
+    use: Its Topology Manager stalls enumerating 2^34 NUMA-node combinations on GB200, burning kubelet
+      CPU so pods stay pending
+  - name: QEMU
+    at: 514
+    use: Runs inside the KubeVirt pod instead of as a host process, making container runtime policy part
+      of virtualization correctness
+  - name: libvirt
+    at: 445
+    use: NVIDIA delivers customized patches, with all source published in NVIDIA's GitHub repos, to support
+      GB200 virtualization
+  - name: Compute Domain DRA driver
+    at: 1181
+    use: Declared as a CRD, it gives workload pods multi-node NVLink by setting up IMEX domains and channels
+      per node
+  - name: NVIDIA GPU Operator
+    at: 816
+    use: Handles Grace VFIO driver binding on GB200 as part of the KubeVirt enablement
+  - name: cloud-init
+    at: 1810
+    use: Baked into VM configuration so the IMEX daemon starts automatically when the VM boots
+'Virtualizing Large Scale GPU Cluster for Sovereign AI: Petasus AI Cloud Journey with Kubernetes':
+  video: m1buNUEmXTg
+  projects:
+  - name: Kubernetes
+    at: 492
+    use: Orchestrates KubeVirt virtual machines like containers, extended with CRDs and a custom operator
+      that automates GPU cluster setup
+  - name: KubeVirt
+    at: 483
+    use: Runs containerized VMs on Kubernetes; SKT optimized it for AI, with PCI topology alignment patches
+      expected upstream in version 1.9
+  - name: NCCL
+    at: 1240
+    use: Mandatory for LLM training; its tests show VMs matching bare metal and require NV18 GPU links
+      and PIX GPU-NIC paths
+  - name: Prometheus
+    at: 1653
+    use: Collects GPU and VM metrics from node-exporter and DCGM exporter, with XID-based rules driving
+      alerts to Slack or email
+  - name: DCGM
+    at: 1653
+    use: Exporter installed in every VM exposes GPU metrics; NVIDIA XID codes let operators write rules
+      identifying GPU failure types
+  - name: OpenStack
+    at: 398
+    use: Earlier VM-based approach praised for guest-kernel isolation but rejected for poor AI performance
+      and limited extensibility versus Kubernetes
+  - name: node_exporter
+    at: 1644
+    use: Default agent installed inside each VM, exposing node metrics to Prometheus alongside the DCGM
+      exporter
+  - name: libvirt
+    at: 1046
+    use: Receives the runtime-rewritten domain XML from the PCI topology sidecar so the VM spawns with
+      bare-metal-identical PCI layout
+  - name: HPL
+    at: 1783
+    use: One of the benchmarks, with NVLink and NCCL tests, showing under 1% virtualization overhead versus
+      bare metal
+Why Is It So Hard to Run a 5G Core on Kubernetes — And What Needs to Change for 6G:
+  video: duYk-FjcKAg
+  projects:
+  - name: Kubernetes
+    at: 1480
+    use: The platform is capable and maturing; telco designs bypass its IPAM, networking, services and
+      self-healing instead of using them
+  - name: Flux
+    at: 1287
+    use: Deploys everything in Swisscom's telco automation platform, having matured from an experiment
+      years ago into the official deployment path
+  - name: NetBox
+    at: 1265
+    use: An operator for it integrates IPAM into Kubernetes, replacing the manual IP management telco
+      designs relied on
+  - name: OpenStack
+    at: 2084
+    use: Virtual network functions ran as VMs on it; removing that layer for bare metal improved latency
+      and scalability
+  - name: Linux kernel
+    at: 811
+    use: Its networking efficiency was too weak for UPF throughput, so network cards got attached directly
+      into pods
+  - name: DPDK
+    at: 1690
+    use: Used with SR-IOV so UPF pods consume the network card directly, bypassing Kubernetes networking
+      entirely
+  - name: OpenTelemetry
+    at: 1364
+    use: Becoming the standard for distributed observability across network functions and Kubernetes,
+      closing a gap telcos asked for
+  - name: Nephio
+    at: 1534
+    use: Named as an existing cloud-native telco project the audience can join to keep the community moving
+  - name: Sylva
+    at: 1830
+    use: Cited as a lighter-weight body than 3GPP where operators can influence cloud-native telco work
+      through collaboration
+  - name: Headlamp
+    at: 1279
+    use: Provides the user experience and interface for Swisscom's telco automation platform
+  - name: Git
+    at: 647
+    use: Shoving 2000 imperative NETCONF parameters into it and calling that GitOps is not truly declarative
+      configuration
+'Beyond the Edge: Cloud Native Application Management Under Extreme Network Conditions':
+  video: 9YjpYZVz6_4
+  projects:
+  - name: Kubernetes
+    at: 568
+    use: Chosen as the cluster software for satellites and rovers, but tightly coupled components expecting
+      timely heartbeats prevent clusters spanning planets
+  - name: µD3TN
+    at: 805
+    use: Their bundle protocol implementation, running one instance internet-side and one in the remote
+      cluster to bridge intermittent space links
+  - name: Helm
+    at: 654
+    use: Extended with a custom plugin because normal installs need stable links for API server calls
+      and image pulls
+  - name: helm-dtn
+    at: 754
+    use: Plugin that pre-downloads chart dependencies and images, rewrites references to an in-cluster
+      registry, and packs a tarball sent over DTN
+  - name: dgate
+    at: 1142
+    use: CRD combining DTN ingress and egress; registers agents at µD3TN and forwards incoming data to
+      the correct backend application
+  - name: Gateway API
+    at: 1052
+    use: Rejected because its listener and route model assumes real-time connection-oriented traffic,
+      with no abstraction for bundle processing or custody transfer
+  - name: curl
+    at: 779
+    use: Named as a call the helm-dtn plugin can make to fetch dependencies before shipping them over
+      DTN
+  - name: GNU Wget
+    at: 779
+    use: Named as a call the helm-dtn plugin can make to fetch dependencies before shipping them over
+      DTN
+  - name: Git
+    at: 779
+    use: Named as a source the helm-dtn plugin can fetch repositories from when pre-loading chart dependencies
+Keeping the Cloud Afloat with Deterministic Simulation Testing:
+  video: qgCpdb2sbh8
+  projects:
+  - name: etcd
+    at: 75
+    use: Moved its robustness testing onto Antithesis, finding a four-year-old stale-read bug from the
+      v3.5 era via deterministic fault injection
+  - name: Kubernetes
+    at: 81
+    use: etcd is its source of truth, so etcd's correctness is called the critical foundation of the cloud
+      native ecosystem
+  - name: Docker
+    at: 673
+    use: Five-node etcd test clusters run in a Docker Compose manifest with special builds, replacing
+      etcd's own cluster setup framework
+  - name: Jepsen
+    at: 178
+    use: Inspired the robustness testing framework the community built after etcd's v3.5 consistency errors
+  - name: Linux kernel
+    at: 754
+    use: etcd's earlier failure injection was hand-written code using Linux process signals before Antithesis
+      enabled more fault types
+'The Hyperscale Uncertainty Principle: Debugging Tail Latency in a Trillion-Object System':
+  video: hpFqElHNLaY
+  projects: []
+'Navigating the Gateway API Maze: 40+ Implementations, 55+ Features, and a Path to Portability':
+  video: aBoqH0wf4Yk
+  projects:
+  - name: Gateway API
+    at: 294
+    use: A collection of specs and conformance tests, not an installable product; 40+ conformant controllers
+      implement its 55+ features
+  - name: Ingress NGINX
+    at: 116
+    use: Was archived two days before this talk, pushing remaining users to migrate to Gateway API
+  - name: ingress2gateway
+    at: 886
+    use: Converts an Ingress resource for a chosen provider into Gateway API YAML, printed out rather
+      than applied to the cluster
+  - name: gwctl
+    at: 925
+    use: Visualizes Gateway API resources' statuses and draws a graph of how policies attach and routes
+      reference services
+  - name: Gateway API Inference Extension
+    at: 1227
+    use: Adds resources for inference workloads with body-based routing that extracts the model name to
+      route or prioritize requests; 25+ implementations
+  - name: Kube Agentic Networking
+    at: 1268
+    use: In development; defines policies for agent-to-agent, agent-to-LLM and agent-to-tool interactions
+      over MCP, with telemetry and a reference implementation
+  - name: Kubernetes
+    at: 168
+    use: Ingress is its stable, frozen core API; Gateway API is developed outside it and its CRDs don't
+      ship with clusters

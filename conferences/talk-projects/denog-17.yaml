@@ -1,0 +1,245 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Ultra Ethernet: Addressing AI/HPC Interconnect Challenges Beyond the InfiniBand Monopoly':
+  video: 8XWOzSVJHHA
+  projects:
+  - name: NCCL
+    at: 826
+    use: Named as the de facto software-layer standard for GPU communication in the Ultra Ethernet stack
+  - name: RCCL
+    at: 826
+    use: Described as a fork of NCCL, the other common software layer above the Ultra Ethernet transport
+  - name: Kubernetes
+    at: 279
+    use: Cited as the workload shift that raised endpoint density from tens to hundreds or thousands per
+      server
+  - name: OpenStack
+    at: 272
+    use: Cited as the first workload shift, driving a huge rise in VM-based workloads and compute density
+Forwarding packets at scale - Building a Cloud Data Plane using eBPF/XDP:
+  video: 3G_gL7nvwVE
+  projects:
+  - name: Linux kernel
+    at: 1282
+    use: Extended with eBPF/XDP programs; the team upstreams tun XDP metadata patches for offloads and
+      files driver bugs like ixgbe
+  - name: Open vSwitch
+    at: 230
+    use: Incumbent data plane serving over a million cloud servers in six locations; supports GSO offloads
+      the new XDP stack lacks
+  - name: netfilter
+    at: 1588
+    use: Bypassed by the XDP data plane, forcing a custom firewall; unlike its shared conntrack, theirs
+      is isolated per VM interface
+  - name: tcpdump
+    at: 1038
+    use: Sees no packets on VM interfaces because XDP bypasses its kernel hook, so they built their own
+      capture tool
+  - name: DPDK
+    at: 263
+    use: Evaluated in 2022 as an alternative and later experimented with; those experiments caused node
+      lockouts more often
+  - name: VPP
+    at: 263
+    use: Evaluated alongside DPDK in 2022 before the team decided to build its own eBPF/XDP stack instead
+  - name: QEMU
+    at: 1168
+    use: Cloud VMs run under it on Linux hosts; XDP programs attach to the tap interfaces emerging from
+      its process
+  - name: bpfilter
+    at: 1637
+    use: An audience question asked whether their XDP firewall reused it; they implemented their own but
+      say the idea is similar
+  - name: Clang
+    at: 380
+    use: Compiles restricted-C code into eBPF instructions that the kernel verifier checks before loading
+Fun with Optics:
+  video: DVyIFddJ1p0
+  projects: []
+Channelmania! – future proof your DWDM network topology while keeping it flexible for 1.6T:
+  video: xrNwJZwaylE
+  projects: []
+Understanding and optimising transceiver efficiency using internal metrics for improved power savings:
+  video: Gbrwnefa5rA
+  projects: []
+Sorry we messed up:
+  video: zCqJDD7_aic
+  projects:
+  - name: Ansible
+    at: 468
+    use: Generates the router configs that are copied to the device, diffed, checkpointed and committed
+      with a commit timer
+EVPN for the rest of us – what happens when software people try to use EVPN:
+  video: prhgpr7hcz4
+  projects:
+  - name: FRRouting
+    at: 817
+    use: Only usable EVPN-VXLAN implementation on Linux; a failover race leaves stale gateway ARP entries,
+      so they disabled its neighbor management
+  - name: BIRD
+    at: 993
+    use: Handles upstream BGP announcements beside FRR via separate sessions; they will help CZ.NIC finalize
+      and test its EVPN-VXLAN support
+  - name: tcpdump
+    at: 693
+    use: She implemented filtering on encapsulated VXLAN packets, got it merged upstream; another patch
+      has sat unmerged for a year
+  - name: NetBox
+    at: 551
+    use: Deliberately unused; server, rack, port and VLAN tracking lives in their own in-house configuration
+      database instead
+  - name: Wireshark
+    at: 659
+    use: Can decode inside VXLAN tunnels but is fiddly on the command line, which motivated her tcpdump
+      patch
+  - name: Linux kernel
+    at: 945
+    use: VXLANs terminate on its bridges; a suspected netlink race in neighbor handling corrupts gateway
+      ARP entries after router failover
+EVPN Flex Cross Connect - L2 P2P VPNs can be agile as well!:
+  video: r9ngEfuehck
+  projects: []
+'Going Large: Extended Route Targets or Extended Confusion?':
+  video: Usbq3PPxraw
+  projects:
+  - name: Cumulus Linux
+    at: 254
+    use: Turns off automatic route target generation when four-byte ASNs are used, forcing operators to
+      configure route targets manually
+400G ZR+ BiDi does not exist, it can't hurt you. Or can it?:
+  video: eqvhn0yXT9A
+  projects: []
+Th3 Flock of Bird s:
+  video: dPsfWEahn_0
+  projects:
+  - name: BIRD
+    at: 40
+    use: Version 3 adds multithreading over version 2's single event loop; convergence stayed similar
+      across 1.6.8, 2.17.2 and 3.1.4
+  - name: BNG Blaster
+    at: 322
+    use: Generates BGP update messages and traffic so BIRD's convergence times can be measured when routes
+      are toggled
+The return of EGP or the curious case of the BGP Origin attribute:
+  video: lbN6HheQFBw
+  projects: []
+IPv6 multihoming without BGP, quo vadis?:
+  video: aLwVM0TT3os
+  projects:
+  - name: Linux kernel
+    at: 550
+    use: Supports source-specific routing in a single table but lacks RFC 6724 rule 5.5, making it best
+      router and worst host
+  - name: FRRouting
+    at: 758
+    use: Carries experimental, ugly-hack, non-shipping code for giving a router multiple link-local addresses,
+      one per uplink
+  - name: NetworkManager
+    at: 505
+    use: Breaks source address selection by converting IPv6 default routes into ECMP routes, which the
+      RFC forbids; a bug is open
+Inventing the wheel - Network Orchestration at scale:
+  video: ZsjAQUmEPmE
+  projects:
+  - name: NetBox
+    at: 1230
+    use: Used as the DCIM feeding device data into generated configurations, but its data needs strict
+      modeling rules and validation
+  - name: Apache Kafka
+    at: 1057
+    use: Serves as the message bus giving asynchronous, non-blocking intent exchange between teams and
+      the network orchestrator
+  - name: containerlab
+    at: 1776
+    use: Suggested as a tool to start network automation on a greenfield or unimportant setup and just
+      try it
+  - name: Nautobot
+    at: 329
+    use: Considered with NetBox as a possible drop-in replacement for the old NSP before DE-CIX chose
+      to build more
+  - name: MediaWiki
+    at: 329
+    use: Was DE-CIX's documentation before structured-data tools like NetBox and Nautobot came along
+'"What can possibly go wrong?" Stories of peculiarities of modern server hardware':
+  video: 3zFiCRMh70E
+  projects:
+  - name: VPP
+    at: 462
+    use: Mainline hard-codes 64 workers; patched and correctly pinned it forwards 1.15 Gpps, but cross-socket
+      NIC cabling costs ~150 mpps
+  - name: pcm
+    at: 685
+    use: Its memory-traffic counters revealed ~120 GB/s cross-socket traffic from DDIO when NICs were
+      cabled across both sockets
+  - name: hwloc
+    at: 1071
+    use: lstopo with BIOS NUMA knobs exposes the Epyc as four NUMA nodes with per-die L3 caches and attached
+      PCIe devices
+  - name: Grafana
+    at: 335
+    use: 'Dashboard screenshots establish the baseline: 1.15 Gpps L2 forwarding with no thread close to
+      100% CPU'
+Merging Service Provider Networks:
+  video: f7OdtmCtBhc
+  projects:
+  - name: BIRD
+    at: 1522
+    use: A hacked build replayed the artificially merged IS-IS link-state database to a DUT, proving it
+      would survive the merger
+'Uncovering Blackholes: Advanced Detection Techniques for Complex Networks':
+  video: ubFSJZzWtM8
+  projects:
+  - name: GoFlow2
+    at: 1094
+    use: Named as a tool that understands IPFIX and decodes the exported dropped-packet samples from routers
+  - name: pmacct
+    at: 1101
+    use: Named as an alternative IPFIX-aware decoder that avoids a long pipe-heavy one-line command
+  - name: tcpdump
+    at: 1070
+    use: Can decode the outer part of the exported IPFIX packet, though the command needs many pipes
+  - name: Wireshark
+    at: 1070
+    use: Its tshark tool decodes the outer headers of the exported IPFIX drop-sample packet
+  - name: gRPC
+    at: 465
+    use: Recommended streaming-telemetry transport for router counters, more time-granular than SNMP polling
+'You can’t just model a train in Netbox: About Architecting and running modern IT Infrastructure in Trains':
+  video: FLa0NYDc6TA
+  projects:
+  - name: NetBox
+    at: 904
+    use: 'Cannot model trains: coaches are swapped between trainsets like replacing a rack with an identical
+      one bearing a different number'
+  - name: Linux kernel
+    at: 671
+    use: Runs on EN 50155-certified x86 industrial hardware to provide local compute, infrastructure operation
+      and cached services when connectivity drops
+  - name: rsync
+    at: 1452
+    use: Audience question asks if onboard videos arrive via nightly rsync over mobile networks; the speaker
+      only confirms over-the-air updates
+Security.txt across the industry:
+  video: Xw8Rz-3K4cs
+  projects: []
+'Slow network, fast money: How Deutsche Telekom breaks the internet':
+  video: AAXwZ23YwEY
+  projects:
+  - name: Netzbremse
+    at: 317
+    use: Campaign documenting Deutsche Telekom's congested unpaid peering in a nearly 300-page complaint,
+      published online in English and German
+  - name: Let's Speed
+    at: 878
+    use: Open-source reverse speed test built with Cloudflare, measuring server-to-client via several
+      transit providers to collect mass congestion data
+  - name: Measurement Lab
+    at: 848
+    use: Open speed-test platform; networks can host servers in Germany to add measurement evidence, paid
+      peering or not
+  - name: RIPE Atlas
+    at: 1756
+    use: Its open datasets are cited as useful, not-yet-analyzed evidence that could substantiate the
+      congestion allegations

@@ -1,0 +1,219 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'CSIG: Congestion Signaling in the AI Era':
+  video: wDXTqw_bFFY
+  projects:
+  - name: HTSim
+    at: 663
+    use: UEC simulator being made public; simulations showed fabric telemetry raises application performance
+      and cuts tail latency
+  - name: SAI
+    at: 769
+    use: OCP switch API being used to define a standard interface for programming CSIG in hardware
+'Performance Evaluation of Interconnect Technologies for AI Scale-Up Computing: UAL vs UALoE/SUE vs RoCE':
+  video: 78lJS_15z1Y
+  projects: []
+Enabling Technologies for Next Generation Large Scale AI Backend Networking:
+  video: WzBI4sW2tzg
+  projects:
+  - name: SONiC
+    at: 1192
+    use: Carries published HLDs for SRv6 uSID, packet trimming and high-frequency streaming telemetry,
+      plus a new scale-up workgroup
+  - name: FRRouting
+    at: 556
+    use: Upgraded to 10.0.1 with about 20 community patches so a pizza-box switch runs 512 BGP sessions,
+      converging in 100-150 seconds
+  - name: SAI
+    at: 1512
+    use: Streaming telemetry required specification changes, already part of release 1.16.4, with 1.17
+      about to release
+  - name: OpenTelemetry
+    at: 1175
+    use: ASIC-pushed counter updates can be converted into its messages and sent off for offline processing
+  - name: gRPC
+    at: 1535
+    use: Carries the streaming telemetry data out from the switch platform
+'eCore: Architecture and Whitebox Evolution of Alibaba''s Service-oriented DCI network':
+  video: f_0pon54xl0
+  projects:
+  - name: SONiC
+    at: 708
+    use: Base NOS for the eCore DCI whitebox; Alibaba developed SRv6 VPN, policy and FIB-loading features
+      in an open SONiC project
+  - name: vSONiC
+    at: 750
+    use: Used with ASIC providers to build one-to-one emulation of eCore, catching control-plane and most
+      data-plane issues before deployment
+  - name: SAI
+    at: 1155
+    use: Named among Cisco's P200 launch software deliverables at OCP, alongside the P4 SDK and SONiC
+      support
+'The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters presented by Credo':
+  video: u3sTXjXSeig
+  projects: []
+OCP Optical Circuit Switching Subproject Update:
+  video: _UCnVV6cs9Y
+  projects:
+  - name: SONiC
+    at: 489
+    use: Base for the open OCS software stack, reusing infrastructure built for Ethernet switches; a SONiC
+      OCS working group also exists
+  - name: OpenConfig
+    at: 164
+    use: Named as a collaboration partner; its gNMI, gNOI and gNSI interfaces carry OCS configuration,
+      telemetry, security and connection control
+  - name: UMF
+    at: 535
+    use: The SONiC front end for OCS, providing the gNMI, gNOI and gNSI APIs the stack centralizes on
+  - name: SAI
+    at: 207
+    use: Cited as the Ethernet-domain model for a possible low-level API controlling OCS hardware
+  - name: Protocol Buffers
+    at: 863
+    use: Described as the basis of the 'bootsy' secure-installation protocol, a protobuf-based version
+      of SCP
+Evaluation of CPO Performance and Pluggable Optics Health for Reliable AI Infrastructure:
+  video: LQHyszAtKPU
+  projects: []
+? Development Challenges and Next-Generation Opportunities for Linear Drive Pluggable Optics (LPO) and
+  Linear Receive Optics (LRO)
+: video: yn4H1ooq440
+  projects: []
+Disaggregated Leaf-Spine Architecture for Next-gen Azure T2 Network:
+  video: EaibhQg5cGg
+  projects:
+  - name: SONiC
+    at: 46
+    use: Disaggregated Chassis replaces monolithic T2 chassis with pizza-box upper and lower T2 switches
+      over Ethernet, eliminating fabric and supervisor modules
+  - name: SAI
+    at: 805
+    use: MACsec and IPsec FIPS-compliance specification merges into the upcoming 1.17 SAI headers, adding
+      an API to trigger POST self-tests
+  - name: Docker
+    at: 125
+    use: Multi-ASIC SONiC pizza-box switches model each ASIC as its own SONiC Docker instance, connected
+      via BGP
+'Driving Innovation in Network Infrastructure: Key Advances from the Sonic Routing Workgroup':
+  video: I1eKLX-Qy6E
+  projects:
+  - name: SONiC
+    at: 749
+    use: Route download tuning reached 21K routes per second, up from about 2K; VxLAN multi-homing PRs
+      await more reviewers
+  - name: Phoenixwing
+    at: 315
+    use: SRv6 initiative opened 53 PRs across nine areas, merged 46, and now targets the 2605 SONiC release
+      after missing 2411
+  - name: FRRouting
+    at: 869
+    use: A merged SRv6 PR was backed out over complexity, prompting RIB/FIB separation; proposal rotates
+      maintainers from 12 to 6 months
+  - name: Linux kernel
+    at: 730
+    use: Kernel changes for VxLAN multi-homing were the easiest part, with strong upstream support, unlike
+      the SONiC side
+  - name: VPP
+    at: 991
+    use: Alibaba favors chip-emulated virtual SONiC over VPP-based testing for control-plane tests; Cisco
+      says both approaches complement each other
+  - name: TRex
+    at: 1164
+    use: Named with PTF as a packet-injection tool for control-plane tests that need only about 1k PPS
+      in the emulated environment
+  - name: PTF
+    at: 1164
+    use: Used with T-Rex to inject packets for control-plane tests at roughly 1k PPS in the chip-emulated
+      virtual SONiC
+Unifying P4 with eBPF and DPDK via XDP2:
+  video: FF4MoinLnDM
+  projects:
+  - name: XDP2
+    at: 301
+    use: 'Announced at SIGCOMM: compilers and a domain-specific IR let one datapath program run unmodified
+      on hardware, eBPF and DPDK targets'
+  - name: eBPF
+    at: 1032
+    use: One of three datapath contenders; kernel-offload proposal compiles one program into eBPF for
+      the kernel and P4 for the device
+  - name: XDP
+    at: 367
+    use: One of the three programmable datapath contenders, paired with eBPF, that XDP2 sits above as
+      a convergence layer
+  - name: DPDK
+    at: 145
+    use: One of three datapath contenders, cited as very popular for ease of use and supported as an XDP2
+      backend target
+  - name: Linux kernel
+    at: 758
+    use: Offloads beyond checksum, RSS and TSO never became ubiquitous because the kernel cannot trust
+      what a NIC runs
+  - name: P4TC
+    at: 908
+    use: Prior effort bringing P4 into the kernel via TC; a long shot needing 10,000 kernel lines and
+      not adopting eBPF
+  - name: P4C
+    at: 643
+    use: A modified version compiles P4 parser snippets into the parser IR; a rough proof of concept exists
+      in early development
+  - name: LLVM
+    at: 488
+    use: The XDP2 intermediate representation is not just LLVM IR; it keeps domain-specific constructs
+      like parsers, tables and accelerators
+Accurate Cable Length Measurement for Optimized Data Center Networking:
+  video: Y0iNL4kbusY
+  projects:
+  - name: SAI
+    at: 847
+    use: Proposes an extension that triggers cable-length detection on every link-up and lets the NOS
+      read the cached value
+'New Strategic Initiative: Open Cluster Designs for AI':
+  video: g2nTybJ9arc
+  projects:
+  - name: SONiC
+    at: 740
+    use: 'Recommended switch NOS for GPU clusters: it only has to do RDMA and already packs ASIC-specific
+      congestion-management features'
+  - name: OpenBMC
+    at: 651
+    use: Recommended whenever a baseboard management controller is present, including specialized variants
+      for XPU chips from NVIDIA or AMD
+  - name: Open Rack v3
+    at: 637
+    use: One of the two rack types, with MGX, that the designs build on; its power shelves get management
+      component profiles
+  - name: OpenRMC
+    at: 660
+    use: Recommended whenever a rack management controller is present, as part of the Redfish-based management
+      framework
+Methodology and Observation of Congestion Control Impact on MoE Training Job Completion Time:
+  video: nLSDrgvu-qw
+  projects: []
+'Firefly: Scalable, Ultra-Accurate Clock Synchronization for Datacenters':
+  video: 1JEyqble_pQ
+  projects: []
+'XASM: A Foundation to Program the X2 With P4':
+  video: 0ZcDdCPdULU
+  projects:
+  - name: XASM
+    at: 612
+    use: Assembly language that links every programmable X2 element into one symbolic program with whole-program
+      checks, and underpins the P4 compiler
+  - name: P4
+    at: 670
+    use: Chosen as the high-level language for X2; its headers, parsers, tables and control-plane interface
+      map onto XASM, the compiler's target
+  - name: XISA
+    at: 159
+    use: Open instruction set architecture behind X2, described as the industry's first open switch ISA,
+      letting anyone program the hardware directly
+  - name: XDE
+    at: 539
+    use: Development environment planned to make ISA-level programming easier and catch mistakes like
+      mismatched parser and MAP code early
+  - name: XDP
+    at: 73
+    use: Mentioned as a possible additional language, besides P4, that could compile down to XASM

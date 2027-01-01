@@ -1,0 +1,335 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Matryoshka: Realizing Hyperscale Data Center Network Design for the AI Era':
+  video: e8St497tql8
+  projects:
+  - name: FBOSS
+    at: 287
+    use: Meta's in-house switching platform, cited among the diverse vendor and hardware targets whose
+      configs the system must generate
+  - name: Apache Thrift
+    at: 453
+    use: Network design specs are declared as Thrift-based definitions of topology, addressing, routing
+      policy and hardware, version-controlled and validated
+'OpenOptics: Enabling Open Research and Implementation of Optical Data Center Networks':
+  video: DJ33HHI8xnw
+  projects:
+  - name: OpenOptics
+    at: 241
+    use: Open-source framework decoupling optical DCN software from hardware, with Python APIs generating
+      time-flow tables for testbed, emulation and simulation backends
+  - name: RotorNet
+    at: 174
+    use: Its near-ten-year hardware-to-software development cycle motivates the framework; the reimplementation
+      matches the original paper's latency trend
+  - name: Opera
+    at: 787
+    use: Traffic-oblivious architecture using direct routing, whose throughput trails traffic-aware designs
+      because testbed circuits are available only half the time
+  - name: ns-3
+    at: 269
+    use: Simulation backend that lets researchers explore optical DCN designs on a single laptop without
+      physical hardware
+  - name: Mininet
+    at: 269
+    use: Emulation backend for single-laptop exploration of optical DCN implementations, also suggested
+      for classroom education on the topic
+  - name: Gloo
+    at: 765
+    use: Its ring-reduce benchmark compares throughput across optical architectures on the physical testbed
+'SyncWise: Error-Aware Time Synchronization for Reconfigurable Data Center Networks':
+  video: Bah3Thx7Yew
+  projects:
+  - name: SyncWise
+    at: 702
+    use: Nodes sync only with neighbors whose predicted error bound is lower, achieving sub-10ns max error;
+      its simulator is open sourced
+  - name: Firefly
+    at: 293
+    use: Gossip-averaging baseline robust to spanning-tree disruption but without tight worst-case bounds;
+      SyncWise's max error is 2.5 times better
+'Starfish: A Topology-Routing Co-Design for Small-Scale Data Centers':
+  video: iOh9B2k6rNU
+  projects:
+  - name: Starfish
+    at: 19
+    use: Co-designs the DRing topology with adaptive routing so small data centers carry 56% more traffic
+      than equal-cost leaf-spine
+  - name: GNS3
+    at: 782
+    use: Simulator where the BGP prototype runs shortest-path routing over the VRF graph of virtual routers
+  - name: HTSim
+    at: 895
+    use: Packet-level simulator on which all the shown evaluation results are based
+'Learning to Tune Optical WANs: A Field Deployment of Noise Models in Optical Networks':
+  video: VAdVq9cBPjw
+  projects:
+  - name: GNPy
+    at: 592
+    use: Framework used to implement the Gaussian noise model of the optical network, including its EDFA
+      and Raman amplifiers
+'BURST: Seeking High-performance, Interoperability and Scalability in Soft-RDMA':
+  video: tPrNjcC67QE
+  projects:
+  - name: BURST
+    at: 448
+    use: User-space software RDMA stack that runs unmodified Verbs apps on plain Ethernet NICs at 98%
+      of 400G line rate
+  - name: SoftRoCE
+    at: 414
+    use: In-kernel software RoCE baseline whose layered control path causes high CPU overhead; BURST saves
+      over 66% CPU against it
+  - name: DPDK
+    at: 478
+    use: Powers BURST's user-space data plane for line-rate packet processing and for sending connection-manager
+      packets
+  - name: Linux kernel
+    at: 414
+    use: Its TCP/IP stack is the inefficient fallback for non-RNIC-to-RNIC traffic and serves as a comparison
+      baseline
+'CCC: Re-architecting Delay-based Congestion Control in Datacenter Networks':
+  video: 9NWJ8MiRq30
+  projects:
+  - name: DPDK
+    at: 813
+    use: Used to implement the CCC prototype with lightweight equation computation and minimal per-connection
+      state, easing porting to real hardware
+'OSCAR: O(1)-Step Convergence and Readily-deployable Congestion Control':
+  video: 8voPBT2xIRY
+  projects:
+  - name: OSCAR
+    at: 694
+    use: Congestion control that converges in one or two steps on commodity hardware, using delay and
+      delay gradient instead of INT
+  - name: DPDK
+    at: 986
+    use: Framework used to implement OSCAR and competing congestion controls for the CPU overhead comparison
+'Bifrost: Alibaba''s Next-Generation VPC Network with High-Performance Multipath Reliable Transport':
+  video: L5GYcMK18mI
+  projects:
+  - name: Bifrost
+    at: 18
+    use: Alibaba's next-generation VPC network that moves reliable, RTT-aware multipath transport into
+      the host network stack, transparent to tenants
+  - name: Redis
+    at: 905
+    use: Cited as a tail-latency-sensitive service whose tail latency Bifrost cut 242x at the 99th percentile
+      in production
+  - name: NGINX
+    at: 905
+    use: Bifrost deployment reduces its tail latency by 26.3 times in Alibaba Cloud production
+'ZooRoute: Enhancing Cloud-Scale Network Reliability via Candidate Path Provisioning and Overlay Proactive Rerouting':
+  video: NKXrwJ854cc
+  projects:
+  - name: traceroute
+    at: 53
+    use: Cited as a telemetry tool that detects failures quickly, while diagnosis and repair by on-call
+      engineers remain slow
+'Express Lane to Efficiency and Reliability: Multi-Dimensional Control in Meta’s Express Backbone Network':
+  video: IiU7_EtXKVk
+  projects: []
+Offloading Cloud Network Services at Production Scale with SONiC DASH SmartSwitch:
+  video: QWYJG4D6dL8
+  projects:
+  - name: SONiC DASH
+    at: 396
+    use: Vendor-neutral APIs compatible with SAI that model stateful cloud services as a fixed pipeline,
+      open-sourced for community development
+  - name: SONiC
+    at: 36
+    use: The SmartSwitch system is built on it, and DASH is fully open source under the SONiC Foundation
+  - name: SAI
+    at: 404
+    use: DASH APIs are built compatible with it, and generated DASH API headers are merged into it as
+      standard
+  - name: P4 behavioral model
+    at: 584
+    use: Developers run the P4 behavior model on it to write test cases earlier in the development timeline
+'KRAKENGUARD: Towards Fine-Grained eBPF Isolation':
+  video: dMDetmCEmJc
+  projects:
+  - name: KrakenGuard
+    at: 520
+    use: 'The talk''s own open-source tool: a trusted user-space eBPF manager that enforces fine-grained
+      JSON policies via symbolic execution at load time'
+  - name: Katran
+    at: 861
+    use: Evaluated with policies restricting its programs to reading only packet header bytes, with no
+      access to payload data
+  - name: Electrode
+    at: 843
+    use: eBPF framework for accelerating distributed protocols like Paxos; analyzed with conditional policies
+      tied to packet destination ports
+  - name: Cilium
+    at: 96
+    use: Cited as a project whose growth reflects rising eBPF use in shared cloud and Kubernetes environments
+  - name: KubeArmor
+    at: 104
+    use: Named among projects that have grown as eBPF usage increases in shared cloud environments
+  - name: Pixie
+    at: 104
+    use: Named among projects that have grown as eBPF usage increases in shared cloud environments
+  - name: Unimog
+    at: 82
+    use: Cloudflare's system cited as relying on in-kernel eBPF programs for real data-plane functionality
+      at hyperscaler scale
+'HybridMesh: A Hardware-software Hybrid Approach for Accelerating Service Mesh Ingress':
+  video: yri05pdgdMw
+  projects:
+  - name: Istio
+    at: 205
+    use: 'Its ingress gateway was profiled: traffic analysis and matching alone take about 39% of total
+      CPU cycles'
+  - name: Ingress NGINX
+    at: 714
+    use: Baseline software gateway whose throughput drops sharply as policies are added because CPU cost
+      grows per policy
+  - name: HAProxy
+    at: 686
+    use: Base for the CPU-side node stack, extended with a custom HTTP filter for metadata-based routing
+  - name: DPDK
+    at: 671
+    use: The SmartNIC stack runs as a DPDK application on ARM cores with regex and crypto offloaded to
+      hardware
+  - name: Kubernetes
+    at: 268
+    use: Testbed where one URI-routing policy through the gateway already halved throughput and doubled
+      latency
+  - name: NGINX
+    at: 282
+    use: Runs as the backend pods that the URI-routing policy distributes packets across in the experiment
+DDoS Detection at the Scale of One Hundred Tbps:
+  video: MvWM_fLA6Lo
+  projects: []
+'In Link We Trust: BFT at the Speed of CFT using Switches':
+  video: LWnWS-fRmU0
+  projects:
+  - name: SwitchBFT
+    at: 396
+    use: Proposed BFT protocol trusting a programmable switch to authenticate packet sources and sequence
+      messages, matching CFT speed without signatures
+  - name: NOPaxos
+    at: 810
+    use: CFT baseline using the switch as a sequencer; SwitchBFT matches its replication performance while
+      also tolerating Byzantine servers
+  - name: MinBFT
+    at: 817
+    use: Baseline BFT protocol using SGX as its trusted component; performs slightly worse than SwitchBFT
+      in replication benchmarks
+  - name: NeoBFT
+    at: 817
+    use: Baseline running cryptography on an FPGA switch; unable to recover some messages under high packet-drop
+      rates
+'CrossCheck: Input Validation for WAN Control Systems':
+  video: UFaw66muKOo
+  projects:
+  - name: CrossCheck
+    at: 591
+    use: Validates WAN controller inputs against redundancy-repaired telemetry; a month in shadow mode
+      caught a real bug with zero false positives
+Defending against Traffic Analysis Attacks with Flexible In-Network Obfuscation:
+  video: bXGpPqtsv-I
+  projects:
+  - name: Securitas
+    at: 208
+    use: 'The talk''s own tool: learned packet fragmentation and small-TTL packet insertion cut attack
+      accuracy 96% with 42x less bandwidth'
+'Iris: Expressive Traffic Analysis for the Modern Internet':
+  video: NqssEbw7N50
+  projects:
+  - name: Iris
+    at: 339
+    use: Compiles user-defined Rust filters, data types and callbacks into one optimized runtime that
+      eliminates redundant work across concurrent analysis tasks
+  - name: Retina
+    at: 309
+    use: 'Prior work from the speakers'' group with one analysis function and rigid pipeline: TLS handshakes
+      or DNS transactions, not both'
+  - name: DPDK
+    at: 79
+    use: Packet processing framework researchers could build an experiment-specific system over, though
+      the talk says you would not want to
+  - name: Zeek
+    at: 934
+    use: Systems based on it reached a few gigabits per second versus Iris's 100 Gbps on a few cores
+  - name: Wireshark
+    at: 500
+    use: Its domain-specific filter syntax is cited as unable to express the custom filters the video
+      inference example needs
+  - name: LLVM
+    at: 672
+    use: 'Its basic blocks are the analogy for Iris state transitions: single entry and exit points with
+      no internal branching'
+A Composable Emulation Framework for Whitebox Switches:
+  video: cJYeK_msai8
+  projects:
+  - name: SONiC
+    at: 224
+    use: Tencent ships a new open-source SONiC release monthly; MirSwitch reuses this production control
+      plane to catch control-plane bugs
+  - name: VPP
+    at: 424
+    use: Extended into 'eVPP' as MirSwitch's data plane, with its ECMP hash modified to match the target
+      forwarding chips
+  - name: SAI
+    at: 346
+    use: Its requests are translated to eVPP calls by a semantic adapter using one-to-many and many-to-one
+      mappings with dependency tracking
+  - name: P4 behavioral model
+    at: 1096
+    use: Earlier SONiC emulator baseline; MirSwitch forwards 2.2x faster and engineers found it hard to
+      derive their switch from
+  - name: Linux kernel
+    at: 179
+    use: SONiC-VS relies on its protocol stack, causing iptables rule conflicts such as DHCP relay entries
+      clashing with ACLs
+'From Bits to Tokens: Knowledge-Driven Generative Communication of Multimodal Data':
+  video: 7MA8veJWNNk
+  projects:
+  - name: KDC
+    at: 514
+    use: Sends semantic tokens instead of raw bits, wrapping JPEG/H.264 codecs and keeping roughly 3x
+      task accuracy under 10% packet loss
+'SPLIDT: Partitioned Decision Trees for Scalable Stateful Inference at Line Rate':
+  video: cFieTAipDco
+  projects:
+  - name: SPLIDT
+    at: 976
+    use: Partitions decision trees so subtrees use their own features, supporting 5x more stateful features
+      at line rate with negligible recirculation
+  - name: NetBeacon
+    at: 892
+    use: State-of-the-art baseline for in-switch decision-tree inference; SPLIDT beats its F1 score at
+      every supported flow count
+  - name: LEO
+    at: 892
+    use: Second state-of-the-art baseline; SPLIDT matches its flow-level time to detection while supporting
+      more features and higher F1
+  - name: Hadoop
+    at: 835
+    use: One of two data center traffic environments whose traces show SPLIDT needs negligible recirculation
+      bandwidth
+'Eywa: Automating Model-Based Testing using LLMs':
+  video: ddYbCjDXntg
+  projects:
+  - name: Eywa
+    at: 190
+    use: Open-source Python library combining LLMs with model-based and differential testing; found 33
+      unique bugs across 16 implementations
+  - name: CoreDNS
+    at: 611
+    use: Eywa found it sends a wrong, out-of-zone authority section in NXDOMAIN responses, risking resolver
+      cache poisoning
+  - name: FRRouting
+    at: 719
+    use: One of several BGP implementations where Eywa found a confederation bug where mismatched eBGP/iBGP
+      session attempts break connectivity
+  - name: Batfish
+    at: 728
+    use: Named as an implementation that already resolved and corrected the BGP confederation bug Eywa's
+      tests exposed
+  - name: KLEE
+    at: 198
+    use: Symbolic execution engine that Eywa feeds LLM-generated models into to derive test cases

@@ -1,0 +1,194 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'SCION: What Is It, Who’s Using It, and Why Should We Care?':
+  video: mMmSErFYNsY
+  projects:
+  - name: SCION
+    at: 28439
+    use: Authenticates path segments so endpoints or gateways can switch paths; Swiss finance and health
+      networks already run it in production
+  - name: SCIONLab
+    at: 28972
+    use: Free testbed with a downloadable SCION router virtual machine for probing paths and trying a
+      SCION IP gateway
+'Building Network Resilience in an Age of Fragile Systems: Operational Lessons for Greece':
+  video: mMmSErFYNsY
+  projects: []
+? 'AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region
+  Cloud Deployments'
+: video: mMmSErFYNsY
+  projects:
+  - name: Kubernetes
+    at: 5265
+    use: Named as the basis of EKS, which the Athens Local Zone offers so container-based environments
+      can run locally
+'One bad device, a hundred blocked neighbours: NAT pools on reputation lists':
+  video: mMmSErFYNsY
+  projects: []
+Coherent Metro Optical Lambda-Switched Network Modeling:
+  video: mMmSErFYNsY
+  projects:
+  - name: GNPy
+    at: 27585
+    use: Its physics engine simulated the passive-filter metro designs, with the LLM iterating 576 filter
+      combinations to find an optimal one
+  - name: SQLite
+    at: 27814
+    use: Suggested as a small database behind Python scripts for keeping track of the wavelength plan
+  - name: Prometheus
+    at: 28308
+    use: Cited as an example system to stream router telemetry such as signal-to-noise ratio and pre-FEC
+      bit error rate into
+BGP-related software in the Debian ecosystem:
+  video: mMmSErFYNsY
+  projects:
+  - name: Debian
+    at: 21297
+    use: Marco's packaging makes BGP daemons and RPKI validators work out of the box, sandboxed, with
+      backports for stable
+  - name: BIRD
+    at: 22173
+    use: Package taken over a year ago; upstream now issues bug-fix point releases that Marco keeps shipping
+      to Debian stable
+  - name: rpki-client
+    at: 21639
+    use: Maintained in Debian; C validator from OpenBSD with all modern RPKI features, but needs StayRTR
+      to speak RTR
+  - name: Routinator
+    at: 21615
+    use: Used by about 75% of validators, a monoculture risk; cannot be packaged in Debian because Rust
+      vendors specific library versions
+  - name: FORT Validator
+    at: 21706
+    use: Development slowed after funding ended; lacks recent RPKI features, has stability problems, and
+      awaits a rewrite release
+  - name: StayRTR
+    at: 21546
+    use: Maintained RTR daemon that replaced abandoned GoRTR; in Debian, installing it alongside rpki-client
+      just works
+  - name: OpenBGPD
+    at: 20995
+    use: BGP routing daemon that Marco maintains in Debian, alongside BIRD 2 and 3
+  - name: FRRouting
+    at: 21001
+    use: Not maintained by Marco; packaged in Debian directly by one of its upstream developers
+  - name: ExaBGP
+    at: 21008
+    use: Packaged in Debian by others and, like FRR, well maintained there
+  - name: bgpq4
+    at: 21008
+    use: Also packaged and well maintained in Debian, though not by Marco
+  - name: Ubuntu
+    at: 21383
+    use: Downstream of Debian; its BGP packages get no bug fixes until the next release since they earn
+      no revenue
+  - name: systemd
+    at: 21103
+    use: Its security features sandbox all the packaged daemons, complicating privilege escalation even
+      after a catastrophic bug
+  - name: OpenBSD
+    at: 22232
+    use: Home of rpki-client and rtrd, but by choice writes non-portable software that others must port
+      to Linux
+  - name: rtrd
+    at: 22226
+    use: New OpenBSD RTR daemon tied to rpki-client; packaging it requires someone to port it to Linux
+      first
+  - name: rpki-prover
+    at: 21763
+    use: Haskell validator by a RIPE NCC employee; packaging it would require many Haskell libraries,
+      so it stays unpackaged
+  - name: GoRTR
+    at: 21541
+    use: Abandoned Cloudflare RTR server, replaced by StayRTR
+  - name: OctoRPKI
+    at: 21497
+    use: Cloudflare's RPKI validator, abandoned and no longer developed
+  - name: RIPE NCC RPKI Validator
+    at: 21484
+    use: Java validator that is long dead; nobody should use it anymore
+  - name: Fedora
+    at: 22561
+    use: Shares Debian's unsolved problem of packaging Rust software that vendors specific library versions
+  - name: Prometheus
+    at: 21662
+    use: rpki-client can export metrics to it for observability
+Next-gen data management platform for Design-Driven Automation:
+  video: mMmSErFYNsY
+  projects:
+  - name: Infrahub
+    at: 12959
+    use: Open-core data management platform storing customer and resource facing services with schema,
+      generators, artifacts, branching and CI checks
+  - name: Ansible
+    at: 13220
+    use: Cited as the typical starting point where teams generate device configs without storing the input
+      data
+  - name: Git
+    at: 13357
+    use: Described as a common GitOps approach to service data that fails at querying and exchanging data
+  - name: OpenConfig
+    at: 13891
+    use: Given as an example of an artifact payload Infrahub can generate alongside textual configurations
+'Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education':
+  video: mMmSErFYNsY
+  projects:
+  - name: Kubernetes
+    at: 4064
+    use: Runs the cloud and inference side of the platform while Slurm handles HPC, all behind one user
+      entry point
+  - name: Slurm
+    at: 4058
+    use: Handles the HPC training side, where users can also log in over SSH and jobs queue for resources
+  - name: Kubeflow
+    at: 3905
+    use: Orchestrates user jobs in the platform architecture, next to the web UI for hosted LLMs
+  - name: Waldur
+    at: 3921
+    use: Handles project accounting and resource allocation; agents built on it manage provisioning and
+      budget monitoring
+  - name: GitLab
+    at: 3940
+    use: Serves as the interface through which users access Git LFS snapshots of their work
+  - name: Git LFS
+    at: 3936
+    use: Stores snapshots of everything users do on the platform, exposed to them through GitLab
+  - name: Git
+    at: 4355
+    use: Provides the shared infrastructure for saving models and data across the HPC and cloud sides
+  - name: Lustre
+    at: 3346
+    use: File system of the Daedalus supercomputer in Lavrio, which is undergoing final tests
+  - name: MLflow
+    at: 4389
+    use: Cited as the model for the ML pipelines users can build on the platform
+ASPA - Autonomous System Provider Authorisation:
+  video: mMmSErFYNsY
+  projects:
+  - name: BIRD
+    at: 20816
+    use: Routing software named as already supporting ASPA verification, so IXPs running it should have
+      coverage
+  - name: OpenBGPD
+    at: 20816
+    use: Cited alongside BIRD as routing software with ASPA support, so IXPs should already be covered
+  - name: RIPE Database
+    at: 19690
+    use: Example internet routing registry holding prefix and aut-num objects that operators pull to build
+      filters in a scalable way
+Colt updates – Network Expansion to Greece:
+  video: mMmSErFYNsY
+  projects: []
+IPduh – Request for Comments:
+  video: mMmSErFYNsY
+  projects:
+  - name: IPduh
+    at: 29161
+    use: Lookup engine for IPs, ASNs and domains answering millions of queries monthly; speaker seeks
+      partners to rebuild it in Athens
+  - name: Model Context Protocol
+    at: 30179
+    use: Named among outputs the future stable API should offer, alongside YAML and JSON; the current
+      API is unstable

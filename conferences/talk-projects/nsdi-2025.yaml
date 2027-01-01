@@ -1,0 +1,306 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'ONCache: A Cache-Based Low-Overhead Container Overlay Network':
+  video: E4mltBgMPjI
+  projects:
+  - name: ONCache
+    at: 224
+    use: Caches invariant per-flow overlay results in eBPF maps so later packets skip the overlay stack,
+      reaching near-bare-metal throughput; open-sourced
+  - name: Antrea
+    at: 705
+    use: Overlay baseline built on OVS whose datapath overhead ONCache replaces, significantly reducing
+      CPU on egress and ingress paths
+  - name: Slim
+    at: 179
+    use: Prior socket-replacement design; poor UDP compatibility and extra service discovery leave its
+      connection creation rate 3x below ONCache
+  - name: Cilium
+    at: 266
+    use: Profiled with Antrea; overlay network processing consumes nearly half of CPU time on both egress
+      and ingress paths
+  - name: Open vSwitch
+    at: 712
+    use: Its datapath overhead in the Antrea baseline is replaced by lightweight eBPF cache queries and
+      header modifications
+  - name: Linux kernel
+    at: 505
+    use: Runs the container overlay network stack; ONCache avoids modifying its code by hooking eBPF programs
+      at runtime
+  - name: PostgreSQL
+    at: 867
+    use: Evaluated as a real-world application, with benefits in latency, transaction rate and CPU utilization
+  - name: NGINX
+    at: 867
+    use: Evaluated as a real-world application, showing benefits in latency, transaction rate and CPU
+      utilization
+  - name: Redis
+    at: 39
+    use: Cited as an example distributed application that containers deploy, motivating container networking
+      research
+  - name: Apache Spark
+    at: 39
+    use: Cited as an example distributed application deployed with containers
+Mitigating Scalability Walls of RDMA-based Container Networks:
+  video: s_zQhJuQL7Y
+  projects:
+  - name: Open vSwitch
+    at: 688
+    use: Suffers lookup misses and mistakenly deletes offloaded flows when RNIC flow counters are not
+      updated, forcing traffic through software
+'eTran: Extensible Kernel Transport with eBPF':
+  video: zb1lNTPxlrc
+  projects:
+  - name: eTran
+    at: 620
+    use: Implements DCTCP-style TCP and Homa as eBPF programs plus an AF_XDP userspace library; the code
+      is open source
+  - name: Homa
+    at: 707
+    use: Implemented in eTran as a connectionless, receiver-driven RPC transport; eTran achieves 7.5x
+      lower P99 latency than Linux Homa
+  - name: Linux kernel
+    at: 749
+    use: Transport proposals take years to merge into it; eTran extends its eBPF subsystem and runs on
+      a customized kernel
+  - name: TAS
+    at: 743
+    use: Kernel-bypass TCP/IP stack used as a TCP baseline; eTran's in-kernel TCP throughput is only slightly
+      worse
+  - name: Memcached
+    at: 756
+    use: The key-value store application in the evaluation is modeled after it
+  - name: CloudLab
+    at: 749
+    use: Its bare-metal machines hosted the evaluation, running a customized Linux kernel
+Everything Matters in Programmable Packet Scheduling (PACKS):
+  video: 6g8Zfx3YRFE
+  projects:
+  - name: PACKS
+    at: 725
+    use: First scheduler to approximate both PIFO admission and scheduling at line rate, cutting drops
+      60% and inversions 7x versus SP-PIFO
+  - name: SP-PIFO
+    at: 254
+    use: Prior 2020 work mapping ranks onto strict priority queues to approximate PIFO scheduling, but
+      it leaves admission uncontrolled
+  - name: AIFO
+    at: 355
+    use: Prior scheme using a single FIFO queue plus admission control, so it cannot prioritize packets
+      and misorders important traffic
+Securing Public Cloud Networks with Efficient Role-based Micro-Segmentation (ZTS):
+  video: iw6hx-fYkVM
+  projects:
+  - name: Apache Flink
+    at: 901
+    use: Streaming-pipeline baseline for graph generation; ZTS costs one-third as much and is 7.5x faster,
+      so 21x more cost-effective
+  - name: Apache Spark
+    at: 910
+    use: Named as a less enterprise-ready alternative; Flink was chosen as the comparison baseline instead
+'PreAcher: Secure and Practical Password Pre-Authentication by Content Delivery Networks':
+  video: FNBlFzI1RZE
+  projects:
+  - name: PreAcher
+    at: 229
+    use: Combines OPRF with locality-sensitive hashing so a CDN filters wrong-password login floods without
+      learning passwords; deployable unilaterally by web developers
+Achieving Wire-Latency Storage Systems by Exploiting Hardware ACKs (Juneberry):
+  video: aGcI3wfMVpo
+  projects:
+  - name: Juneberry
+    at: 672
+    use: 'Communication framework implementing Ordered Queue: clients mark requests non-externalizing
+      and use the NIC''s hardware ACK as the commit signal'
+  - name: Memcached
+    at: 792
+    use: Set operations commit in one round trip via hardware ACK; median latency fell up to 90% on Twitter
+      caching workloads
+  - name: pmemkv
+    at: 833
+    use: Persistent key-value store evaluated with Juneberry; write-heavy workloads saw lower median latency,
+      read-heavy saw higher from persistent-memory queues
+  - name: RocksDB
+    at: 286
+    use: Its put, delete and merge operations are cited as non-externalizing interfaces that can run asynchronously
+      on the server CPU
+  - name: eRPC
+    at: 814
+    use: RPC baseline; Juneberry's Memcached integration reduced median latency by up to 90% against it
+Suppressing BGP Zombies with Route Status Transparency (RoST):
+  video: wjojTE0LPkI
+  projects:
+  - name: CAIDA AS Relationships
+    at: 783
+    use: Used to simulate the internet topology when evaluating RoST's detection of withdrawal suppression
+      under partial adoption
+'From Address Blocks to Authorized Prefixes: Redesigning RPKI ROV with a Hierarchical Hashing Scheme':
+  video: WuRsC_IO2R0
+  projects:
+  - name: H²-ROV
+    at: 670
+    use: Hierarchical hashing ROV validator that cut ROV-induced BGP convergence delay 13.4% to 64.7%
+      in emulation using 21.1 MB combined memory
+  - name: FRRouting
+    at: 698
+    use: Software router used to verify the design by modifying only the PDU handler and the route origin
+      validator
+  - name: BIRD
+    at: 705
+    use: Second software router in which the validator was integrated, again touching only two modules
+  - name: ROVista
+    at: 102
+    use: Measurement data cited showing only 27% of ASes have adopted ROV after years of effort, growing
+      slowly
+  - name: AS Rank
+    at: 808
+    use: Source of a top-100 AS topology among the 12 topologies used to emulate ROV-induced BGP convergence
+      delay
+Efficient Direct-Connect Topologies for Collective Communications:
+  video: 7_do4KYNpLo
+  projects:
+  - name: SCCL
+    at: 425
+    use: Cited as a 2021 schedule generator using an SMT solver; as a baseline it struggles once topologies
+      reach 30–64 nodes
+  - name: TACCL
+    at: 425
+    use: NSDI '23 baseline using mixed-integer linear programming; BFB beats its schedule quality on hypercubes
+      and tori and scales beyond it
+'Pyrrha: Congestion-Root-Based Flow Control to Eliminate Head-of-Line Blocking in Datacenter':
+  video: _2yUbst0PF4
+  projects:
+  - name: Pyrrha
+    at: 532
+    use: Proposed protocol isolating only flows through an elected congestion root; Tofino 2 prototype
+      uses 40% of memory for 10,000 hosts
+'NDD: A Decision Diagram for Network Verification':
+  video: 9Ni6Z7qKGV4
+  projects:
+  - name: NDD
+    at: 428
+    use: New open-source Network Decision Diagram library, built on two BDD libraries, that cuts redundant
+      nodes, deep recursions and equivalence-class explosion
+  - name: AP Verifier
+    at: 713
+    use: Ported to NDD with minor source changes; its NDD version ran five orders of magnitude faster
+      than the BDD version on pairwise reachability
+  - name: APT
+    at: 729
+    use: Data-plane verifier run on a synthesized VXLAN data-center network as a baseline against the
+      NDD-based AP Verifier
+  - name: Batfish
+    at: 713
+    use: Control-plane verifier ported to NDD; speedup was modest because it encodes only a single destination
+      IP field
+  - name: Minesweeper
+    at: 794
+    use: BDD-based control-plane verifier ported to NDD; ran two orders of magnitude faster on fat-tree
+      BGP networks
+  - name: Veriflow
+    at: 126
+    use: Cited as using a multi-dimensional trie for equivalence classes, which cannot merge non-adjacent
+      ranges the way BDDs can
+  - name: CUDD
+    at: 698
+    use: One of two existing BDD libraries on which the NDD library implementation was built
+  - name: JavaBDD
+    at: 698
+    use: The second BDD library used as a base for the open-source NDD implementation
+Efficient Multi-WAN Transport for 5G with OTTER:
+  video: XyRga-31O2g
+  projects:
+  - name: OTTER
+    at: 388
+    use: Co-optimizes paths and destinations for 5G flows across operator and cloud WANs, averaging 13%
+      more throughput and 15% lower latency
+'Mutant: Learning Congestion Control from Existing Protocols via Online Reinforcement Learning':
+  video: HFTkgrQ4wfk
+  projects:
+  - name: Mutant
+    at: 230
+    use: Online reinforcement-learning congestion control that live-switches among existing in-kernel
+      TCP algorithms, maximizing throughput over delay without offline training
+  - name: Linux kernel
+    at: 247
+    use: Runs Mutant's protocol manager as a pluggable congestion-control module that swaps existing in-kernel
+      algorithms and preserves their state variables
+  - name: Pantheon
+    at: 748
+    use: Testbed used with the mahimahi emulator to evaluate Mutant on emulated cellular and wired network
+      scenarios
+  - name: mahimahi
+    at: 748
+    use: Network emulator used to tweak bandwidth, RTT and buffer sizes for cellular and wired experiments
+  - name: FABRIC
+    at: 944
+    use: Reserved machines across the United States and Europe for intra- and intercontinental real-world
+      experiments against ML-based congestion control
+  - name: iperf3
+    at: 756
+    use: Sessions used to generate traffic as baselines in the Pantheon and emulator experiments
+Towards Energy Efficient 5G vRAN Servers (RENC):
+  video: YLVl1wo3Ifw
+  projects:
+  - name: RENC
+    at: 435
+    use: 'The talk''s system: lowers CPU frequency during low-load 50 ms intervals to keep 10% deadline
+      slack, saving 30% server power'
+  - name: eBPF
+    at: 556
+    use: Powers slack measurement of interrupt-driven vRAN threads by hooking user/kernel mode transitions,
+      with no new kernel functionality
+  - name: srsRAN
+    at: 994
+    use: Popular open-source RAN into which the talk's instrumentation system was integrated and released
+      as open source
+  - name: Linux kernel
+    at: 832
+    use: Runs with real-time patches as the base OS on the telco-grade servers used for the vRAN evaluation
+'Quicksand: Harnessing Stranded Datacenter Resources with Granular Computing':
+  video: w6N8w4LCSaU
+  projects:
+  - name: Quicksand
+    at: 299
+    use: Open-sourced granular programming framework that decomposes applications into compute and memory
+      procklets so schedulers can fill stranded resource gaps
+  - name: Nu
+    at: 189
+    use: Granular programming system with procklets that Quicksand extends; as a baseline its coupled
+      units cannot use stranded memory, halving throughput
+  - name: Hermit
+    at: 912
+    use: State-of-the-art memory disaggregation baseline that pages stranded memory across servers but
+      pays paging overhead, 17% lower throughput than Quicksand
+The Benefits and Limitations of User Interrupts for Preemptive Userspace Scheduling:
+  video: Pqn272oHDII
+  projects:
+  - name: Aspen KB
+    at: 468
+    use: Kernel-bypass scheduler that preempts only when tasks wait, avoiding over 70% of preemptions
+      and gaining 30% throughput over non-preemptive execution
+  - name: Aspen Go
+    at: 482
+    use: Adds user-interrupt preemption to the Go runtime with minimal changes; infrequent network polling
+      and costly context switches limit its benefits
+  - name: Concord
+    at: 282
+    use: Compiler-instrumentation preemption baseline whose polling overhead beats user interrupts only
+      at small quanta; loop instrumentation slows matrix multiply by 25%
+  - name: RocksDB
+    at: 848
+    use: Second application evaluated in the paper, where user interrupts achieve over 50% higher throughput
+      than non-preemptive execution
+  - name: BadgerDB
+    at: 872
+    use: Application used to evaluate Aspen Go, where user-interrupt preemption shows only limited tail-latency
+      benefits
+  - name: io_uring
+    at: 897
+    use: Named as a faster network stack that could unlock more user-interrupt benefits for Aspen Go
+  - name: Linux kernel
+    at: 525
+    use: Its scheduler preempts every few milliseconds, too coarse for microsecond-scale head-of-line
+      blocking

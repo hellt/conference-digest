@@ -1,0 +1,229 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+LON2 Network Refresh:
+  video: _4ZZImbGu6g
+  projects: []
+Hollow Core Fibre - Nothing is better than glass for guiding light:
+  video: -xVyeopGlp4
+  projects: []
+Which in my switch? LPO, CPO, XPO optics. What are they, when to use:
+  video: OiJrMbJSNhI
+  projects: []
+Understanding and optimising transceiver efficiency using internal metrics for improved power savings:
+  video: LcyrmUooBoA
+  projects:
+  - name: SONiC
+    at: 303
+    use: Speaker hopes the open-source community, even via SONiC, will add support for reading VDM diagnostic
+      values from transceivers
+  - name: iperf3
+    at: 1554
+    use: Not needed for cable checks, since enabling PRBS on transceivers tests links independently of
+      network gear
+Data Signal-Based Distributed Fibre Optic Sensing:
+  video: Dzgv73Z_q1Y
+  projects: []
+'When UK Traffic Takes an Unplanned Detour: Routing Security for the UK Peering Community':
+  video: dXdWl9ZkpS0
+  projects:
+  - name: Raven
+    at: 1240
+    use: Single binary correlating BMP feeds from any vendor's routers with RPKI and ASPA data, demoed
+      catching a hijack and leak
+  - name: Routinator
+    at: 1256
+    use: Feeds the demo live RPKI data from the ARIN and RIPE registries for route validation
+  - name: containerlab
+    at: 1200
+    use: Hosts the demo's four routers, with one playing an attacker injecting leaks and hijacks
+  - name: Grafana
+    at: 1352
+    use: Dashboards display BMP sessions and route validation counts, with webhook integration to alert
+      NOC or Slack channels
+  - name: RIPE RIS
+    at: 941
+    use: Routes gathered via BMP can be validated against it to spot divergence and alert within seconds
+  - name: FRRouting
+    at: 1161
+    use: Named as one of the router platforms, with Nokia, Cisco, Juniper and Arista, whose BMP feeds
+      the tool ingests
+Autonomous System Provider Authorisation:
+  video: JMM7HZjbgpY
+  projects:
+  - name: OpenBGPD
+    at: 1425
+    use: Given as one of the few router implementations that already support ASPA and make filtering decisions
+      on it
+  - name: BIRD
+    at: 1425
+    use: Named right after OpenBGPD as another router that already supports making ASPA validation decisions
+'SCION: Secure Path-Aware Internet Routing for Critical Infrastructures':
+  video: sEyzLrl_LIs
+  projects:
+  - name: SCION
+    at: 1180
+    use: ''
+Edge Network Evolution:
+  video: Gf_BOJN9roQ
+  projects:
+  - name: PeeringDB
+    at: 791
+    use: Meta's peering requests sign in with its credentials and automation reads records to set max-prefix
+      limits, so keep them current
+  - name: Open Compute Project
+    at: 98
+    use: Meta publishes the custom hardware designs it runs in its 100 MW+ origin data centers through
+      it
+Rethinking Network Monitoring:
+  video: jKhIKkGqRq8
+  projects:
+  - name: Telegraf
+    at: 1344
+    use: Collects SNMP and gNMI metrics, normalising and enriching them at the collector; used heavily
+      in the workshops and book
+  - name: Prometheus
+    at: 1075
+    use: Its metrics tell you what is true at the device level now, forming part of the evidence bundle
+      for automation
+  - name: Grafana
+    at: 1241
+    use: Visualisation tool that system engineering and compute teams often already run, so network teams
+      can reuse rather than build it
+  - name: Loki
+    at: 1084
+    use: Log database that contributes what just happened to the evidence bundle alongside metrics when
+      a BGP session is down
+  - name: Infrahub
+    at: 1067
+    use: Queried as the source of truth for evidence when automating a response to a BGP session that
+      is down
+  - name: NetBox
+    at: 872
+    use: Named as a well-known source of truth whose exported data should shape how operations run, not
+      just store inventory
+  - name: Nautobot
+    at: 878
+    use: Listed with NetBox and Infrahub as popular sources of truth whose data feeds monitoring and lifecycle-driven
+      telemetry
+  - name: PeeringDB
+    at: 1067
+    use: Provides the expected BGP session details pulled into the evidence bundle before automation acts
+      on an alert
+  - name: containerlab
+    at: 1564
+    use: Hosts the workshop's full lab of network devices so attendees can run the whole cycle from metric
+      collection to automation
+  - name: Grafana Mimir
+    at: 1750
+    use: Named with Thanos as a backend that already replicates and aggregates metrics hierarchically
+      for scaling across sites
+  - name: Thanos
+    at: 1750
+    use: Named with Mimir as a backend that already replicates and aggregates metrics hierarchically when
+      collectors sit near remote sources
+  - name: VictoriaMetrics
+    at: 1750
+    use: Named as the backend the speaker's own team uses among tools that replicate and aggregate metrics
+      hierarchically
+  - name: OpenTelemetry
+    at: 513
+    use: Named as one of the collection protocols a modular pipeline accommodates but a monolithic monitoring
+      tool struggles to add
+  - name: Alertmanager
+    at: 1209
+    use: Listed among stack components teams must deploy and grow themselves, which the speaker admits
+      creates real operational overhead
+  - name: InfluxDB
+    at: 1350
+    use: Named as the better-known product from the company behind Telegraf, offered to introduce the
+      collector to the audience
+  - name: Vector
+    at: 1498
+    use: A pipeline the speaker recently adopted at CoreWeave to collect and normalise logs and metrics
+      for day-two operations
+  - name: ClickHouse
+    at: 1644
+    use: Mentioned by a Jisc questioner as the store a similar NREN data-collection effort puts everything
+      into
+  - name: Kibana
+    at: 1241
+    use: Named as the Elastic-side visualisation tool that backend teams may already run and network teams
+      can reuse
+  - name: Docker Compose
+    at: 1465
+    use: A single server running one compose file of the stack can handle thousands of devices, the speaker
+      claims
+Telecoms Inventory for GPON using Kuwaiba:
+  video: gyK6saFGk-c
+  projects:
+  - name: Kuwaiba
+    at: 79
+    use: Open-source telecoms inventory from Colombia; a generated GPON network imports into it, but end-to-end
+      circuits must be added manually
+  - name: OpenStreetMap
+    at: 214
+    use: Supplied buildings and roads for areas from a Southampton suburb up to all of Hampshire, with
+      unneeded metadata deleted
+  - name: OpenNMS
+    at: 791
+    use: Used with a UK GPON provider for alarm correlation; being rebuilt as cloud-native microservices
+      to hook into the modelled network
+  - name: PostGIS
+    at: 430
+    use: Database holding imported buildings, roads and predicted network points; clustering places poles,
+      cabinets and exchanges hierarchically
+  - name: QGIS
+    at: 333
+    use: Used to visualise predicted drop points, poles, cabinets and automatically generated fibre connections
+      from the database
+  - name: Docker
+    at: 245
+    use: The whole import and prediction application is packaged as a stack of containers
+  - name: Spring Boot
+    at: 259
+    use: Application that imports the selected area's data and initialises the database schema on startup
+  - name: Swagger UI
+    at: 411
+    use: Page used to trigger infrastructure prediction for imported areas and export generated connections
+      as JSON for import
+  - name: Model Context Protocol
+    at: 165
+    use: Planned interface to feed inventory and fault-management data to AI for LLM-driven alarm correlation
+Everything is Fine and Our Automation Works Perfectly:
+  video: IBur_6W_8rE
+  projects:
+  - name: PeeringDB
+    at: 106
+    use: Proposes unique AS-sets, prefix-limit warnings and RTBH community fields, and asks operators
+      to update stale records
+  - name: NetBox
+    at: 211
+    use: Stores normalized PeeringDB organization names, and automation generates device configuration
+      from it
+  - name: RIPE RIS
+    at: 551
+    use: Cited as a public source of prefix counts PeeringDB could use to warn networks nearing their
+      prefix limits
+Evaluation of BGP Roles (RFC 9234) with the aid of an AI Assistant:
+  video: yRt_72zC9EA
+  projects:
+  - name: Junos MCP server
+    at: 283
+    use: Open-source on GitHub; exposes tools letting the LLM issue config and show commands to routers
+      over NETCONF/SSH
+  - name: Model Context Protocol
+    at: 258
+    use: Described as the technology letting an LLM call server-exposed functions to extract information
+      from and configure underlying systems
+  - name: containerlab
+    at: 1967
+    use: Questioner had an LLM build a fake worldwide network from nothing on local containerlab, taking
+      about two days
+  - name: FRRouting
+    at: 1967
+    use: Used in local containerlab as the routing software for an LLM-built fake worldwide network
+  - name: NetBox
+    at: 1652
+    use: Cited as where an LLM should look up unconfigured loopback addresses instead of making assumptions

@@ -14,6 +14,7 @@ except ImportError:  # Installed by the site's docs dependency group.
 from bs4 import BeautifulSoup
 import yaml
 
+from conferences.projects import Catalog, load_catalog
 from scripts.build_site import (
     annotate_employers,
     decorate,
@@ -26,6 +27,7 @@ from scripts.build_site import (
     render_post,
     render_tag_pages,
     render_talks,
+    talk_projects,
 )
 
 
@@ -215,6 +217,65 @@ class PostMetadataTests(TestCase):
                 entry = registry[digest.stem]
                 self.assertTrue(entry.get("description"))
                 self.assertLessEqual(len(entry["description"]), 180)
+
+
+class ProjectsMentionedTests(TestCase):
+    CATALOG = Catalog({
+        "Envoy": {"repo": "envoyproxy/envoy", "about": "Proxy"},
+        "Envoy Gateway": {"repo": "envoyproxy/gateway", "about": "Gateway"},
+        "Apache Spark": {"repo": "apache/spark", "about": "Data", "also": ["Spark"], "not": ["DGX Spark"]},
+        "Flux": {"repo": "fluxcd/flux2", "about": "GitOps", "only": ["FluxCD"]},
+        "Ray": {"repo": "ray-project/ray", "about": "AI & data"},
+        "Temporal": {"repo": "temporalio/temporal", "about": "Workflows"},
+    })
+
+    def names(self, text):
+        return [p.name for p in self.CATALOG.find(text)]
+
+    def test_longest_name_wins_and_order_is_first_mention(self):
+        self.assertEqual(self.names("Spark, then Envoy Gateway; Spark again"), ["Apache Spark", "Envoy Gateway"])
+        self.assertEqual(self.names("Envoy/Envoy Gateway"), ["Envoy", "Envoy Gateway"])
+
+    def test_ambiguous_names_need_their_own_spelling(self):
+        self.assertEqual(self.names("4x DGX Spark with a magnetic Flux"), [])
+        self.assertEqual(self.names("FluxCD-based"), ["Flux"])
+
+    def test_words_and_link_targets_are_not_mentions(self):
+        self.assertEqual(self.names("Arrays of Sparkling [data](https://x.io/Ray) github.com/Envoy"), [])
+
+    def test_speakers_and_employers_are_not_mentions(self):
+        lines = ["", "Ray Nering, Temporal", "", "- **Why**: Envoy matters."]
+        for title in ("Proxies", "Proxies - Ray Nering, Temporal"):
+            self.assertEqual([p.name for p in talk_projects(self.CATALOG, title, lines)], ["Envoy"])
+
+    def test_bad_catalog_entries_are_rejected(self):
+        for entries in (
+            {"A": {"about": "No link"}},
+            {"A": {"repo": "a/a", "about": "x", "alias": ["b"]}},
+            {"A": {"repo": "a/a", "about": "x"}, "B": {"repo": "b/b", "about": "x", "also": ["A"]}},
+        ):
+            with self.assertRaises(ValueError):
+                Catalog(entries)
+
+    def test_talk_page_lists_projects_from_writeup_and_abstract(self):
+        sections = [{"tier": "core", "heading": "Scaling proxies", "lines": ["", "A Speaker (Org)", "", "**Why:** Envoy."]},
+                    {"tier": "core", "heading": "Nothing named here", "lines": ["", "**Why:** It matters."]}]
+        prompt = ("==== PROGRAM TEXT ====\n### Scaling proxies\nSpeakers: Someone (Temporal)\n"
+                  "page: https://example.com/Spark\nWe run Ray behind Envoy.\n")
+        pages, _ = render_talks("x-2026", "X 2026", "X 2026", None, None, sections,
+                                {"Scaling proxies": ["bgp"]}, catalog=self.CATALOG, prompt=prompt)
+        page = pages[0][1]
+        block = BeautifulSoup(page[page.index("<section"):page.index("</section>")], "html.parser")
+        self.assertEqual([(a.text, a["href"]) for a in block.select("li a")],
+                         [("Envoy", "https://github.com/envoyproxy/envoy"), ("Ray", "https://github.com/ray-project/ray")])
+        self.assertEqual(block.select("li span")[1].text, "AI & data")
+        self.assertLess(page.index("**Why:**"), page.index("talk-projects"))
+        self.assertLess(page.index("talk-projects"), page.index("talk-tags"))
+        self.assertNotIn("talk-projects", pages[1][1])
+
+    def test_committed_catalog_loads(self):
+        names = [p.name for p in load_catalog().find("Cilium on K8s; T(SN)-Ray; Salt Typhoon; PyTorch Foundation")]
+        self.assertEqual(names, ["Cilium", "Kubernetes"])
 
 
 class TalkTagTests(TestCase):

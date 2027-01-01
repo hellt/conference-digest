@@ -40,7 +40,7 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Optional
 from urllib.parse import parse_qs, quote, urlparse
@@ -52,14 +52,11 @@ from conferences.fetchers.base import BROWSER_HEADERS, looks_blocked
 from conferences.fetchers.ovscon import talk_links as ovscon_talk_links
 from conferences.fetchers.ripe import talk_links as ripe_talk_links
 from conferences.link_cache import LinkCache
+from conferences.program import MD_LINK, match_item, norm, program_items
 
 # slides2 holds a second format of the deck (PDF and PPTX both shown).
 KEYS = ("page", "talk", "pdf", "slides", "slides2", "video", "materials")
-# A URL runs to the end of its " | " part: some file names contain spaces.
-LINK_LINE = re.compile(r"^(page|pdf|slides|video|materials):\s*(https?://.+?)\s*$")
-SEPARATOR = re.compile(r"^=+ *PROGRAM TEXT *=+$", re.M)
 ROW = re.compile(r"^\s*(?:[-*]\s+)?\*\*Links?:?\*\*:?\s*(.*)$")
-MD_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
 # SOCS=CAI is YouTube's "reject all" cookie choice; playlist pages show the
 # consent screen without it.
 YT_HEADERS = {**BROWSER_HEADERS, "Accept-Language": "en", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
@@ -204,13 +201,6 @@ STOP = {"the", "and", "for", "with", "from", "into", "over", "using", "via", "it
 
 
 @dataclass
-class Item:
-    title: str
-    text: str
-    links: dict[str, str] = field(default_factory=dict)
-
-
-@dataclass
 class Context:
     """What a recording must match: the conference and when it ended."""
 
@@ -231,49 +221,8 @@ class Context:
         return DISPLAY.get(self.marker, self.marker)
 
 
-def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "", s.lower())
-
-
 def words(s: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 2}
-
-
-# ------------------------------------------------------------------ program --
-
-def program_items(prompt: str) -> list[Item]:
-    """Items (### headings) of a prompt's PROGRAM TEXT, with their link lines."""
-    m = SEPARATOR.search(prompt)
-    program = prompt[m.end():] if m else prompt
-    items: list[Item] = []
-    for block in re.split(r"^(?=### )", program, flags=re.M):
-        if not block.startswith("### "):
-            continue
-        title, _, text = block.partition("\n")
-        item = Item(title[4:].strip(), text)
-        for line in text.splitlines():
-            for part in line.split(" | "):
-                lm = LINK_LINE.match(part.strip())
-                if not lm:
-                    continue
-                key = lm.group(1)
-                if key == "slides" and "slides" in item.links:
-                    key = "slides2"   # a second format of the deck
-                item.links.setdefault(key, lm.group(2))
-        items.append(item)
-    return items
-
-
-def match_item(heading: str, items: list[Item]) -> Optional[Item]:
-    """The program item a pick heading names (the longest title that fits)."""
-    n = norm(MD_LINK.sub(r"\1", heading))
-    best = None
-    for item in items:
-        t = norm(item.title)
-        if len(t) >= 8 and (t in n or (len(n) >= 12 and n in t)):
-            if best is None or len(t) > len(norm(best.title)):
-                best = item
-    return best
 
 
 # --------------------------------------------------------------- talk pages --

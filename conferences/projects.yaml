@@ -1,0 +1,426 @@
+# Open-source projects the site recognizes, for the "Projects mentioned" list
+# on each talk page. scripts/build_site.py looks for these names in a pick's
+# write-up and in its abstract (the program item in prompts/<key>.md), so a
+# project shows up everywhere it is named as soon as it is listed here. Only
+# projects in this file are ever shown: a talk never gets a guessed link.
+#
+# What belongs here: software with public source, plus the community data and
+# measurement platforms talks build on (RouteViews, RIPE Atlas). Not companies,
+# closed products, languages, models, or plain protocols.
+#
+#   Name:                  the title shown, and the spelling looked for
+#     repo: owner/name     GitHub repository, or `url:` for anything else
+#     about: ...           what it is, in a few words
+#     also: [...]          more spellings that mean this project
+#     only: [...]          look for these instead of the name (ambiguous names);
+#                          a reading of the talk can still name the project
+#     not: [...]           phrases that contain the name but mean something else
+#
+# Matching is case-sensitive and on whole words, and the longest name wins
+# ("Envoy Gateway" is not also Envoy). Leave out a name that is usually
+# something else: no entry is better than a wrong one.
+
+# ---- Kubernetes and cloud native ----
+Kubernetes: {repo: kubernetes/kubernetes, about: Container orchestration, also: [kubernetes, K8s, k8s]}
+Cilium: {repo: cilium/cilium, about: "eBPF networking, security and observability for Kubernetes"}
+Hubble: {repo: cilium/hubble, about: Network flow visibility for Cilium}
+Tetragon: {repo: cilium/tetragon, about: eBPF security observability and runtime enforcement}
+Calico: {repo: projectcalico/calico, about: Kubernetes networking and network policy}
+Flannel: {repo: flannel-io/flannel, about: Simple overlay network for Kubernetes}
+Antrea: {repo: antrea-io/antrea, about: Kubernetes networking based on Open vSwitch}
+Multus: {repo: k8snetworkplumbingwg/multus-cni, about: CNI plugin that gives pods several network interfaces}
+Whereabouts: {repo: k8snetworkplumbingwg/whereabouts, about: Cluster-wide IPAM plugin for CNI}
+kindnet: {repo: kubernetes-sigs/kindnet, about: Minimal Kubernetes network plugin}
+OVN-Kubernetes: {repo: ovn-kubernetes/ovn-kubernetes, about: Kubernetes networking based on OVN, also: [ovn-kubernetes, OVN-K8s, OVN-K, OVN Kubernetes, OVNKubernetes]}
+Kube-OVN: {repo: kubeovn/kube-ovn, about: OVN-based network fabric for Kubernetes, also: [kube-ovn, KubeOVN]}
+MetalLB: {repo: metallb/metallb, about: Load balancer for bare-metal Kubernetes}
+OpenPERouter: {repo: openperouter/openperouter, about: EVPN provider-edge router that runs on Kubernetes nodes}
+DraNet: {repo: kubernetes-sigs/dranet, about: Kubernetes network driver built on DRA, also: [DRANET, DRANet]}
+Spiderpool: {repo: spidernet-io/spiderpool, about: Underlay and RDMA networking for Kubernetes}
+kube-vip: {repo: kube-vip/kube-vip, about: Virtual IP and load balancer for Kubernetes control planes}
+Gateway API: {repo: kubernetes-sigs/gateway-api, about: Kubernetes API for service networking and ingress}
+Gateway API Inference Extension: {repo: kubernetes-sigs/gateway-api-inference-extension, about: Model-aware routing for inference on Gateway API, also: [Inference Extension, InferencePool]}
+ingress2gateway: {repo: kubernetes-sigs/ingress2gateway, about: Converts Ingress resources to Gateway API}
+Ingress NGINX: {repo: kubernetes/ingress-nginx, about: "NGINX ingress controller for Kubernetes, now retired", also: [ingress-nginx, Ingress-NGINX, Ingress Nginx, Ingress-nginx]}
+Envoy: {repo: envoyproxy/envoy, about: Cloud-native edge and service proxy}
+Envoy Gateway: {repo: envoyproxy/gateway, about: Gateway API implementation on Envoy}
+Envoy AI Gateway: {repo: theagentrouter/agent-router, about: Gateway for LLM traffic on Envoy}
+Kuadrant: {repo: Kuadrant/kuadrant-operator, about: "Connectivity, security and rate limiting for Gateway API gateways"}
+kgateway: {repo: kgateway-dev/kgateway, about: Gateway API implementation for APIs and AI traffic}
+agentgateway: {repo: agentgateway/agentgateway, about: Proxy for agent and MCP traffic, also: [Agentgateway, AgentGateway]}
+Bifrost: {repo: maximhq/bifrost, about: LLM gateway, only: [Bifrost gateway]}
+Istio: {repo: istio/istio, about: Service mesh}
+Linkerd: {repo: linkerd/linkerd2, about: Service mesh}
+Kuma: {repo: kumahq/kuma, about: Multi-zone service mesh on Envoy}
+Kmesh: {repo: kmesh-net/kmesh, about: Sidecarless service mesh data plane in eBPF}
+Contour: {repo: projectcontour/contour, about: Kubernetes ingress controller on Envoy}
+Traefik: {repo: traefik/traefik, about: Reverse proxy and load balancer}
+CoreDNS: {repo: coredns/coredns, about: DNS server and Kubernetes service discovery}
+etcd: {repo: etcd-io/etcd, about: Distributed key-value store behind Kubernetes}
+etcd-druid: {repo: gardener/etcd-druid, about: Operator for etcd clusters}
+containerd: {repo: containerd/containerd, about: Container runtime}
+CRI-O: {repo: cri-o/cri-o, about: Container runtime for Kubernetes}
+runc: {repo: opencontainers/runc, about: Low-level OCI container runtime}
+Kata Containers: {repo: kata-containers/kata-containers, about: Containers isolated in lightweight VMs, also: [Kata]}
+gVisor: {repo: gvisor/gvisor, about: Application kernel that sandboxes containers}
+Firecracker: {repo: firecracker-microvm/firecracker, about: MicroVMs for serverless and containers}
+Docker: {repo: moby/moby, about: Container engine}
+Podman: {repo: podman-container-tools/podman, about: Daemonless container engine}
+Lima: {repo: lima-vm/lima, about: Linux virtual machines with file sharing, only: [Lima v2.0, Lima VM, Lima VMs]}
+Helm: {repo: helm/helm, about: Package manager for Kubernetes}
+Argo CD: {repo: argoproj/argo-cd, about: GitOps delivery for Kubernetes, also: [ArgoCD]}
+Argo Workflows: {repo: argoproj/argo-workflows, about: Workflow engine for Kubernetes}
+Flux: {repo: fluxcd/flux2, about: GitOps delivery for Kubernetes, only: [FluxCD, Flux CD]}
+Sveltos: {repo: projectsveltos/addon-controller, about: Deploys add-ons across many Kubernetes clusters}
+Tekton: {repo: tektoncd/pipeline, about: CI/CD pipelines on Kubernetes}
+Kaniko: {repo: GoogleContainerTools/kaniko, about: "Builds container images inside Kubernetes, now archived"}
+Harbor: {repo: goharbor/harbor, about: Container image registry}
+Crossplane: {repo: crossplane/crossplane, about: Control planes for cloud infrastructure}
+Backstage: {repo: backstage/backstage, about: Framework for developer portals}
+OpenRiti: {repo: openriti-platform/openriti, about: "Developer platform for Kubernetes, formerly OpenChoreo", also: [OpenChoreo]}
+Dapr: {repo: dapr/dapr, about: Runtime for distributed applications}
+Kyverno: {repo: kyverno/kyverno, about: Policy engine for Kubernetes}
+Open Policy Agent: {repo: open-policy-agent/opa, about: General-purpose policy engine, also: [OPA, OPA Gatekeeper]}
+Falco: {repo: falcosecurity/falco, about: Runtime threat detection}
+External Secrets Operator: {repo: external-secrets/external-secrets, about: Syncs secrets from external stores into Kubernetes, also: [External Secrets]}
+cert-manager: {repo: cert-manager/cert-manager, about: Certificate management for Kubernetes}
+KubeVirt: {repo: kubevirt/kubevirt, about: Virtual machines on Kubernetes, also: [Kubevirt]}
+Cluster API: {repo: kubernetes-sigs/cluster-api, about: Declarative Kubernetes cluster lifecycle}
+Metal3: {repo: metal3-io/baremetal-operator, about: Bare-metal provisioning for Kubernetes, also: [Metal³, Metal3.io]}
+Kamaji: {repo: clastix/kamaji, about: Hosted Kubernetes control planes}
+HyperShift: {repo: openshift/hypershift, about: Hosted control planes for OpenShift}
+OpenShift: {repo: openshift/origin, about: Red Hat's Kubernetes distribution, also: [OKD]}
+Talos Linux: {repo: siderolabs/talos, about: Immutable Linux for Kubernetes}
+K3s: {repo: k3s-io/k3s, about: Lightweight Kubernetes, also: [k3s]}
+Rancher: {repo: rancher/rancher, about: Kubernetes cluster management}
+Karmada: {repo: karmada-io/karmada, about: Multi-cluster Kubernetes orchestration}
+Karpenter: {repo: kubernetes-sigs/karpenter, about: Node autoscaler for Kubernetes}
+KEDA: {repo: kedacore/keda, about: Event-driven autoscaling for Kubernetes}
+Kueue: {repo: kubernetes-sigs/kueue, about: Job queueing for Kubernetes, also: [MultiKueue]}
+Volcano: {repo: volcano-sh/volcano, about: Batch scheduler for Kubernetes}
+KAI Scheduler: {repo: kai-scheduler/KAI-Scheduler, about: GPU scheduler for Kubernetes, also: [KAI-Scheduler, KAI]}
+JobSet: {repo: kubernetes-sigs/jobset, about: Groups of Kubernetes Jobs for distributed training}
+LeaderWorkerSet: {repo: kubernetes-sigs/lws, about: Deploys groups of pods as one replica}
+Kubeflow: {repo: kubeflow/kubeflow, about: Machine learning toolkit for Kubernetes}
+KServe: {repo: kserve/kserve, about: Model serving on Kubernetes}
+Knative: {repo: knative/serving, about: Serverless workloads on Kubernetes}
+HAMi: {repo: Project-HAMi/HAMi, about: GPU sharing and virtualization for Kubernetes}
+NVIDIA GPU Operator: {repo: NVIDIA/gpu-operator, about: Manages GPU software on Kubernetes nodes, also: [GPU Operator]}
+NVSentinel: {repo: NVIDIA/NVSentinel, about: GPU fault detection and remediation on Kubernetes}
+kube-burner: {repo: kube-burner/kube-burner, about: Load testing for Kubernetes, also: [Kube-burner, Kube-Burner]}
+kind: {repo: kubernetes-sigs/kind, about: Kubernetes clusters in containers for testing, only: [KinD, Kubernetes in Docker]}
+Kustomize: {repo: kubernetes-sigs/kustomize, about: Template-free Kubernetes configuration}
+Konnectivity: {repo: kubernetes-sigs/apiserver-network-proxy, about: Proxy between the Kubernetes API server and nodes}
+Kubernetes scheduler-plugins: {repo: kubernetes-sigs/scheduler-plugins, about: Extra plugins for the Kubernetes scheduler, also: [scheduler-plugins]}
+kube-batch: {repo: kubernetes-retired/kube-batch, about: "Batch scheduler for Kubernetes, now retired"}
+Apache YuniKorn: {repo: apache/yunikorn-core, about: Batch and ML scheduler for Kubernetes, also: [YuniKorn, Yunikorn]}
+Vertical Pod Autoscaler: {repo: kubernetes/autoscaler, about: Adjusts the resource requests of pods}
+Node Problem Detector: {repo: kubernetes/node-problem-detector, about: Reports node faults to Kubernetes, also: [node-problem-detector]}
+NRI: {repo: containerd/nri, about: Node Resource Interface for container runtimes, only: [Node Resource Interface, NRI plugin, NRI plugins, NRI hook]}
+cri-tools: {repo: kubernetes-sigs/cri-tools, about: Command line for container runtimes, also: [crictl]}
+SR-IOV Network Device Plugin: {repo: k8snetworkplumbingwg/sriov-network-device-plugin, about: Offers SR-IOV devices to pods}
+dra-driver-sriov: {repo: k8snetworkplumbingwg/dra-driver-sriov, about: DRA driver for SR-IOV network devices}
+dra-driver-cpu: {repo: kubernetes-sigs/dra-driver-cpu, about: DRA driver for exclusive CPUs}
+NVIDIA DRA Driver for GPUs: {repo: kubernetes-sigs/dra-driver-nvidia-gpu, about: DRA driver for NVIDIA GPUs, also: [NVIDIA DRA driver, NVIDIA DRA Driver]}
+NVIDIA device plugin for Kubernetes: {repo: NVIDIA/k8s-device-plugin, about: Offers NVIDIA GPUs to pods, also: [NVIDIA device plugin]}
+Hive Commons: {url: "https://hivecommons.dev/", about: Agents that help maintain open-source projects}
+Cloud Hypervisor: {repo: cloud-hypervisor/cloud-hypervisor, about: Virtual machine monitor for cloud workloads}
+CRIU: {repo: checkpoint-restore/criu, about: Checkpoint and restore for Linux processes}
+Singularity: {repo: sylabs/singularity, about: "Container platform for HPC, now archived", only: [SingularityCE, Singularity containers]}
+OpenSandbox: {repo: opensandbox-group/OpenSandbox, about: Sandbox runtime for AI agents}
+Nephio: {repo: nephio-project/nephio, about: Kubernetes-based automation for telecom networks}
+Jumpstarter: {repo: jumpstarter-dev/jumpstarter, about: Hardware-in-the-loop testing}
+wasmCloud: {repo: wasmCloud/wasmCloud, about: Platform for WebAssembly workloads}
+OpenFeature: {repo: open-feature/spec, about: Standard API for feature flags}
+Rook: {repo: rook/rook, about: Ceph storage on Kubernetes}
+Ceph: {repo: ceph/ceph, about: "Distributed object, block and file storage"}
+Lustre: {url: "https://www.lustre.org/", about: Parallel file system for HPC}
+OpenStack: {repo: openstack/openstack, about: Private cloud platform}
+OpenStack Neutron: {repo: openstack/neutron, about: Networking service of OpenStack, also: [Neutron]}
+networking-generic-switch: {repo: openstack/networking-generic-switch, about: OpenStack driver that configures physical switches}
+OpenStack Ironic: {repo: openstack/ironic, about: Bare-metal provisioning service of OpenStack, also: [Ironic]}
+Proxmox VE: {url: "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview", about: Virtualization platform, also: [Proxmox]}
+QEMU: {repo: qemu/qemu, about: Machine emulator and virtualizer}
+Dragonfly: {repo: dragonflyoss/dragonfly, about: P2P image and file distribution, only: [Dragonfly P2P, CNCF Dragonfly]}
+
+# ---- Routing, switching and data planes ----
+SONiC: {repo: sonic-net/SONiC, about: Open-source network operating system for switches, also: [Sonic NOS]}
+SAI: {repo: opencomputeproject/SAI, about: Switch Abstraction Interface for ASICs}
+SONiC DASH: {repo: sonic-net/DASH, about: SONiC APIs for SmartNIC and DPU pipelines}
+FBOSS: {repo: meta/fboss, about: Meta's switch software}
+ONIE: {repo: opencomputeproject/onie, about: Install environment for bare-metal switches}
+OPI: {repo: opiproject/opi, about: Open Programmable Infrastructure APIs for DPUs and IPUs}
+Open vSwitch: {repo: openvswitch/ovs, about: Multilayer virtual switch, also: [OVS, OpenvSwitch, OVS-DPDK]}
+OVN: {repo: ovn-org/ovn, about: Virtual networking on top of Open vSwitch}
+DPDK: {repo: DPDK/dpdk, about: User-space packet processing libraries}
+VPP: {repo: FDio/vpp, about: FD.io Vector Packet Processing data plane, also: [FD.io VPP, fd.io VPP, "FD.io's Vector Packet Processing (VPP)", FD.io]}
+Grout: {repo: DPDK/grout, about: Graph router based on DPDK}
+FRRouting: {repo: FRRouting/frr, about: Routing protocol suite for Linux and Unix, also: [FRR, Free Range Routing]}
+BIRD: {repo: CZ-NIC/bird, about: Internet routing daemon, also: [BIRD2, BIRD3, Bird2, Bird3, Bird 2, Bird 3]}
+OpenBGPD: {repo: openbgpd/openbgpd-portable, about: BGP daemon from the OpenBSD project, also: [OpenBGPd]}
+GoBGP: {repo: osrg/gobgp, about: BGP implementation in Go}
+ExaBGP: {repo: Exa-Networks/exabgp, about: BGP control from scripts}
+zebra-rs: {repo: zebra-rs/zebra-rs, about: Routing stack in Rust}
+Katran: {repo: facebookincubator/katran, about: XDP-based layer 4 load balancer}
+Jool: {repo: NICMx/Jool, about: SIIT and NAT64 for Linux}
+radvd: {repo: radvd-project/radvd, about: IPv6 router advertisement daemon}
+Homa: {repo: PlatformLab/HomaModule, about: Linux kernel module for the Homa transport}
+xFW: {repo: tempesta-tech/xfw, about: XDP-based packet filter from Tempesta}
+OpenWrt: {repo: openwrt/openwrt, about: Linux distribution for routers, also: [OpenWRT]}
+VyOS: {repo: vyos/vyos-build, about: Open-source router and firewall platform}
+P4 behavioral model: {repo: p4lang/behavioral-model, about: Reference P4 software switch, only: [BMv2, bmv2, P4 behavioral model]}
+ONOS: {repo: opennetworkinglab/onos, about: SDN controller}
+OpenDaylight: {repo: opendaylight/controller, about: SDN controller}
+Mininet: {repo: mininet/mininet, about: Network emulator for SDN}
+Open5GS: {repo: open5gs/open5gs, about: 5G core and EPC}
+Meshtastic: {repo: meshtastic/firmware, about: Off-grid mesh messaging over LoRa}
+
+# ---- BGP, RPKI and Internet measurement ----
+Routinator: {repo: NLnetLabs/routinator, about: RPKI relying-party software}
+Krill: {repo: NLnetLabs/krill, about: RPKI certificate authority}
+Rotonda: {repo: NLnetLabs/rotonda, about: Programmable BGP collection and analysis}
+Roto: {repo: NLnetLabs/roto, about: Compiled scripting language used by Rotonda}
+rpki-client: {repo: rpki-client/rpki-client-portable, about: RPKI validator from the OpenBSD project}
+FORT Validator: {repo: NICMx/FORT-validator, about: RPKI relying-party software, also: [FORT, FORT validator]}
+StayRTR: {repo: bgp/stayrtr, about: RPKI-to-Router server, also: [stayrtr]}
+bgpq4: {repo: bgp/bgpq4, about: Generates router filters from IRR data}
+IRRd: {repo: irrdnet/irrd, about: Internet Routing Registry server}
+IRR explorer: {repo: NLNOG/irrexplorer, about: "Compares IRR, RPKI and BGP data", also: [IRRexplorer, IRR Explorer]}
+BGPalerter: {repo: nttgin/BGPalerter, about: BGP and RPKI monitoring}
+BGPStream: {repo: CAIDA/libbgpstream, about: Library for live and historical BGP data}
+RouteViews: {url: "https://www.routeviews.org/", about: Public archive of BGP routing tables, also: [Route Views]}
+RIPE RIS: {url: "https://ris.ripe.net/", about: RIPE NCC's public BGP route collectors}
+RIPE Atlas: {url: "https://atlas.ripe.net/", about: Global network of Internet measurement probes}
+bgproutes.io: {url: "https://bgproutes.io/", about: BGP data collection platform}
+RPKIviews: {url: "https://www.rpkiviews.org/", about: Archive of RPKI data}
+NLNOG RING: {url: "https://ring.nlnog.net/", about: Shared servers for testing networks from many places, also: [NLNOG ring]}
+PeeringDB: {repo: peeringdb/peeringdb, about: Interconnection database run by its users}
+IXP Manager: {repo: inex/IXP-Manager, about: Management platform for Internet exchanges}
+OpenPenny: {repo: pgigis/OpenPenny, about: Tells legitimate TCP traffic from spoofed}
+ZMap: {repo: zmap/zmap, about: Internet-wide network scanner}
+
+# ---- Network automation ----
+containerlab: {repo: srl-labs/containerlab, about: Container-based network labs, also: [Containerlab, ContainerLab]}
+Clabernetes: {repo: clabernetes/clabernetes, about: containerlab topologies on Kubernetes, also: [clabernetes]}
+vrnetlab: {repo: srl-labs/vrnetlab, about: Runs router VMs inside containers}
+netlab: {repo: ipspace/netlab, about: Builds network labs from a topology file}
+GNS3: {repo: GNS3/gns3-server, about: Network emulator}
+EVE-NG: {url: "https://www.eve-ng.net/", about: Network emulator}
+Edgeshark: {repo: siemens/edgeshark, about: Captures container traffic into Wireshark}
+Batfish: {repo: batfish/batfish, about: Network configuration analysis}
+NetBox: {repo: netbox-community/netbox, about: Network source of truth and IPAM, also: [Netbox]}
+Nautobot: {repo: nautobot/nautobot, about: Network source of truth and automation platform}
+Infrahub: {repo: opsmill/infrahub, about: Infrastructure data management with version control}
+Ansible: {repo: ansible/ansible, about: Agentless automation}
+AWX: {repo: ansible/awx, about: Web UI and API for Ansible}
+Semaphore UI: {repo: semaphoreui/semaphore, about: "Web UI for Ansible, Terraform and scripts", also: [Semaphore]}
+Terraform: {repo: hashicorp/terraform, about: Infrastructure as code}
+OpenTofu: {repo: opentofu/opentofu, about: Open-source fork of Terraform}
+Pulumi: {repo: pulumi/pulumi, about: Infrastructure as code in general-purpose languages}
+Puppet: {repo: puppetlabs/puppet, about: Configuration management}
+Chef: {repo: chef/chef, about: Configuration management}
+CFEngine: {repo: cfengine/core, about: Configuration management}
+NixOS: {repo: NixOS/nixpkgs, about: Reproducible Linux distribution and package manager, also: [Nix, Nixpkgs, nixpkgs]}
+nixos-anywhere: {repo: nix-community/nixos-anywhere, about: Installs NixOS over SSH}
+Nornir: {repo: nornir-automation/nornir, about: Python automation framework}
+Netmiko: {repo: ktbyers/netmiko, about: SSH connections to network devices in Python}
+NAPALM: {repo: napalm-automation/napalm, about: Multi-vendor device API in Python}
+Scrapli: {repo: carlmontanari/scrapli, about: SSH and NETCONF client for network devices, also: [scrapli]}
+ncclient: {repo: ncclient/ncclient, about: NETCONF client in Python}
+TextFSM: {repo: google/textfsm, about: Parses semi-structured CLI output}
+NTC Templates: {repo: networktocode/ntc-templates, about: TextFSM templates for network devices, also: [ntc-templates, NTC templates]}
+pyATS: {repo: CiscoTestAutomation/pyats, about: Cisco's network test framework}
+Arista AVD: {repo: aristanetworks/avd, about: Config generation and validation for Arista fabrics, also: [AVD]}
+gNMIc: {repo: openconfig/gnmic, about: gNMI client and collector, also: [gnmic]}
+OpenConfig: {repo: openconfig/public, about: Vendor-neutral YANG models}
+Clixon: {repo: clicon/clixon, about: YANG-based configuration manager}
+StratoWeave: {repo: stratoweave/stratoweave, about: Network orchestration platform}
+Oxidized: {repo: ytti/oxidized, about: Network device configuration backup}
+RANCID: {repo: haussli/rancid, about: Tracks device configuration changes}
+Jinja: {repo: pallets/jinja, about: Template engine for Python, also: [Jinja2, jinja2]}
+Pydantic: {repo: pydantic/pydantic, about: Data validation in Python}
+Pydantic AI: {repo: pydantic/pydantic-ai, about: Agent framework in Python}
+FastAPI: {repo: fastapi/fastapi, about: Web API framework in Python}
+Django: {repo: django/django, about: Web framework in Python}
+gRPC: {repo: grpc/grpc, about: Remote procedure call framework}
+Temporal: {repo: temporalio/temporal, about: Durable workflow execution, not: [Temporal State, Temporal Graph, Temporal Logic]}
+n8n: {repo: n8n-io/n8n, about: Workflow automation}
+Jenkins: {repo: jenkinsci/jenkins, about: CI/CD automation server}
+GitLab: {url: "https://gitlab.com/gitlab-org/gitlab", about: Git hosting and CI/CD}
+Renovate: {repo: renovatebot/renovate, about: Automated dependency updates}
+BNG Blaster: {repo: rtbrick/bngblaster, about: Test tool for BNG and routing, also: [BNGBlaster]}
+Scapy: {repo: secdev/scapy, about: Packet crafting in Python}
+iperf3: {repo: esnet/iperf, about: Network throughput testing, also: [iPerf3, iperf, iPerf]}
+TRex: {repo: cisco-system-traffic-generator/trex-core, about: Traffic generator}
+
+# ---- Observability and data ----
+Prometheus: {repo: prometheus/prometheus, about: Metrics and alerting}
+Grafana: {repo: grafana/grafana, about: Dashboards and visualization}
+Loki: {repo: grafana/loki, about: Log aggregation, only: [Grafana Loki]}
+OpenTelemetry: {repo: open-telemetry/opentelemetry-collector, about: "Standard for traces, metrics and logs", also: [OTel, OTEL]}
+Jaeger: {repo: jaegertracing/jaeger, about: Distributed tracing}
+VictoriaMetrics: {repo: VictoriaMetrics/VictoriaMetrics, about: Time series database}
+Fluent Bit: {repo: fluent/fluent-bit, about: Log and metric collector}
+Telegraf: {repo: influxdata/telegraf, about: Metrics collection agent}
+Zabbix: {repo: zabbix/zabbix, about: Infrastructure monitoring}
+LibreNMS: {repo: librenms/librenms, about: SNMP network monitoring}
+SmokePing: {repo: oetiker/SmokePing, about: Latency monitoring, also: [Smokeping]}
+perfSONAR: {repo: perfsonar/project, about: Network performance measurement for research networks}
+Akvorado: {repo: akvorado/akvorado, about: Flow collector and visualizer}
+pmacct: {repo: pmacct/pmacct, about: "Flow, BGP and telemetry collection"}
+GoFlow2: {repo: netsampler/goflow2, about: NetFlow and sFlow collector, also: [goflow2]}
+IPFIXcol2: {repo: CESNET/ipfixcol2, about: NetFlow and IPFIX collector}
+sflowtool: {repo: sflow/sflowtool, about: Decodes sFlow into text}
+nDPI: {repo: ntop/nDPI, about: Deep packet inspection library}
+Zeek: {repo: zeek/zeek, about: Network security monitor}
+Suricata: {repo: OISF/suricata, about: Intrusion detection and prevention}
+Wireshark: {repo: wireshark/wireshark, about: Packet analyzer, also: [tshark]}
+tcpdump: {repo: the-tcpdump-group/tcpdump, about: Command-line packet capture}
+Retina: {repo: microsoft/retina, about: eBPF network observability for Kubernetes}
+bpftrace: {repo: bpftrace/bpftrace, about: Tracing language for eBPF}
+Inspektor Gadget: {repo: inspektor-gadget/inspektor-gadget, about: eBPF inspection tools for Kubernetes}
+sched_ext: {repo: sched-ext/scx, about: CPU schedulers written in eBPF, also: [sched-ext]}
+Perfetto: {repo: google/perfetto, about: System tracing and trace analysis}
+Apache Kafka: {repo: apache/kafka, about: Distributed event streaming, also: [Kafka]}
+Apache Flink: {repo: apache/flink, about: Stream processing, also: [Flink]}
+Apache Spark: {repo: apache/spark, about: Distributed data processing, also: [Spark], not: [DGX Spark, NVIDIA Spark, each Spark]}
+Apache Airflow: {repo: apache/airflow, about: Workflow scheduling, also: [Airflow]}
+Apache Iceberg: {repo: apache/iceberg, about: Table format for large datasets, also: [Iceberg]}
+Apache Pinot: {repo: apache/pinot, about: Real-time analytics database, also: [Pinot]}
+Velox: {repo: velox-foundation/velox, about: C++ execution engine for data systems}
+NATS: {repo: nats-io/nats-server, about: Messaging system}
+RabbitMQ: {repo: rabbitmq/rabbitmq-server, about: Message broker}
+Redis: {repo: redis/redis, about: In-memory data store}
+Valkey: {repo: valkey-io/valkey, about: Open-source fork of Redis}
+Memcached: {repo: memcached/memcached, about: In-memory cache, also: [memcached]}
+PostgreSQL: {repo: postgres/postgres, about: Relational database, also: [Postgres]}
+TimescaleDB: {repo: timescale/timescaledb, about: Time series on PostgreSQL}
+Vitess: {repo: vitessio/vitess, about: Horizontal scaling for MySQL}
+SQLite: {url: "https://sqlite.org/", about: Embedded relational database}
+DuckDB: {repo: duckdb/duckdb, about: In-process analytics database}
+ClickHouse: {repo: ClickHouse/ClickHouse, about: Column-oriented analytics database, also: [Clickhouse]}
+Elasticsearch: {repo: elastic/elasticsearch, about: Search and analytics engine, also: [ElasticSearch]}
+OpenSearch: {repo: opensearch-project/OpenSearch, about: Open-source fork of Elasticsearch}
+Milvus: {repo: milvus-io/milvus, about: Vector database}
+RocksDB: {repo: meta/rocksdb, about: Embedded key-value store}
+
+# ---- AI and GPU clusters ----
+PyTorch: {repo: pytorch/pytorch, about: Deep learning framework, not: [PyTorch Foundation, PyTorch Conference]}
+TorchTitan: {repo: pytorch/torchtitan, about: PyTorch platform for large-scale training, also: [torchtitan]}
+TorchComms: {repo: meta-pytorch/torchcomms, about: "Communications API for PyTorch, now deprecated", also: [torchcomms]}
+TorchRec: {repo: meta-pytorch/torchrec, about: PyTorch library for recommendation models}
+Monarch: {repo: meta-pytorch/monarch, about: Distributed programming framework for PyTorch}
+JAX: {repo: jax-ml/jax, about: Accelerated array computing and autodiff}
+TensorFlow: {repo: tensorflow/tensorflow, about: Machine learning framework}
+Triton: {repo: triton-lang/triton, about: Language and compiler for GPU kernels, not: [Triton Inference Server]}
+ONNX: {repo: onnx/onnx, about: Open format for machine learning models}
+vLLM: {repo: vllm-project/vllm, about: LLM inference and serving engine}
+SGLang: {repo: sgl-project/sglang, about: LLM serving framework}
+llm-d: {repo: llm-d/llm-d, about: Distributed LLM inference on Kubernetes}
+LMCache: {repo: LMCache/LMCache, about: KV cache layer for LLM serving}
+Mooncake: {repo: kvcache-ai/Mooncake, about: KV-cache-centric disaggregated LLM serving}
+NVIDIA Dynamo: {repo: ai-dynamo/dynamo, about: Distributed inference serving, also: [Dynamo], not: [Amazon Dynamo]}
+NIXL: {repo: ai-dynamo/nixl, about: Data transfer library for inference}
+TensorRT-LLM: {repo: NVIDIA/TensorRT-LLM, about: Optimized LLM inference on NVIDIA GPUs, also: [TensorRT LLM]}
+llama.cpp: {repo: ggml-org/llama.cpp, about: LLM inference in C and C++}
+Ollama: {repo: ollama/ollama, about: Runs LLMs locally}
+XLA: {repo: openxla/xla, about: Compiler for machine learning, also: [OpenXLA]}
+aws-ofi-nccl: {repo: aws/aws-ofi-nccl, about: Lets NCCL run over libfabric and EFA}
+perftest: {repo: linux-rdma/perftest, about: RDMA bandwidth and latency tests}
+NCCL: {repo: NVIDIA/nccl, about: NVIDIA collective communication library}
+RCCL: {repo: ROCm/rocm-systems, about: AMD collective communication library}
+ROCm: {repo: ROCm/rocm-systems, about: AMD GPU computing stack}
+UCX: {repo: openucx/ucx, about: Communication framework for HPC and AI}
+libfabric: {repo: ofiwg/libfabric, about: Fabric communication API, also: [Libfabric]}
+DeepEP: {repo: deepseek-ai/DeepEP, about: Communication library for mixture-of-experts models}
+Megatron-LM: {repo: NVIDIA/Megatron-LM, about: Large-scale transformer training, also: [Megatron]}
+DeepSpeed: {repo: deepspeedai/DeepSpeed, about: Training and inference optimization}
+NeMo RL: {repo: NVIDIA-NeMo/RL, about: Reinforcement learning for LLMs, also: [NeMo-RL]}
+Ray: {repo: ray-project/ray, about: Distributed computing for AI workloads, not: [X-Ray, Blue Ray, T(SN)-Ray]}
+KubeRay: {repo: kuberay-project/kuberay, about: Ray on Kubernetes}
+Slurm: {repo: SchedMD/slurm, about: HPC workload manager, also: [SLURM]}
+Slinky: {repo: SlinkyProject/slurm-operator, about: Slurm on Kubernetes}
+AWS ParallelCluster: {repo: aws/aws-parallelcluster, about: HPC cluster management on AWS, also: [ParallelCluster]}
+SkyPilot: {repo: skypilot-org/skypilot, about: Runs AI workloads on any cloud}
+MLflow: {repo: mlflow/mlflow, about: ML and agent lifecycle platform, also: [MLFlow]}
+InferenceX: {repo: SemiAnalysisAI/InferenceX, about: Continuous inference benchmark}
+SimAI: {repo: aliyun/SimAI, about: Simulator for large-scale AI training}
+ASTRA-sim: {repo: astra-sim/astra-sim, about: Simulator for distributed ML systems, also: [ASTRA-Sim]}
+Model Context Protocol: {repo: modelcontextprotocol/modelcontextprotocol, about: Protocol that connects AI apps to tools and data, also: [MCP]}
+Agent2Agent: {repo: a2aproject/A2A, about: Protocol for communication between agents, also: [A2A]}
+OpenClaw: {repo: openclaw/openclaw, about: Personal AI assistant}
+LangChain: {repo: langchain-ai/langchain, about: Framework for LLM applications}
+LangGraph: {repo: langchain-ai/langgraph, about: Framework for stateful agents}
+LiteLLM: {repo: BerriAI/litellm, about: LLM gateway and SDK}
+
+# ---- DNS, security and identity ----
+BIND: {repo: isc-projects/bind9, about: DNS server, also: [BIND 9, BIND9]}
+Unbound: {repo: NLnetLabs/unbound, about: Validating DNS resolver}
+NSD: {repo: NLnetLabs/nsd, about: Authoritative DNS server}
+Knot: {repo: CZ-NIC/knot, about: DNS server and resolver family, also: [Knot DNS, Knot Resolver]}
+PowerDNS: {repo: PowerDNS/pdns, about: DNS server}
+Kea: {repo: isc-projects/kea, about: DHCP server, also: [ISC Kea]}
+Stork: {repo: isc-projects/stork, about: Dashboard for Kea and BIND}
+SPIFFE / SPIRE: {repo: spiffe/spire, about: Workload identity standard and its implementation, only: [SPIFFE, SPIRE, SPIFFE/SPIRE]}
+Keycloak: {repo: keycloak/keycloak, about: Identity and access management}
+OpenFGA: {repo: openfga/openfga, about: Fine-grained authorization}
+Keylime: {repo: keylime/keylime, about: Remote attestation with TPMs}
+HashiCorp Vault: {repo: hashicorp/vault, about: Secrets management, also: [Vault]}
+OpenBao: {repo: openbao/openbao, about: Open-source fork of Vault}
+Teleport: {repo: gravitational/teleport, about: Infrastructure access platform}
+opkssh: {repo: openpubkey/opkssh, about: SSH login with OpenID Connect, also: [OPKSSH]}
+Sigstore: {repo: sigstore/cosign, about: Software signing and verification, also: [sigstore, Cosign, cosign]}
+in-toto: {repo: in-toto/in-toto, about: Software supply chain attestation}
+Archivista: {repo: in-toto/archivista, about: Storage for in-toto attestations}
+Trivy: {repo: aquasecurity/trivy, about: Vulnerability scanner}
+OpenSSL: {repo: openssl/openssl, about: TLS and cryptography library}
+BoringSSL: {repo: google/boringssl, about: Google's fork of OpenSSL}
+aws-lc-rs: {repo: aws/aws-lc-rs, about: Cryptography library for Rust}
+OpenSSH: {repo: openssh/openssh-portable, about: SSH client and server}
+WireGuard: {url: "https://www.wireguard.com/", about: VPN tunnel, also: [Wireguard]}
+strongSwan: {repo: strongswan/strongswan, about: IPsec VPN, also: [StrongSwan]}
+OpenVPN: {repo: OpenVPN/openvpn, about: VPN daemon}
+Sunlight: {repo: FiloSottile/sunlight, about: Certificate Transparency log}
+TesseraCT: {repo: transparency-dev/tesseract, about: Certificate Transparency log}
+Anubis: {repo: TecharoHQ/anubis, about: Proof-of-work filter against AI crawlers}
+CrowdSec: {repo: crowdsecurity/crowdsec, about: Collaborative intrusion prevention}
+MISP: {repo: MISP/MISP, about: Threat intelligence sharing}
+Timesketch: {repo: google/timesketch, about: Forensic timeline analysis}
+Velociraptor: {repo: Velocidex/velociraptor, about: Endpoint forensics and response}
+YARA: {repo: VirusTotal/yara, about: Pattern matching for malware}
+Evilginx: {repo: kgretzky/evilginx2, about: Adversary-in-the-middle phishing framework for red teams}
+Nmap: {repo: nmap/nmap, about: Network scanner, also: [nmap]}
+Tor: {url: "https://www.torproject.org/", about: Anonymity network, not: [Tor Vergata]}
+Caliptra: {repo: chipsalliance/caliptra, about: Silicon root of trust}
+OpenBMC: {repo: openbmc/openbmc, about: Firmware for server management controllers}
+
+# ---- Linux, web and systems software ----
+# In the text of most kernel talks, so it is listed only when a reading names it.
+Linux kernel: {repo: torvalds/linux, about: The Linux kernel, only: [torvalds/linux]}
+io_uring: {repo: axboe/liburing, about: Asynchronous I/O in Linux}
+iptables: {url: "https://www.netfilter.org/projects/iptables/", about: Packet filtering in Linux}
+ethtool: {url: "https://www.kernel.org/pub/software/network/ethtool/", about: Network device settings in Linux}
+numactl: {repo: numactl/numactl, about: NUMA placement for Linux processes}
+cloud-init: {repo: canonical/cloud-init, about: First-boot setup of cloud instances}
+BusyBox: {url: "https://busybox.net/", about: Small Unix tools in one binary}
+Lunatik: {repo: luainkernel/lunatik, about: Lua scripting in the Linux kernel, also: [lunatik]}
+SPDK: {repo: spdk/spdk, about: User-space storage libraries}
+nftables: {url: "https://www.netfilter.org/projects/nftables/", about: Packet filtering in Linux}
+NetworkManager: {url: "https://networkmanager.dev/", about: Network configuration on Linux}
+systemd: {repo: systemd/systemd, about: System and service manager for Linux}
+libpathrs: {repo: cyphar/libpathrs, about: Safe path resolution on Linux}
+Debian: {url: "https://www.debian.org/", about: Linux distribution}
+FreeBSD: {repo: freebsd/freebsd-src, about: Unix-like operating system}
+OpenBSD: {repo: openbsd/src, about: Security-focused Unix-like operating system}
+Samba: {url: "https://www.samba.org/", about: File and print services for Windows clients}
+iPXE: {repo: ipxe/ipxe, about: Network boot firmware}
+NGINX: {repo: nginx/nginx, about: Web server and reverse proxy, also: [Nginx, nginx]}
+HAProxy: {repo: haproxy/haproxy, about: Load balancer and proxy}
+Caddy: {repo: caddyserver/caddy, about: Web server with automatic HTTPS}
+curl: {repo: curl/curl, about: Data transfer tool and library}
+quic-go: {repo: quic-go/quic-go, about: QUIC implementation in Go}
+picoquic: {repo: private-octopus/picoquic, about: QUIC implementation in C}
+MediaMTX: {repo: bluenviron/mediamtx, about: Media server and proxy}
+AWS ClockBound: {repo: aws/clock-bound, about: Clock error bounds for distributed systems, also: [ClockBound]}
+Alice-LG: {repo: alice-lg/alice-lg, about: BGP looking glass}
+Operaton: {repo: operaton/operaton, about: BPMN process automation}

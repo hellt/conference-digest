@@ -225,18 +225,32 @@ def validate(key: str, reply: dict, vocab: dict[str, str], known: set[str],
     return post, by_heading
 
 
-def call_llm(prompt: str, model: str, base_url: str) -> str:
+class CutOff(ValueError):
+    """The model wrote more than it was allowed to."""
+
+
+def call_llm(prompt: str, model: str, base_url: str, **options) -> str:
     headers = {"Content-Type": "application/json"}
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
     response = requests.post(
         f"{base_url.rstrip('/')}/chat/completions",
         headers=headers,
-        json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0},
+        json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0, **options},
         timeout=600,
     )
     response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"]
+    reply = response.json()
+    # A server whose context is too small may drop part of the prompt and answer
+    # anyway (Ollama does). A word is at least one token, so fewer tokens than
+    # words means the model did not get everything.
+    received = (reply.get("usage") or {}).get("prompt_tokens")
+    if received and received < len(prompt.split()):
+        raise ValueError(f"the model received only {received} tokens of a {len(prompt.split())}-word prompt; "
+                         "raise the server's context length")
+    if reply["choices"][0].get("finish_reason") == "length":
+        raise CutOff("the reply was cut off")
+    return reply["choices"][0]["message"]["content"]
 
 
 def apply_reply(key: str, reply: dict, vocab: dict[str, str], tags: dict, known: set[str]) -> bool:
@@ -278,6 +292,11 @@ def main() -> int:
         try:
             reply = parse_reply(block)
             post, talks = validate(key, reply, vocab, known, body=body)
+            from generate_projects import from_writer   # imports this module back
+            prompt = ROOT / "prompts" / f"{key}.md"
+            unlisted = from_writer(key, reply, body, prompt.read_text(encoding="utf-8") if prompt.is_file() else "")
+            if unlisted:
+                print(f"  projects not in conferences/projects.yaml: {', '.join(unlisted)}")
         except (ValueError, json.JSONDecodeError) as e:
             raise SystemExit(f"the keywords block of digests/{key}.md is unusable: {e}")
         merged = load_tags()

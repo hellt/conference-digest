@@ -560,7 +560,42 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
 .md-typeset h2.tier-themes ~ ul > li { position: relative; margin: 0 0 1rem; padding-left: 1.5rem; }
 .md-typeset h2.tier-themes ~ ul > li::before { content: ""; position: absolute; left: 0; top: .8em; width: .85rem; height: 2px; border-radius: 1px; background: var(--cd-accent); }
 
-/* Talk pages close with their tags. */
+/* Talk pages close with the projects they name, then their tags. */
+.md-typeset .talk-projects { margin: 1.8rem 0 0; padding-top: 1rem; border-top: 1px solid var(--cd-rule); }
+.md-typeset .talk-projects__label {
+  margin: 0 0 .6rem;
+  font-family: var(--cd-mono);
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+.md-typeset .talk-projects ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: .7rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .talk-projects ul > li { margin: 0; line-height: 1.45; }
+.md-typeset .talk-projects :is(li > a:first-child, b) { font-size: .72rem; font-weight: 600; color: var(--cd-ink); text-decoration: none; }
+.md-typeset .talk-projects li > a:first-child::after {
+  content: "";
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  margin-left: .15rem;
+  background: var(--cd-faint);
+  -webkit-mask: var(--cd-arrow) center / contain no-repeat;
+  mask: var(--cd-arrow) center / contain no-repeat;
+}
+.md-typeset .talk-projects a:hover { color: var(--cd-accent); }
+.md-typeset .talk-projects li > a:first-child:hover::after { background: var(--cd-accent); }
+.md-typeset .talk-projects__at { margin-left: .4rem; font-family: var(--cd-mono); font-size: .56rem; color: var(--cd-muted); text-decoration: none; }
+.md-typeset .talk-projects__at::before { content: "▶"; margin-right: .25em; font-size: .8em; }
+.md-typeset .talk-projects span { display: block; font-size: .62rem; color: var(--cd-muted); }
 .md-typeset .talk-tags { margin: 1.4rem 0 0; }
 .md-typeset .talk-tags > p { margin: 0; }
 

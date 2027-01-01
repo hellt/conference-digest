@@ -7,15 +7,16 @@ and AI, published as a blog at
 A GitHub Actions workflow fetches each conference's published program, wraps it
 in a universal triage prompt, commits the prompt, and opens a GitHub Issue.
 [ToFaRev](https://github.com/hellt/tofarev) then reads the program with
-`zai-org/GLM-5.3` on Nebius Token Factory, drafts the digest and opens a
+`zai-org/GLM-5.4` on Nebius Token Factory, drafts the digest and opens a
 pull request. You review and merge it; the digest lands in `digests/`, the issue
 closes and the site rebuilds. You can still paste a prompt into Claude yourself.
 
 The scan uses the workflow's built-in `GITHUB_TOKEN`, plus `TAVILY_API_KEY` for
 the one source it reads through Tavily (nanog.org). The bot needs the
-`TOFAREV_API_KEY` secret, which reaches ToFaRev's isolated container and nothing
-else. `TAVILY_API_KEY` also lets ToFaRev read linked PDFs that block GitHub's
-runners.
+`TOFAREV_API_KEY` secret, which reaches ToFaRev's isolated container and the step
+that reads recording transcripts (`scripts/generate_projects.py`), nothing else.
+`TAVILY_API_KEY` also fetches those transcripts and lets ToFaRev read linked PDFs
+that block GitHub's runners.
 
 ## How it works
 
@@ -108,9 +109,10 @@ the Actions tab with `conference: <key>` for an older digest, or locally:
 python3 scripts/enrich_links.py <key>     # rewrites digests/<key>.md in place
 ```
 
-The model is `zai-org/GLM-5.3`, set as `"model"` in the workflow's
-`trusted_config`. It won a trial of nine Token Factory models on digest
-quality. Any Kimi, GLM or DeepSeek model ID or selector works there; see
+The model is `zai-org/GLM-5.4`, set as `"model"` in the workflow's
+`trusted_config`, and as `TAGS_MODEL` in `digest-bot.yml` and `links-refresh.yml`
+for reading transcripts. GLM-5.3, used until 2027-01-01, won a trial of nine Token
+Factory models on digest quality. Any Kimi, GLM or DeepSeek model ID or selector works there; see
 [ToFaRev model selection](https://github.com/hellt/tofarev/blob/main/docs/models.md).
 To move to a newer ToFaRev, run `make pin-tofarev SHA=<full commit sha>`.
 
@@ -123,6 +125,8 @@ To move to a newer ToFaRev, run `make pin-tofarev SHA=<full commit sha>`.
   rest it is optional: linked PDFs that ToFaRev cannot fetch from a runner
   (ACM DL, USENIX) are read through Tavily Extract, and the links step uses it
   for talk pages that block runners and as the fallback recording search.
+  Recording transcripts come through it too; without it they are asked from
+  YouTube, which often blocks runners.
   Without it, NANOG editions wait as `manual`, and those picks are written from
   the abstract.
 - Settings → General → Features → enable **Issues** (forks start with Issues

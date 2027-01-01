@@ -89,14 +89,14 @@ For each selected item provide, in this structure:
 Then a short "Themes" section (3-6 bullets) naming patterns across the
 program: what the field is collectively paying attention to this cycle.
 
-## Search keywords
+## Search keywords and projects
 
-The site's search indexes topic keywords per page. After the Themes section,
-append ONE fenced `json` code block - the pipeline reads it machine-side and
+The site's search indexes topic keywords per page, and each talk's page lists
+the open-source projects it discusses. After the Themes section, append ONE fenced `json` code block - the pipeline reads it machine-side and
 removes it before publishing, so it is never rendered - of exactly this shape:
 
 ```json
-{"post": ["cloud", "ai"], "talks": {"<pick heading>": ["cloud", "ai-networks"], "<pick heading>": ["kubernetes", "cni"]}}
+{"post": ["cloud", "ai"], "talks": {"<pick heading>": ["cloud", "ai-networks"], "<pick heading>": ["kubernetes", "cni"]}, "projects": {"<pick heading>": [{"name": "Cilium", "use": "Gains a DRA driver that leases NIC queues to pods"}]}}
 ```
 
 - "post": 3-6 topics this digest as a whole covers.
@@ -104,6 +104,15 @@ removes it before publishing, so it is never rendered - of exactly this shape:
   heading string (copy it character for character, including any presenter
   part), with 2-4 tags naming what the talk is about - the technology or
   practice, not its tier or the conference.
+- "projects": for each pick that names any, keyed the same way, the open-source
+  projects its abstract, paper, slides or your write-up names, the most central
+  first. A project is software with public source, or a community data or
+  measurement platform (RouteViews, RIPE Atlas) - not a company, closed
+  product, programming language, AI model, protocol or algorithm. "name" is the
+  project's own name, spelled as the source spells it. "use" is one plain
+  sentence of at most 20 words on what THIS talk does with it or says about it,
+  not a general description. List only projects the sources name; leave out a
+  pick that names none.
 - Tags are lowercase, hyphenated, single concepts. Use ONLY tags from this
   vocabulary:
 

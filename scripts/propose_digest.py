@@ -11,7 +11,8 @@ abstract, paper, slides, recording; TAVILY_API_KEY is the search fallback).
 If the writer emitted the trailing fenced-JSON keywords block (prompt/base.md),
 it is stripped from the digest and converted into this digest's entry in
 conferences/tags.yaml (the search keywords build_site.py puts into page front
-matter), so the PR carries both files. The
+matter) and into conferences/talk-projects/<key>.yaml (the projects each talk
+discusses), so the PR carries all three files. The
 commit message follows the repo convention (`digest: <key>`, where the
 program came from, the core signal) and the PR body lists the automatic checks
 and link counts for the human who merges it. Exits non-zero, writing nothing,
@@ -33,6 +34,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_site import extract_tags_block  # noqa: E402
 from conferences.links import context_for, enrich  # noqa: E402
+from generate_projects import from_writer  # noqa: E402
 from generate_tags import load_tags, parse_reply, save_tags, validate, load_vocabulary  # noqa: E402
 
 REGISTRY = ROOT / "conferences" / "registry.yaml"
@@ -140,10 +142,10 @@ def main() -> int:
     markdown, title_note = normalize_title(markdown, entry["name"])
 
     links = None
+    prompt = ROOT / "prompts" / f"{key}.md"
+    prompt_text = prompt.read_text(encoding="utf-8") if prompt.is_file() else ""
     if not args.no_links:
-        prompt = ROOT / "prompts" / f"{key}.md"
-        markdown, links = enrich(markdown, prompt.read_text(encoding="utf-8") if prompt.is_file() else "",
-                                 context_for(entry))
+        markdown, links = enrich(markdown, prompt_text, context_for(entry))
     (ROOT / "digests" / f"{key}.md").write_text(markdown, encoding="utf-8")
 
     # The writer's keywords block becomes this digest's entry in
@@ -151,9 +153,12 @@ def main() -> int:
     # front matter. Converted here, stripped from the digest above, so the
     # published file keeps its plain structure; a missing block just means no
     # tags for this digest until one is run by hand (generate_tags --from-digest).
+    unlisted: list[str] = []
     if tags_block:
         try:
-            post, talks = validate(key, parse_reply(tags_block), load_vocabulary(), set(), body=markdown)
+            reply = parse_reply(tags_block)
+            unlisted = from_writer(key, reply, markdown, prompt_text)
+            post, talks = validate(key, reply, load_vocabulary(), set(), body=markdown)
             if post or any(talks.values()):
                 tagged = load_tags()
                 tagged[key] = {"post": post, "talks": talks}
@@ -174,6 +179,9 @@ def main() -> int:
         source = f"a program auto-fetched by the {entry.get('fetcher', '?')} fetcher"
     stats = result.get("stats", {})
     notes = [tag_warning] if tag_warning else []
+    if unlisted:
+        notes.append(f"Projects shown without a link, because conferences/projects.yaml does not list them: "
+                     f"{', '.join(unlisted)}. Add the real ones there to link them.")
     notes += result.get("notes", [])
     if title_note:
         notes = [title_note, *notes]

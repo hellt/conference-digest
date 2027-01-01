@@ -67,7 +67,7 @@ The generated prompt is committed and becomes the input to the drafting workflow
 
 The drafting workflow runs after a scan, after a prompt is pushed, or on manual dispatch. Its normal queue contains committed prompts that do not yet have a digest or an open digest PR; a forced run can rewrite one conference and update its PR.
 
-[Nebius Token Factory](https://tokenfactory.nebius.com/) is the **inference engine for all model work**, using the configured `zai-org/GLM-5.3` model. For large programs, it shortlists batches in parallel, narrows the shortlist to the final selections, and writes the digest from those items. The drafting workflow can enrich selected items from their linked papers, slides, and talk pages; enrichment deepens the write-up but does not change selection or tier.
+[Nebius Token Factory](https://tokenfactory.nebius.com/) is the **inference engine for all model work**, using the configured `zai-org/GLM-5.4` model. For large programs, it shortlists batches in parallel, narrows the shortlist to the final selections, and writes the digest from those items. The drafting workflow can enrich selected items from their linked papers, slides, and talk pages; enrichment deepens the write-up but does not change selection or tier.
 
 The workflow returns the draft for automated validation and pull-request review; the model does not push to this repository. Discovering editions, fetching programs, building links rows, and publishing the site remain code and workflow steps, not model work. The same committed prompt can also be run by hand without using this bot path.
 
@@ -93,6 +93,16 @@ Slides and recordings often arrive after the digest. Every day, Links Refresh re
 ## Search
 
 Digest and talk pages carry topic keywords when the writer's keywords block validates. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as `ebpf` or `Kubernetes` can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.
+
+## Projects mentioned
+
+A talk page lists the open-source projects the talk discusses. The list is built automatically, from three sources:
+
+1. **A catalog.** Code looks for the names in [`conferences/projects.yaml`](https://github.com/hellt/conference-digest/blob/main/conferences/projects.yaml) in the talk's title, write-up, and abstract.
+2. **The digest's writer.** With each pick, the model that writes the digest also lists the projects its sources name and what the talk does with each.
+3. **The recording.** Once a talk is on YouTube, a model reads its transcript from start to end, questions included. Those entries say what the talk says about the project and link to the moment in the recording.
+
+Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog is shown without a link. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.
 
 ## Reading a digest
 

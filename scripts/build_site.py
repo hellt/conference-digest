@@ -29,7 +29,8 @@ video files get a native HTML player. Per-talk pages also embed slide viewers
 alongside recordings in Video / PPTX / PDF tabs. PDFs use the browser's native
 viewer; GitHub-hosted downloads are loaded as PDF blobs by slides.js.
 Employer names in the speaker line
-link to that employer's companies/ page.
+link to that employer's companies/ page. A talk page also lists the open-source
+projects its write-up or abstract names, from conferences/projects.yaml.
 Run it before every build (`make site` does).
 
 Every generated page also carries a `card:` mapping in its front matter, which
@@ -41,6 +42,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 import unicodedata
 from datetime import date, datetime
 from html import escape
@@ -50,11 +52,17 @@ from urllib.parse import quote, urlsplit
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from conferences.program import match_item, program_items  # noqa: E402
+from conferences.projects import Catalog, Project, load_catalog  # noqa: E402
+
 DIGESTS = ROOT / "digests"
 PROMPTS = ROOT / "prompts"
 REGISTRY = ROOT / "conferences" / "registry.yaml"
 STATE = ROOT / "conferences" / "state.json"
 TAGS_FILE = ROOT / "conferences" / "tags.yaml"
+TALK_PROJECTS = ROOT / "conferences" / "talk-projects"
 DOCS = ROOT / "docs"
 POSTS = DOCS / "posts"
 TRACKER = DOCS / "conferences.md"
@@ -81,6 +89,23 @@ def load_tags() -> dict[str, dict]:
         return {}
     data = yaml.safe_load(TAGS_FILE.read_text(encoding="utf-8")) or {}
     return {k: v for k, v in data.items() if isinstance(v, dict)}
+
+
+def load_talk_projects(key: str) -> dict[str, dict]:
+    """Per pick heading, the projects a talk discusses, from
+    conferences/talk-projects/<key>.yaml: listed by the digest's writer, then
+    by scripts/generate_projects.py from the recording's full transcript. A
+    missing file or entry just means none."""
+    path = TALK_PROJECTS / f"{key}.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    return {k: v for k, v in (data or {}).items() if isinstance(v, dict)}
+
+
+def recording_of(lines: list[str]) -> tuple[str | None, int]:
+    """(YouTube id, start second) of a pick's recording, from its links row."""
+    row = next((m.group(1) for l in lines if (m := LINKS_ROW.match(l))), "")
+    url = next((u for text, u in MD_LINK.findall(row) if text.strip().lower() == "recording"), "")
+    return youtube_id(url), youtube_start(url)
 
 
 def youtube_start(url: str) -> int:
@@ -1323,12 +1348,68 @@ def first_writeup(lines: list[str]) -> str:
     return ""
 
 
+def talk_projects(catalog: Catalog, title: str, lines: list[str], abstract: str = "") -> list[Project]:
+    """The projects a pick names, in reading order: title, write-up, then any
+    only its abstract names. The speaker line is left out, because people and
+    employers share names with projects ("Ray Nering", "Temporal")."""
+    j = attribution_line([f"### {title}", *lines], 0)
+    head, _, tail = title.rpartition(" - ")
+    if head and j > 0 and tail.split(",")[0] in lines[j - 1]:   # "Title - Speaker, Employer"
+        title = head
+    text = [l for i, l in enumerate(lines, 1) if i != j and not LINKS_ROW.match(l)]
+    return catalog.find("\n".join([title, *text, abstract]))
+
+
+def projects_block(projects: list[Project], catalog: Catalog | None = None,
+                   told: dict | None = None, video: str | None = None) -> str:
+    """The "Projects mentioned" list of a talk page. Projects somebody read up
+    on (`told`, the pick's talk-projects entry) come first, with what the talk
+    says about them and, when heard in the recording, a link to that moment;
+    the others get their catalog description. One that is not in the catalog
+    has no link: never a guessed one. The label is not a heading, so a talk
+    stays one search result; catalog descriptions stay out of the index, or
+    "Kubernetes" would match every talk that names Cilium."""
+    def item(name: str, url: str = "", use: str = "", about: str = "", moment: str = "") -> str:
+        title = f'<a href="{escape(url, quote=True)}">{escape(name)}</a>' if url else f"<b>{escape(name)}</b>"
+        text = f"<span>{escape(use)}</span>" if use else f"<span data-search-exclude>{escape(about)}</span>"
+        return f"<li>{title}{moment}{text if use or about else ''}</li>"
+
+    items = []
+    done = set()
+    for entry in (told or {}).get("projects", []):
+        project = catalog.get(entry["name"]) if catalog else None
+        name = project.name if project else entry["name"]
+        if name in done:
+            continue
+        done.add(name)
+        moment = ""
+        if video and video == told.get("video") and "at" in entry:   # a replaced recording has other times
+            at = int(entry["at"])
+            mark = f"{at // 3600}:{at // 60 % 60:02}:{at % 60:02}" if at >= 3600 else f"{at // 60}:{at % 60:02}"
+            moment = (f'<a class="talk-projects__at" href="https://www.youtube.com/watch?v={video}&amp;t={at}s" '
+                      f'aria-label="{escape(name, quote=True)} in the recording, at {mark}">{mark}</a>')
+        items.append(item(name, project.url if project else "", str(entry.get("use") or ""),
+                          project.about if project else "", moment))
+    items += [item(p.name, p.url, about=p.about) for p in projects if p.name not in done]
+    if not items:
+        return ""
+    return (
+        '<section class="talk-projects" aria-labelledby="projects-mentioned">\n'
+        '<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>\n'
+        "<ul>\n" + "\n".join(items) + "\n</ul>\n</section>\n\n"
+    )
+
+
 def render_talks(key: str, name: str, digest_title: str, started: date | None, ended: date | None,
                  sections: list[dict], talk_tags: dict[str, list[str]] | None = None,
-                 source: str = "") -> tuple[list[tuple[str, str]], list[str]]:
+                 source: str = "", catalog: Catalog | None = None,
+                 prompt: str = "", told: dict | None = None) -> tuple[list[tuple[str, str]], list[str]]:
     """One page per pick, as (path under docs/, page text), and each
     page's href from docs/posts/, in pick order. The pick's text is rendered
-    as on the digest; the page adds a facts strip and the card front matter."""
+    as on the digest; the page adds a facts strip, the projects it names
+    (`prompt` holds the abstracts, `told` what is known about them) and the
+    card front matter."""
+    items = program_items(prompt) if catalog and prompt else []
     conference, place = conference_parts(name)
     dates = date_span(started, ended)
     pages: list[tuple[str, str]] = []
@@ -1345,6 +1426,8 @@ def render_talks(key: str, name: str, digest_title: str, started: date | None, e
         else:
             j = attribution_line([f"### {heading}", *lines], 0)
             presenter = plain(TIER_TAIL.sub("", AUTHORS.sub("", lines[j - 1].strip())), 400) if j > 0 else ""
+        item = match_item(heading, items)
+        projects = talk_projects(catalog, title, lines, item.abstract if item else "") if catalog else []
         slug = anchor_id(plain(title, 1000))[:72].strip("-") or "talk"
         stem, n = slug, 2
         while slug in used:
@@ -1387,6 +1470,7 @@ def render_talks(key: str, name: str, digest_title: str, started: date | None, e
             + f'<div class="digest-facts" markdown>\n{facts_html}\n</div>\n\n'
             + "\n".join(body).strip()
             + "\n\n"
+            + projects_block(projects, catalog, (told or {}).get(heading), recording_of(pick["lines"])[0])
             + tags_html
         )
         pages.append((f"{key}/{slug}.md", page))
@@ -1395,7 +1479,7 @@ def render_talks(key: str, name: str, digest_title: str, started: date | None, e
 
 
 def render_post(key: str, entry: dict, meta: dict, body: str,
-                tags: dict | None = None) -> tuple[str, dict, list[dict], list[tuple[str, str]]]:
+                tags: dict | None = None, catalog: Catalog | None = None, told: dict | None = None) -> tuple[str, dict, list[dict], list[tuple[str, str]]]:
     h1, intro, rest = split_body(nest_lists(body))
     if re.match(r"^\d+ picks\b", intro):
         intro = intro.partition("\n\n")[2]
@@ -1416,7 +1500,11 @@ def render_post(key: str, entry: dict, meta: dict, body: str,
     source = entry.get("manual_fallback_url") or meta.get("source_url") or entry.get("program_url") or ""
     sections = pick_sections(rest)
     tags = tags or {}
-    talks, talk_links = render_talks(key, name, title, started, ended, sections, tags.get("talks"), source)
+    prompt = PROMPTS / f"{key}.md"
+    talks, talk_links = render_talks(
+        key, name, title, started, ended, sections, tags.get("talks"), source, catalog,
+        prompt.read_text(encoding="utf-8") if catalog and prompt.exists() else "", told,
+    )
     decorated, picks = annotate_employers(rest)
     decorated = decorate(decorated, talk_links)
 
@@ -1611,6 +1699,7 @@ def render_tag_pages(tagged: dict[str, list[dict]], posts: dict[str, dict]) -> N
 def main() -> int:
     registry = load_registry()
     tag_index = load_tags()
+    catalog = load_catalog()
     if POSTS.exists():
         shutil.rmtree(POSTS)
     POSTS.mkdir(parents=True)
@@ -1624,7 +1713,8 @@ def main() -> int:
     for path in sorted(DIGESTS.glob("*.md")):
         key = path.stem
         meta, body = read_digest(path)
-        page, info, picks, talks = render_post(key, registry.get(key, {}), meta, body, tag_index.get(key))
+        page, info, picks, talks = render_post(key, registry.get(key, {}), meta, body, tag_index.get(key), catalog,
+                                               load_talk_projects(key))
         (POSTS / f"{key}.md").write_text(page, encoding="utf-8")
         if talks:
             folder = DOCS / key

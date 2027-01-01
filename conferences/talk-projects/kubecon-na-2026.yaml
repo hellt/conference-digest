@@ -1,0 +1,708 @@
+# Projects each talk discusses, per pick heading: what the talk does with the
+# project (`use`) and, for a recording that was read (`video`), when (`at`, in
+# seconds). Written by the digest's writer and scripts/generate_projects.py,
+# shown by scripts/build_site.py. Hand edits survive until a run with --force.
+'Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit':
+  video: 0Jt75OfvFBw
+  projects:
+  - name: Cilium
+    at: 861
+    use: Release 1.21 will ship two DRA drivers, SR-IOV virtual functions and netkit queue leasing, both
+      merged in main
+  - name: netkit
+    at: 818
+    use: Replaces veth and avoids its backlog queues; Meta's trial cut P99 latency from 12 seconds to
+      100 milliseconds
+  - name: Linux kernel
+    at: 1187
+    use: Version 7.1 is the first mainline release with queue leasing, which binds physical NIC queues
+      to a netkit device
+  - name: io_uring
+    at: 1227
+    use: Zero-copy receive works inside pods through leased queues, reaching close to 200 Gbps on a single
+      TCP flow
+  - name: Kubernetes
+    at: 1418
+    use: Needs 1.34 or newer with DRA consumable capacity, so pods can claim NIC queues through the scheduler
+  - name: DraNet
+    at: 275
+    use: Reference DRA network driver focused on RDMA and AI, whereas Cilium's drivers target Ethernet
+      offloads
+  - name: containerd
+    at: 1461
+    use: Must have NRI enabled, because Cilium's NRI plugin moves the prepared network device into the
+      pod
+  - name: Multus
+    at: 206
+    use: Can add more complex pod networking today, but running several CNIs complicates operations and
+      upgrades
+  - name: KubeVirt
+    at: 1315
+    use: Named as a future user of leased queues, beyond storage and GPU memory workloads
+  - name: Gateway API
+    at: 178
+    use: Cited as a load-balancing abstraction that, like Services, gives pods no access to the node's
+      hardware
+  - name: ethtool
+    at: 1518
+    use: Shows the NIC's indirection table in the demo, spreading traffic evenly across 63 receive queues
+  - name: iptables
+    at: 684
+    use: Skipping its host rules is the likely reason netkit sometimes slightly beats host networking
+'Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA':
+  video: ozNm287638s
+  projects:
+  - name: KubeVirt
+    at: 1038
+    use: Gives VMs GPU and NIC pairs under one PCIe root through DRA; release 1.10 adds CPU claims in
+      alpha
+  - name: Multus
+    at: 464
+    use: New KubeVirt feature gate lets a DRA-claimed VF join existing tenant networks without changing
+      the CNI chain
+  - name: NVIDIA DRA Driver for GPUs
+    at: 1020
+    use: Publishes each GPU's PCIe root for pairing with NICs; passthrough support is alpha, with vGPU
+      support coming
+  - name: dra-driver-sriov
+    at: 313
+    use: Supplies the NIC VF with the same PCIe root attribute as the GPU driver; its NUMA attribute needs
+      renaming
+  - name: Kubernetes
+    at: 970
+    use: DRA, GA since 1.34, lets the scheduler pick GPU and NIC pairs that share a PCIe root
+  - name: NCCL
+    at: 576
+    use: Reads guest PCIe topology to choose GPUDirect RDMA; its test rose from 38 to 176 GB/s once aligned
+  - name: perftest
+    at: 708
+    use: Its ib_write_bw test measured 200 Gbps on misaligned VMs and 391 Gbps with GPU and NIC under
+      one switch
+  - name: dra-driver-cpu
+    at: 1100
+    use: KubeVirt will generate resource claims to it for VM CPUs, without NUMA alignment for now
+  - name: SR-IOV Network Device Plugin
+    at: 215
+    use: Allocates NIC VFs without seeing GPUs, so it cannot pick the VF next to a VM's GPU
+From Pod Creation to First Packet:
+  video: rQY8--37GYk
+  projects:
+  - name: kindnet
+    at: 1310
+    use: 'Demo network plugin: puts direct /32 routes on the host so one pod can reach another'
+  - name: Kubernetes
+    at: 905
+    use: Does no networking itself; kubelet waits until a network plugin has written its config file on
+      the node
+  - name: containerd
+    at: 426
+    use: Creates the pod's network namespace and pause container, then calls the loopback plugin before
+      the cluster's main one
+  - name: tcpdump
+    at: 1478
+    use: Shows the pod's first packet is an ARP request for its gateway, sent before the ping to 8.8.8.8
+  - name: crictl
+    at: 494
+    use: Lists the demo container and its sandbox ID, but never shows the pause container
+  - name: kind
+    at: 817
+    use: Ships kindnet as its default plugin, so it is probably the first one newcomers will use
+  - name: CRI-O
+    at: 399
+    use: Named with containerd as the two popular runtimes kubelet calls when a pod is created
+  - name: Cilium
+    at: 769
+    use: Given as an example of a plugin that implements the CNI specification; some of the audience run
+      it
+  - name: Calico
+    at: 810
+    use: Example of a main cluster plugin that containerd calls once the loopback interface is up
+  - name: OVN-Kubernetes
+    at: 1647
+    use: Named as routing between nodes its own way; the question to ask is whether it uses overlay or
+      underlay
+  - name: gRPC
+    at: 422
+    use: Kubelet's calls to the container runtime go over the CRI, which is a gRPC API
+'New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes':
+  video: kwJTUGK4FPM
+  projects:
+  - name: Gateway API
+    at: 787
+    use: Gains pre-routing filters that read the model name from the body, an experimental Backend resource
+      and proposed multi-stage routes
+  - name: Kubernetes
+    at: 1056
+    use: EndpointSelector proposal would let controllers get a group of pods from a label selector without
+      creating a Service
+  - name: Gateway API Inference Extension
+    at: 993
+    use: Its endpoint picker is skipped entirely when a client calls the model Service by cluster IP or
+      DNS name
+  - name: llm-d
+    at: 993
+    use: 'Hit the same problem: its specialized routing is lost when requests go through an ordinary Service'
+  - name: Istio
+    at: 1162
+    use: Ambient mode's waypoint is cited as an in-cluster gateway, a type with no standard way to state
+      reachability
+  - name: Open Policy Agent
+    at: 662
+    use: Used by many to ban ExternalName Services, which let anyone in the cluster send traffic anywhere
+  - name: vLLM
+    at: 1499
+    use: Cited as an engine moving to tokens in, tokens out, which makes tokenization a separate first
+      routing stage
+  - name: Model Context Protocol
+    at: 876
+    use: Support could be added to Gateway API later through the new Backend resource, since Service is
+      basically frozen
+  - name: Knative
+    at: 1164
+    use: Its internal gateways are cited as a kind the proposed routability setting should be able to
+      describe
+  - name: Cilium
+    at: 683
+    use: Named as a tool teams used for egress before AI apps made calls to external models common
+  - name: Linkerd
+    at: 1158
+    use: Cited for multi-cluster gateways, one of many gateway types whose reachability has no portable
+      setting
+'Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke':
+  video: Gw1kY1vp21k
+  projects:
+  - name: Kubernetes
+    at: 449
+    use: Default scheduler replaced with a whole-job scheduler; API server lacks transactions to bind
+      64 pods together
+  - name: Kueue
+    at: 1741
+    use: 'Not used: teaching it their gang and topology semantics was too hard, so pending jobs stay in
+      the cluster'
+'Quota Isn''t Enough: Topology Aware Scheduling on Modern GPU Clusters':
+  video: _njXLk28JT0
+  projects:
+  - name: Kueue
+    at: 472
+    use: Places jobs in 64-GPU rack slices; configurable preemption now lets a hero job evict smaller
+      ones for topology
+  - name: Kubernetes
+    at: 83
+    use: Its default scheduler places pods one at a time without seeing racks, so admitted jobs can land
+      scattered
+  - name: NCCL
+    at: 366
+    use: All-reduce test on four GB200 nodes hit 908 GB/s in one rack, falling when split across racks
+  - name: Node Problem Detector
+    at: 1059
+    use: Watches kernel logs on every CoreWeave GPU node and taints failing ones so Kueue swaps them out
+  - name: XLA
+    at: 755
+    use: Uneven GPU splits across racks occasionally hit bugs in it that crash training runs
+'One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes':
+  video: 3O1MewPx8oA
+  projects:
+  - name: Kubernetes
+    at: 351
+    use: Kube-scheduler now admits whole pod groups all-or-nothing; the Workload and PodGroup APIs are
+      beta in 1.37
+  - name: Kubeflow
+    at: 502
+    use: Trainer maps one training job to zone, block and rack levels and hides pod groups behind a Python
+      SDK
+  - name: Kueue
+    at: 1891
+    use: Remains the layer above kube-scheduler for team capacity, cluster queues and multi-cluster, while
+      overlapping topology features move down
+  - name: JobSet
+    at: 1384
+    use: Supports the pod groups API already, with composite groups for hierarchical workloads planned
+      in a couple of months
+  - name: LeaderWorkerSet
+    at: 633
+    use: Sits with JobSet underneath Kubeflow Trainer to run complex jobs, and takes the same scheduling
+      fields
+  - name: JAX
+    at: 718
+    use: Multi-slice runtime example sets scheduling policy and topology constraints at three levels,
+      hidden from the scientist
+  - name: PyTorch
+    at: 1052
+    use: Demo job keeps printing logs while one of its five pods is pending, so the scientist misses the
+      deadlock
+  - name: Volcano
+    at: 1644
+    use: Speaker asks its community to join the Workload API calls, where KAI and Slurm people already
+      take part
+  - name: KAI Scheduler
+    at: 1661
+    use: People from it already take part in the group shaping the shared Workload API
+  - name: Slurm
+    at: 1492
+    use: 'Model for planned backfill: finish times reported by training jobs would let shorter jobs run
+      first'
+  - name: kind
+    at: 949
+    use: Demo cluster with four nodes across two racks shows default, gang and topology-aware scheduling
+      side by side
+  - name: Apache YuniKorn
+    at: 242
+    use: Listed among projects that tackled gang scheduling for years without an API common to all of
+      them
+  - name: scheduler-plugins
+    at: 242
+    use: Named as one of several separate gang scheduling efforts that the common Workload API should
+      bring together
+  - name: DeepSpeed
+    at: 532
+    use: Listed among the training frameworks that Kubeflow Trainer connects to Kubernetes infrastructure
+  - name: kube-batch
+    at: 2011
+    use: Named as the start of an almost ten-year wait for Kubernetes to handle such workloads natively
+'When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware':
+  video: s8iVl8zx8dk
+  projects:
+  - name: Kubernetes
+    at: 1185
+    use: Kubelet patch in 1.36 skips empty NUMA nodes, ending a topology manager hang over 2^34 combinations
+  - name: NVIDIA GPU Operator
+    at: 1415
+    use: Enabled CDMM by default from its first GB200 support, hiding the coherent memory problems from
+      its users
+  - name: NRI
+    at: 834
+    use: Trial plugin limited each container to its own GPUs' NUMA nodes; abandoned because pod memory
+      limits stayed broken
+  - name: NVIDIA device plugin for Kubernetes
+    at: 906
+    use: Sets the visible-devices variable that the abandoned NRI workaround parsed to learn which GPUs
+      a container owns
+  - name: numactl
+    at: 259
+    use: Lists 34 NUMA nodes on a GB200 system, most of them empty placeholders for MIG devices
+Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes:
+  video: Pf3Us20bfow
+  projects:
+  - name: Kubernetes
+    at: 792
+    use: On EKS it sees 32 pods where training sees one group, so one weak node stalls the whole job
+  - name: KEDA
+    at: 1338
+    use: Works with queues and partitioners to submit further data jobs as earlier ones finish
+  - name: libfabric
+    at: 1146
+    use: Sits between the AWS plugin and EFA in the path that carries collective traffic from inside the
+      pod
+  - name: aws-ofi-nccl
+    at: 1141
+    use: AWS layer in the collective transport path; that path needed adjusting after smaller messages
+      ran slowly
+  - name: Multus
+    at: 1120
+    use: Optional, for adding other pod networks; collective traffic on AWS goes through a separate lower
+      layer
+  - name: Lustre
+    at: 1397
+    use: AWS's managed version handles checkpoints and only the data a job needs, because a larger file
+      system costs more
+  - name: Grafana
+    at: 1555
+    use: Dashboards fed by custom scripts showed GPU heat building over time, so nodes can be replaced
+      early
+'Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes':
+  video: wNJVJ8PhFO0
+  projects:
+  - name: Kubernetes
+    at: 756
+    use: 'Its kube-proxy and controller split inspired OpenAI''s load balancer: routing weights computed
+      centrally, applied locally per request'
+From GPU to Fleet. The llm-d KV Cache Hierarchy:
+  video: gC7GfYxrZgI
+  projects:
+  - name: llm-d
+    at: 1136
+    use: Turning off its router's storage index cut throughput from nearly 2,500 to 700 tokens per second
+      at 800 users
+  - name: vLLM
+    at: 284
+    use: Upstream offloading connector moves KV cache from GPU to CPU to storage and shares it between
+      nodes
+  - name: Lustre
+    at: 911
+    use: Attached as the shared storage tier, it avoids recomputing KV cache and saved about 60% of GPU
+      hours
+  - name: NIXL
+    at: 774
+    use: One of two named ways for pods to fetch KV cache from each other over RDMA
+  - name: Mooncake
+    at: 774
+    use: Named with NIXL as an RDMA route for moving KV cache directly between pods at higher transfer
+      rates
+  - name: SGLang
+    at: 1237
+    use: Supported alongside vLLM as an engine for the llm-d storage offloading setup
+  - name: Kubernetes
+    at: 758
+    use: Whole cluster shares one external block of KV cache, so cached data outlives agent pauses
+  - name: Prometheus
+    at: 1275
+    use: Shows total cache hit rate and time to first token, with the dashboards available upstream
+'What the Docs Don''t Tell You: A Telecom''s Year Operating Cache-Aware LLM Inference on Kubernetes':
+  video: 5zMMBlLl_kg
+  projects:
+  - name: vLLM
+    at: 1026
+    use: Runs as 16 two-GPU replicas; setting max-num-seqs to 24 cut time to first token from 2.09 to
+      0.39 seconds
+  - name: llm-d
+    at: 605
+    use: Routes by KV events to the replica holding the prefix, lifting cache hit rate from 71.6% to 87.7%
+  - name: Gateway API Inference Extension
+    at: 1400
+    use: Handles cache placement with the llm-d router, calibrated to their own measured prefill throughput
+      of 19,000 tokens per second
+  - name: NIXL
+    at: 1131
+    use: Moves KV cache between prefill and decode pods over InfiniBand RDMA in about 90 milliseconds
+  - name: Bifrost
+    at: 602
+    use: Takes requests first as the LLM gateway, the layer where LG Uplus has finished a semantic answer
+      cache
+  - name: Envoy
+    at: 605
+    use: Sits behind the gateway and, with the llm-d router, picks which of 16 vLLM replicas gets each
+      request
+  - name: Kubernetes
+    at: 1147
+    use: Needs a network operator and an RDMA CNI to give pods direct access to RDMA devices
+'Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots':
+  video: 4FzdSErl41M
+  projects:
+  - name: Kata Containers
+    at: 366
+    use: Snapshots whole pod VMs including GPU state; demo inference pod answered in 11 seconds instead
+      of about 34
+  - name: Cloud Hypervisor
+    at: 1368
+    use: Microsoft has upstreamed some of its changes for pod snapshots and is still upstreaming the rest
+  - name: CRIU
+    at: 336
+    use: Checkpoints a container's process and memory but not kernel state, the gap that VM-level Kata
+      snapshots close
+  - name: Kubernetes
+    at: 1404
+    use: Has open SIG Node proposals for snapshot and restore, which the Kata work plans to integrate
+      with
+  - name: containerd
+    at: 1591
+    use: Also has open snapshot proposals; an NVIDIA attendee is working on non-hypervisor GPU snapshots
+      with it
+  - name: PyTorch
+    at: 568
+    use: Runs the typical inference pod being snapshotted, on the CUDA runtime with a VFIO passthrough
+      GPU
+  - name: llm-d
+    at: 1476
+    use: Its community is interested in these snapshots, says an IBM Research attendee who asks about
+      AMD GPU support
+'Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks':
+  video: UooQd0QU7go
+  projects:
+  - name: llm-d
+    at: 723
+    use: Gained three AI-discovered router policies; the admission one cut critical-request time to first
+      token by up to 97%
+  - name: BLIS
+    at: 203
+    use: CPU-only digital twin of llm-d and vLLM, about 200 times faster than real GPU inference, used
+      to screen policies
+  - name: Nous
+    at: 249
+    use: Agentic harness that forms hypotheses, codes algorithms and tests them in BLIS, keeping evidence
+      at every iteration
+  - name: vLLM
+    at: 211
+    use: Modelled together with llm-d in the BLIS simulator, so serving policies can be tested without
+      GPUs
+How Anthropic Almost Melted GKE (And the PRs That Saved It):
+  video: QuoQlCSXQbA
+  projects:
+  - name: Kubernetes
+    at: 405
+    use: Six large-cluster incidents led to upstream fixes, such as charging list requests by response
+      size in 1.34
+  - name: Cilium
+    at: 1062
+    use: Agent startup grew with cluster endpoints to about 276 seconds, past the 210-second probe limit,
+      so agents restarted endlessly
+  - name: CoreDNS
+    at: 756
+    use: New plugin reads pods directly through an informer, so DNS no longer waits for lagging endpoint
+      slices
+  - name: etcd
+    at: 125
+    use: Tests with the project showed a well-configured store can sustain tens of thousands of nodes
+  - name: Vertical Pod Autoscaler
+    at: 1249
+    use: Every replica watched every pod during the restart storm; with leader election fixed, only one
+      does
+'Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI':
+  video: 0J5SqBQwcTU
+  projects:
+  - name: Kubernetes
+    at: 1093
+    use: Hypercluster puts 64 machines behind one node, which broke daemon sets, service account tokens
+      and topology scheduling
+  - name: containerd
+    at: 652
+    use: Stays on the stripped-down runner hosts to run workloads, while kubelet and SSH are removed
+'From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source':
+  video: -5gmLoBnfWw
+  projects:
+  - name: Cluster API
+    at: 1035
+    use: Turns each customer request into bare-metal provisioning and node joins, and carries NetBox rack
+      topology to tenant nodes as labels
+  - name: Metal3
+    at: 982
+    use: Manages the bare-metal servers, but has no notion of an NVL72 rack, so they added their own rack-assignment
+      resource
+  - name: OpenStack Ironic
+    at: 1138
+    use: Replaced after scaling and vendor-quirk trouble with an API-compatible Go rewrite that now handles
+      5,000 nodes
+  - name: Kamaji
+    at: 706
+    use: Runs each tenant's control plane as pods in the management cluster, about 60 of them, without
+      dedicated servers
+  - name: Sveltos
+    at: 819
+    use: Installs tenant add-ons from the management cluster with drift detection, so a customer-deleted
+      Cilium CNI gets restored
+  - name: etcd
+    at: 1437
+    use: Was not the first scaling limit; later, noisy shared storage crashed clusters, so they sharded
+      disk allocation
+  - name: NetBox
+    at: 967
+    use: Source of truth for racks, topology and MAC addresses; also used to allocate tenants' load-balancer
+      IPs
+  - name: Kea
+    at: 1376
+    use: Serves static leases per rack; ten-minute leases once caused a DHCP storm that took almost 900
+      nodes down
+  - name: Talos Linux
+    at: 408
+    use: Runs the management cluster, replacing a Metal3 and Cluster API pivot setup; upgrades go through
+      GitOps
+  - name: Cilium
+    at: 1352
+    use: Advertises tenant load-balancer IPs over BGP, while their own controller allocates them so tenants
+      cannot steal addresses
+  - name: NVSentinel
+    at: 1837
+    use: Detects GPU health events and quarantines nodes; Mistral's platform then reboots them or sends
+      them for repair
+  - name: Kubernetes
+    at: 1970
+    use: Largest single cluster is about 3,000 nodes; they prefer one big cluster over multi-cluster setups
+  - name: Argo CD
+    at: 324
+    use: Installed while bootstrapping each data center's management cluster, so later changes go through
+      Git
+  - name: Model Context Protocol
+    at: 446
+    use: A server on their compute API lets agents create clusters and node pools to find bugs without
+      scripted tests
+  - name: iPXE
+    at: 1617
+    use: Network-boot binary was one of the Arm64 problems when provisioning NVIDIA GB200 and GB300 hosts
+  - name: PostgreSQL
+    at: 1162
+    use: Part of their Go rewrite of Ironic, alongside a custom durable execution engine
+  - name: Konnectivity
+    at: 692
+    use: Runs with each hosted control plane, while bare-metal nodes open a reverse tunnel back to it
+  - name: Helm
+    at: 796
+    use: Sveltos turns a customer's add-on choices into releases installed in the tenant cluster
+  - name: Kustomize
+    at: 794
+    use: Second format, next to Helm, for declaring how Sveltos installs an add-on
+  - name: Flux
+    at: 822
+    use: Named as the option that would run inside each tenant cluster, unlike Sveltos, which repairs
+      add-ons from outside
+  - name: CoreDNS
+    at: 764
+    use: Offered as a tenant add-on that customers can toggle or replace with their own
+  - name: kind
+    at: 373
+    use: Ran on a laptop to bootstrap the first management clusters, before they switched to Talos Linux
+  - name: Terraform
+    at: 220
+    use: One of three ways customers request compute, through a provider, alongside the web console and
+      REST API
+  - name: Ceph
+    at: 2006
+    use: Some storage clusters are self-hosted, but that is mostly deprecated while vendor appliances
+      provide storage
+  - name: Rook
+    at: 2009
+    use: Runs the self-hosted Ceph clusters, a setup that is now mostly deprecated
+  - name: Linux kernel
+    at: 1792
+    use: Read random bytes on crypto-erased SSDs as a valid Atari partition, raising fears that drives
+      were not wiped
+'Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3':
+  video: 10Ft8fkDpr0
+  projects:
+  - name: Metal3
+    at: 1416
+    use: Gains host-claim multi-tenancy (alpha), rack failure domains and automated switch-port VLANs;
+      tenancy and networking sit behind feature gates
+  - name: OpenStack Ironic
+    at: 206
+    use: Does power control, PXE boot and inspection for Metal3, and now sets switch ports during provisioning
+      and deprovisioning
+  - name: Cluster API
+    at: 823
+    use: Its control-plane controller picks a rack for each control plane, using failure domains declared
+      on the Metal3 cluster
+  - name: networking-generic-switch
+    at: 1192
+    use: Package Ironic calls during provisioning to set the switch port's mode and VLAN, through Netmiko
+      or NETCONF
+  - name: Netmiko
+    at: 1625
+    use: Applies the switch-port settings; a speaker thinks it supports almost all switch vendors
+  - name: Open vSwitch
+    at: 1213
+    use: Stands in for the rack switch in the demo, where two hosts' ports change to access mode, VLAN
+      3
+  - name: Kubernetes
+    at: 114
+    use: Each physical server is declared as an object in YAML, then provisioned by Metal3 and brought
+      up as a node
+'From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale':
+  video: n_Zgd7lAeqU
+  projects:
+  - name: Retina
+    at: 549
+    use: Runs per node in Standard mode with only the Packet Parser plugin and one metric, Forward Bytes,
+      to limit cardinality
+  - name: Prometheus
+    at: 1175
+    use: Needs about 630 hand-tuned shards and 30 TB of memory across 85 clusters to hold the flow metrics
+  - name: Hubble
+    at: 222
+    use: 'Tried first but fell short for chargeback: their setup gave an egress view and flow counts,
+      not bytes per flow'
+  - name: Cilium
+    at: 208
+    use: Already runs on Adobe's clusters, which is why the team tried its Hubble layer first for cost
+      attribution
+  - name: Kubernetes
+    at: 148
+    use: Pods come and go and IPs get reused, so traffic must be tied to its namespace at that moment
+'Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel':
+  video: WQ1q68vETAY
+  projects:
+  - name: HAMi
+    at: 1200
+    use: Slices GPUs from mixed vendors, such as NVIDIA and AMD, where MIG and time slicing are not enough
+  - name: llm-d
+    at: 848
+    use: Flow control work aims to run batch and real-time chat on shared GPUs without breaking live-traffic
+      SLOs
+  - name: Agent Substrate
+    at: 1347
+    use: Google project that isolates agents in gVisor or microVMs; agents inside cannot yet see or use
+      GPUs
+  - name: gVisor
+    at: 1352
+    use: One of Agent Substrate's two isolation options; agents inside it run into CUDA and GPU driver
+      problems
+  - name: Slurm
+    at: 1661
+    use: Dominates university AI workloads; a Purdue researcher asks for material to persuade admins to
+      move to cloud-native alternatives
+  - name: Slinky
+    at: 1629
+    use: A Purdue researcher wants university clusters moved to it from Slurm and asks the TAG for outreach
+      help
+  - name: Terraform
+    at: 290
+    use: Was how almost everyone deployed infrastructure; the TAG's white paper covers when operator-based
+      deployment fits better, as with databases
+  - name: OpenTofu
+    at: 275
+    use: Named with Terraform as how most teams deployed infrastructure before operator-based methods,
+      which the new white paper covers
+  - name: Redis
+    at: 585
+    use: Keeps inference routing state durable so a replacement gateway can continue intelligent GPU routing
+      after one goes down
+  - name: OpenSandbox
+    at: 1432
+    use: Alibaba's agent sandbox, cited by an attendee asking whether the many competing sandbox projects
+      will converge
+  - name: Kubernetes
+    at: 506
+    use: Named with Argo CD as standard DevOps tooling that universities run alongside Slurm for scientific
+      AI
+  - name: Argo CD
+    at: 506
+    use: Listed with Kubernetes among the GitOps tools universities use around scientific AI workloads
+  - name: Volcano
+    at: 1670
+    use: Suggested as a cloud-native destination for HPC clusters moving off Slurm
+  - name: Kueue
+    at: 1670
+    use: Suggested alongside Volcano as a cloud-native option for HPC clusters moving off Slurm
+  - name: Singularity
+    at: 1637
+    use: HPC container runtime that a university researcher would like to replace with a cloud-native
+      one
+Maintaining at Agent Speed with Hive Commons:
+  video: TidpxLvNwFU
+  projects:
+  - name: Hive Commons
+    at: 37
+    use: CNCF sandbox project running short-lived agents that triage and fix repository work, with a relay
+      for outside contributors without credentials
+'No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs':
+  video: vnYfzOENEDQ
+  projects:
+  - name: Konnectivity
+    at: 803
+    use: Modified to carry API server and kubelet traffic both ways as files in a cloud storage bucket
+  - name: Kubernetes
+    at: 1266
+    use: Separate control plane runs as pods on the vendor's managed cluster and serves scanner nodes
+      with no egress
+  - name: Karpenter
+    at: 1504
+    use: Creates scanner VMs for unschedulable pods; support is weaker on some clouds, so the team contributes
+      upstream
+  - name: containerd
+    at: 762
+    use: Pulls images from a local registry on the node that gets them from the bucket, avoiding any egress
+  - name: gRPC
+    at: 613
+    use: Carries Konnectivity's normal tunnel from node agent to server, which the bucket replaces on
+      these isolated nodes
+  - name: systemd
+    at: 760
+    use: Runs kubelet, containerd and the registry as services once their binaries are pulled from the
+      bucket
+  - name: cloud-init
+    at: 283
+    use: Started the earlier VM-based scanner, fetching a longer script from the bucket because of size
+      limits
+  - name: Model Context Protocol
+    at: 103
+    use: Scanner detects MCP servers in customer environments from disk snapshots and analyzes their tools
+  - name: BusyBox
+    at: 1100
+    use: Demo pod for an interactive shell where every keystroke travels as a file through the bucket

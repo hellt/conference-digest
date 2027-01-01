@@ -7,7 +7,10 @@ name: Links Refresh
 # searched for and verified (conferences/links.py), and every file and video
 # link is probed so a dead one is dropped rather than kept. A digest whose
 # links changed gets one "links: <key>" pull request; merging it republishes
-# the site. Conferences are refreshed in parallel. Search and liveness results
+# the site. A recording that is new, or that could not be read before, also has
+# its full transcript read for the projects the talk discusses
+# (scripts/generate_projects.py), in the same pull request. Conferences are
+# refreshed in parallel. Search and liveness results
 # are cached for 48 hours. The digest text is never changed, and links found
 # before are kept.
 #
@@ -69,7 +72,7 @@ jobs:
     needs: queue
     if: needs.queue.outputs.keys != '' && needs.queue.outputs.keys != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       # Enough concurrency to hide network latency without hammering YouTube,
@@ -112,9 +115,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           KEY: ${{ matrix.key }}
-          # Optional: search fallback when YouTube blocks the runner, and the
-          # reader for talk pages that block it (USENIX).
+          # Recording transcripts (YouTube is the fallback), the recording search
+          # when YouTube blocks the runner, and talk pages that block it (USENIX).
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          # generate_projects.py reads the recordings it has not read yet.
+          TAGS_BASE_URL: https://api.tokenfactory.nebius.com/v1
+          TAGS_API_KEY: ${{ secrets.TOFAREV_API_KEY }}
+          TAGS_MODEL: zai-org/GLM-5.4
           BASE: ${{ github.event.repository.default_branch }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -127,23 +134,42 @@ jobs:
           git switch --quiet --force-create "$branch" "$base"
           added="$RUNNER_TEMP/added-$key.md"
           python scripts/enrich_links.py "$key" --summary "$added"
-          if git diff --quiet -- "digests/$key.md"; then
-            echo "$key: no new links"
+          # Read the recordings nobody has read yet. An open pull request already
+          # holds what earlier runs read, so reuse that instead of paying daily.
+          pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          projects="conferences/talk-projects/$key.yaml"
+          seed="$RUNNER_TEMP/seed-$key.yaml"
+          read="$RUNNER_TEMP/read-$key.md"
+          touch "$added" "$read"
+          if [ -n "$pr" ] && git cat-file -e "origin/$branch:$projects" 2>/dev/null; then
+            git show "origin/$branch:$projects" > "$seed"
+          fi
+          timeout 15m python scripts/generate_projects.py --digest "$key" --seed "$seed" --summary "$read" \
+            || echo "::warning::$key: not every recording could be read; the next run tries again"
+          git add "digests/$key.md"
+          if [ -f "$projects" ]; then git add "$projects"; fi
+          if git diff --cached --quiet; then
+            echo "$key: nothing new"
             exit 0
           fi
-          git add "digests/$key.md"
-          git commit --quiet -m "links: $key" -m "Links for these picks:" -m "$(cat "$added")" -m "Workflow run: $RUN_URL"
+          git commit --quiet -m "links: $key" -m "Links for these picks:" -m "$(cat "$added")" \
+            -m "Recordings read for the projects they discuss:" -m "$(cat "$read")" -m "Workflow run: $RUN_URL"
           git push --quiet --force origin "$branch"
           {
-            echo "Links Refresh changed the links of picks in [\`digests/$key.md\`](../blob/$BASE/digests/$key.md) — new recordings or slides found, dead links dropped. The digest text is unchanged."
+            echo "Links Refresh updated picks in [\`digests/$key.md\`](../blob/$BASE/digests/$key.md) — new recordings or slides found, dead links dropped, new recordings read. The digest text is unchanged."
             echo
             cat "$added"
             echo
+            if [ -s "$read" ]; then
+              echo "Projects discussed, from the full transcript of each recording read in this run (earlier ones are in the diff):"
+              echo
+              cat "$read"
+              echo
+            fi
             echo "Recordings found by search were verified: the talk title is in the video's title or description, the conference or its channel is named, and the upload falls after the event. Open one or two before merging."
             echo
             echo "[Workflow run]($RUN_URL)"
           } > "$RUNNER_TEMP/body-$key.md"
-          pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
           if [ -n "$pr" ]; then
             gh pr edit "$pr" --body-file "$RUNNER_TEMP/body-$key.md"
             echo "updated #$pr for $key"
@@ -151,4 +177,4 @@ jobs:
             gh pr create --base "$BASE" --head "$branch" --title "links: $key" \
               --body-file "$RUNNER_TEMP/body-$key.md" --label links-refresh
           fi
-          echo "- \`$key\`: $(grep -c '^- ' "$added") pick(s) with link changes" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`$key\`: $(grep -c '^- ' "$added") pick(s) with link changes, $(grep -c '^- ' "$read") recording(s) read" >> "$GITHUB_STEP_SUMMARY"

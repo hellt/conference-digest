@@ -21,6 +21,10 @@ on:
       - 'conferences/registry.yaml'
       - 'conferences/state.json'
       - 'conferences/tags.yaml'
+      - 'conferences/projects.yaml'
+      - 'conferences/talk-projects/**'
+      - 'conferences/projects.py'
+      - 'conferences/program.py'
       - '.github/workflows/site.yml'
   pull_request:
     paths:
@@ -37,6 +41,10 @@ on:
       - 'conferences/registry.yaml'
       - 'conferences/state.json'
       - 'conferences/tags.yaml'
+      - 'conferences/projects.yaml'
+      - 'conferences/talk-projects/**'
+      - 'conferences/projects.py'
+      - 'conferences/program.py'
       - '.github/workflows/site.yml'
   # The weekly scan commits state.json/registry.yaml with GITHUB_TOKEN, which
   # does not trigger push workflows; refresh the Conferences page after it.

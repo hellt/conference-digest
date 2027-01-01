@@ -9,15 +9,19 @@ one specific reader: a PM working on networking, cloud, Kubernetes, and AI.
 Automation fetches programs and builds prompts; ToFaRev (an LLM bot, `hellt/tofarev`) drafts each digest and
 opens a pull request, and a person merges it. A Claude session (or the user)
 can still run a prompt by hand. Merged digests are published as a Zensical blog
-on GitHub Pages. The only model calls in CI happen inside ToFaRev's reusable
-workflow, with the `TOFAREV_API_KEY` secret (plus the optional
-`TAVILY_API_KEY` for PDFs that block runners). The scan uses `TAVILY_API_KEY`
+on GitHub Pages. Model calls in CI happen in two places, both with the
+`TOFAREV_API_KEY` secret: inside ToFaRev's reusable workflow (plus the optional
+`TAVILY_API_KEY` for PDFs that block runners), and in
+`scripts/generate_projects.py`, which reads recording transcripts in the Digest
+Bot's `propose` job and in Links Refresh. The scan uses `TAVILY_API_KEY`
 for nanog.org, TNC date probes (both approved 2026-11-01), and Sched only
 after three direct attempts fail (approved 2026-11-10). Probing dead
-file/video links through it (`link_alive`) was approved 2026-11-04. Do not
+file/video links through it (`link_alive`) was approved 2026-11-04, and
+recording transcripts, with Tavily as the preferred source, 2027-01-01. Do not
 route other blocked sources around their bot protection without the same
-explicit approval. The model is set by `"model"` in `digest-bot.yml`'s `trusted_config`
-(`zai-org/GLM-5.3`).
+explicit approval. The model is `zai-org/GLM-5.4`, set by `"model"` in
+`digest-bot.yml`'s `trusted_config` and, for reading transcripts, by `TAGS_MODEL`
+in `digest-bot.yml` and `links-refresh.yml`; change all three together.
 
 ## The pipeline
 
@@ -32,12 +36,16 @@ registry.yaml (an edition)
   -> digest-bot.yml                      ToFaRev drafts the digest
        (or a Claude session reads prompts/<key>.md and follows it)
   -> scripts/propose_digest.py           validate, add links rows, extract the
-                                         writer's keywords into tags.yaml
+                                         writer's keywords into tags.yaml and
+                                         projects into talk-projects/<key>.yaml
+  -> scripts/generate_projects.py        read the transcripts of recordings that
+                                         are online for the projects discussed
   -> PR "digest: <key>" on tofarev/digest-<key>  -> a person merges it
   -> digests/<key>.md                    on main only via that merge (or a human/Claude commit)
   -> close-digest-issue.yml closes the issue
   -> site.yml renders digests/ with Zensical -> gh-pages
-  -> links-refresh.yml (daily, 120 days) new recordings/slides -> PR "links: <key>"
+  -> links-refresh.yml (daily, 120 days) new recordings/slides, transcripts of
+                                         unread recordings -> PR "links: <key>"
 ```
 
 Six workflows: `ci.yml` (unit tests and actionlint on PRs and main),
@@ -95,8 +103,8 @@ pipeline.
 3. **The scan commits only `prompts/`, `conferences/state.json` and
    `conferences/registry.yaml`.** registry.yaml is in that list *only* because
    discovery appends to it; nothing else in CI may write it. The Digest Bot
-   pushes only `digests/<key>.md` and its `conferences/tags.yaml` entry to its
-   own PR branches (`tofarev/digest-<key>`, and `tofarev/links-<key>` for
+   pushes only `digests/<key>.md`, its `conferences/tags.yaml` entry and
+   `conferences/talk-projects/<key>.yaml` to its own PR branches (`tofarev/digest-<key>`, and `tofarev/links-<key>` for
    Links Refresh), and `site.yml` pushes only the
    `gh-pages` branch. The site sources `docs/posts/`, `docs/<key>/` (talk
    pages; each holds its own `.gitignore`), `docs/companies/`, `docs/tags/`
@@ -142,8 +150,8 @@ pipeline.
     line under it is the code-built `**Links:**` row (see Links rows above);
     the writer adds no links of its own beyond exact program URLs. The prompt
     also has the writer emit a fenced-JSON **keywords block** at the very end
-    (`{"post": [...], "talks": {<pick heading>: [...]}}` from the tag
-    vocabulary); it never reaches a published digest — `propose_digest.py`
+    (`{"post": [...], "talks": {<pick heading>: [...]}, "projects": {<pick
+    heading>: [{"name", "use"}]}}`, tags from the tag vocabulary); it never reaches a published digest — `propose_digest.py`
     strips it into `conferences/tags.yaml` (bot path), `generate_tags.py
     --from-digest` converts it (hand path), and `build_site.read_digest` drops
     any survivor so it is never rendered.
@@ -250,6 +258,51 @@ is redone). `scripts/generate_tags.py` is the backfill/manual tool: a local LLM
 (Ollama default, any OpenAI-compatible `--base-url`) over a digest's text, or
 `--from-digest <key>` for a hand-written digest that carries the writer's
 keywords block.
+
+**Projects mentioned:** a talk page lists the open-source projects the talk
+discusses. Nobody has to run anything for a new digest; three sources add up:
+
+1. *Catalog match, every build.* `conferences/projects.yaml` (hand-edited, its
+   header explains the fields) is matched by plain code
+   (`conferences/projects.py`) against the title, write-up and abstract.
+   Speaker lines are skipped: people and employers share names with projects.
+   The abstract is the pick's item in `prompts/<key>.md`, found with
+   `conferences/program.py` (shared with `links.py`; standard library only,
+   because the site build has no `requests`).
+2. *The writer*, in the `projects` part of its closing JSON block:
+   `propose_digest.py` stores it in `conferences/talk-projects/<key>.yaml`,
+   without names that neither the write-up nor the abstract contains.
+3. *The recording.* `scripts/generate_projects.py` has the model read the full
+   caption transcript of every pick whose YouTube recording is not read yet
+   (the entry's `video` says which one was): the Digest Bot runs it for
+   recordings already online, Links Refresh daily for later ones. Code drops a
+   project whose quoted words are not in the transcript, and takes the
+   timestamp from where they are. An unread talk is tried again on the next
+   run, so a failure never blocks a PR.
+
+A project outside the catalog shows without a link (never a guessed one) and is
+named in the digest PR; adding it to `projects.yaml` links it everywhere. In
+the catalog, leave out an ambiguous name or narrow it with `only` or `not`.
+
+Transcripts come from Tavily Extract first (`from_tavily`, one credit at most
+per request). YouTube itself is asked, one video at a time, only when Tavily has
+none, has the text without times (a stored copy), or has five minutes with
+hardly a word: a break, or a talk in a language Tavily's transcript did not
+follow. The fuller text wins. A talk that still has such a hole says so in the
+PR, and projects from a text without times get no link to the moment. YouTube blocks an address that
+asks for many, so keep it second. Transcripts stay in `.transcripts/` and are
+never committed. By hand, for old digests: `python3
+scripts/generate_projects.py --digest <key>` with `TAVILY_API_KEY` and the
+`TAGS_*` variables of `generate_tags.py`, or `--print-prompts <key> <dir>` and
+`--apply <key> <dir>` without an endpoint. A transcript is always read whole: never shorten, sample or
+summarize it first. In a whole-day stream the model gets everything from the
+talk's offset to the next pick's (or the whole day when there is no offset) and
+says where the talk starts and ends; code ignores what lies outside. A reply is
+refused when the endpoint received fewer tokens than the prompt has words. A
+model that goes round in circles over a garbled name (GLM-5.4 did on "quadrant",
+Kuadrant) is cut off at `MAX_REPLY` tokens and asked once more at low effort; low
+effort is not the default because it finds fewer projects (83% against 96% of a
+reference list, 22 KubeCon talks, 2027-01-01).
 
 **Social cards:** Zensical's `social` plugin draws a 1200×630 card per page
 from `layouts/night.yml` (with `layouts/assets/night.svg` behind it) and writes

@@ -103,9 +103,11 @@ jobs:
       bot_ref: 'ca96ef91456e98df7dc67f67260c6703755cb211'
       key: ${{ matrix.key }}
       source_ref: ${{ needs.queue.outputs.source_ref }}
-      # GLM-5.3 (not the default GLM-5.3-Flash) won the digest model trial.
+      # The owner's choice since 2027-01-01; GLM-5.3, used before it, won the digest
+      # model trial. TAGS_MODEL below and in links-refresh.yml names the model that
+      # reads transcripts.
       # Digest-sized budgets: a long program plus PDF text, and room for reasoning.
-      trusted_config: '{"repository":"hellt/conference-digest","model":"zai-org/GLM-5.3","limits":{"contextTokens":500000,"outputTokens":65536,"requestBytes":16777216}}'
+      trusted_config: '{"repository":"hellt/conference-digest","model":"zai-org/GLM-5.4","limits":{"contextTokens":500000,"outputTokens":65536,"requestBytes":16777216}}'
     secrets:
       TOFAREV_API_KEY: ${{ secrets.TOFAREV_API_KEY }}
       # Optional: PDFs ToFaRev cannot fetch itself (USENIX blocks runner IPs) go to Tavily Extract.
@@ -166,6 +168,11 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           KEYS: ${{ needs.queue.outputs.keys }}
           SOURCE_REF: ${{ needs.queue.outputs.source_ref }}
+          # generate_projects.py reads the recordings that are already online;
+          # their transcripts come through Tavily, with YouTube as the fallback.
+          TAGS_BASE_URL: https://api.tokenfactory.nebius.com/v1
+          TAGS_API_KEY: ${{ secrets.TOFAREV_API_KEY }}
+          TAGS_MODEL: zai-org/GLM-5.4
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config user.name  "conference-digest-bot"
@@ -186,14 +193,20 @@ jobs:
               echo "::error::$key: the digest artifact failed validation"
               failed=1; continue
             fi
+            # What each talk discusses, from its full transcript. Best effort: an
+            # unread recording is tried again by Links Refresh, every day.
+            timeout 20m python scripts/generate_projects.py --digest "$key" \
+              || echo "::warning::$key: not every recording could be read; Links Refresh tries again"
             # The digest must render: build the site with it before proposing it.
             if ! make site > "$RUNNER_TEMP/site-$key.log" 2>&1; then
               cat "$RUNNER_TEMP/site-$key.log"
               printf '\n> [!WARNING]\n> The site build failed with this digest. See the [workflow run](%s).\n' "$RUN_URL" >> "$RUNNER_TEMP/body-$key.md"
             fi
-            # The digest and its search-keywords entry (conferences/tags.yaml,
-            # written from the writer's keywords block by propose_digest.py).
+            # The digest, its search-keywords entry (conferences/tags.yaml, written
+            # from the writer's keywords block by propose_digest.py) and the
+            # projects its talks discuss.
             git add "digests/$key.md" "conferences/tags.yaml"
+            if [ -f "conferences/talk-projects/$key.yaml" ]; then git add "conferences/talk-projects/$key.yaml"; fi
             git commit --quiet -F "$RUNNER_TEMP/message-$key.txt"
             git push --quiet --force origin "$branch"
             pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')

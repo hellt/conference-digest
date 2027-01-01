@@ -569,8 +569,11 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=229s" aria-label="Open vSwitch in the recording, at 3:49">3:49</a><span>Fights stack overflow when recursively processing OpenFlow and Netlink, using depth limits, deferred actions and a proposed runtime stack tracker</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=599s" aria-label="Linux kernel in the recording, at 9:59">9:59</a><span>Has ~16 kB of stack, so OVS limits netlink action nesting to 16 and defers clone execution to a FIFO</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=1669s" aria-label="OVN in the recording, at 27:49">27:49</a><span>Example where a router attached to many networks resubmits one ARP packet through a huge number of switches</span></li>
+<li><b>GCC</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=1376s" aria-label="GCC in the recording, at 22:56">22:56</a><span>Provides __builtin_frame_address, safe only for the current frame per its documentation, used to measure real stack consumption</span></li>
+<li><b>Clang</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=1376s" aria-label="Clang in the recording, at 22:56">22:56</a><span>Named with GCC as a compiler supplying the built-in frame-address function behind the proposed stack tracking</span></li>
 </ul>
 </section>
 

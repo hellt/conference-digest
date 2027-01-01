@@ -571,10 +571,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><span>Kubernetes networking based on OVN</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=161s" aria-label="OVN in the recording, at 2:41">2:41</a><span>Runs on the BlueField-3 DPU in a separate trust domain, enforcing tenant VPC isolation transparently to the host</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=79s" aria-label="Open vSwitch in the recording, at 1:19">1:19</a><span>Offloaded to the DPU as OVN&#x27;s dataplane, and the basis of the internal HBN router doing external routing and ECMP</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=214s" aria-label="Kubernetes in the recording, at 3:34">3:34</a><span>A cluster of DPUs hosts CRDs (DPUVPC, DPUVirtualNetwork, DPUServiceInterface) that map bare-metal hosts to tenants via node labels</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=842s" aria-label="OVN-Kubernetes in the recording, at 14:02">14:02</a><span>Its logical structure models the DPU topology; an optimized setup of it previously reached over 390 Gbit/s</span></li>
+<li><a href="https://github.com/openstack/ironic">OpenStack Ironic</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=317s" aria-label="OpenStack Ironic in the recording, at 5:17">5:17</a><span>Cited as the traditional bare-metal approach that needs switch reconfiguration for tenant isolation, which this design avoids</span></li>
+<li><a href="https://github.com/linux-rdma/perftest">perftest</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=708s" aria-label="perftest in the recording, at 11:48">11:48</a><span>Its ib_write_bw benchmark measured 191.9 Gbit/s node-to-node RoCE throughput with Geneve encapsulation on BlueField-3</span></li>
+<li><a href="https://github.com/SchedMD/slurm">Slurm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=161s" aria-label="Slurm in the recording, at 2:41">2:41</a><span>Named as an example of software a tenant can run on the isolated bare-metal host</span></li>
 </ul>
 </section>
 

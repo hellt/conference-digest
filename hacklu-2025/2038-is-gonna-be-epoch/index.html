@@ -565,6 +565,15 @@
 <li><strong>Where applicable</strong>: Any system relying on 32-bit signed Unix time — especially long-lived embedded and OT equipment that must be pulled from the field, tested, and remediated over the next ~13 years; general, not org-specific.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>ntpd</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Vv4y4rrYDSM&amp;t=1042s" aria-label="ntpd in the recording, at 17:22">17:22</a><span>Of about 200,000 NTP servers scanned, 120,000 still run 32-bit systems and will hit the 2038 rollover</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Vv4y4rrYDSM&amp;t=1001s" aria-label="Linux kernel in the recording, at 16:41">16:41</a><span>SNMP leaks exact kernel version and architecture; of 20,000 systems checked this way, 14,000 were vulnerable to 2038 rollover</span></li>
+<li><a href="https://www.debian.org/">Debian</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Vv4y4rrYDSM&amp;t=1299s" aria-label="Debian in the recording, at 21:39">21:39</a><span>Shares a popularity-contest package with architecture usage statistics over time, used to guess if old software is 64-bit</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/vulnerability-management/">vulnerability-management</a>
 <a class="talk-tag" href="../../tags/time-sync/">time-sync</a></p>

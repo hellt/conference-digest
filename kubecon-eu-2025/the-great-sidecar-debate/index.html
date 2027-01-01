@@ -568,10 +568,17 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/istio/istio">Istio</a><span>Service mesh</span></li>
+<li><a href="https://github.com/linkerd/linkerd2">Linkerd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=1604s" aria-label="Linkerd in the recording, at 26:44">26:44</a><span>Maintainers&#x27; benchmarks show its per-pod Rust proxy is lighter in memory and CPU and faster than ambient, so they keep sidecars</span></li>
+<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=1468s" aria-label="Istio in the recording, at 24:28">24:28</a><span>Ambient mode splits L4 into per-node ztunnel and L7 into shared waypoint proxies, creating noisy-neighbor and blast-radius risks</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=625s" aria-label="Kubernetes in the recording, at 10:25">10:25</a><span>Added native sidecar containers as init containers with restartPolicy Always, so sidecars start before and terminate after app containers</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=997s" aria-label="Envoy in the recording, at 16:37">16:37</a><span>Named as the proxy placed per node in node-proxy meshes and serving as ambient&#x27;s L7 waypoint proxies</span></li>
+<li><a href="https://github.com/kumahq/kuma">Kuma</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=1044s" aria-label="Kuma in the recording, at 17:24">17:24</a><span>Listed with Linkerd as a mesh taking the sidecar approach, running one proxy per pod</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=1319s" aria-label="Linux kernel in the recording, at 21:59">21:59</a><span>Held up as the fairness model: queueing disciplines and rate limiting for L4, preemption and MMUs for CPU and memory</span></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-collector">OpenTelemetry</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=262s" aria-label="OpenTelemetry in the recording, at 4:22">4:22</a><span>Cited as an example, beyond service meshes, of functionality delivered through a sidecar container</span></li>
+<li><a href="https://github.com/hashicorp/vault">HashiCorp Vault</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=262s" aria-label="HashiCorp Vault in the recording, at 4:22">4:22</a><span>Mentioned as having a sidecar, one of several non-mesh examples of the sidecar pattern</span></li>
+<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=559s" aria-label="gRPC in the recording, at 9:19">9:19</a><span>Used hypothetically as a rich client library whose resource usage would be hidden inside the application</span></li>
 <li><a href="https://github.com/cilium/cilium">Cilium</a><span>eBPF networking, security and observability for Kubernetes</span></li>
 <li><a href="https://github.com/kmesh-net/kmesh">Kmesh</a><span>Sidecarless service mesh data plane in eBPF</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
 </ul>
 </section>
 

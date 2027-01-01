@@ -565,6 +565,26 @@
 <li><strong>Where applicable</strong>: Distributed edge/IoT topologies and multi-party data pipelines more than DC fabrics; open-source (LF Edge) and conceptually general, though adoption is still early — watch as a direction, don't expect turnkey.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>Project Alvarium</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=0s" aria-label="Project Alvarium in the recording, at 0:00">0:00</a><span>Captures immutable annotations at trust insertion points to compute weighted data-confidence scores, now extended to host, OS and CI/CD layers</span></li>
+<li><b>ArangoDB</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=671s" aria-label="ArangoDB in the recording, at 11:11">11:11</a><span>Graph database holding annotation-to-data relationships and confidence scores; the populator queries it to join scores to customer data</span></li>
+<li><a href="https://github.com/jenkinsci/jenkins">Jenkins</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1351s" aria-label="Jenkins in the recording, at 22:31">22:31</a><span>CI/CD integration where every build is annotated for source integrity, dependency vulnerabilities and SBOM consistency before publishing checksums</span></li>
+<li><a href="https://github.com/mongodb/mongo">MongoDB</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=743s" aria-label="MongoDB in the recording, at 12:23">12:23</a><span>Customer data store in the demo lab, kept off the annotation path; its entries are hashed to look up scores</span></li>
+<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=632s" aria-label="Apache Kafka in the recording, at 10:32">10:32</a><span>One pluggable pub/sub backend that can carry annotation streams from trust insertion points to the scoring subscriber</span></li>
+<li><b>Hedera</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=632s" aria-label="Hedera in the recording, at 10:32">10:32</a><span>Example distributed ledger backend whose semantics let annotations be published immutably</span></li>
+<li><b>IOTA</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=640s" aria-label="IOTA in the recording, at 10:40">10:40</a><span>Second distributed ledger example that can receive published annotations instead of a plain broker</span></li>
+<li><a href="https://github.com/nats-io/nats-server">NATS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=648s" aria-label="NATS in the recording, at 10:48">10:48</a><span>Cited as a simple broker option for the annotation stream when no distributed ledger is wanted</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1440s" aria-label="Docker in the recording, at 24:00">24:00</a><span>Its image is the example artifact whose published checksum an orchestrator verifies when pulling the built workload</span></li>
+<li><a href="https://github.com/systemd/systemd">systemd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1481s" aria-label="systemd in the recording, at 24:41">24:41</a><span>Host DCF agent starts alongside it at boot to capture machine ID, UEFI secure boot, TPM and OS annotations</span></li>
+<li><b>Apache Maven</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1403s" aria-label="Apache Maven in the recording, at 23:23">23:23</a><span>One of two dependency manifests, with Go modules, that the vulnerability annotator parses before querying the vulnerability database</span></li>
+<li><a href="https://github.com/google/osv.dev">OSV</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1403s" aria-label="OSV in the recording, at 23:23">23:23</a><span>Database the CI/CD vulnerability annotator queries for known vulnerabilities in a build&#x27;s parsed dependencies</span></li>
+<li><b>SPDX</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1418s" aria-label="SPDX in the recording, at 23:38">23:38</a><span>SBOM format the annotator uses today to check that a developer&#x27;s uploaded build materials match the dependency file</span></li>
+<li><b>CycloneDX</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1418s" aria-label="CycloneDX in the recording, at 23:38">23:38</a><span>Alternative SBOM format the project would accept as a community-contributed annotator</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/attestation/">attestation</a>
 <a class="talk-tag" href="../../tags/observability/">observability</a>

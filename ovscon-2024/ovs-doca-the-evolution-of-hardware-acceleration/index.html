@@ -569,10 +569,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><span>Kubernetes networking based on OVN</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><span>User-space packet processing libraries</span></li>
+<li><b>OVS-DOCA</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=822s" aria-label="OVS-DOCA in the recording, at 13:42">13:42</a><span>Downstream OVS adding a DOCA DPIF with DOCA-FLOW hardware steering, based on OVS LTS 3.3, with upstreaming planned</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=133s" aria-label="Open vSwitch in the recording, at 2:13">2:13</a><span>Kernel datapath offload is mature and generic but has a slow control path; TC flower cannot express dp_hash</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=302s" aria-label="DPDK in the recording, at 5:02">5:02</a><span>Its rte_flow API gives OVS-DPDK kernel bypass, but is too low-level for connection tracking and needs cross-vendor consensus</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=1287s" aria-label="OVN in the recording, at 21:27">21:27</a><span>Qualified with OVS-DOCA; certified with 24.03, and each new OVS-DOCA release is tested against the latest OVN</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=766s" aria-label="OVN-Kubernetes in the recording, at 12:46">12:46</a><span>Qualified with OVS-DOCA, with its GA release fully supported</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=183s" aria-label="Linux kernel in the recording, at 3:03">3:03</a><span>Release cycles and distro dependence delay OVS offload features reaching customers; kernel bugs can crash the whole system</span></li>
+<li><a href="https://www.netfilter.org">netfilter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=141s" aria-label="netfilter in the recording, at 2:21">2:21</a><span>Provides the connection tracking offload alongside TC flower in the OVS kernel datapath</span></li>
 </ul>
 </section>
 

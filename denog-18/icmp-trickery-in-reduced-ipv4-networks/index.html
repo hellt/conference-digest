@@ -568,6 +568,16 @@
 <li><strong>Where applicable</strong>: Important for RFC 8950, NAT64, CLAT, MPLS, and IPv6-mostly deployments, plus anyone troubleshooting PMTUD across those environments. Some traceroute output is explicitly illustrative and Linux support is incomplete, so treat the drafts and patched tools as emerging work rather than ubiquitous capabilities.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>traceroute</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EbkX_kLxczg&amp;t=312s" aria-label="traceroute in the recording, at 5:12">5:12</a><span>Had to be patched to decode ICMP extensions on NAT64 paths because the stock tool cannot decode them correctly</span></li>
+<li><a href="https://github.com/traviscross/mtr">mtr</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EbkX_kLxczg&amp;t=94s" aria-label="mtr in the recording, at 1:34">1:34</a><span>Shows ICMP extension data only when run with the -E option; without it the extensions are silently ignored</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EbkX_kLxczg&amp;t=276s" aria-label="Linux kernel in the recording, at 4:36">4:36</a><span>Does not yet implement the draft node-identification extension, so its routers can only add interface information to ICMP errors</span></li>
+<li><a href="https://github.com/wireshark/wireshark">Wireshark</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EbkX_kLxczg&amp;t=339s" aria-label="Wireshark in the recording, at 5:39">5:39</a><span>Recommended for viewing the ICMP extensions on the native IPv6 middle part of a NAT64 network</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ipv6/">ipv6</a>
 <a class="talk-tag" href="../../tags/mpls/">mpls</a>

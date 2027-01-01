@@ -568,6 +568,20 @@
 <li><strong>Where applicable</strong>: Any operator of time infrastructure or of anything time-dependent (PKI, RPKI, Kerberos, SIEM). Fully general, with an IETF document-status table (RFCs 8915, 9523, 9769, 10030; drafts for NTPv5, NTS pools, Roughtime, NTS4PTP).</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://chrony-project.org">chrony</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=614s" aria-label="chrony in the recording, at 10:14">10:14</a><span>Recommended NTS-capable NTP implementation, run in production at NIC.br and now Ubuntu&#x27;s default time daemon</span></li>
+<li><b>NTPsec</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=614s" aria-label="NTPsec in the recording, at 10:14">10:14</a><span>NTS-capable NTP implementation the speaker recommends and runs in production at NIC.br alongside chrony</span></li>
+<li><b>ntpd-rs</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=606s" aria-label="ntpd-rs in the recording, at 10:06">10:06</a><span>Newer implementation written to be secure, with NTS implemented; recommended even though the speaker has not tested it</span></li>
+<li><b>ntpd</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=629s" aria-label="ntpd in the recording, at 10:29">10:29</a><span>Reference implementation carrying a huge legacy codebase; the least recommendable option — do not use it</span></li>
+<li><b>NTP Pool</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=884s" aria-label="NTP Pool in the recording, at 14:44">14:44</a><span>Volunteer server pool shown vulnerable to servers lying about capacity to capture traffic; NTS cannot be used with it yet</span></li>
+<li><a href="https://ubuntu.com">Ubuntu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=689s" aria-label="Ubuntu in the recording, at 11:29">11:29</a><span>Switched its default time daemon to chrony and bootstraps NTS with an auto-assigned certificate valid only for NTP</span></li>
+<li><b>systemd-timesyncd</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=665s" aria-label="systemd-timesyncd in the recording, at 11:05">11:05</a><span>Ubuntu&#x27;s former default, activated out of the box but without NTS support, which prompted the switch to chrony</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=1286s" aria-label="Linux kernel in the recording, at 21:26">21:26</a><span>Already uses 64-bit time counters even on 32-bit builds, so the 2038 overflow risk sits with legacy embedded devices</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/time-sync/">time-sync</a>
 <a class="talk-tag" href="../../tags/standardization/">standardization</a></p>

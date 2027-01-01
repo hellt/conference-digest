@@ -565,6 +565,20 @@
 <li><strong>Where applicable</strong>: General for large-scale cloud service infrastructure wanting traffic/dependency visibility; the technique is explicitly framed as reviving under-used traditional networking analysis for cloud-native environments.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>host-sflow</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=454s" aria-label="host-sflow in the recording, at 7:34">7:34</a><span>Open-source agent on every Slack host that samples a tunnel interface and ships sFlow statistics to a central collector</span></li>
+<li><a href="https://github.com/pmacct/pmacct">pmacct</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=477s" aria-label="pmacct in the recording, at 7:57">7:57</a><span>Open-source collector with an sFlow listener that gathers sFlow logs from the fleet and writes them to disk</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=509s" aria-label="Kubernetes in the recording, at 8:29">8:29</a><span>sFlow source IPs are looked up against its infrastructure data to map flows to services for annotation</span></li>
+<li><a href="https://github.com/chef/chef">Chef</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=509s" aria-label="Chef in the recording, at 8:29">8:29</a><span>One of the data sources used to look up sFlow source IPs and account flows per service</span></li>
+<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=120s" aria-label="Prometheus in the recording, at 2:00">2:00</a><span>Its node exporter host network stats were the prior state: traffic magnitude only, with no direction or service attribution</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=80s" aria-label="Envoy in the recording, at 1:20">1:20</a><span>Service mesh proxy that some Slack services use to communicate, while other hosts bypass the mesh entirely</span></li>
+<li><a href="https://github.com/hashicorp/consul">Consul</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=85s" aria-label="Consul in the recording, at 1:25">1:25</a><span>Used with DNS by hosts that don&#x27;t run Envoy or participate in the service mesh</span></li>
+<li><b>Apache Parquet</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=529s" aria-label="Apache Parquet in the recording, at 8:49">8:49</a><span>Annotated flow logs are written as Parquet files to S3, matching the AWS VPC flow log format</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/cloud-native/">cloud-native</a>
 <a class="talk-tag" href="../../tags/measurement/">measurement</a></p>

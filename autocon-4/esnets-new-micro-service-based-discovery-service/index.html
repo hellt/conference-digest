@@ -574,11 +574,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/apache/kafka">Apache Kafka</a><span>Distributed event streaming</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://gitlab.com/gitlab-org/gitlab">GitLab</a><span>Git hosting and CI/CD</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><span>GitOps delivery for Kubernetes</span></li>
-<li><a href="https://github.com/rancher/rancher">Rancher</a><span>Kubernetes cluster management</span></li>
+<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=481s" aria-label="Apache Kafka in the recording, at 8:01">8:01</a><span>Carries discovery control messages to agents and document-update notifications so applications subscribe instead of polling devices</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1164s" aria-label="Kubernetes in the recording, at 19:24">19:24</a><span>Hosts the microservices on two production clusters, one opened to the management network, plus a new staging cluster</span></li>
+<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1156s" aria-label="Argo CD in the recording, at 19:16">19:16</a><span>Monitors the Helm charts, notices version changes, pulls images from Harbor and rolls out releases without service interruption</span></li>
+<li><a href="https://gitlab.com/gitlab-org/gitlab">GitLab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1102s" aria-label="GitLab in the recording, at 18:22">18:22</a><span>Holds the private source repository and runs CI that builds, tests and pushes artifacts to Harbor</span></li>
+<li><a href="https://github.com/goharbor/harbor">Harbor</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1110s" aria-label="Harbor in the recording, at 18:30">18:30</a><span>Stores generated artifacts and caches container images so Docker Hub&#x27;s pull limit is avoided</span></li>
+<li><a href="https://github.com/helm/helm">Helm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1129s" aria-label="Helm in the recording, at 18:49">18:49</a><span>Charts sit in GitLab; updating a chart version triggers Argo CD to deploy the new release</span></li>
+<li><a href="https://github.com/rancher/rancher">Rancher</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1231s" aria-label="Rancher in the recording, at 20:31">20:31</a><span>Provides the Kubernetes UI for viewing services and stateful sets; access will be restricted to platform engineers</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1119s" aria-label="Docker in the recording, at 18:39">18:39</a><span>Introduced a maximum image pull limit, so images are now cached in Harbor</span></li>
+<li><b>Swagger</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1334s" aria-label="Swagger in the recording, at 22:14">22:14</a><span>Documents the controller API with three raw document endpoints plus one abstracted unified endpoint</span></li>
 </ul>
 </section>
 

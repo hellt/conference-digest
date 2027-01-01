@@ -580,9 +580,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><span>Virtual machines on Kubernetes</span></li>
-<li><a href="https://github.com/qemu/qemu">QEMU</a><span>Machine emulator and virtualizer</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=578s" aria-label="KubeVirt in the recording, at 9:38">9:38</a><span>Runs one VM per GB200 compute tray via an in-tree NUMA planner, EGM memory backing and guest topology mirroring</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=716s" aria-label="Kubernetes in the recording, at 11:56">11:56</a><span>Its Topology Manager stalls enumerating 2^34 NUMA-node combinations on GB200, burning kubelet CPU so pods stay pending</span></li>
+<li><a href="https://github.com/qemu/qemu">QEMU</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=514s" aria-label="QEMU in the recording, at 8:34">8:34</a><span>Runs inside the KubeVirt pod instead of as a host process, making container runtime policy part of virtualization correctness</span></li>
+<li><a href="https://github.com/libvirt/libvirt">libvirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=445s" aria-label="libvirt in the recording, at 7:25">7:25</a><span>NVIDIA delivers customized patches, with all source published in NVIDIA&#x27;s GitHub repos, to support GB200 virtualization</span></li>
+<li><b>Compute Domain DRA driver</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=1181s" aria-label="Compute Domain DRA driver in the recording, at 19:41">19:41</a><span>Declared as a CRD, it gives workload pods multi-node NVLink by setting up IMEX domains and channels per node</span></li>
+<li><a href="https://github.com/NVIDIA/gpu-operator">NVIDIA GPU Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=816s" aria-label="NVIDIA GPU Operator in the recording, at 13:36">13:36</a><span>Handles Grace VFIO driver binding on GB200 as part of the KubeVirt enablement</span></li>
+<li><a href="https://github.com/canonical/cloud-init">cloud-init</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=1810s" aria-label="cloud-init in the recording, at 30:10">30:10</a><span>Baked into VM configuration so the IMEX daemon starts automatically when the VM boots</span></li>
 </ul>
 </section>
 

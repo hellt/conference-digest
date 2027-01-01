@@ -566,6 +566,14 @@
 <p><strong>How:</strong> CXL link bandwidth can be orders of magnitude below native multi-channel DDR, so the bandwidth-to-core ratio changes the economics of scaling models across pooled memory even though the latency is manageable; CXL 2.0 has only just introduced hardware memory pooling. The talk outlines the required work across switching infrastructure, firmware, and Linux networking and memory subsystems. (From abstract only.)</p>
 <p><strong>Where applicable:</strong> Forward-looking ("moonshot" track) — treat as a constraint map for CXL-based memory disaggregation plans, not a deployment guide.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=idStzK7MPTc&amp;t=1667s" aria-label="Linux kernel in the recording, at 27:47">27:47</a><span>CXL drivers load for type 3 devices; memory subsystem needs a multi-host coherency model and faster page promotion</span></li>
+<li><a href="https://github.com/qemu/qemu">QEMU</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=idStzK7MPTc&amp;t=2015s" aria-label="QEMU in the recording, at 33:35">33:35</a><span>Jonathan Cameron emulates CXL features missing from hardware, like back-invalidate, so people can prototype coherency work</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/cxl/">cxl</a>
 <a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a></p>

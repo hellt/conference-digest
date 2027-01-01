@@ -568,6 +568,23 @@
 <li><strong>Where applicable</strong>: The hard constraint is twin fidelity — a twin is only as good as the state and topology data feeding it, which ties it back to source-of-truth discipline.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/srl-labs/containerlab">containerlab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=482s" aria-label="containerlab in the recording, at 8:02">8:02</a><span>Revelation versus GNS3; brings up 500-router topologies on an 8-CPU, 64GB box, with routing configuration being the heavy part</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=987s" aria-label="FRRouting in the recording, at 16:27">16:27</a><span>Containerized routing stack for his example; cutting unused daemons aids scale and an IS-IS flooding PR cuts CPU 40-50%</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=2426s" aria-label="Docker in the recording, at 40:26">40:26</a><span>Controls for cutting worker count beat containerlab&#x27;s built-ins; set restart policy to &#x27;no&#x27; to avoid crash loops</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=3290s" aria-label="Kubernetes in the recording, at 54:50">54:50</a><span>Cloud clusters enable ~2000-router emulations for testing, but tuned results come out close, not quite right</span></li>
+<li><a href="https://github.com/GNS3/gns3-server">GNS3</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=482s" aria-label="GNS3 in the recording, at 8:02">8:02</a><span>Emulator that containerlab surpassed; scaling it means throwing lots of compute because it emulates more of the router</span></li>
+<li><b>labctl</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=1654s" aria-label="labctl in the recording, at 27:34">27:34</a><span>Derek Winkworth&#x27;s skill-based tool that has Claude generate pod configurations; being open-sourced on his GitHub</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=2331s" aria-label="Ansible in the recording, at 38:51">38:51</a><span>Management framework that can configure the underlay once the topology is up, though he prefers writing his own SSH scripts</span></li>
+<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=987s" aria-label="BIRD in the recording, at 16:27">16:27</a><span>Named with FRRouting as a containerized routing stack that works fine for protocol-level questions at large scale</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=3009s" aria-label="Linux kernel in the recording, at 50:09">50:09</a><span>Caps scale-out: connecting per-pod containerlab topologies needs ~1000 Linux bridges and the kernel eventually refuses</span></li>
+<li><a href="https://github.com/netenglabs/suzieq">SuzieQ</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=3470s" aria-label="SuzieQ in the recording, at 57:50">57:50</a><span>Endorsed in Q&amp;A as the tool for time-series routing-table snapshots, with the questioner pointed to its creator</span></li>
+<li><a href="https://ubuntu.com">Ubuntu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=294s" aria-label="Ubuntu in the recording, at 4:54">4:54</a><span>Example of a small virtual box that cannot boot 500 routers with routing and links all at once</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/automation/">automation</a>
 <a class="talk-tag" href="../../tags/testing/">testing</a>

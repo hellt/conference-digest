@@ -568,8 +568,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/microsoft/retina">Retina</a><span>eBPF network observability for Kubernetes</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/microsoft/retina">Retina</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=989s" aria-label="Retina in the recording, at 16:29">16:29</a><span>eBPF observability toolkit whose per-CPU perf buffers halved throughput on 32-core nodes; forked to use BPF ring buffers</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=323s" aria-label="Kubernetes in the recording, at 5:23">5:23</a><span>Mutating webhooks were extended to neuter the Retina DaemonSet with an unsatisfiable node selector, without bumping resource version</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=1214s" aria-label="Linux kernel in the recording, at 20:14">20:14</a><span>Re-implemented BPF&#x27;s per-CPU perf buffers as shared ring buffers to fix the known multi-core scalability problem</span></li>
+<li><a href="https://github.com/cilium/hubble">Hubble</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=1058s" aria-label="Hubble in the recording, at 17:38">17:38</a><span>Retina&#x27;s packet parser emits Hubble-compatible flow events, so Hubble can consume them</span></li>
+<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=1549s" aria-label="Cilium in the recording, at 25:49">25:49</a><span>Cited as the only eBPF project that has already moved from perf buffers to ring buffers</span></li>
+<li><a href="https://github.com/esnet/iperf">iperf3</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=658s" aria-label="iperf3 in the recording, at 10:58">10:58</a><span>Used to benchmark throughput when reproducing the degradation, mimicking production&#x27;s multi-threaded traffic</span></li>
+<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=856s" aria-label="Grafana in the recording, at 14:16">14:16</a><span>Its graphs exposed the context-switch spike after Retina&#x27;s CPU limits were removed</span></li>
+<li><a href="https://github.com/kubernetes-sigs/kind">kind</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=436s" aria-label="kind in the recording, at 7:16">7:16</a><span>Used to test the extended mutating webhook before deploying it to staging</span></li>
 </ul>
 </section>
 

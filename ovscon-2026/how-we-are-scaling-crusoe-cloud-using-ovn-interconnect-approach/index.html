@@ -568,11 +568,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><span>Kubernetes networking based on OVN</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/etcd-io/etcd">etcd</a><span>Distributed key-value store behind Kubernetes</span></li>
-<li><a href="https://github.com/nats-io/nats-server">NATS</a><span>Messaging system</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=198s" aria-label="OVN in the recording, at 3:18">3:18</a><span>Re-architected from central relays to per-node interconnect deployments; speakers propose making northd and controller pluggable to replace the Southbound DB</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=173s" aria-label="OVN-Kubernetes in the recording, at 2:53">2:53</a><span>Its interconnect model of one OVN stack per node inspired Crusoe&#x27;s re-architecture, though Crusoe does not run it</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=430s" aria-label="Kubernetes in the recording, at 7:10">7:10</a><span>Chose its api-server and etcd with eight custom CRDs and label-selector watches because level-triggered controllers guarantee convergence</span></li>
+<li><a href="https://github.com/nats-io/nats-server">NATS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=400s" aria-label="NATS in the recording, at 6:40">6:40</a><span>Evaluated JetStream KV as the VPC config store; 2-3x faster than Kubernetes but rejected as edge-triggered with state-drift risk</span></li>
+<li><a href="https://github.com/etcd-io/etcd">etcd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=430s" aria-label="etcd in the recording, at 7:10">7:10</a><span>Serves as the raft cluster behind the chosen Kubernetes api-server option, storing the VPC configuration CRDs</span></li>
+<li><a href="https://github.com/ovn-org/ovn-heater">ovn-heater</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=70s" aria-label="ovn-heater in the recording, at 1:10">1:10</a><span>Crusoe integrated its controller with it to simulate thousands of fake hypervisors and measure control-plane scale limits</span></li>
+<li><a href="https://github.com/kubernetes/client-go">client-go</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=1031s" aria-label="client-go in the recording, at 17:11">17:11</a><span>Its informer cache and work queues gave the network agent level-triggered reconciliation, a key reason Kubernetes beat NATS</span></li>
+<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=239s" aria-label="gRPC in the recording, at 3:59">3:59</a><span>The POC agent fetched each VM&#x27;s VPC details from the central controller over gRPC, a design later abandoned</span></li>
 </ul>
 </section>
 

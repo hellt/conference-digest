@@ -566,6 +566,18 @@
 <p><strong>How:</strong> PSP's design points, per the deck: scalable (10M+ flows, 100K+ flow changes/sec; all Rx keys derived from one device key, so O(1) key storage), deliberately minimal (no AH, only AES-GCM/AES-GMAC, no replay protection because L4 already has it), and datacenter-shaped (UDP encapsulation so existing load balancers hash it, plaintext headers so telemetry still works under AEAD, HW-timestamp-derived IV for latency measurement). Candidate v2 work named on the panel slide: multi-user security, cluster-mode key derivation, key exchange, confidential compute, SR-IOV, FIPS 140-3, ChaCha20-Poly1305, optional wire-format fields. Kernel-side work in flight includes netkit and packetdrill support, with packetdrill gaining PSP encap and netlink ops in the <code>.pkt</code> language and a wireserver that does a real key exchange against the stack under test.</p>
 <p><strong>Where applicable:</strong> Datacenter and cloud-tunnel scenarios with PSP-capable NICs; deployed at scale at Google today. The OCP move is the signal to watch — it's what would make PSP a multi-vendor baseline rather than one operator's protocol.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=71s" aria-label="Linux kernel in the recording, at 1:11">1:11</a><span>Merged PSP support with a netlink-based UAPI and a psp.py selftest; TSO/GRO offload test coverage for PSP comes next</span></li>
+<li><a href="https://github.com/google/packetdrill">packetdrill</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=623s" aria-label="packetdrill in the recording, at 10:23">10:23</a><span>Gained PSP encapsulation syntax and netlink pseudo-syscalls to test the kernel&#x27;s PSP TCP state machine, including out-of-order queue cases</span></li>
+<li><a href="https://github.com/openssl/openssl">OpenSSL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=761s" aria-label="OpenSSL in the recording, at 12:41">12:41</a><span>Encrypts packets in userspace for packetdrill wire-mode tests, since packets pass through the real device offload</span></li>
+<li><a href="https://github.com/chipsalliance/caliptra">Caliptra</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=5078s" aria-label="Caliptra in the recording, at 1:24:38">1:24:38</a><span>Held up as an example of rigorous threat modeling that the PSP community should emulate</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=1011s" aria-label="tcpdump in the recording, at 16:51">16:51</a><span>Its packet notation, mixed with strace-style syscall lines, is the model for packetdrill&#x27;s test scripts</span></li>
+<li><b>strace</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=1017s" aria-label="strace in the recording, at 16:57">16:57</a><span>Its syscall notation, mixed with tcpdump-style packet events, forms packetdrill&#x27;s domain-specific test language</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/encryption/">encryption</a>
 <a class="talk-tag" href="../../tags/linux-networking/">linux-networking</a>

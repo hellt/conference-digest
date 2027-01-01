@@ -566,6 +566,15 @@
 <p><strong>How:</strong> Two candidate mechanisms are compared — one available today, one still on the drawing board — from the point of view of the BPF networking hooks and their overhead, along with the rejected alternatives (extending skb metadata lifetime guarantees, BPF local storage) and why they didn't work. The skb-extension mechanics get the most attention: compiling out unused extensions, and the extra hot-path allocation that skb extensions currently imply. Ends on open user-API questions. (From abstract only.)</p>
 <p><strong>Where applicable:</strong> Anything BPF-based in the kernel datapath; this is upstream design discussion, so the value is in knowing which way the API is likely to land before building on the current workarounds.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ot2K4-PFQDc&amp;t=996s" aria-label="Linux kernel in the recording, at 16:36">16:36</a><span>Proposes an skb extension with an inline, build-time-sized buffer for BPF metadata; the prototype cut BPF CPU time about 2%</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ot2K4-PFQDc&amp;t=1997s" aria-label="Kubernetes in the recording, at 33:17">33:17</a><span>You don&#x27;t control every loaded BPF program there, so letting metadata persist across network namespaces is a problem</span></li>
+<li><a href="https://www.netfilter.org">netfilter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ot2K4-PFQDc&amp;t=814s" aria-label="netfilter in the recording, at 13:34">13:34</a><span>Its bridge skb extension is one of the few that could be compiled out, saving about 32 bytes</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ebpf/">ebpf</a>
 <a class="talk-tag" href="../../tags/linux-networking/">linux-networking</a></p>

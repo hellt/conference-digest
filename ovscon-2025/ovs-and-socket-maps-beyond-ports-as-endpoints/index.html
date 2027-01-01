@@ -571,7 +571,11 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=82s" aria-label="Open vSwitch in the recording, at 1:22">1:22</a><span>Proposes sock(try) action enqueuing packets to application sockets, skipping the destination IP stack; cost drops from 7395ns to 6190ns</span></li>
+<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1120s" aria-label="eBPF in the recording, at 18:40">18:40</a><span>Prototype approach runs the forwarding as a BPF program while vswitchd updates the map, but sacrifices OVS debugging and tracing</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1246s" aria-label="Linux kernel in the recording, at 20:46">20:46</a><span>Receives preliminary RFC patches implementing the socket table and sock-try forwarding; Cong Wang replied suggesting just doing BPF</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1595s" aria-label="OVN in the recording, at 26:35">26:35</a><span>Some workflows invoke conntrack up to three times per packet, so bypassing CT actions would save considerable data-path overhead</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1476s" aria-label="tcpdump in the recording, at 24:36">24:36</a><span>Would no longer work for forwarded packets because they bypass the stack point where the skb is picked up</span></li>
 </ul>
 </section>
 

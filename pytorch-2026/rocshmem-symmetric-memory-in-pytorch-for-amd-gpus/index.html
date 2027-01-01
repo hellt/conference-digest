@@ -568,9 +568,11 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><span>Deep learning framework</span></li>
-<li><a href="https://github.com/triton-lang/triton">Triton</a><span>Language and compiler for GPU kernels</span></li>
-<li><a href="https://github.com/ROCm/rocm-systems">RCCL</a><span>AMD collective communication library</span></li>
+<li><b>rocSHMEM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=93s" aria-label="rocSHMEM in the recording, at 1:33">1:33</a><span>AMD&#x27;s OpenSHMEM implementation, now an upstream PyTorch symmetric-memory backend letting Triton kernels issue one-sided puts, gets and signals</span></li>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=60s" aria-label="PyTorch in the recording, at 1:00">1:00</a><span>Its symmetric-memory feature gains a rocSHMEM backend on AMD GPUs, selected transparently via the same NVSHMEM backend setting</span></li>
+<li><a href="https://github.com/triton-lang/triton">Triton</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=158s" aria-label="Triton in the recording, at 2:38">2:38</a><span>Kernels decorated with a require-shmem decorator get per-architecture device bitcode injected so SHMEM calls execute directly on the GPU</span></li>
+<li><b>NVSHMEM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=136s" aria-label="NVSHMEM in the recording, at 2:16">2:16</a><span>NVIDIA&#x27;s SHMEM implementation that the same backend setting selects on NVIDIA GPUs, keeping one user-facing API across both vendors</span></li>
+<li><a href="https://github.com/ROCm/rocm-systems">RCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=400s" aria-label="RCCL in the recording, at 6:40">6:40</a><span>Host-driven all-to-all baseline whose device-to-host size copies leave GPU idle bubbles, about 56% utilization versus nearly 100% for rocSHMEM</span></li>
 <li><a href="https://github.com/ROCm/rocm-systems">ROCm</a><span>AMD GPU computing stack</span></li>
 </ul>
 </section>

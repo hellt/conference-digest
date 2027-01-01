@@ -571,12 +571,20 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/FDio/vpp">VPP</a><span>FD.io Vector Packet Processing data plane</span></li>
-<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><span>Internet routing daemon</span></li>
+<li><a href="https://github.com/FDio/vpp">VPP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=402s" aria-label="VPP in the recording, at 6:42">6:42</a><span>Serves as the eVPN dataplane with bridge domains, BVIs and VXLAN tunnels, reaching 100Gbps on commodity Dells and Bluefield DPUs</span></li>
+<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=661s" aria-label="BIRD in the recording, at 11:01">11:01</a><span>Patched with a custom vppevpn protocol that speaks eVPN NLRI, programs VPP VXLAN tunnels and reconciles the L2FIB</span></li>
+<li><b>vpp-evpn</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1206s" aria-label="vpp-evpn in the recording, at 20:06">20:06</a><span>Management plane with an epvnd daemon on DPUs, a central registry and gRPC client, automating BVI creation and primary/standby failover</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=417s" aria-label="DPDK in the recording, at 6:57">6:57</a><span>One of the input drivers VPP uses to marshal traffic through NICs at hundreds of millions of packets per second</span></li>
+<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1455s" aria-label="gRPC in the recording, at 24:15">24:15</a><span>The web UI integrates with the registry&#x27;s gRPC endpoint to configure and show stats for the EVPN groups</span></li>
+<li><b>SolidJS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1455s" aria-label="SolidJS in the recording, at 24:15">24:15</a><span>The management web UI was written in SolidJS, mostly generated in one shot with Claude</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2077s" aria-label="FRRouting in the recording, at 34:37">34:37</a><span>Named as one of the routing suites that could program VPP through netlink instead of bespoke direct integrations</span></li>
+<li><a href="https://github.com/cisco-system-traffic-generator/trex-core">TRex</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1830s" aria-label="TRex in the recording, at 30:30">30:30</a><span>VPP outran one instance, so two flanked the lab machine to reach a billion VXLAN packets per second</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2028s" aria-label="Linux kernel in the recording, at 33:48">33:48</a><span>Host kernel keeps a full RIB/FIB for BGP sessions and traceroute; VPP already reads its netlink via the LCP plugin</span></li>
+<li><a href="https://github.com/openbgpd/openbgpd-portable">OpenBGPD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2077s" aria-label="OpenBGPD in the recording, at 34:37">34:37</a><span>Named as another routing daemon that could program VPP through netlink rather than a custom direct integration</span></li>
+<li><a href="https://github.com/osrg/gobgp">GoBGP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2077s" aria-label="GoBGP in the recording, at 34:37">34:37</a><span>Also listed among daemons that would each need extra code if the speaker bypassed netlink to program VPP directly</span></li>
+<li><a href="https://github.com/openbsd/src">OpenBSD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1416s" aria-label="OpenBSD in the recording, at 23:36">23:36</a><span>Hosts the small shell client that connects to the central registry to configure EVPN groups</span></li>
 <li><a href="https://www.debian.org/">Debian</a><span>Linux distribution</span></li>
-<li><a href="https://github.com/grpc/grpc">gRPC</a><span>Remote procedure call framework</span></li>
 <li><a href="https://www.wireguard.com/">WireGuard</a><span>VPN tunnel</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><span>User-space packet processing libraries</span></li>
 </ul>
 </section>
 

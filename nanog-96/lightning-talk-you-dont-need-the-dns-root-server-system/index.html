@@ -571,9 +571,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/CZ-NIC/knot">Knot</a><span>DNS server and resolver family</span></li>
-<li><a href="https://github.com/isc-projects/bind9">BIND</a><span>DNS server</span></li>
-<li><a href="https://github.com/NLnetLabs/unbound">Unbound</a><span>Validating DNS resolver</span></li>
+<li><b>LocalRoot</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=209s" aria-label="LocalRoot in the recording, at 3:29">3:29</a><span>ISI service handing out ready-made resolver configs and root-zone change notifications; speaker reports zero failure complaints since 2015</span></li>
+<li><a href="https://github.com/CZ-NIC/knot">Knot</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=336s" aria-label="Knot in the recording, at 5:36">5:36</a><span>Its prefill module loads the root zone into the resolver cache, shown as one of three simple deployment configs</span></li>
+<li><a href="https://github.com/isc-projects/bind9">BIND</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=344s" aria-label="BIND in the recording, at 5:44">5:44</a><span>Shown with the shortest config snippet of the three resolvers for mirroring the root zone locally</span></li>
+<li><a href="https://github.com/NLnetLabs/unbound">Unbound</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=352s" aria-label="Unbound in the recording, at 5:52">5:52</a><span>Configured with a short auth-zone snippet telling it to fetch the root zone from IANA</span></li>
+<li><a href="https://github.com/PowerDNS/pdns">PowerDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=538s" aria-label="PowerDNS in the recording, at 8:58">8:58</a><span>Audience question asks whether the LocalRoot service supports its recursor; speaker says he needs to check and add it</span></li>
+<li><b>DNSSEC-Tools</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=567s" aria-label="DNSSEC-Tools in the recording, at 9:27">9:27</a><span>Its zone is one of the extra zones the LocalRoot service serves, added because the speaker runs it</span></li>
+<li><b>wget</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xog1Uerjq8g&amp;t=307s" aria-label="wget in the recording, at 5:07">5:07</a><span>Suggested as a simple way to pull the root zone file regularly from cron</span></li>
 </ul>
 </section>
 

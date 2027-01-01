@@ -567,6 +567,16 @@
 <li><strong>Where applicable</strong>: vRAN/telco edge servers; the technique is specific to real-time-deadline workloads, but the "measure slack with eBPF, then undervolt/underclock safely" idea generalizes to other latency-critical services.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>RENC</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YLVl1wo3Ifw&amp;t=435s" aria-label="RENC in the recording, at 7:15">7:15</a><span>The talk&#x27;s system: lowers CPU frequency during low-load 50 ms intervals to keep 10% deadline slack, saving 30% server power</span></li>
+<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YLVl1wo3Ifw&amp;t=556s" aria-label="eBPF in the recording, at 9:16">9:16</a><span>Powers slack measurement of interrupt-driven vRAN threads by hooking user/kernel mode transitions, with no new kernel functionality</span></li>
+<li><b>srsRAN</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YLVl1wo3Ifw&amp;t=994s" aria-label="srsRAN in the recording, at 16:34">16:34</a><span>Popular open-source RAN into which the talk&#x27;s instrumentation system was integrated and released as open source</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YLVl1wo3Ifw&amp;t=832s" aria-label="Linux kernel in the recording, at 13:52">13:52</a><span>Runs with real-time patches as the base OS on the telco-grade servers used for the vRAN evaluation</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/power/">power</a>
 <a class="talk-tag" href="../../tags/mobile/">mobile</a></p>

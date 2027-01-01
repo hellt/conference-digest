@@ -568,10 +568,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><span>Kubernetes networking based on OVN</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=1151s" aria-label="OVN-Kubernetes in the recording, at 19:11">19:11</a><span>Recently accepted CNCF sandbox project; maps Kubernetes resources to OVN and adds admin network policy, QoS and mirroring CRDs</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=636s" aria-label="OVN in the recording, at 10:36">10:36</a><span>Supplies per-rail layer-2 logical switches with ACLs and QoS meters for isolation; interconnect adds a distributed control plane</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=575s" aria-label="Open vSwitch in the recording, at 9:35">9:35</a><span>Runs on every node; first packet misses to software, the rest are hardware-offloaded; its IPsec offload is currently broken</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=233s" aria-label="Kubernetes in the recording, at 3:53">3:53</a><span>Acts as the orchestration layer; its network policies enforce tenant isolation and paying tenants get higher QoS</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=940s" aria-label="NCCL in the recording, at 15:40">15:40</a><span>Moves locally computed gradients between GPUs using MPI-style collectives such as all-reduce, over NVLink, PCIe, TCP or InfiniBand</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=1420s" aria-label="Multus in the recording, at 23:40">23:40</a><span>CNI delegator used today for the pod&#x27;s extra interfaces; secondary PF passthrough with underlay IPs loses policy and QoS</span></li>
+<li><a href="https://github.com/projectcalico/calico">Calico</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=1444s" aria-label="Calico in the recording, at 24:04">24:04</a><span>Given as an example primary CNI in current deployments, while secondary GPU NICs bypass it via passthrough</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/sriov-cni">SR-IOV CNI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=1489s" aria-label="SR-IOV CNI in the recording, at 24:49">24:49</a><span>Named as how the eight GPU interfaces enter pods today, lacking OVN constructs for policy and QoS</span></li>
 </ul>
 </section>
 

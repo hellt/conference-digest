@@ -575,9 +575,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><span>Workload identity standard and its implementation</span></li>
-<li><a href="https://github.com/keycloak/keycloak">Keycloak</a><span>Identity and access management</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=637s" aria-label="SPIFFE / SPIRE in the recording, at 10:37">10:37</a><span>Issues JWT-SVIDs that workloads present as OAuth client credentials; two federated servers let identities be verified across trust domains</span></li>
+<li><a href="https://github.com/keycloak/keycloak">Keycloak</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=579s" aria-label="Keycloak in the recording, at 9:39">9:39</a><span>Serves as authorization server in each trust domain, performing token exchange, JWT authorization grants and SPIFFE client authentication</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=777s" aria-label="Envoy in the recording, at 12:57">12:57</a><span>Authorization filters validate access tokens by introspection and convert tokens for cross-domain calls via token exchange</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=118s" aria-label="Kubernetes in the recording, at 1:58">1:58</a><span>Modern applications span multiple clusters, each acting as its own trust domain; the demo runs two of them</span></li>
+<li><b>minikube</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=698s" aria-label="minikube in the recording, at 11:38">11:38</a><span>Two instances, A and B, act as separate trust domains, each running Keycloak, SPIRE and a sample API server</span></li>
+<li><a href="https://github.com/curl/curl">curl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=705s" aria-label="curl in the recording, at 11:45">11:45</a><span>Used as the client to obtain an access token through the authorization code grant and call the sample APIs</span></li>
+<li><a href="https://github.com/open-policy-agent/opa">Open Policy Agent</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=1776s" aria-label="Open Policy Agent in the recording, at 29:36">29:36</a><span>Suggested by a questioner to centralize authorization policy; speaker says the talk only covers propagating authorization data</span></li>
 </ul>
 </section>
 

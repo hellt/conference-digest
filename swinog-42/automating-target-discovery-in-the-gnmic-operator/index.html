@@ -571,12 +571,17 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openconfig/gnmic">gNMIc</a><span>gNMI client and collector</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/netbox-community/netbox">NetBox</a><span>Network source of truth and IPAM</span></li>
-<li><a href="https://github.com/srl-labs/containerlab">containerlab</a><span>Container-based network labs</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><span>Metrics and alerting</span></li>
-<li><a href="https://github.com/grafana/grafana">Grafana</a><span>Dashboards and visualization</span></li>
+<li><a href="https://github.com/gnmic/operator">gNMIc Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=307s" aria-label="gNMIc Operator in the recording, at 5:07">5:07</a><span>Started in 2026, runs gNMIc collectors on Kubernetes; the thesis adds automatic target discovery synced from a source of truth</span></li>
+<li><a href="https://github.com/openconfig/gnmic">gNMIc</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=245s" aria-label="gNMIc in the recording, at 4:05">4:05</a><span>Command-line client and telemetry collector that subscribes to gNMI devices; config changes need downtime and it lacks high availability</span></li>
+<li><a href="https://github.com/netbox-community/netbox">NetBox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=590s" aria-label="NetBox in the recording, at 9:50">9:50</a><span>Demo source of truth; the operator pulls targets every 12 hours via REST and gets webhook pushes when devices change</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=376s" aria-label="Kubernetes in the recording, at 6:16">6:16</a><span>Hosts the operator; a controller manages its custom resources and collector pods scale like any other pod</span></li>
+<li><a href="https://github.com/srl-labs/containerlab">containerlab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=576s" aria-label="containerlab in the recording, at 9:36">9:36</a><span>Runs the virtualized router targets that stream gNMI telemetry in the live demo</span></li>
+<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=408s" aria-label="Prometheus in the recording, at 6:48">6:48</a><span>Part of the monitoring stack that receives telemetry output from the collector pods</span></li>
+<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=408s" aria-label="Grafana in the recording, at 6:48">6:48</a><span>Dashboards display the collected telemetry; boxes turn green once data arrives from the targets</span></li>
+<li><a href="https://github.com/openconfig/public">OpenConfig</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=227s" aria-label="OpenConfig in the recording, at 3:47">3:47</a><span>Publishes the gNMI framework; its YANG paths define which telemetry data a subscription collects</span></li>
+<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=227s" aria-label="gRPC in the recording, at 3:47">3:47</a><span>Framework gNMI is based on, described as the implementation of the streaming telemetry approach</span></li>
+<li><a href="https://github.com/opsmill/infrahub">Infrahub</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=520s" aria-label="Infrahub in the recording, at 8:40">8:40</a><span>Named as a source of truth that can sync targets to the operator, like NetBox</span></li>
+<li><a href="https://github.com/hashicorp/consul">Consul</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=529s" aria-label="Consul in the recording, at 8:49">8:49</a><span>Mentioned as a possible future extension the target-sync mechanism could support, alongside NetBox and Infrahub</span></li>
 </ul>
 </section>
 

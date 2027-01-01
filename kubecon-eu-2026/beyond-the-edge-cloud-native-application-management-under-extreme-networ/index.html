@@ -577,7 +577,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=568s" aria-label="Kubernetes in the recording, at 9:28">9:28</a><span>Chosen as the cluster software for satellites and rovers, but tightly coupled components expecting timely heartbeats prevent clusters spanning planets</span></li>
+<li><b>µD3TN</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=805s" aria-label="µD3TN in the recording, at 13:25">13:25</a><span>Their bundle protocol implementation, running one instance internet-side and one in the remote cluster to bridge intermittent space links</span></li>
+<li><a href="https://github.com/helm/helm">Helm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=654s" aria-label="Helm in the recording, at 10:54">10:54</a><span>Extended with a custom plugin because normal installs need stable links for API server calls and image pulls</span></li>
+<li><b>helm-dtn</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=754s" aria-label="helm-dtn in the recording, at 12:34">12:34</a><span>Plugin that pre-downloads chart dependencies and images, rewrites references to an in-cluster registry, and packs a tarball sent over DTN</span></li>
+<li><b>dgate</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=1142s" aria-label="dgate in the recording, at 19:02">19:02</a><span>CRD combining DTN ingress and egress; registers agents at µD3TN and forwards incoming data to the correct backend application</span></li>
+<li><a href="https://github.com/kubernetes-sigs/gateway-api">Gateway API</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=1052s" aria-label="Gateway API in the recording, at 17:32">17:32</a><span>Rejected because its listener and route model assumes real-time connection-oriented traffic, with no abstraction for bundle processing or custody transfer</span></li>
+<li><a href="https://github.com/curl/curl">curl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=779s" aria-label="curl in the recording, at 12:59">12:59</a><span>Named as a call the helm-dtn plugin can make to fetch dependencies before shipping them over DTN</span></li>
+<li><b>GNU Wget</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=779s" aria-label="GNU Wget in the recording, at 12:59">12:59</a><span>Named as a call the helm-dtn plugin can make to fetch dependencies before shipping them over DTN</span></li>
+<li><a href="https://github.com/git/git">Git</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=779s" aria-label="Git in the recording, at 12:59">12:59</a><span>Named as a source the helm-dtn plugin can fetch repositories from when pre-loading chart dependencies</span></li>
 </ul>
 </section>
 

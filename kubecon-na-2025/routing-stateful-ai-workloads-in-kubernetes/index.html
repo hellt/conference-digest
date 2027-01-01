@@ -568,9 +568,11 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/llm-d/llm-d">llm-d</a><span>Distributed LLM inference on Kubernetes</span></li>
-<li><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension">Gateway API Inference Extension</a><span>Model-aware routing for inference on Gateway API</span></li>
+<li><a href="https://github.com/llm-d/llm-d">llm-d</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=529s" aria-label="llm-d in the recording, at 8:49">8:49</a><span>Framework whose inference scheduler keeps a real-time global KV-cache index for precise prefix-aware routing, with CPU and storage KV offloading</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=36s" aria-label="Kubernetes in the recording, at 0:36">0:36</a><span>Its naive load balancing is blind to KV-cache state, so requests land on cold replicas and redo prefill work</span></li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=284s" aria-label="vLLM in the recording, at 4:44">4:44</a><span>Its PagedAttention and automatic prefix caching reuse KV blocks, making a cached 10,000-token prefill about seven times faster</span></li>
+<li><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension">Gateway API Inference Extension</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=536s" aria-label="Gateway API Inference Extension in the recording, at 8:56">8:56</a><span>llm-d&#x27;s inference scheduler builds on it to implement precise prefix-cache-aware scheduling in a Kubernetes-native way</span></li>
+<li><a href="https://github.com/LMCache/LMCache">LMCache</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=1695s" aria-label="LMCache in the recording, at 28:15">28:15</a><span>Named by a questioner as a distributed cache for distributed inference; the answer describes llm-d&#x27;s own natural cache distribution instead</span></li>
 </ul>
 </section>
 

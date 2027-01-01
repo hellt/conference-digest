@@ -571,7 +571,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1282s" aria-label="Linux kernel in the recording, at 21:22">21:22</a><span>Extended with eBPF/XDP programs; the team upstreams tun XDP metadata patches for offloads and files driver bugs like ixgbe</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=230s" aria-label="Open vSwitch in the recording, at 3:50">3:50</a><span>Incumbent data plane serving over a million cloud servers in six locations; supports GSO offloads the new XDP stack lacks</span></li>
+<li><a href="https://www.netfilter.org">netfilter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1588s" aria-label="netfilter in the recording, at 26:28">26:28</a><span>Bypassed by the XDP data plane, forcing a custom firewall; unlike its shared conntrack, theirs is isolated per VM interface</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1038s" aria-label="tcpdump in the recording, at 17:18">17:18</a><span>Sees no packets on VM interfaces because XDP bypasses its kernel hook, so they built their own capture tool</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=263s" aria-label="DPDK in the recording, at 4:23">4:23</a><span>Evaluated in 2022 as an alternative and later experimented with; those experiments caused node lockouts more often</span></li>
+<li><a href="https://github.com/FDio/vpp">VPP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=263s" aria-label="VPP in the recording, at 4:23">4:23</a><span>Evaluated alongside DPDK in 2022 before the team decided to build its own eBPF/XDP stack instead</span></li>
+<li><a href="https://github.com/qemu/qemu">QEMU</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1168s" aria-label="QEMU in the recording, at 19:28">19:28</a><span>Cloud VMs run under it on Linux hosts; XDP programs attach to the tap interfaces emerging from its process</span></li>
+<li><b>bpfilter</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1637s" aria-label="bpfilter in the recording, at 27:17">27:17</a><span>An audience question asked whether their XDP firewall reused it; they implemented their own but say the idea is similar</span></li>
+<li><b>Clang</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=380s" aria-label="Clang in the recording, at 6:20">6:20</a><span>Compiles restricted-C code into eBPF instructions that the kernel verifier checks before loading</span></li>
 </ul>
 </section>
 

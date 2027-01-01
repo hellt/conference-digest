@@ -568,6 +568,17 @@
 <li><strong>Where applicable</strong>: Directly useful for EVPN-VXLAN data-center fabrics and EVPN/MPLS service-provider networks, including mixed-vendor operations. The mechanisms are standards-based, but the deck explicitly warns that implementations vary and make different hardware-driven simplifications; validate the exact behavior of the chosen NOS and ASIC.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=435s" aria-label="FRRouting in the recording, at 7:15">7:15</a><span>Conflates EVI and L2VNI in documentation and code; still the de facto standard for hosts joining an EVPN fabric</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=1495s" aria-label="Linux kernel in the recording, at 24:55">24:55</a><span>Its VXLAN data plane fails randomly; RP filter drops traffic because downstream VNI makes the next hop the VXLAN interface</span></li>
+<li><a href="https://github.com/cilium/pwru">pwru</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=1524s" aria-label="pwru in the recording, at 25:24">25:24</a><span>Traces a packet through the Linux kernel, showing which interfaces and stages it passes and where it is dropped</span></li>
+<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=1891s" aria-label="BIRD in the recording, at 31:31">31:31</a><span>Doing quite some work on EVPN for hosts joining the fabric, as an alternative to FRR</span></li>
+<li><a href="https://www.netfilter.org/projects/nftables/">nftables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=1618s" aria-label="nftables in the recording, at 26:58">26:58</a><span>Suggested as the proper way to filter packets instead of RP filter, which should be turned off on Linux</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/routing-protocols/">routing-protocols</a>
 <a class="talk-tag" href="../../tags/bgp/">bgp</a>

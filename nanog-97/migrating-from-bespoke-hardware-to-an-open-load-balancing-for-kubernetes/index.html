@@ -571,11 +571,16 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/metallb/metallb">MetalLB</a><span>Load balancer for bare-metal Kubernetes</span></li>
-<li><a href="https://github.com/FRRouting/frr">FRRouting</a><span>Routing protocol suite for Linux and Unix</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><span>GitOps delivery for Kubernetes</span></li>
-<li><a href="https://github.com/cilium/cilium">Cilium</a><span>eBPF networking, security and observability for Kubernetes</span></li>
+<li><a href="https://github.com/metallb/metallb">MetalLB</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=328s" aria-label="MetalLB in the recording, at 5:28">5:28</a><span>Replaces the end-of-life hardware L4 load balancer; nodes speak BGP so switches ECMP-hash flows instead of using a dedicated appliance</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1310s" aria-label="Kubernetes in the recording, at 21:50">21:50</a><span>Service type LoadBalancer strictly dictates which ports open, and kube-proxy auto-sizes conntrack limits from CPU count</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=615s" aria-label="FRRouting in the recording, at 10:15">10:15</a><span>Selected as MetalLB&#x27;s operating mode to enable BFD sub-second failover, with vtysh inside the speaker pod for debugging</span></li>
+<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1550s" aria-label="Cilium in the recording, at 25:50">25:50</a><span>Planned CNI migration to its eBPF data path; its BGP mode is under evaluation but lacks BFD support, a blocker</span></li>
+<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1377s" aria-label="Argo CD in the recording, at 22:57">22:57</a><span>Automatically deploys the load balancer configuration kept in Git once its review is merged</span></li>
+<li><a href="https://github.com/emissary-ingress/emissary">Emissary-ingress</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1293s" aria-label="Emissary-ingress in the recording, at 21:33">21:33</a><span>Their ingress controller, whose TCPMapping objects previously left ports widely open before the stricter LoadBalancer service model</span></li>
+<li><a href="https://github.com/kubernetes-sigs/external-dns">ExternalDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1518s" aria-label="ExternalDNS in the recording, at 25:18">25:18</a><span>Planned controller to manage DNS names for each new load balancer IP by contacting the DNS provider</span></li>
+<li><b>hey</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=710s" aria-label="hey in the recording, at 11:50">11:50</a><span>Load generator that blasted massive request counts at both setups with keep-alive disabled to stress connection handling</span></li>
+<li><a href="https://www.kernel.org/pub/software/network/ethtool/">ethtool</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=677s" aria-label="ethtool in the recording, at 11:17">11:17</a><span>Used to raise low NIC ring buffers, which stopped packet drops during microbursts</span></li>
+<li><a href="https://github.com/git/git">Git</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1368s" aria-label="Git in the recording, at 22:48">22:48</a><span>Stores the load balancer configuration for review before merging triggers automatic deployment</span></li>
 </ul>
 </section>
 

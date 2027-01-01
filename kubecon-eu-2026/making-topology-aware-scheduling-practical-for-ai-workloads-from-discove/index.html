@@ -578,8 +578,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kueue">Kueue</a><span>Job queueing for Kubernetes</span></li>
+<li><a href="https://github.com/kubernetes-sigs/kueue">Kueue</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=568s" aria-label="Kueue in the recording, at 9:28">9:28</a><span>Gatekeeper that reads topology from node labels, checks remaining capacity per domain, and injects node selectors or affinity into pods</span></li>
+<li><a href="https://github.com/kubernetes-sigs/kwok">Kwok</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=1254s" aria-label="Kwok in the recording, at 20:54">20:54</a><span>Simulates thousands of virtual nodes with arbitrary GPU resources and topology labels, marking scheduled pods running without starting containers</span></li>
+<li><a href="https://github.com/kai-scheduler/KAI-Scheduler">KAI Scheduler</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=717s" aria-label="KAI Scheduler in the recording, at 11:57">11:57</a><span>NVIDIA&#x27;s default-scheduler replacement whose Topology CRD and PodGroup subgroups allow required or preferred constraints, fitting PD disaggregation</span></li>
+<li><a href="https://github.com/volcano-sh/volcano">Volcano</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=645s" aria-label="Volcano in the recording, at 10:45">10:45</a><span>Replaces the default scheduler, builds HyperNode CRs from node labels, and probes InfiniBand via UFM to auto-discover topology</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=344s" aria-label="Kubernetes in the recording, at 5:44">5:44</a><span>Native scheduler with node labels and pod affinity fails for AI: manual labeling, topology drift, flat view, no gang scheduling</span></li>
+<li><b>TopoGraph</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=1028s" aria-label="TopoGraph in the recording, at 17:08">17:08</a><span>Automatically discovers fabric topology across Spectrum, Quantum InfiniBand and NVSwitch, applying synchronized per-level labels like super pod, rack, spine</span></li>
+<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=1120s" aria-label="SONiC in the recording, at 18:40">18:40</a><span>Switches running it can be queried over gNMI for neighbor information to build scale-out topology maps</span></li>
+<li><a href="https://github.com/kubernetes-sigs/kind">kind</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=1268s" aria-label="kind in the recording, at 21:08">21:08</a><span>Runs the cluster where Kwok creates virtual nodes and KAI Scheduler&#x27;s topology placement gets validated</span></li>
 </ul>
 </section>
 

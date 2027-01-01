@@ -566,6 +566,15 @@
 <p><strong>How:</strong> An AEAD scheme supporting AES-GCM and ChaCha20-Poly1305 applied to the telemetry carried in IPv6 extension headers, evaluated for its impact on IPv6 forwarding performance. (From abstract only.)</p>
 <p><strong>Where applicable:</strong> Limited domains that actually run IOAM (ISP or datacenter); the general lesson — boundary-filtering as the only control is a single point of failure — is broader.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TEM1JAgpYbg&amp;t=14s" aria-label="Linux kernel in the recording, at 0:14">0:14</a><span>Receives a ~700-line patch adding AEAD encryption and authentication of IOAM telemetry, building on IOAM mainlined since 5.15</span></li>
+<li><a href="https://github.com/iproute2/iproute2">iproute2</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TEM1JAgpYbg&amp;t=1016s" aria-label="iproute2 in the recording, at 16:56">16:56</a><span>Gets a small patch letting userspace set the private key used for the IOAM AEAD computation</span></li>
+<li><a href="https://github.com/cisco-system-traffic-generator/trex-core">TRex</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TEM1JAgpYbg&amp;t=1281s" aria-label="TRex in the recording, at 21:21">21:21</a><span>Generates the packets that measure the patched kernel&#x27;s IPv6 forwarding performance in the two-server testbed</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/telemetry/">telemetry</a>
 <a class="talk-tag" href="../../tags/network-security/">network-security</a>

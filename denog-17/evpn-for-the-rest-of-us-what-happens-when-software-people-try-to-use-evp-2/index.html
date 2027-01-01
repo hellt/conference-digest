@@ -559,7 +559,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/FRRouting/frr">FRRouting</a><span>Routing protocol suite for Linux and Unix</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><span>Only usable EVPN-VXLAN implementation on Linux; a failover race leaves stale gateway ARP entries, so they disabled its neighbor management</span></li>
+<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><span>Handles upstream BGP announcements beside FRR via separate sessions; they will help CZ.NIC finalize and test its EVPN-VXLAN support</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><span>She implemented filtering on encapsulated VXLAN packets, got it merged upstream; another patch has sat unmerged for a year</span></li>
+<li><a href="https://github.com/netbox-community/netbox">NetBox</a><span>Deliberately unused; server, rack, port and VLAN tracking lives in their own in-house configuration database instead</span></li>
+<li><a href="https://github.com/wireshark/wireshark">Wireshark</a><span>Can decode inside VXLAN tunnels but is fiddly on the command line, which motivated her tcpdump patch</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><span>VXLANs terminate on its bridges; a suspected netlink race in neighbor handling corrupts gateway ARP entries after router failover</span></li>
 </ul>
 </section>
 

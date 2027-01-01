@@ -562,6 +562,19 @@
 <p><strong>How</strong>: Recovery works by peers transferring training state directly so a node can rejoin without a full checkpoint reload; elasticity hooks let the training job claim or release accelerators as availability changes. The abstract gives the mechanism at exactly this level.</p>
 <p><strong>Where applicable</strong>: Implemented on SageMaker HyperPod, but the checkpointless-recovery and elastic-training patterns are broadly relevant to any large training cluster, including self-hosted GPU fabrics. The minutes-vs-hours recovery claim is AWS-reported; look for the failure-injection evidence in the session.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=2164s" aria-label="PyTorch in the recording, at 36:04">36:04</a><span>Custom adoption swaps its checkpointing strategy for HyperPod&#x27;s checkpointless one and wraps the training loop with a provided annotation</span></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=2355s" aria-label="SGLang in the recording, at 39:15">39:15</a><span>Salesforce runs batch inference as simple SGLang server worker nodes behind a lightweight load-balancing job script</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=215s" aria-label="NCCL in the recording, at 3:35">3:35</a><span>Runs under the hood on HyperPod as the collective communication library for GPU-based training instances</span></li>
+<li><a href="https://github.com/SchedMD/slurm">Slurm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=204s" aria-label="Slurm in the recording, at 3:24">3:24</a><span>Offered alongside Amazon EKS as one of two orchestration choices for HyperPod clusters</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=1082s" aria-label="Kubernetes in the recording, at 18:02">18:02</a><span>Elastic training jobs launch via the kubectl command or the HyperPod CLI once minimum and maximum node counts are set</span></li>
+<li><a href="https://github.com/tensorflow/tensorflow">TensorFlow</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=209s" aria-label="TensorFlow in the recording, at 3:29">3:29</a><span>Named among the training frameworks compatible with HyperPod</span></li>
+<li><b>NeMo</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=209s" aria-label="NeMo in the recording, at 3:29">3:29</a><span>Named among the training frameworks compatible with HyperPod clusters</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a>
 <a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>

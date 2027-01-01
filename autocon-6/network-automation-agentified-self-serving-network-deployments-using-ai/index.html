@@ -568,6 +568,22 @@
 <li><strong>Where applicable</strong>: The self-service model depends heavily on how well-defined your deployment patterns and guardrails already are — most viable where change types are standardized. The "soup to nuts" claim needs the talk's evidence.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/nautobot/nautobot">Nautobot</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=107s" aria-label="Nautobot in the recording, at 1:47">1:47</a><span>Source of truth for all network intent; agents query it for equipment availability and it renders templates for config pushes</span></li>
+<li><a href="https://github.com/saltstack/salt">Salt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=697s" aria-label="Salt in the recording, at 11:37">11:37</a><span>Existing execution pipeline reused rather than replaced; agents invoke predefined salt states for changes like VLAN adds</span></li>
+<li><b>Cumulus Linux</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=87s" aria-label="Cumulus Linux in the recording, at 1:27">1:27</a><span>Runs most of the network for cost reasons; agents load Cumulus-specific skills when provisioning switches</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=727s" aria-label="Ansible in the recording, at 12:07">12:07</a><span>Pipeline built for Arista because none existed and corporate had already paid Red Hat for Ansible Automation Platform support</span></li>
+<li><a href="https://github.com/temporalio/temporal">Temporal</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1176s" aria-label="Temporal in the recording, at 19:36">19:36</a><span>Agents invoke a predefined workflow from a ready list instead of running CLI configuration themselves</span></li>
+<li><a href="https://github.com/pallets/jinja">Jinja</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1204s" aria-label="Jinja in the recording, at 20:04">20:04</a><span>Rendered underneath the salt playbook via Nautobot to actually change the VLAN</span></li>
+<li><a href="https://github.com/neo4j/neo4j">Neo4j</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1670s" aria-label="Neo4j in the recording, at 27:50">27:50</a><span>Hosts knowledge graphs of network and application dependencies; can derive a graph from dumped data based on its ontology</span></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1745s" aria-label="Model Context Protocol in the recording, at 29:05">29:05</a><span>HAL connects through it to Nautobot, the knowledge-graph server, BigPanda and log systems for outage triage</span></li>
+<li><b>NeMo</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1414s" aria-label="NeMo in the recording, at 23:34">23:34</a><span>Internal NVIDIA harnesses were available but none supported hierarchical cross-cutting memory and skills, so a custom harness was built</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1578s" aria-label="Kubernetes in the recording, at 26:18">26:18</a><span>Knowledge graphs map which applications run on stacks of its containers to speed troubleshooting</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/automation/">automation</a>

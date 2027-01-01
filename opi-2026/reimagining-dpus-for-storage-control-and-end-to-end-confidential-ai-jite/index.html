@@ -565,6 +565,18 @@
 <li><strong>Where applicable</strong>: Vendor (Microsoft) perspective on where DPU platforms are heading; it sketches a plausible convergence of confidential computing, attestation, and infrastructure offload, but nothing here is yet a deployable technique. Useful as roadmap signal for how attested data paths may be positioned over the next cycle.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/opiproject/opi">OPI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=473s" aria-label="OPI in the recording, at 7:53">7:53</a><span>API sets DPU policies and requests model retrieval; the DPU software stack is customized, not stock, OPI</span></li>
+<li><a href="https://github.com/spdk/spdk">SPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=894s" aria-label="SPDK in the recording, at 14:54">14:54</a><span>Powers the software storage gateway that stands in for the DPU and enforces policies in the demo</span></li>
+<li><b>Key Broker Service (KBS)</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=490s" aria-label="Key Broker Service (KBS) in the recording, at 8:10">8:10</a><span>Open-source service holding model and storage-encryption keys, releasing them only after verification; keys never stored on the DPU</span></li>
+<li><a href="https://github.com/open-policy-agent/opa">Open Policy Agent</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=656s" aria-label="Open Policy Agent in the recording, at 10:56">10:56</a><span>Its policy objects define the access controls the verifier checks and the DPU enforces</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=1060s" aria-label="Kubernetes in the recording, at 17:40">17:40</a><span>Named as a place where comparable key services are already used, same pattern as the demo&#x27;s key broker</span></li>
+<li><a href="https://github.com/openshift/origin">OpenShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=1060s" aria-label="OpenShift in the recording, at 17:40">17:40</a><span>Cited alongside Kubernetes as an environment where the same kind of key service is already used</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/dpu/">dpu</a>
 <a class="talk-tag" href="../../tags/attestation/">attestation</a>

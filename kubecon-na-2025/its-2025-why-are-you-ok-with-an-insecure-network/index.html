@@ -568,8 +568,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/linkerd/linkerd2">Linkerd</a><span>Service mesh</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/linkerd/linkerd2">Linkerd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=1165s" aria-label="Linkerd in the recording, at 19:25">19:25</a><span>Argued to give per-workload mTLS identity and authorization at low operational cost; sidecars preferred over ambient for smaller blast radius</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=550s" aria-label="Kubernetes in the recording, at 9:10">9:10</a><span>Its NetworkPolicy authenticates pods by IP via CNI caches hydrated from the API, which can lag and misassign reused IPs</span></li>
+<li><a href="https://www.wireguard.com/">WireGuard</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=466s" aria-label="WireGuard in the recording, at 7:46">7:46</a><span>CNI-implemented encryption option that protects cross-node traffic but provides only node identity, not per-workload identity</span></li>
+<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=1369s" aria-label="Istio in the recording, at 22:49">22:49</a><span>Compared with Linkerd: similar service-account-based authorization policy, but uses Envoy rather than Linkerd&#x27;s Rust proxy</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=1369s" aria-label="Envoy in the recording, at 22:49">22:49</a><span>Named as the proxy other meshes use, which Linkerd replaces with its own lightweight Rust proxy</span></li>
+<li><a href="https://github.com/cert-manager/cert-manager">cert-manager</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=944s" aria-label="cert-manager in the recording, at 15:44">15:44</a><span>Cited as a helper for the certificate management an application needs when doing mTLS itself</span></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=1277s" aria-label="Model Context Protocol in the recording, at 21:17">21:17</a><span>Linkerd announced support for it, with early access sign-up for running MCP workloads on the mesh</span></li>
 </ul>
 </section>
 

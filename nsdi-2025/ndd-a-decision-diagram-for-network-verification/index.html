@@ -570,6 +570,20 @@
 <li><strong>Where applicable</strong>: General — a drop-in substrate for BDD-based verification tools.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>NDD</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=428s" aria-label="NDD in the recording, at 7:08">7:08</a><span>New open-source Network Decision Diagram library, built on two BDD libraries, that cuts redundant nodes, deep recursions and equivalence-class explosion</span></li>
+<li><b>AP Verifier</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=713s" aria-label="AP Verifier in the recording, at 11:53">11:53</a><span>Ported to NDD with minor source changes; its NDD version ran five orders of magnitude faster than the BDD version on pairwise reachability</span></li>
+<li><b>APT</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=729s" aria-label="APT in the recording, at 12:09">12:09</a><span>Data-plane verifier run on a synthesized VXLAN data-center network as a baseline against the NDD-based AP Verifier</span></li>
+<li><a href="https://github.com/batfish/batfish">Batfish</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=713s" aria-label="Batfish in the recording, at 11:53">11:53</a><span>Control-plane verifier ported to NDD; speedup was modest because it encodes only a single destination IP field</span></li>
+<li><b>Minesweeper</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=794s" aria-label="Minesweeper in the recording, at 13:14">13:14</a><span>BDD-based control-plane verifier ported to NDD; ran two orders of magnitude faster on fat-tree BGP networks</span></li>
+<li><b>Veriflow</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=126s" aria-label="Veriflow in the recording, at 2:06">2:06</a><span>Cited as using a multi-dimensional trie for equivalence classes, which cannot merge non-adjacent ranges the way BDDs can</span></li>
+<li><b>CUDD</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=698s" aria-label="CUDD in the recording, at 11:38">11:38</a><span>One of two existing BDD libraries on which the NDD library implementation was built</span></li>
+<li><b>JavaBDD</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9Ni6Z7qKGV4&amp;t=698s" aria-label="JavaBDD in the recording, at 11:38">11:38</a><span>The second BDD library used as a base for the open-source NDD implementation</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/testing/">testing</a>
 <a class="talk-tag" href="../../tags/orchestration/">orchestration</a></p>

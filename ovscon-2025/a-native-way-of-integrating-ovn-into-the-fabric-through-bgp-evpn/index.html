@@ -571,10 +571,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://github.com/FRRouting/frr">FRRouting</a><span>Routing protocol suite for Linux and Unix</span></li>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><span>User-space packet processing libraries</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=344s" aria-label="OVN in the recording, at 5:44">5:44</a><span>Adds experimental native BGP-EVPN in 25.09, stretching logical L2 domains across the fabric; per-VRF L3 EVPN is planned for 26.03</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=456s" aria-label="Open vSwitch in the recording, at 7:36">7:36</a><span>Hosts VXLAN termination through per-VTEP tunnel flows that OVN programs locally, making the design hardware-offload friendly</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=501s" aria-label="FRRouting in the recording, at 8:21">8:21</a><span>Runs on OVN nodes as the BGP-EVPN control plane, peering with the fabric and exposing learned state via the kernel</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=1793s" aria-label="OVN-Kubernetes in the recording, at 29:53">29:53</a><span>Its IC mode can replace Geneve tunnels with VXLAN, connecting clusters through EVPN to fabric that is not OVN</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=1138s" aria-label="DPDK in the recording, at 18:58">18:58</a><span>Datapath option under OVS where encapsulated traffic completely bypasses the kernel</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=706s" aria-label="Linux kernel in the recording, at 11:46">11:46</a><span>Holds the per-VNI VXLAN interface whose source port must differ from OVS tunnels, plus FRR&#x27;s control-plane state</span></li>
 </ul>
 </section>
 

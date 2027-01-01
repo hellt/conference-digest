@@ -562,6 +562,18 @@
 <p><strong>How</strong>: Topology-aware scheduling places workloads with regard to the fabric so multi-node jobs get well-connected resources; layered recovery handles faults at multiple levels. The scheduling algorithm itself is not detailed in the abstract.</p>
 <p><strong>Where applicable</strong>: SageMaker-specific product mechanics, but topology-aware scheduling of scale-up/scale-out pools is a general problem for anyone operating accelerator clusters; the provisioning/booking model is interesting mostly as AWS product strategy.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1998s" aria-label="Kubernetes in the recording, at 33:18">33:18</a><span>Orchestrates HyperPod clusters on Amazon EKS, while the HyperPod CLI hides it so users can submit training jobs without expertise</span></li>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1195s" aria-label="PyTorch in the recording, at 19:55">19:55</a><span>Supported by the Neuron SDK; setting the device to neuron compiles graphs and runs model training on Trainium devices</span></li>
+<li><b>SageMaker HyperPod CLI</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1998s" aria-label="SageMaker HyperPod CLI in the recording, at 33:18">33:18</a><span>Wraps job submission so commands like hyp create launch multi-node PyTorch jobs on the EKS-backed cluster</span></li>
+<li><b>AWS Neuron SDK</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1195s" aria-label="AWS Neuron SDK in the recording, at 19:55">19:55</a><span>Integrates with frameworks like PyTorch; setting the device to neuron instead of CUDA compiles graphs to run on Trainium</span></li>
+<li><a href="https://github.com/SchedMD/slurm">Slurm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1732s" aria-label="Slurm in the recording, at 28:52">28:52</a><span>Named with EKS as an orchestrator option for HyperPod instance groups, granted permissions through an IAM role</span></li>
+<li><a href="https://www.lustre.org/">Lustre</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=2572s" aria-label="Lustre in the recording, at 42:52">42:52</a><span>Attached to UltraClusters as Amazon FSx for Lustre on the single network spine, keeping datasets and checkpoints close to GPUs</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a>
 <a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>

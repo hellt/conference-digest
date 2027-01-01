@@ -569,8 +569,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><span>Protocol that connects AI apps to tools and data</span></li>
-<li><a href="https://github.com/openssl/openssl">OpenSSL</a><span>TLS and cryptography library</span></li>
+<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=8s" aria-label="Model Context Protocol in the recording, at 0:08">0:08</a><span>Its stateful sessions are pinned to a backend via an application-layer id readable only after TLS termination, defeating connection-time routing</span></li>
+<li><b>kTLS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=333s" aria-label="kTLS in the recording, at 5:33">5:33</a><span>Handles TLS record encryption and decryption in the kernel after the userspace handshake, enabled via the SSL_OP_ENABLE_KTLS flag</span></li>
+<li><a href="https://github.com/openssl/openssl">OpenSSL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=300s" aria-label="OpenSSL in the recording, at 5:00">5:00</a><span>Runs the TLS handshake in userspace on the DPU, with SSL_read and SSL_write skipping crypto once kTLS is enabled</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=841s" aria-label="Kubernetes in the recording, at 14:01">14:01</a><span>Schedules MCP servers and the proxy onto matching host and DPU pairs via node selectors, fixing wrong card placement</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=1536s" aria-label="Open vSwitch in the recording, at 25:36">25:36</a><span>Part of the data path in their Red Hat deployment, integrating provisioned VFs via flow rules, but not a prerequisite</span></li>
+<li><b>ORY Hydra</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=314s" aria-label="ORY Hydra in the recording, at 5:14">5:14</a><span>Runs as the OAuth2 token issuer whose JSON web keys the proxy fetches and caches to validate each request&#x27;s JWT</span></li>
+<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=1356s" aria-label="NGINX in the recording, at 22:36">22:36</a><span>Earlier TLS termination tests with crypto hardware offload showed 5x single-core and 2.8x twelve-core throughput over software TLS</span></li>
+<li><a href="https://github.com/mongodb/mongo">MongoDB</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=1065s" aria-label="MongoDB in the recording, at 17:45">17:45</a><span>Runs as two pods on the DPU-labeled host in the demo, the database sitting behind the MCP servers</span></li>
+<li><a href="https://ubuntu.com">Ubuntu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=1513s" aria-label="Ubuntu in the recording, at 25:13">25:13</a><span>The same proxy can use hardware crypto offload on it, unlike the Red Hat deployment where drivers await upstreaming</span></li>
 </ul>
 </section>
 

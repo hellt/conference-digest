@@ -568,9 +568,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/meta-pytorch/torchrec">TorchRec</a><span>PyTorch library for recommendation models</span></li>
-<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><span>Deep learning framework</span></li>
-<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><span>NVIDIA collective communication library</span></li>
+<li><a href="https://github.com/meta-pytorch/torchrec">TorchRec</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=320s" aria-label="TorchRec in the recording, at 5:20">5:20</a><span>Shards embeddings across GPUs; its 2D parallelism keeps per-step embedding All-to-All inside nodes and syncs replicas with AllReduce</span></li>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=181s" aria-label="PyTorch in the recording, at 3:01">3:01</a><span>Profiler traces showed the forward pass jumping from 400ms to 700ms on two nodes, extra time in embedding All-to-All</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=193s" aria-label="NCCL in the recording, at 3:13">3:13</a><span>Its All-to-All collectives for distributed embedding lookups caused most of the extra step time once training went to two nodes</span></li>
+<li><b>FBGEMM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=214s" aria-label="FBGEMM in the recording, at 3:34">3:34</a><span>Its quantized communication sends FP8 over the wire instead of FP32, cutting bytes while GPU math stays unchanged</span></li>
+<li><b>PyTorch Distributed Checkpoint</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=302s" aria-label="PyTorch Distributed Checkpoint in the recording, at 5:02">5:02</a><span>Enables load-time resharding across world sizes and sharding layouts, so models can pretrain on four nodes and finetune on one</span></li>
+<li><b>TorchSnapshot</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MLOBHXpUu70&amp;t=294s" aria-label="TorchSnapshot in the recording, at 4:54">4:54</a><span>Existing checkpoints couldn&#x27;t support the new 2D sharding layout, forcing a migration to PyTorch Distributed Checkpoint</span></li>
 </ul>
 </section>
 

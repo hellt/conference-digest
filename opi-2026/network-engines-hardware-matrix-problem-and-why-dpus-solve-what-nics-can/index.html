@@ -568,10 +568,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><span>User-space packet processing libraries</span></li>
-<li><a href="https://github.com/opiproject/opi">OPI</a><span>Open Programmable Infrastructure APIs for DPUs and IPUs</span></li>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><span>Virtual machines on Kubernetes</span></li>
+<li><a href="https://github.com/opiproject/opi">OPI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=463s" aria-label="OPI in the recording, at 7:43">7:43</a><span>Sponsors Blueprint 003 to standardize OVS offload onto DPUs as an abstraction layer for operationalizing any supported card</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=247s" aria-label="Open vSwitch in the recording, at 4:07">4:07</a><span>Not shipped today; the blueprint moves the OVS switch onto the DPU so host CPUs stop handling switching entirely</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=132s" aria-label="DPDK in the recording, at 2:12">2:12</a><span>Appliances like F5 BIG-IP already run a DPDK fast path, so host OVS-DPDK burns CPU cores twice</span></li>
+<li><a href="https://linux-kvm.org">KVM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=254s" aria-label="KVM in the recording, at 4:14">4:14</a><span>Blueprint 003 targets OVS offload for KVM guests; Network Engine itself is built on the Linux kernel and KVM</span></li>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=254s" aria-label="KubeVirt in the recording, at 4:14">4:14</a><span>Named alongside KVM as a target for generalizing the DPU OVS-offload blueprint across the ecosystem</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=463s" aria-label="Linux kernel in the recording, at 7:43">7:43</a><span>Provides the Linux bridges with NIC hardware offload that Network Engine uses instead of OVS, plus KVM as the hypervisor</span></li>
+<li><a href="https://github.com/FDio/vpp">VPP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=140s" aria-label="VPP in the recording, at 2:20">2:20</a><span>Named as the fast path some network virtual appliances run instead, itself running on DPDK</span></li>
+<li><a href="https://github.com/openshift/origin">OpenShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=349s" aria-label="OpenShift in the recording, at 5:49">5:49</a><span>Cited as a modern infrastructure move, alongside virtualization and AI, where customers hit the same host networking problems</span></li>
+<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=606s" aria-label="SONiC in the recording, at 10:06">10:06</a><span>Named as one of the fabrics, with Cisco and Arista, that the DPU-backed hypervisor switch can join as a leaf</span></li>
 </ul>
 </section>
 

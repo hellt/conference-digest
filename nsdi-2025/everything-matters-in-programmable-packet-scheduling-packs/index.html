@@ -570,6 +570,15 @@
 <li><strong>Where applicable</strong>: Existing programmable switches; implemented in P4 and shown to run at line rate on Intel Tofino. General technique within the constraints of fixed-queue hardware.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>PACKS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=6g8Zfx3YRFE&amp;t=725s" aria-label="PACKS in the recording, at 12:05">12:05</a><span>First scheduler to approximate both PIFO admission and scheduling at line rate, cutting drops 60% and inversions 7x versus SP-PIFO</span></li>
+<li><b>SP-PIFO</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=6g8Zfx3YRFE&amp;t=254s" aria-label="SP-PIFO in the recording, at 4:14">4:14</a><span>Prior 2020 work mapping ranks onto strict priority queues to approximate PIFO scheduling, but it leaves admission uncontrolled</span></li>
+<li><b>AIFO</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=6g8Zfx3YRFE&amp;t=355s" aria-label="AIFO in the recording, at 5:55">5:55</a><span>Prior scheme using a single FIFO queue plus admission control, so it cannot prioritize packets and misorders important traffic</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/packet-scheduling/">packet-scheduling</a>
 <a class="talk-tag" href="../../tags/programmable-dataplane/">programmable-dataplane</a></p>

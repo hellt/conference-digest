@@ -571,10 +571,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/netbox-community/netbox">NetBox</a><span>Network source of truth and IPAM</span></li>
-<li><a href="https://github.com/pallets/jinja">Jinja</a><span>Template engine for Python</span></li>
-<li><a href="https://github.com/ansible/awx">AWX</a><span>Web UI and API for Ansible</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><span>Agentless automation</span></li>
+<li><a href="https://github.com/netbox-community/netbox">NetBox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=1118s" aria-label="NetBox in the recording, at 18:38">18:38</a><span>Holds IPAM, hardware inventory and service state as the network source of truth, rendering templates into full device configs</span></li>
+<li><a href="https://github.com/ansible/awx">AWX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=769s" aria-label="AWX in the recording, at 12:49">12:49</a><span>Orchestrates the Ansible jobs that generate configs, open pull requests on differences and deploy approved configs to devices</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=812s" aria-label="Ansible in the recording, at 13:32">13:32</a><span>Playbooks deliver full config overwrites to devices, then run sanity tests alongside Juniper commit-confirm</span></li>
+<li><a href="https://github.com/git/git">Git</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=605s" aria-label="Git in the recording, at 10:05">10:05</a><span>Stores the Jinja templates and approved device configs, so engineers review template diffs instead of config diffs</span></li>
+<li><a href="https://github.com/pallets/jinja">Jinja</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=564s" aria-label="Jinja in the recording, at 9:24">9:24</a><span>NetBox-rendered templates with inheritance generate every device config and are what engineers now edit instead of configs</span></li>
+<li><b>phpIPAM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=344s" aria-label="phpIPAM in the recording, at 5:44">5:44</a><span>The old IPAM, set read-only with a banner and script-imported into NetBox, though the import left IPs unassigned to devices</span></li>
 </ul>
 </section>
 

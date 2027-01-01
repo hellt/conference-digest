@@ -568,6 +568,15 @@
 <li><strong>Where applicable</strong>: Host-granularity DoS defense and edge microsegmentation. The P4 path requires programmable SmartNICs (demonstrated on Netronome); the eBPF/XDP variant runs on ordinary Linux hosts. Research-stage, but the architecture and quantization findings transfer directly.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>P4</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hQe2kLWE_Ew&amp;t=545s" aria-label="P4 in the recording, at 9:05">9:05</a><span>Compiles simple decision-tree DoS detectors into switch and SmartNIC match-action tables so packets are classified at line rate</span></li>
+<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hQe2kLWE_Ew&amp;t=962s" aria-label="eBPF in the recording, at 16:02">16:02</a><span>Runs the quantized DoS-detection model on ordinary Linux hosts with traditional NICs, adding only microseconds per packet</span></li>
+<li><a href="https://github.com/xdp-project/xdp-tools">XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hQe2kLWE_Ew&amp;t=987s" aria-label="XDP in the recording, at 16:27">16:27</a><span>Captures packets before they climb the Linux network stack, where 16/8/4/2-bit quantized models filter them</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ddos/">ddos</a>
 <a class="talk-tag" href="../../tags/dpu/">dpu</a>

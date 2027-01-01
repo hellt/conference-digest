@@ -562,6 +562,24 @@
 <p><strong>How</strong>: Purpose-built fabric (NeuronSwitch-v1) that networks Trainium3 chips into scale-up UltraServers for large-scale reasoning, multimodal, and agentic workloads. The abstract does not specify fabric topology, bandwidths, or topology — key numbers to capture from the session.</p>
 <p><strong>Where applicable</strong>: AWS/Trainium-specific silicon and a single named model provider (Anthropic); most useful to the PM as a comparison point against NVLink-based scale-up designs when evaluating accelerator fabrics. Performance claims are vendor-reported until substantiated in the talk.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1705s" aria-label="PyTorch in the recording, at 28:25">28:25</a><span>Trainium becomes a native backend via PrivateUseOne, so identical code runs on CPU, GPU or Trainium; GA planned for Q1</span></li>
+<li><b>Neuron Kernel Interface (NKI)</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1847s" aria-label="Neuron Kernel Interface (NKI) in the recording, at 30:47">30:47</a><span>Python-embedded DSL for programming Trainium whose compiler AWS will open source in the next couple of months</span></li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1665s" aria-label="vLLM in the recording, at 27:45">27:45</a><span>One of the third-party libraries Neuron deeply integrates with, so developers run its models seamlessly on Trainium</span></li>
+<li><b>PyTorch Lightning</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1665s" aria-label="PyTorch Lightning in the recording, at 27:45">27:45</a><span>Listed as a third-party library that Neuron integrates with so ML developers can run models seamlessly on Trainium</span></li>
+<li><b>Hugging Face</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1665s" aria-label="Hugging Face in the recording, at 27:45">27:45</a><span>Models from it can be fine-tuned and served on Trainium, as in a hackathon fine-tuning models to play chess</span></li>
+<li><a href="https://github.com/jax-ml/jax">JAX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1705s" aria-label="JAX in the recording, at 28:25">28:25</a><span>Has deep Neuron integration aimed at researchers who need quick, frictionless iteration on new models and operators</span></li>
+<li><a href="https://github.com/pytorch/torchtitan">TorchTitan</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1781s" aria-label="TorchTitan in the recording, at 29:41">29:41</a><span>Named as a library for large-scale training that runs seamlessly on Trainium via the PyTorch-native support</span></li>
+<li><a href="https://github.com/triton-lang/triton">Triton</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1911s" aria-label="Triton in the recording, at 31:51">31:51</a><span>Cited as a background that makes NKI&#x27;s tile-based language easy to ramp up on</span></li>
+<li><a href="https://github.com/numpy/numpy">NumPy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=1911s" aria-label="NumPy in the recording, at 31:51">31:51</a><span>Named as a background that makes NKI&#x27;s tile-based language easy to ramp up on</span></li>
+<li><a href="https://github.com/microsoft/vscode">Visual Studio Code</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=2098s" aria-label="Visual Studio Code in the recording, at 34:58">34:58</a><span>Neuron Explorer integrates with it, highlighting the profiler instructions that map to a selected line of NKI code</span></li>
+<li><a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=170s" aria-label="SWE-bench in the recording, at 2:50">2:50</a><span>Cited as a hard benchmark where some models complete up to 50% of real GitHub issues with full correctness</span></li>
+<li><a href="https://www.lustre.org/">Lustre</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c_1FhdXNUSE&amp;t=251s" aria-label="Lustre in the recording, at 4:11">4:11</a><span>AWS offers it as FSx for Lustre, high-throughput storage for keeping GPUs fed in AI clusters</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>
 <a class="talk-tag" href="../../tags/silicon/">silicon</a>

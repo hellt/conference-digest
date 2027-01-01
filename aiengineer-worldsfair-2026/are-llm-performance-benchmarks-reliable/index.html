@@ -568,8 +568,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/vllm-project/vllm">vLLM</a><span>LLM inference and serving engine</span></li>
-<li><a href="https://github.com/sgl-project/sglang">SGLang</a><span>LLM serving framework</span></li>
+<li><b>Inference Perf</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=532s" aria-label="Inference Perf in the recording, at 8:52">8:52</a><span>Multi-process load generator with declarative configuration and client-side metrics that kept up at 5,000 QPS where single-process tools capped out</span></li>
+<li><a href="https://github.com/llm-d/llm-d">llm-d</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=38s" aria-label="llm-d in the recording, at 0:38">0:38</a><span>Distributed inference framework whose prefill/decode-disaggregated, autoscaling serving stack is the benchmark target; hosts Inference Perf and Prism</span></li>
+<li><b>llm-d Prism</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=778s" aria-label="llm-d Prism in the recording, at 12:58">12:58</a><span>UI for sharing workload catalog entries and benchmark results, shown with agentic code generation on TPUs across eight replicas</span></li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=71s" aria-label="vLLM in the recording, at 1:11">1:11</a><span>Model server with developer-focused Python benchmark scripts; its published numbers are among the conflicting results the talk examines</span></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=71s" aria-label="SGLang in the recording, at 1:11">1:11</a><span>Model server framework with its own Python benchmark scripts, cited alongside vLLM as a source of conflicting performance data</span></li>
+<li><b>MLPerf</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=86s" aria-label="MLPerf in the recording, at 1:26">1:26</a><span>Competitive analysis benchmark aimed at comparing chip and accelerator performance rather than production serving stacks</span></li>
+<li><b>k6</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=636s" aria-label="k6 in the recording, at 10:36">10:36</a><span>HTTP-scale load tool compared against Inference Perf, which kept up at 5,000 QPS thanks to its multi-process architecture</span></li>
+<li><b>Locust</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=101s" aria-label="Locust in the recording, at 1:41">1:41</a><span>Typical web benchmark tool focused on high-scale HTTP load rather than production LLM serving workloads</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=532s" aria-label="Kubernetes in the recording, at 8:52">8:52</a><span>Inference Perf spun out of its serving working group; a simple service fronting eight model replicas was the baseline</span></li>
 </ul>
 </section>
 

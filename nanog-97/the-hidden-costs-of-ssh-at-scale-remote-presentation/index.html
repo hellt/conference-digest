@@ -571,8 +571,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ktbyers/netmiko">Netmiko</a><span>SSH connections to network devices in Python</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><span>Agentless automation</span></li>
+<li><b>clibench</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1471s" aria-label="clibench in the recording, at 24:31">24:31</a><span>Open-source Go benchmark tool that fakes a network device and times SSH versus HTTPS command runs at simulated latencies</span></li>
+<li><b>NAAS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1119s" aria-label="NAAS in the recording, at 18:39">18:39</a><span>Proxy that wraps Netmiko behind an HTTPS API, keeping SSH on a 1-2ms local link while automation crosses the WAN</span></li>
+<li><a href="https://github.com/ktbyers/netmiko">Netmiko</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=369s" aria-label="Netmiko in the recording, at 6:09">6:09</a><span>Its PTY-driven sessions need 10-15 round trips before the first command, costing seconds per device at intercontinental latency</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=234s" aria-label="Ansible in the recording, at 3:54">3:54</a><span>Cited as a tool that automates over SSH PTYs with extra per-session prep, multiplying round trips across many devices</span></li>
+<li><a href="https://github.com/openssh/openssh-portable">OpenSSH</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1661s" aria-label="OpenSSH in the recording, at 27:41">27:41</a><span>Its built-in connection multiplexing was benchmarked too; it helps but still sends an unframed byte stream over the WAN</span></li>
+<li><b>tc netem</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=498s" aria-label="tc netem in the recording, at 8:18">8:18</a><span>Applied on the benchmark host to simulate 150-175ms round-trip latency so identical tests run at dialable latencies</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1134s" aria-label="Docker in the recording, at 18:54">18:54</a><span>The NAAS proxy can be cloned and run via Docker Compose to test the speedup in your own environment</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1142s" aria-label="Kubernetes in the recording, at 19:02">19:02</a><span>Also named as a place you can run the NAAS proxy, alongside Docker Compose</span></li>
 <li><a href="https://github.com/nornir-automation/nornir">Nornir</a><span>Python automation framework</span></li>
 <li><a href="https://github.com/carlmontanari/scrapli">Scrapli</a><span>SSH and NETCONF client for network devices</span></li>
 <li><a href="https://github.com/ncclient/ncclient">ncclient</a><span>NETCONF client in Python</span></li>

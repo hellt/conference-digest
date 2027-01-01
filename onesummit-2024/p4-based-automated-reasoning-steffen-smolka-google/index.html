@@ -565,6 +565,20 @@
 <li><strong>Where applicable</strong>: Any multi-vendor switch fleet with an SDN controller — hyperscaler-flavored, but the spec-as-contract technique is broadly adoptable and independent of particular silicon. Attested as running at Google, but the talk abstract does not quantify coverage or results.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/p4lang/behavioral-model">P4 behavioral model</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=577s" aria-label="P4 behavioral model in the recording, at 9:37">9:37</a><span>Open-source P4 simulator, developed outside Google, that computes the expected output packets in differential tests against real switches</span></li>
+<li><b>P4Symbolic</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=670s" aria-label="P4Symbolic in the recording, at 11:10">11:10</a><span>Google&#x27;s packet synthesis tool that applies symbolic execution to generate test packets for coverage goals like table entries</span></li>
+<li><b>P4Fuzzer</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=553s" aria-label="P4Fuzzer in the recording, at 9:13">9:13</a><span>Fuzzes the P4Runtime control-plane API with valid requests and checks the switch behaves in a spec-compliant way</span></li>
+<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=378s" aria-label="SONiC in the recording, at 6:18">6:18</a><span>Sits on vendor-abstraction drivers in Google&#x27;s switch stack, below the RPC server the SDN controller talks to</span></li>
+<li><b>Z3</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=780s" aria-label="Z3 in the recording, at 13:00">13:00</a><span>Off-the-shelf SMT solver from Microsoft Research that turns collected path constraints into concrete test packets</span></li>
+<li><b>P4Testgen</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=497s" aria-label="P4Testgen in the recording, at 8:17">8:17</a><span>Named among prior research tools that automatically generate tests from P4 programs, cited alongside Google&#x27;s own tools</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=1359s" aria-label="Open vSwitch in the recording, at 22:39">22:39</a><span>Audience question cites its packet-trace feature showing tables hit; the answer notes bmv2 gives a similar trace as a log</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=370s" aria-label="Linux kernel in the recording, at 6:10">6:10</a><span>Runs on the switch CPU as the base of the layered stack that the automated tools validate</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/p4/">p4</a>
 <a class="talk-tag" href="../../tags/testing/">testing</a>

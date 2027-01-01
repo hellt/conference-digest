@@ -571,9 +571,18 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/osrg/gobgp">GoBGP</a><span>BGP implementation in Go</span></li>
+<li><a href="https://github.com/NLnetLabs/rotonda">Rotonda</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=398s" aria-label="Rotonda in the recording, at 6:38">6:38</a><span>Used as BMP collector and re-emitter; maintains per-peer route tables and parsed a million routes in 10 seconds using 1GB</span></li>
+<li><b>Netomics</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=1792s" aria-label="Netomics in the recording, at 29:52">29:52</a><span>Fork of Rotonda with about 60 changes for BMP scalability; handles 6,600 peers and 400M routes on a 128GB server</span></li>
+<li><a href="https://github.com/osrg/gobgp">GoBGP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=320s" aria-label="GoBGP in the recording, at 5:20">5:20</a><span>First attempt at BGP monitoring; dumping a million-route table to text took 30 seconds and 6GB of memory</span></li>
+<li><a href="https://github.com/SNAS/openbmp">OpenBMP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=1063s" aria-label="OpenBMP in the recording, at 17:43">17:43</a><span>Oldest and best-known BMP collector; skipped because poorly maintained for four years and dependent on Kafka</span></li>
+<li><a href="https://github.com/sbezverk/gobmp">GoBMP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=1143s" aria-label="GoBMP in the recording, at 19:03">19:03</a><span>Newer Go-based BMP collector skipped because it cannot rebuild per-peer routing tables, only forwards messages into Kafka</span></li>
+<li><a href="https://github.com/pmacct/pmacct">pmacct</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=1191s" aria-label="pmacct in the recording, at 19:51">19:51</a><span>NetFlow/IPFIX tool with BMP support that can build per-peer tables, but that capability was undocumented so they skipped it</span></li>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=2368s" aria-label="FRRouting in the recording, at 39:28">39:28</a><span>Supports BMP, but early versions crashed under the protocol&#x27;s data load; newer releases did not reproduce the crash</span></li>
+<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=1095s" aria-label="Apache Kafka in the recording, at 18:15">18:15</a><span>Messaging backbone required by OpenBMP that they avoided, since millions of BGP messages would need a dedicated cluster</span></li>
+<li><a href="https://github.com/NLnetLabs/routinator">Routinator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=406s" aria-label="Routinator in the recording, at 6:46">6:46</a><span>Named as an NLnet Labs project when introducing the organization behind Rotonda</span></li>
+<li><a href="https://github.com/NLnetLabs/unbound">Unbound</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=406s" aria-label="Unbound in the recording, at 6:46">6:46</a><span>Named as an NLnet Labs project when introducing the organization behind Rotonda</span></li>
 <li><a href="https://github.com/grpc/grpc">gRPC</a><span>Remote procedure call framework</span></li>
-<li><a href="https://github.com/NLnetLabs/rotonda">Rotonda</a><span>Programmable BGP collection and analysis</span></li>
+<li><a href="https://github.com/protocolbuffers/protobuf">Protocol Buffers</a><span>Serialization format and compiler</span></li>
 </ul>
 </section>
 

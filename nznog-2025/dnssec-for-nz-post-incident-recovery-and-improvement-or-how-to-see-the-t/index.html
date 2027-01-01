@@ -565,6 +565,19 @@
 <li><strong>Where applicable</strong>: Broadly applicable to any DNS operator (TLD, enterprise authoritative, or hosted zones); the harness approach is adoptable by anyone running authoritative DNS with DNSSEC. Org-specific only in the incident details.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>OpenDNSSEC</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9076s" aria-label="OpenDNSSEC in the recording, at 2:31:16">2:31:16</a><span>Signing software whose deep configuration knobs no other ccTLD operator felt confident changing, so configs get set in stone</span></li>
+<li><b>DNSViz</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9531s" aria-label="DNSViz in the recording, at 2:38:51">2:38:51</a><span>Deployed internally against the fake root to validate DNSSEC chains, producing diagrams and JSON that catch syntax and semantic errors</span></li>
+<li><b>Rollovermon</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9767s" aria-label="Rollovermon in the recording, at 2:42:47">2:42:47</a><span>SIDN-written tool giving a timeline view of key rollovers, showing a recent KSK rollover with a five-day gap between new and old keys</span></li>
+<li><b>Drill</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9830s" aria-label="Drill in the recording, at 2:43:50">2:43:50</a><span>DNSSEC tracing tool whose tracing never worked over IPv6 for 19 years; the speaker fixed the bug and got a PR merged</span></li>
+<li><a href="https://github.com/isc-projects/bind9">BIND</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9585s" aria-label="BIND in the recording, at 2:39:45">2:39:45</a><span>One of the server software options trialed in the signing pipeline and checked with the adapted reply and RRSIG expiry scripts</span></li>
+<li><a href="https://github.com/NLnetLabs/nsd">NSD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9585s" aria-label="NSD in the recording, at 2:39:45">2:39:45</a><span>Trialed against BIND and OpenDNSSEC in the pipeline, with the same server reply and RRSIG expiry checks applied</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9417s" aria-label="Docker in the recording, at 2:36:57">2:36:57</a><span>Each fake root environment runs everything except the base VM in Docker containers, one VM per site per registry environment</span></li>
+<li><a href="https://github.com/NagiosEnterprises/nagioscore">Nagios</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9642s" aria-label="Nagios in the recording, at 2:40:42">2:40:42</a><span>Checks that all servers reply as expected, DNSSEC validation works for all zones, and RRSIG records have not expired</span></li>
+</ul>
+</section>
 
 
 

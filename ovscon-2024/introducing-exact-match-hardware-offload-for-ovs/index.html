@@ -565,7 +565,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=105s" aria-label="Open vSwitch in the recording, at 1:45">1:45</a><span>Proposed opt-in feature translates megaflows into exact-match rules for TC flower offload, avoiding TCAM power and scalability limits in DPUs</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=211s" aria-label="Linux kernel in the recording, at 3:31">3:31</a><span>Its TC subsystem receives offloaded rules from OVS and passes them to the DPU hardware via TC flower</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=1397s" aria-label="Kubernetes in the recording, at 23:17">23:17</a><span>A questioner warns the exact-match approach could bring back flow explosion in Kubernetes deployments and urges testing there</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=233s" aria-label="DPDK in the recording, at 3:53">3:53</a><span>Its rte_flow offload path is explicitly excluded; the talk covers only TC flower offload of OVS flows</span></li>
+<li><a href="https://github.com/secdev/scapy">Scapy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=1155s" aria-label="Scapy in the recording, at 19:15">19:15</a><span>A demo script uses it to generate the UDP test packets sent between the two virtual machines</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=1136s" aria-label="tcpdump in the recording, at 18:56">18:56</a><span>Run on VM1 to capture the UDP traffic that verifies the offloaded exact-match rules</span></li>
 </ul>
 </section>
 

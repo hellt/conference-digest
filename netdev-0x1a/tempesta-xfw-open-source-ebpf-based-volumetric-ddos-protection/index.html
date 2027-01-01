@@ -569,9 +569,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/tempesta-tech/xfw">xFW</a><span>XDP-based packet filter from Tempesta</span></li>
+<li><a href="https://github.com/tempesta-tech/xfw">xFW</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=14s" aria-label="xFW in the recording, at 0:14">0:14</a><span>Presents an open-source XDP/tc volumetric DDoS filter for host and router deployments, with layered filters ending in destination rate limiting</span></li>
+<li><a href="https://github.com/tempesta-tech/tempesta">Tempesta FW</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=27s" aria-label="Tempesta FW in the recording, at 0:27">0:27</a><span>Middle stack layer handling HTTP processing and application-layer DDoS and web attacks above the eBPF layer</span></li>
+<li><b>Tempesta Web Shield</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=35s" aria-label="Tempesta Web Shield in the recording, at 0:35">0:35</a><span>Top stack layer, a data-analytics platform that discovers advanced bots such as scrapers and application-level DoS</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=600s" aria-label="Linux kernel in the recording, at 10:00">10:00</a><span>Supplies the gateway SYN-proxy implementation xFW plans to port; its syncookie socket lookups cost 8-9% CPU in benchmarks</span></li>
+<li><a href="https://github.com/ClickHouse/ClickHouse">ClickHouse</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=993s" aria-label="ClickHouse in the recording, at 16:33">16:33</a><span>Incident-log backend; a user-space daemon aggregates blocked packets per source IP in BPF maps and ingests them via per-CPU threads</span></li>
+<li><a href="https://github.com/llvm/llvm-project">LLVM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=1709s" aria-label="LLVM in the recording, at 28:29">28:29</a><span>Its optimizer removed a bounds assertion the eBPF verifier needed, so the verifier rejected the TCP-option parsing code</span></li>
+<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=82s" aria-label="NGINX in the recording, at 1:22">1:22</a><span>Example HTTP server at a CDN edge host, which acts as the TCP connection endpoint in host-based protection</span></li>
+<li><b>WordPress</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=708s" aria-label="WordPress in the recording, at 11:48">11:48</a><span>Example low-traffic site where 300 index-page requests can amount to a small attack, motivating long-window and burst limits</span></li>
 <li><a href="https://github.com/prometheus/prometheus">Prometheus</a><span>Metrics and alerting</span></li>
-<li><a href="https://github.com/ClickHouse/ClickHouse">ClickHouse</a><span>Column-oriented analytics database</span></li>
 </ul>
 </section>
 

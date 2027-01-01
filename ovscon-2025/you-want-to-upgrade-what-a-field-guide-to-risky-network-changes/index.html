@@ -571,9 +571,11 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><span>Kubernetes networking based on OVN</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
-<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><span>Packet filtering in Linux</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=69s" aria-label="OVN-Kubernetes in the recording, at 1:09">1:09</a><span>Redesigned its Layer2 user-defined-network topology around a transit router and rolled the change through live clusters during node upgrades</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=353s" aria-label="OVN in the recording, at 5:53">5:53</a><span>Its new transit router gave every node the same gateway IP and MAC; its flexibility allowed all the upgrade workarounds</span></li>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=206s" aria-label="KubeVirt in the recording, at 3:26">3:26</a><span>Runs every VM inside a pod, so live migration broke when the per-node gateway MAC changed after moving nodes</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=545s" aria-label="Kubernetes in the recording, at 9:05">9:05</a><span>Its rolling node upgrade, draining and rebooting one node at a time, provided the disruption-free window to rewire the topology</span></li>
+<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=341s" aria-label="iptables in the recording, at 5:41">5:41</a><span>Used inside every Layer2 pod to block external IPv6 router advertisements, since OVN ACLs cannot block RA traffic</span></li>
 </ul>
 </section>
 

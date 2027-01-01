@@ -568,6 +568,16 @@
 <li><strong>Where applicable</strong>: Specific to agentic inference serving (context-heavy, read-mostly, turn-structured workloads) rather than training or general serving. The 3.4x/3.84x figures come from the speaker's own testing at Tensordyne; methodology details are promised in the talk but not in the abstract, so treat the exact numbers as single-vendor until seen.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/ai-dynamo/dynamo">NVIDIA Dynamo</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=noXNOdN-rsA&amp;t=1239s" aria-label="NVIDIA Dynamo in the recording, at 20:39">20:39</a><span>Named an open orchestrator that routes each request to the machine nearest its KV cache and prefetches it across tiers</span></li>
+<li><a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=noXNOdN-rsA&amp;t=1239s" aria-label="Mooncake in the recording, at 20:39">20:39</a><span>Named an open orchestrator that keeps accelerators busy by co-locating each request with its KV cache</span></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=noXNOdN-rsA&amp;t=1239s" aria-label="SGLang in the recording, at 20:39">20:39</a><span>Named an open orchestrator that also decides whether a request reuses or rebuilds its KV cache</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=noXNOdN-rsA&amp;t=1079s" aria-label="Kubernetes in the recording, at 17:59">17:59</a><span>Freed HBM only pays off if replicas gain more accelerator value and deliver more tokens per dollar</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a>
 <a class="talk-tag" href="../../tags/dpu/">dpu</a>

@@ -563,6 +563,16 @@
 <p><strong>How:</strong> Revoked serials live in DNSSEC-signed TXT records; NSEC proofs enable aggressive negative caching; a large CA like Let's Encrypt can publish 612M certificates in a 345MB zone.</p>
 <p><strong>Where applicable:</strong> General web-PKI proposal; a concrete alternative to OCSP and short-lived certs that keeps revocation authority with CAs.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>RevDNS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hXASMw1JL8M&amp;t=461s" aria-label="RevDNS in the recording, at 7:41">7:41</a><span>Proposed scheme: CAs publish revoked serials in DNSSEC-signed zones; NSEC caching yields 99% local answers with 470K cache entries</span></li>
+<li><a href="https://letsencrypt.org">Let&#x27;s Encrypt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hXASMw1JL8M&amp;t=445s" aria-label="Let&#x27;s Encrypt in the recording, at 7:25">7:25</a><span>World&#x27;s largest CA; began OCSP support this year and generates ~300M OCSP requests hourly, ~500K for revoked certs</span></li>
+<li><b>CRLite</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hXASMw1JL8M&amp;t=402s" aria-label="CRLite in the recording, at 6:42">6:42</a><span>Cited as prior academic work that shrinks revocation data size</span></li>
+<li><a href="https://www.firefox.com">Firefox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hXASMw1JL8M&amp;t=378s" aria-label="Firefox in the recording, at 6:18">6:18</a><span>Said to use a compressed version of CRL for revocation checks</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/pki/">pki</a>
 <a class="talk-tag" href="../../tags/dns/">dns</a></p>

@@ -566,6 +566,20 @@
 <p><strong>How:</strong> The fuzzing work extends BRF (a Syzkaller fork) for MPTCP because stateless fuzzers can't get past the kernel's token-lookup-then-HMAC chain — it reports two upstream-mergeable bugs in <code>net/mptcp/</code> (a userspace-PM alloc-during-teardown race, and a kernel-PM-reachable divide-by-zero in <code>tcp_tso_segs</code> that re-emerges a 2021 bug class), with honest limits stated (N=2, no controlled baseline). The submission-filter proposal is four gates, three fully automatable in CI, aimed at the ~80% of submissions where the bug doesn't exist, the root-cause analysis is hallucinated, or the patch was never tested. Sashiko, introduced mid-March 2026, is reported as adopted by most major subsystems. (From abstract only.)</p>
 <p><strong>Where applicable:</strong> Any maintainer-side process facing AI-generated contributions; the gate framework is explicitly proposed as useful regardless of whether AI was involved.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=2325s" aria-label="Linux kernel in the recording, at 38:45">38:45</a><span>Flooded by AI-generated bug reports and patches; the BoF debates verification gates, desk rejection and keeping humans in the merge loop</span></li>
+<li><a href="https://github.com/google/syzkaller">syzkaller</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=215s" aria-label="syzkaller in the recording, at 3:35">3:35</a><span>Coverage-guided Google fuzzer used as baseline; stock runs rarely complete MPTCP&#x27;s crypto handshake and never reach its rejection paths</span></li>
+<li><b>Sashiko</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=6992s" aria-label="Sashiko in the recording, at 1:56:32">1:56:32</a><span>AI code-review tool, four months old, asking questions instead of proposing fixes; benchmarked at about 54% rediscovery of known bugs</span></li>
+<li><b>MPTCP</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=208s" aria-label="MPTCP in the recording, at 3:28">3:28</a><span>Kernel subsystem fuzzed past its token-then-HMAC MP_JOIN gates; two bugs found with fixes in review on its mailing list</span></li>
+<li><b>VEGA</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=2325s" aria-label="VEGA in the recording, at 38:45">38:45</a><span>LLM agent verifying bug reports by triggering kernel crashes; found 600+ valid bugs since March at over $100,000 in tokens</span></li>
+<li><b>BRF</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=245s" aria-label="BRF in the recording, at 4:05">4:05</a><span>Academic Syzkaller fork adding BPF program generation and pseudo-syscalls, extended here to fuzz MPTCP past its crypto gates</span></li>
+<li><b>SRv6</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=3873s" aria-label="SRv6 in the recording, at 1:04:33">1:04:33</a><span>An AI-generated 5,000-line patchset implementing an IETF mobile SRv6 RFC drew 40 review findings and a month of review</span></li>
+<li><a href="https://github.com/google/packetdrill">packetdrill</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=5557s" aria-label="packetdrill in the recording, at 1:32:37">1:32:37</a><span>Suggested format for turning AI-generated PoCs into small additions to existing test suites</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/automation/">automation</a>
 <a class="talk-tag" href="../../tags/open-source/">open-source</a></p>

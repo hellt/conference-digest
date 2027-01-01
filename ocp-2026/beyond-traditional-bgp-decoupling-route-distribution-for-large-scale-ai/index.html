@@ -565,6 +565,16 @@
 <li><strong>Where applicable</strong>: Alibaba-specific architecture for multi-tenant clouds that cannot impose host changes — broadly applicable to any provider facing the same constraint; BGP-only, no host or silicon requirements.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=930s" aria-label="FRRouting in the recording, at 15:30">15:30</a><span>Runs in Docker containers as the virtual route reflectors that redistribute service routes, needing no data-plane behavior</span></li>
+<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=630s" aria-label="SONiC in the recording, at 10:30">10:30</a><span>Needs zero lines of code for this design; the team instead built a separate &#x27;pivot manager&#x27; for automation</span></li>
+<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=1087s" aria-label="Docker in the recording, at 18:07">18:07</a><span>Hosts the 20-30 FRR route-reflector containers directly, chosen because Kubernetes was judged too heavy</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=1087s" aria-label="Kubernetes in the recording, at 18:07">18:07</a><span>Explicitly avoided for managing the 20-30 route-reflector containers because it was judged too heavy; plain Docker is used instead</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/bgp/">bgp</a>
 <a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a>

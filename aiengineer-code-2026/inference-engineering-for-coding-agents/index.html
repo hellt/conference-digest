@@ -565,6 +565,18 @@
 <li><strong>Where applicable</strong>: General techniques for anyone operating an inference service dedicated to agent traffic; the speculative-decoding discussion spans both model-based approaches and deterministic n-gram speculation, so parts apply even without custom silicon or a large fleet.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=1163s" aria-label="vLLM in the recording, at 19:23">19:23</a><span>Serving engine where swapping in an agent-optimized kernel is not a simple drop-in and causes ripple effects</span></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=1373s" aria-label="SGLang in the recording, at 22:53">22:53</a><span>Named as a serving engine whose LLM kernels are already well optimized, so the kernel agents targeted image models instead</span></li>
+<li><a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=1381s" aria-label="TensorRT-LLM in the recording, at 23:01">23:01</a><span>Cited with vLLM and SGLang as already having well-optimized LLM kernels, unlike image generation serving</span></li>
+<li><a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=397s" aria-label="SWE-bench in the recording, at 6:37">6:37</a><span>Public coding benchmark given as an example of the software-engineering benchmarks supplying over 90% of router training traces</span></li>
+<li><b>DSpark</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=1046s" aria-label="DSpark in the recording, at 17:26">17:26</a><span>Speculative decoding approach endorsed for coding agents, with advice to limit the speculator&#x27;s training data to code</span></li>
+<li><b>DFlash</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw&amp;t=56s" aria-label="DFlash in the recording, at 0:56">0:56</a><span>Speculative decoding method quickly replaced by DSpark, whose extra Markov head yields higher token acceptance rates</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>

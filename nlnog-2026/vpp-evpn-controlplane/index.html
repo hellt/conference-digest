@@ -571,10 +571,17 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/FDio/vpp">VPP</a><span>FD.io Vector Packet Processing data plane</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><span>User-space packet processing libraries</span></li>
-<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><span>Internet routing daemon</span></li>
-<li><a href="https://github.com/grpc/grpc">gRPC</a><span>Remote procedure call framework</span></li>
+<li><a href="https://github.com/FDio/vpp">VPP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=257s" aria-label="VPP in the recording, at 4:17">4:17</a><span>User-space data plane supplying the eVPN building blocks: bridge domains, BVIs, VXLAN tunnels and split-horizon groups, forwarding 100Mpps per PC</span></li>
+<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=549s" aria-label="BIRD in the recording, at 9:09">9:09</a><span>Runs as route reflector client learning thousands of MAC/IP routes via BGP eVPN, and hosts the new VPP-facing protocol</span></li>
+<li><b>vppevpn</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=549s" aria-label="vppevpn in the recording, at 9:09">9:09</a><span>Plugin protocol reconciling VPP with BIRD every 300 seconds, creating VXLAN tunnels from IMETs and programming L2FIB from MAC routes</span></li>
+<li><b>vpp-evpn</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1102s" aria-label="vpp-evpn in the recording, at 18:22">18:22</a><span>Management plane with central registry and per-DPU daemon orchestrating eVPN groups, gateway failover and CARP-style health checks across DPUs</span></li>
+<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=22s" aria-label="DPDK in the recording, at 0:22">0:22</a><span>Open source project the speaker develops that, together with VPP, forms a very fast router anyone can download</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1138s" aria-label="Linux kernel in the recording, at 18:58">18:58</a><span>The DPU routers run Linux and reuse the kernel&#x27;s software to drive the on-board Mellanox network chip</span></li>
+<li><a href="https://www.debian.org/">Debian</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1130s" aria-label="Debian in the recording, at 18:50">18:50</a><span>Runs on the VPP routers and the DPU cards, which keep routing even when the host PC is off</span></li>
+<li><a href="https://ubuntu.com">Ubuntu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1130s" aria-label="Ubuntu in the recording, at 18:50">18:50</a><span>One of the operating systems the VPP routers and DPU cards run, alongside Debian</span></li>
+<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1228s" aria-label="gRPC in the recording, at 20:28">20:28</a><span>Bidirectional channel over which each DPU daemon streams events upward and receives commands from the registry</span></li>
+<li><b>SolidJS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1244s" aria-label="SolidJS in the recording, at 20:44">20:44</a><span>Used for the web UI that gives an overview of the whole network, though the talk focuses on the CLI and RPCs instead</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1621s" aria-label="tcpdump in the recording, at 27:01">27:01</a><span>Captures the multicast health-check heartbeats between DPU nodes during the failover demo</span></li>
 <li><a href="https://github.com/prometheus/prometheus">Prometheus</a><span>Metrics and alerting</span></li>
 </ul>
 </section>

@@ -562,6 +562,20 @@
 <p><strong>How</strong>: Architecture patterns for minimizing network latency in AI/ML pipelines and structuring high-performance inference serving. The abstract does not name the specific optimizations (connection handling, keep-alives, concurrency limits) — those should be in the session.</p>
 <p><strong>Where applicable</strong>: AWS service-specific patterns, but the underlying problem — LLM inference traffic is low-concurrency, long-lived, and latency-sensitive in ways classic LB configs handle badly — is universal for anyone fronting inference endpoints.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller">AWS Load Balancer Controller</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=1731s" aria-label="AWS Load Balancer Controller in the recording, at 28:51">28:51</a><span>Recommended for EKS: configures ALB or NLB from Kubernetes config and handles QUIC server-ID assignment automatically</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=1793s" aria-label="Kubernetes in the recording, at 29:53">29:53</a><span>EKS pods are fronted by ALB ingress or NLB direct-to-pod IP targets, all set through Kubernetes configuration</span></li>
+<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=1103s" aria-label="NGINX in the recording, at 18:23">18:23</a><span>Front-end fleet of the demo three-tier web app, run as EC2 instances behind the ALB</span></li>
+<li><a href="https://github.com/xen-project/xen">Xen</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=667s" aria-label="Xen in the recording, at 11:07">11:07</a><span>Pre-Nitro AWS hypervisor that did network operations in software on allocated CPU cores before those moved onto the Nitro card</span></li>
+<li><a href="https://linux-kvm.org">KVM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=707s" aria-label="KVM in the recording, at 11:47">11:47</a><span>Runs as a very small shim serving as the hypervisor firmware on Nitro cards</span></li>
+<li><a href="https://github.com/haproxy/haproxy">HAProxy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=208s" aria-label="HAProxy in the recording, at 3:28">3:28</a><span>Cited as a typical application running on commodity on-premises servers behind a hardware load balancer</span></li>
+<li><a href="https://github.com/apache/httpd">Apache HTTP Server</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=208s" aria-label="Apache HTTP Server in the recording, at 3:28">3:28</a><span>Named as another typical application running on the commodity servers that on-prem load balancers target</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=200s" aria-label="Linux kernel in the recording, at 3:20">3:20</a><span>The typical operating system on the commodity servers that on-prem load balancers spread traffic across</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/load-balancing/">load-balancing</a>
 <a class="talk-tag" href="../../tags/ai-networks/">ai-networks</a>

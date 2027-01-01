@@ -577,9 +577,15 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><span>Virtual machines on Kubernetes</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><span>Metrics and alerting</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=492s" aria-label="Kubernetes in the recording, at 8:12">8:12</a><span>Orchestrates KubeVirt virtual machines like containers, extended with CRDs and a custom operator that automates GPU cluster setup</span></li>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=483s" aria-label="KubeVirt in the recording, at 8:03">8:03</a><span>Runs containerized VMs on Kubernetes; SKT optimized it for AI, with PCI topology alignment patches expected upstream in version 1.9</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1240s" aria-label="NCCL in the recording, at 20:40">20:40</a><span>Mandatory for LLM training; its tests show VMs matching bare metal and require NV18 GPU links and PIX GPU-NIC paths</span></li>
+<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1653s" aria-label="Prometheus in the recording, at 27:33">27:33</a><span>Collects GPU and VM metrics from node-exporter and DCGM exporter, with XID-based rules driving alerts to Slack or email</span></li>
+<li><a href="https://github.com/NVIDIA/DCGM">DCGM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1653s" aria-label="DCGM in the recording, at 27:33">27:33</a><span>Exporter installed in every VM exposes GPU metrics; NVIDIA XID codes let operators write rules identifying GPU failure types</span></li>
+<li><a href="https://github.com/openstack/openstack">OpenStack</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=398s" aria-label="OpenStack in the recording, at 6:38">6:38</a><span>Earlier VM-based approach praised for guest-kernel isolation but rejected for poor AI performance and limited extensibility versus Kubernetes</span></li>
+<li><a href="https://github.com/prometheus/node_exporter">node_exporter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1644s" aria-label="node_exporter in the recording, at 27:24">27:24</a><span>Default agent installed inside each VM, exposing node metrics to Prometheus alongside the DCGM exporter</span></li>
+<li><a href="https://github.com/libvirt/libvirt">libvirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1046s" aria-label="libvirt in the recording, at 17:26">17:26</a><span>Receives the runtime-rewritten domain XML from the PCI topology sidecar so the VM spawns with bare-metal-identical PCI layout</span></li>
+<li><b>HPL</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=1783s" aria-label="HPL in the recording, at 29:43">29:43</a><span>One of the benchmarks, with NVLink and NCCL tests, showing under 1% virtualization overhead versus bare metal</span></li>
 </ul>
 </section>
 

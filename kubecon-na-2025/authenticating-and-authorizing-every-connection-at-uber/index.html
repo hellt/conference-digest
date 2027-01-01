@@ -568,8 +568,13 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><span>Workload identity standard and its implementation</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><span>Cloud-native edge and service proxy</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=337s" aria-label="Envoy in the recording, at 5:37">5:37</a><span>Runs as one shared proxy per host instead of sidecars, handling mTLS, caller identity and RBAC enforcement for every connection</span></li>
+<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1227s" aria-label="SPIFFE / SPIRE in the recording, at 20:27">20:27</a><span>Issues workload certificates, but its delivery raced Kubernetes pod startup and lost, taking around 70 seconds per certificate</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1258s" aria-label="Kubernetes in the recording, at 20:58">20:58</a><span>Its Secrets now distribute SPIRE-issued certificates to the data plane, cutting distribution latency from roughly 70 seconds to 1-2 seconds</span></li>
+<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=605s" aria-label="eBPF in the recording, at 10:05">10:05</a><span>Copies each container&#x27;s network class ID into the socket mark and redirects traffic between sockets so Envoy knows the caller</span></li>
+<li><b>M3</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1923s" aria-label="M3 in the recording, at 32:03">32:03</a><span>Stores the per-service-pair authorization metrics, whose cardinality reaches the millions, with tags trimmed to stay manageable</span></li>
+<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1456s" aria-label="Apache Kafka in the recording, at 24:16">24:16</a><span>Suffered a latency spike when a policy push drained existing connections, prompting Uber to stop draining on policy changes</span></li>
+<li><a href="https://github.com/redis/redis">Redis</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1456s" aria-label="Redis in the recording, at 24:16">24:16</a><span>Had a small outage when policy updates closed existing connections to this latency-sensitive service</span></li>
 </ul>
 </section>
 

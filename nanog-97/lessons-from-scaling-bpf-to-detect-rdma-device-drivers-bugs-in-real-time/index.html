@@ -568,6 +568,15 @@
 <li><strong>Where applicable</strong>: Built for Meta's Linux/RDMA GPU training fleet (vendor-specific driver paths baked into the pruning rules), but the engineering pattern — probe-point selection via static analysis, fexit over kretprobe, ring-buffer error-context export, good-trace diffing — transfers to any operator doing eBPF-based kernel-state tracing. Directly relevant to anyone running RoCE fabrics for training.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MbPCKIDUhmo&amp;t=864s" aria-label="Linux kernel in the recording, at 14:24">14:24</a><span>Heuristics cut the RDMA functions probed from about 40 to seven, choosing fexit probes at roughly 72% of kretprobe cost</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MbPCKIDUhmo&amp;t=1465s" aria-label="NCCL in the recording, at 24:25">24:25</a><span>Its failed memory registration was traced to a vendor driver returning an integer rather than a long, corrupting kernel memory</span></li>
+<li><a href="https://github.com/linux-rdma/rdma-core">rdma-core</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MbPCKIDUhmo&amp;t=723s" aria-label="rdma-core in the recording, at 12:03">12:03</a><span>Shim between IB verbs and userspace with no retry, so errors destroy queue pairs and crash jobs</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ebpf/">ebpf</a>
 <a class="talk-tag" href="../../tags/rdma/">rdma</a>

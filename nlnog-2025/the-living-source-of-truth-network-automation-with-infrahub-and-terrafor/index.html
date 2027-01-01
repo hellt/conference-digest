@@ -571,9 +571,18 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/opsmill/infrahub">Infrahub</a><span>Infrastructure data management with version control</span></li>
-<li><a href="https://github.com/hashicorp/terraform">Terraform</a><span>Infrastructure as code</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/opsmill/infrahub">Infrahub</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=370s" aria-label="Infrahub in the recording, at 6:10">6:10</a><span>Serves as the living source of truth: Terraform or the UI write desired state into it, and it regenerates artifacts on merge</span></li>
+<li><a href="https://github.com/hashicorp/terraform">Terraform</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=378s" aria-label="Terraform in the recording, at 6:18">6:18</a><span>Used only to define and push desired state (e.g. 20 new routers) into Infrahub, not to touch devices directly</span></li>
+<li><b>Vidra</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=651s" aria-label="Vidra in the recording, at 10:51">10:51</a><span>Operator that pulls Infrahub artifacts and applies them to Kubernetes, overriding manual cluster changes</span></li>
+<li><b>SDC</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=418s" aria-label="SDC in the recording, at 6:58">6:58</a><span>Kubernetes-native layer whose custom resources define the network and push config diffs to devices</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=591s" aria-label="Kubernetes in the recording, at 9:51">9:51</a><span>Hosts the right-hand side of the pipeline where the operator applies artifacts and SDC runs</span></li>
+<li><a href="https://github.com/srl-labs/containerlab">containerlab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=575s" aria-label="containerlab in the recording, at 9:35">9:35</a><span>Simulates the demo network instead of a real one</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=395s" aria-label="Ansible in the recording, at 6:35">6:35</a><span>Named as an alternative to Terraform for writing into the source of truth and as a tool that fits some workflows</span></li>
+<li><a href="https://github.com/netbox-community/netbox">NetBox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=395s" aria-label="NetBox in the recording, at 6:35">6:35</a><span>Mentioned as an alternative source of truth that could replace Infrahub in the same pattern</span></li>
+<li><a href="https://github.com/pallets/jinja">Jinja</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=618s" aria-label="Jinja in the recording, at 10:18">10:18</a><span>Templates generate per-device config artifacts from source-of-truth data</span></li>
+<li><a href="https://github.com/PowerDNS/pdns">PowerDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=1099s" aria-label="PowerDNS in the recording, at 18:19">18:19</a><span>Planned future talk: drive DNS configuration from the same source of truth</span></li>
+<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=1236s" aria-label="Grafana in the recording, at 20:36">20:36</a><span>Cited as a nice way for less technical people to view project progress instead of asking engineers</span></li>
+<li><a href="https://github.com/git/git">Git</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=47s" aria-label="Git in the recording, at 0:47">0:47</a><span>Described as a common but problematic place where network configs are sometimes stored, sometimes not</span></li>
 </ul>
 </section>
 

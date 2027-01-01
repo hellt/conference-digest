@@ -565,6 +565,15 @@
 <li><strong>Where applicable</strong>: Any Windows fleet running Windows LAPS or legacy LAPS; requires attacker code execution on the endpoint (a client-side precondition, not a directory compromise). General technique, not org-specific.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>LAPS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r-vsdcoFP2k&amp;t=29s" aria-label="LAPS in the recording, at 0:29">0:29</a><span>Legacy v1 was open source and backdoorable; v2&#x27;s client logic is hooked to capture or rotate the admin password</span></li>
+<li><a href="https://github.com/frida/frida">Frida</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r-vsdcoFP2k&amp;t=532s" aria-label="Frida in the recording, at 8:52">8:52</a><span>Hooks LAPS DLL functions to capture the cleartext password, desynchronize it from the directory, and force rotation on demand</span></li>
+<li><b>Microsoft Detours</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r-vsdcoFP2k&amp;t=1128s" aria-label="Microsoft Detours in the recording, at 18:48">18:48</a><span>Reproduces the Frida proof-of-concepts as injected DLLs hooking exported and internal LAPS functions to write captured passwords to disk</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/identity/">identity</a>
 <a class="talk-tag" href="../../tags/vulnerability-management/">vulnerability-management</a>

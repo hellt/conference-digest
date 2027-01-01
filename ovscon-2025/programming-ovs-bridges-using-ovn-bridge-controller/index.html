@@ -571,8 +571,10 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><span>Multilayer virtual switch</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MR0pG26JsoE&amp;t=194s" aria-label="OVN in the recording, at 3:14">3:14</a><span>Community chose to merge the bridge controller into it; the daemon and OVN Bridge database ship in the 26.03 release</span></li>
+<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MR0pG26JsoE&amp;t=56s" aria-label="Open vSwitch in the recording, at 0:56">0:56</a><span>The controller opens an OpenFlow connection to ovs-vswitchd for each bridge and adds physical mapping flows with a NORMAL action</span></li>
+<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MR0pG26JsoE&amp;t=709s" aria-label="OVN-Kubernetes in the recording, at 11:49">11:49</a><span>Its br-ex flows for host forwarding and UDNs could move to the bridge controller, with missing matches easy to add</span></li>
+<li><b>go-openvswitch</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MR0pG26JsoE&amp;t=114s" aria-label="go-openvswitch in the recording, at 1:54">1:54</a><span>Crusoe&#x27;s existing provider-bridge controller uses this library, which internally execs ovs-ofctl to add and delete flows</span></li>
 </ul>
 </section>
 

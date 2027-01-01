@@ -562,6 +562,21 @@
 <p><strong>How</strong>: The stated workflow is profile → locate the bottleneck → write a custom NKI kernel; the abstract is thin on specifics, so the session is where the concrete profiling tooling and kernel techniques appear.</p>
 <p><strong>Where applicable</strong>: Trainium/Neuron-specific — this is the main constraint. It is most useful not as a transferable technique but as insight into how a second-source accelerator ecosystem handles the kernel-optimization layer that NVIDIA dominates via CUDA.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><b>NKI</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=446s" aria-label="NKI in the recording, at 7:26">7:26</a><span>Python-based DSL emitting Neuron ISA instructions; its flash-attention kernel replaced Qwen3&#x27;s naive attention for a 6-8x speedup</span></li>
+<li><b>NKI Library</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=2530s" aria-label="NKI Library in the recording, at 42:10">42:10</a><span>Open-source GitHub project launched at the show with pre-optimized, tested NKI kernels, starting with dense models and adding mixture-of-experts</span></li>
+<li><b>AWS Neuron SDK</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=426s" aria-label="AWS Neuron SDK in the recording, at 7:06">7:06</a><span>Its compiler, runtime and driver compile and run the model on Trainium; its Neuron Profile tool exports Perfetto-format system traces</span></li>
+<li><a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=542s" aria-label="Hugging Face Transformers in the recording, at 9:02">9:02</a><span>Supplies the Qwen3-0.6B model whose eager attention forward is swapped for the NKI flash-attention kernel in the modeling file</span></li>
+<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=496s" aria-label="PyTorch in the recording, at 8:16">8:16</a><span>Hosts the benchmark; torch_neuronx.trace sends the model to the Neuron compiler and NKI integrates directly with it</span></li>
+<li><a href="https://github.com/google/perfetto">Perfetto</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=1114s" aria-label="Perfetto in the recording, at 18:34">18:34</a><span>Open-source trace viewer where the Neuron system profile shows execution latency falling from about three seconds to a quarter second</span></li>
+<li><a href="https://github.com/triton-lang/triton">Triton</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=484s" aria-label="Triton in the recording, at 8:04">8:04</a><span>Cited as the closest analogue: NKI is not quite Triton but AWS&#x27;s own flavor of writing low-level accelerator kernels</span></li>
+<li><a href="https://github.com/jax-ml/jax">JAX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=496s" aria-label="JAX in the recording, at 8:16">8:16</a><span>Named as a framework customers write models in before Neuron compilation and one that NKI integrates with directly</span></li>
+<li><a href="https://github.com/numpy/numpy">NumPy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=e09mW8e8G-s&amp;t=496s" aria-label="NumPy in the recording, at 8:16">8:16</a><span>Named as integrating with NKI; NumPy-style permute and reshape calls reformat QKV tensors for the attention kernel</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/silicon/">silicon</a>

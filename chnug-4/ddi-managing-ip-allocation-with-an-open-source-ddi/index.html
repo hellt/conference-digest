@@ -571,9 +571,16 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/opsmill/infrahub">Infrahub</a><span>Infrastructure data management with version control</span></li>
-<li><a href="https://github.com/isc-projects/kea">Kea</a><span>DHCP server</span></li>
-<li><a href="https://github.com/PowerDNS/pdns">PowerDNS</a><span>DNS server</span></li>
+<li><a href="https://github.com/opsmill/infrahub">Infrahub</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=661s" aria-label="Infrahub in the recording, at 11:01">11:01</a><span>Serves as IPAM and source of truth; DHCP reservations and DNS records are modeled there and changes trigger webhooks</span></li>
+<li><a href="https://github.com/isc-projects/kea">Kea</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=615s" aria-label="Kea in the recording, at 10:15">10:15</a><span>Chosen as the DHCP server; version 3, released end of last year, finally exposes an open API</span></li>
+<li><a href="https://github.com/PowerDNS/pdns">PowerDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=653s" aria-label="PowerDNS in the recording, at 10:53">10:53</a><span>Chosen as the DNS server for its nice API and good documentation; its Terraform provider powered the first prototype</span></li>
+<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=825s" aria-label="Ansible in the recording, at 13:45">13:45</a><span>Its new EDA rulebooks turn Infrahub webhooks into playbook runs configuring Kea and PowerDNS, deployed as Ansible Automation Platform</span></li>
+<li><a href="https://github.com/hashicorp/terraform">Terraform</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=702s" aria-label="Terraform in the recording, at 11:42">11:42</a><span>Its PowerDNS provider glued together the first pull-based prototype running on a Linux box</span></li>
+<li><a href="https://github.com/netbox-community/netbox">NetBox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=422s" aria-label="NetBox in the recording, at 7:02">7:02</a><span>Cited as the IPAM tool in a more enterprise-grade DIY setup with BIND and DHCP, but without correlation between them</span></li>
+<li><a href="https://github.com/isc-projects/bind9">BIND</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=422s" aria-label="BIND in the recording, at 7:02">7:02</a><span>Cited as the DNS server in that enterprise-grade DIY landscape, used by many big companies and working really well</span></li>
+<li><a href="https://github.com/opnsense/core">OPNsense</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=355s" aria-label="OPNsense in the recording, at 5:55">5:55</a><span>Cited as the long-running firewall where smaller shops run DNS forwarding and DHCP, with IPAM only in someone&#x27;s head</span></li>
+<li><a href="https://github.com/isc-projects/dhcp">ISC DHCP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=623s" aria-label="ISC DHCP in the recording, at 10:23">10:23</a><span>Named as the legacy ISC server that Kea follows as its modern successor</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=249s" aria-label="Kubernetes in the recording, at 4:09">4:09</a><span>Named as a dependency risk that hardware DDI appliances avoid: DNS keeps working when the cluster or its quorum fails</span></li>
 </ul>
 </section>
 

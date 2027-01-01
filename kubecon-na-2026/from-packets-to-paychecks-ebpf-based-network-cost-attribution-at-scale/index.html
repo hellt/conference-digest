@@ -568,6 +568,17 @@
 <li><strong>Where applicable</strong>: Adobe multi-tenant AWS at fleet scale; the CIDR classifier copies the cloud's own routing logic, so the pattern ports to other providers by swapping the category map. Not a victory lap — the metrics-backend scaling problem is explicitly unsolved and community input invited.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/microsoft/retina">Retina</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=549s" aria-label="Retina in the recording, at 9:09">9:09</a><span>Runs per node in Standard mode with only the Packet Parser plugin and one metric, Forward Bytes, to limit cardinality</span></li>
+<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=1175s" aria-label="Prometheus in the recording, at 19:35">19:35</a><span>Needs about 630 hand-tuned shards and 30 TB of memory across 85 clusters to hold the flow metrics</span></li>
+<li><a href="https://github.com/cilium/hubble">Hubble</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=222s" aria-label="Hubble in the recording, at 3:42">3:42</a><span>Tried first but fell short for chargeback: their setup gave an egress view and flow counts, not bytes per flow</span></li>
+<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=208s" aria-label="Cilium in the recording, at 3:28">3:28</a><span>Already runs on Adobe&#x27;s clusters, which is why the team tried its Hubble layer first for cost attribution</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=148s" aria-label="Kubernetes in the recording, at 2:28">2:28</a><span>Pods come and go and IPs get reused, so traffic must be tied to its namespace at that moment</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ebpf/">ebpf</a>
 <a class="talk-tag" href="../../tags/observability/">observability</a>

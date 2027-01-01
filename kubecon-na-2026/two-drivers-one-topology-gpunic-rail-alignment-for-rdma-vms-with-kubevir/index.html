@@ -571,6 +571,21 @@
 <li><strong>Where applicable</strong>: KubeVirt-based GPU clouds with RDMA-accelerated VMs (distributed training, disaggregated inference, GPUDirect Storage). SK Telecom / NTT DOCOMO production environment; requires DRA with topology attributes — the pattern generalizes to any rail-optimized fabric.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=1038s" aria-label="KubeVirt in the recording, at 17:18">17:18</a><span>Gives VMs GPU and NIC pairs under one PCIe root through DRA; release 1.10 adds CPU claims in alpha</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=464s" aria-label="Multus in the recording, at 7:44">7:44</a><span>New KubeVirt feature gate lets a DRA-claimed VF join existing tenant networks without changing the CNI chain</span></li>
+<li><a href="https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu">NVIDIA DRA Driver for GPUs</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=1020s" aria-label="NVIDIA DRA Driver for GPUs in the recording, at 17:00">17:00</a><span>Publishes each GPU&#x27;s PCIe root for pairing with NICs; passthrough support is alpha, with vGPU support coming</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/dra-driver-sriov">dra-driver-sriov</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=313s" aria-label="dra-driver-sriov in the recording, at 5:13">5:13</a><span>Supplies the NIC VF with the same PCIe root attribute as the GPU driver; its NUMA attribute needs renaming</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=970s" aria-label="Kubernetes in the recording, at 16:10">16:10</a><span>DRA, GA since 1.34, lets the scheduler pick GPU and NIC pairs that share a PCIe root</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=576s" aria-label="NCCL in the recording, at 9:36">9:36</a><span>Reads guest PCIe topology to choose GPUDirect RDMA; its test rose from 38 to 176 GB/s once aligned</span></li>
+<li><a href="https://github.com/linux-rdma/perftest">perftest</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=708s" aria-label="perftest in the recording, at 11:48">11:48</a><span>Its ib_write_bw test measured 200 Gbps on misaligned VMs and 391 Gbps with GPU and NIC under one switch</span></li>
+<li><a href="https://github.com/kubernetes-sigs/dra-driver-cpu">dra-driver-cpu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=1100s" aria-label="dra-driver-cpu in the recording, at 18:20">18:20</a><span>KubeVirt will generate resource claims to it for VM CPUs, without NUMA alignment for now</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/sriov-network-device-plugin">SR-IOV Network Device Plugin</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=215s" aria-label="SR-IOV Network Device Plugin in the recording, at 3:35">3:35</a><span>Allocates NIC VFs without seeing GPUs, so it cannot pick the VF next to a VM&#x27;s GPU</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/rdma/">rdma</a>
 <a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>

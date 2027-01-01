@@ -566,6 +566,20 @@
 <p><strong>How:</strong> On L2: RFC 8986 defines <code>End.DX2</code>/<code>DT2U</code>/<code>DT2M</code> and RFC 9252 the EVPN-over-SRv6 overlay, but the kernel only implements the <code>End.DX2</code> cross-connect with no native L2 endpoint netdevice; a recent netdev RFC series adds <code>End.DT2U</code> plus an <code>sr6</code> Ethernet pseudowire device, which is what would make a VXLAN-like deployment model (and therefore replacing VXLAN in Kubernetes CNIs, OVN, Neutron) viable. The provider thread adds <code>tablesnoop</code>, a lookup-level tracer sitting between tcpdump and pwru/retis that traces PBR, v4/v6 route lookups, SRv6 head-end/endpoint behaviors and MPLS label ops, plus SRv6 Redundancy Protection (a new R-SID format from <code>draft-ietf-spring-sr-redundancy-protection</code>) with 802.1CB FRER extended to SRv6 encapsulation via XDP. (From abstract and agenda.)</p>
 <p><strong>Where applicable:</strong> Broadly applicable and mostly upstream-track: Linux has had SRv6 for 9 years, FRR 5 years, with SONiC/Cilium/VPP in the ecosystem. The L2 pseudowire work is RFC-series-stage, so treat the VXLAN-replacement story as a direction, not a shipping option.</p>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/FRRouting/frr">FRRouting</a><span>Routing protocol suite for Linux and Unix</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="https://github.com/ovn-org/ovn">OVN</a><span>Virtual networking on top of Open vSwitch</span></li>
+<li><a href="https://github.com/openstack/neutron">OpenStack Neutron</a><span>Networking service of OpenStack</span></li>
+<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><span>Command-line packet capture</span></li>
+<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><span>Open-source network operating system for switches</span></li>
+<li><a href="https://github.com/cilium/cilium">Cilium</a><span>eBPF networking, security and observability for Kubernetes</span></li>
+<li><a href="https://github.com/FDio/vpp">VPP</a><span>FD.io Vector Packet Processing data plane</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/segment-routing/">segment-routing</a>
 <a class="talk-tag" href="../../tags/standardization/">standardization</a></p>

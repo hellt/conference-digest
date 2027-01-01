@@ -589,6 +589,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#projects-mentioned" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Projects mentioned
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-a-digest" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -799,6 +810,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#projects-mentioned" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Projects mentioned
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-a-digest" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -905,7 +927,7 @@
 <p>The generated prompt is committed and becomes the input to the drafting workflow. The scan also opens or updates that edition's tracking issue. Keeping the prompt in the repository makes the run reproducible and provides the manual path: a blocked program can be pasted below the prompt's <code>PROGRAM TEXT</code> separator, and a person can run the same prompt outside the bot.</p>
 <h3 id="3-draft-with-nebius-token-factory">3. Draft with Nebius Token Factory<a class="headerlink" href="#3-draft-with-nebius-token-factory" title="Permanent link">#</a></h3>
 <p>The drafting workflow runs after a scan, after a prompt is pushed, or on manual dispatch. Its normal queue contains committed prompts that do not yet have a digest or an open digest PR; a forced run can rewrite one conference and update its PR.</p>
-<p><a href="https://tokenfactory.nebius.com/">Nebius Token Factory</a> is the <strong>inference engine for all model work</strong>, using the configured <code>zai-org/GLM-5.3</code> model. For large programs, it shortlists batches in parallel, narrows the shortlist to the final selections, and writes the digest from those items. The drafting workflow can enrich selected items from their linked papers, slides, and talk pages; enrichment deepens the write-up but does not change selection or tier.</p>
+<p><a href="https://tokenfactory.nebius.com/">Nebius Token Factory</a> is the <strong>inference engine for all model work</strong>, using the configured <code>zai-org/GLM-5.4</code> model. For large programs, it shortlists batches in parallel, narrows the shortlist to the final selections, and writes the digest from those items. The drafting workflow can enrich selected items from their linked papers, slides, and talk pages; enrichment deepens the write-up but does not change selection or tier.</p>
 <p>The workflow returns the draft for automated validation and pull-request review; the model does not push to this repository. Discovering editions, fetching programs, building links rows, and publishing the site remain code and workflow steps, not model work. The same committed prompt can also be run by hand without using this bot path.</p>
 <h3 id="4-validate-the-draft-and-build-every-links-row">4. Validate the draft and build every links row<a class="headerlink" href="#4-validate-the-draft-and-build-every-links-row" title="Permanent link">#</a></h3>
 <p>Code performs the final mechanical checks. Automated checks reduce links absent from the program text to plain text and flag pick headings that match no program item. The proposal step validates the artifact and metadata, normalizes the conference title, extracts the writer's keywords into <code>conferences/tags.yaml</code>, and builds the site before proposing the change.</p>
@@ -922,6 +944,14 @@
 <p>Slides and recordings often arrive after the digest. Every day, Links Refresh reruns the same deterministic link builder for digests whose events ended in the last 120 days, processing up to four conferences in parallel. It rechecks talk pages, searches for missing recordings, and removes links confirmed dead. An unsuccessful recording search is cached for 48 hours so each daily run does not repeat the same sequence of external requests; a new recording can therefore take up to two days to appear. If anything changed, the job opens a separate <code>links: &lt;key&gt;</code> PR; the write-ups are not rewritten. Older editions can be refreshed through manual workflow dispatch.</p>
 <h2 id="search">Search<a class="headerlink" href="#search" title="Permanent link">#</a></h2>
 <p>Digest and talk pages carry topic keywords when the writer's keywords block validates. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as <code>ebpf</code> or <code>Kubernetes</code> can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.</p>
+<h2 id="projects-mentioned">Projects mentioned<a class="headerlink" href="#projects-mentioned" title="Permanent link">#</a></h2>
+<p>A talk page lists the open-source projects the talk discusses. The list is built automatically, from three sources:</p>
+<ol>
+<li><strong>A catalog.</strong> Code looks for the names in <a href="https://github.com/hellt/conference-digest/blob/main/conferences/projects.yaml"><code>conferences/projects.yaml</code></a> in the talk's title, write-up, and abstract.</li>
+<li><strong>The digest's writer.</strong> With each pick, the model that writes the digest also lists the projects its sources name and what the talk does with each.</li>
+<li><strong>The recording.</strong> Once a talk is on YouTube, a model reads its transcript from start to end, questions included. Those entries say what the talk says about the project and link to the moment in the recording.</li>
+</ol>
+<p>Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog is shown without a link. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.</p>
 <h2 id="reading-a-digest">Reading a digest<a class="headerlink" href="#reading-a-digest" title="Permanent link">#</a></h2>
 <table>
 <thead>

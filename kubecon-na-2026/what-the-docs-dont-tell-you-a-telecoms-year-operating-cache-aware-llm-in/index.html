@@ -568,6 +568,20 @@
 <li><strong>Where applicable</strong>: LG Uplus production stack on AWS; the playbook (measure your ceiling, own placement at the router, own survival at the tiers, gate every routing change on hit-rate/TTFT before shipping) transfers to any vLLM/llm-d deployment. Stack: Bifrost gateway, llm-d v1.0, Inference Extension v1.6.2, LMCache.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=1026s" aria-label="vLLM in the recording, at 17:06">17:06</a><span>Runs as 16 two-GPU replicas; setting max-num-seqs to 24 cut time to first token from 2.09 to 0.39 seconds</span></li>
+<li><a href="https://github.com/llm-d/llm-d">llm-d</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=605s" aria-label="llm-d in the recording, at 10:05">10:05</a><span>Routes by KV events to the replica holding the prefix, lifting cache hit rate from 71.6% to 87.7%</span></li>
+<li><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension">Gateway API Inference Extension</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=1400s" aria-label="Gateway API Inference Extension in the recording, at 23:20">23:20</a><span>Handles cache placement with the llm-d router, calibrated to their own measured prefill throughput of 19,000 tokens per second</span></li>
+<li><a href="https://github.com/ai-dynamo/nixl">NIXL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=1131s" aria-label="NIXL in the recording, at 18:51">18:51</a><span>Moves KV cache between prefill and decode pods over InfiniBand RDMA in about 90 milliseconds</span></li>
+<li><a href="https://github.com/maximhq/bifrost">Bifrost</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=602s" aria-label="Bifrost in the recording, at 10:02">10:02</a><span>Takes requests first as the LLM gateway, the layer where LG Uplus has finished a semantic answer cache</span></li>
+<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=605s" aria-label="Envoy in the recording, at 10:05">10:05</a><span>Sits behind the gateway and, with the llm-d router, picks which of 16 vLLM replicas gets each request</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=1147s" aria-label="Kubernetes in the recording, at 19:07">19:07</a><span>Needs a network operator and an RDMA CNI to give pods direct access to RDMA devices</span></li>
+<li><a href="https://github.com/LMCache/LMCache">LMCache</a><span>KV cache layer for LLM serving</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/sre/">sre</a>

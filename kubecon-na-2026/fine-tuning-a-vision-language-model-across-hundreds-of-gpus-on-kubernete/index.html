@@ -568,6 +568,21 @@
 <li><strong>Where applicable</strong>: AWS-specific services (EFA, FSx for Lustre, B200) but the failure taxonomy — fail to start, talk slow, starve, get sick — and the single-owner recovery pattern transfer to any large training fleet. Real-deployment signal is strong.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=792s" aria-label="Kubernetes in the recording, at 13:12">13:12</a><span>On EKS it sees 32 pods where training sees one group, so one weak node stalls the whole job</span></li>
+<li><a href="https://github.com/kedacore/keda">KEDA</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1338s" aria-label="KEDA in the recording, at 22:18">22:18</a><span>Works with queues and partitioners to submit further data jobs as earlier ones finish</span></li>
+<li><a href="https://github.com/ofiwg/libfabric">libfabric</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1146s" aria-label="libfabric in the recording, at 19:06">19:06</a><span>Sits between the AWS plugin and EFA in the path that carries collective traffic from inside the pod</span></li>
+<li><a href="https://github.com/aws/aws-ofi-nccl">aws-ofi-nccl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1141s" aria-label="aws-ofi-nccl in the recording, at 19:01">19:01</a><span>AWS layer in the collective transport path; that path needed adjusting after smaller messages ran slowly</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1120s" aria-label="Multus in the recording, at 18:40">18:40</a><span>Optional, for adding other pod networks; collective traffic on AWS goes through a separate lower layer</span></li>
+<li><a href="https://www.lustre.org/">Lustre</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1397s" aria-label="Lustre in the recording, at 23:17">23:17</a><span>AWS&#x27;s managed version handles checkpoints and only the data a job needs, because a larger file system costs more</span></li>
+<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=1555s" aria-label="Grafana in the recording, at 25:55">25:55</a><span>Dashboards fed by custom scripts showed GPU heat building over time, so nodes can be replaced early</span></li>
+<li><a href="https://github.com/volcano-sh/volcano">Volcano</a><span>Batch scheduler for Kubernetes</span></li>
+<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><span>NVIDIA collective communication library</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/rdma/">rdma</a>

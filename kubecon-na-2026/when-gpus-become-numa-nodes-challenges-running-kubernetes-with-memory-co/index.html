@@ -568,6 +568,17 @@
 <li><strong>Where applicable</strong>: Specifically NVIDIA GB200/GB300/Vera Rubin-class hardware-coherent platforms (NVLink-C2C, not PCIe); GPU Operator defaults to CDMM on GB200. The pattern — coherent memory pools breaking cgroup/limits assumptions — will recur on any memory-fabric platform, so worth reading beyond the NVIDIA specifics.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=1185s" aria-label="Kubernetes in the recording, at 19:45">19:45</a><span>Kubelet patch in 1.36 skips empty NUMA nodes, ending a topology manager hang over 2^34 combinations</span></li>
+<li><a href="https://github.com/NVIDIA/gpu-operator">NVIDIA GPU Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=1415s" aria-label="NVIDIA GPU Operator in the recording, at 23:35">23:35</a><span>Enabled CDMM by default from its first GB200 support, hiding the coherent memory problems from its users</span></li>
+<li><a href="https://github.com/containerd/nri">NRI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=834s" aria-label="NRI in the recording, at 13:54">13:54</a><span>Trial plugin limited each container to its own GPUs&#x27; NUMA nodes; abandoned because pod memory limits stayed broken</span></li>
+<li><a href="https://github.com/NVIDIA/k8s-device-plugin">NVIDIA device plugin for Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=906s" aria-label="NVIDIA device plugin for Kubernetes in the recording, at 15:06">15:06</a><span>Sets the visible-devices variable that the abandoned NRI workaround parsed to learn which GPUs a container owns</span></li>
+<li><a href="https://github.com/numactl/numactl">numactl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=259s" aria-label="numactl in the recording, at 4:19">4:19</a><span>Lists 34 NUMA nodes on a GB200 system, most of them empty placeholders for MIG devices</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/gpu-clusters/">gpu-clusters</a>
 <a class="talk-tag" href="../../tags/kubernetes/">kubernetes</a>

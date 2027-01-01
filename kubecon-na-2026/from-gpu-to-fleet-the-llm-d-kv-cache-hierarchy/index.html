@@ -571,6 +571,20 @@
 <li><strong>Where applicable</strong>: llm-d/vLLM serving stacks, multi-replica deployments with shared prefixes (agent workloads that resend conversation history are the canonical case). Benchmarks cited are on a16-server deployment — moderate scale, but the tradeoff framing transfers.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/llm-d/llm-d">llm-d</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=1136s" aria-label="llm-d in the recording, at 18:56">18:56</a><span>Turning off its router&#x27;s storage index cut throughput from nearly 2,500 to 700 tokens per second at 800 users</span></li>
+<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=284s" aria-label="vLLM in the recording, at 4:44">4:44</a><span>Upstream offloading connector moves KV cache from GPU to CPU to storage and shares it between nodes</span></li>
+<li><a href="https://www.lustre.org/">Lustre</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=911s" aria-label="Lustre in the recording, at 15:11">15:11</a><span>Attached as the shared storage tier, it avoids recomputing KV cache and saved about 60% of GPU hours</span></li>
+<li><a href="https://github.com/ai-dynamo/nixl">NIXL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=774s" aria-label="NIXL in the recording, at 12:54">12:54</a><span>One of two named ways for pods to fetch KV cache from each other over RDMA</span></li>
+<li><a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=774s" aria-label="Mooncake in the recording, at 12:54">12:54</a><span>Named with NIXL as an RDMA route for moving KV cache directly between pods at higher transfer rates</span></li>
+<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=1237s" aria-label="SGLang in the recording, at 20:37">20:37</a><span>Supported alongside vLLM as an engine for the llm-d storage offloading setup</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=758s" aria-label="Kubernetes in the recording, at 12:38">12:38</a><span>Whole cluster shares one external block of KV cache, so cached data outlives agent pauses</span></li>
+<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=1275s" aria-label="Prometheus in the recording, at 21:15">21:15</a><span>Shows total cache hit rate and time to first token, with the dashboards available upstream</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ai/">ai</a>
 <a class="talk-tag" href="../../tags/kubernetes/">kubernetes</a>

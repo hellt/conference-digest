@@ -568,6 +568,26 @@
 <li><strong>Where applicable</strong>: Queue leasing needs Linux ≥ v7.1 and a NIC supporting queue lease + HDS + ntuple steering — explicitly mlx5, bnxt, and gve today, so silicon-constrained. SR-IOV flavor needs VFs enabled in firmware, and resizing sriov_numvfs tears down all VFs on the PF. Requires Cilium ≥ 1.21 and Kubernetes ≥ 1.34. Broadly applicable to any Cilium deployment with modern NICs; the zero-copy path specifically to the three named driver families.</li>
 </ul>
 </div>
+<section class="talk-projects" aria-labelledby="projects-mentioned">
+<p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
+<ul>
+<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=861s" aria-label="Cilium in the recording, at 14:21">14:21</a><span>Release 1.21 will ship two DRA drivers, SR-IOV virtual functions and netkit queue leasing, both merged in main</span></li>
+<li><b>netkit</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=818s" aria-label="netkit in the recording, at 13:38">13:38</a><span>Replaces veth and avoids its backlog queues; Meta&#x27;s trial cut P99 latency from 12 seconds to 100 milliseconds</span></li>
+<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1187s" aria-label="Linux kernel in the recording, at 19:47">19:47</a><span>Version 7.1 is the first mainline release with queue leasing, which binds physical NIC queues to a netkit device</span></li>
+<li><a href="https://github.com/axboe/liburing">io_uring</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1227s" aria-label="io_uring in the recording, at 20:27">20:27</a><span>Zero-copy receive works inside pods through leased queues, reaching close to 200 Gbps on a single TCP flow</span></li>
+<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1418s" aria-label="Kubernetes in the recording, at 23:38">23:38</a><span>Needs 1.34 or newer with DRA consumable capacity, so pods can claim NIC queues through the scheduler</span></li>
+<li><a href="https://github.com/kubernetes-sigs/dranet">DraNet</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=275s" aria-label="DraNet in the recording, at 4:35">4:35</a><span>Reference DRA network driver focused on RDMA and AI, whereas Cilium&#x27;s drivers target Ethernet offloads</span></li>
+<li><a href="https://github.com/containerd/containerd">containerd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1461s" aria-label="containerd in the recording, at 24:21">24:21</a><span>Must have NRI enabled, because Cilium&#x27;s NRI plugin moves the prepared network device into the pod</span></li>
+<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=206s" aria-label="Multus in the recording, at 3:26">3:26</a><span>Can add more complex pod networking today, but running several CNIs complicates operations and upgrades</span></li>
+<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1315s" aria-label="KubeVirt in the recording, at 21:55">21:55</a><span>Named as a future user of leased queues, beyond storage and GPU memory workloads</span></li>
+<li><a href="https://github.com/kubernetes-sigs/gateway-api">Gateway API</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=178s" aria-label="Gateway API in the recording, at 2:58">2:58</a><span>Cited as a load-balancing abstraction that, like Services, gives pods no access to the node&#x27;s hardware</span></li>
+<li><a href="https://www.kernel.org/pub/software/network/ethtool/">ethtool</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1518s" aria-label="ethtool in the recording, at 25:18">25:18</a><span>Shows the NIC&#x27;s indirection table in the demo, spreading traffic evenly across 63 receive queues</span></li>
+<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=684s" aria-label="iptables in the recording, at 11:24">11:24</a><span>Skipping its host rules is the likely reason netkit sometimes slightly beats host networking</span></li>
+<li><a href="https://github.com/containerd/nri">NRI</a><span>Node Resource Interface for container runtimes</span></li>
+<li><a href="https://github.com/cilium/hubble">Hubble</a><span>Network flow visibility for Cilium</span></li>
+</ul>
+</section>
+
 <footer aria-label="Talk tags" class="talk-tags">
 <p><a class="talk-tag" href="../../tags/ebpf/">ebpf</a>
 <a class="talk-tag" href="../../tags/cni/">cni</a>

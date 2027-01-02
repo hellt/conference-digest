@@ -423,13 +423,17 @@ def from_writer(key: str, reply: dict, body: str, prompt: str = "") -> list[str]
     """Store the `projects` of a writer's closing JSON block for the digest
     `body`, and return the names that are not in the catalog. Entries already
     read from a recording stay; those of picks that are gone do not."""
+    from generate_tags import by_heading   # imports this module back
+
     catalog = load_catalog()
     items = program_items(prompt)
-    listed = reply.get("projects") if isinstance(reply.get("projects"), dict) else {}
+    sections = pick_sections(split_body(nest_lists(body))[2])
+    listed = by_heading(reply["projects"] if isinstance(reply.get("projects"), dict) else {},
+                        [p["heading"] for p in sections])
     old = load_talk_projects(key)
     data: dict[str, dict] = {}
     unknown: list[str] = []
-    for pick in pick_sections(split_body(nest_lists(body))[2]):
+    for pick in sections:
         heading = pick["heading"]
         if old.get(heading, {}).get("video"):
             data[heading] = old[heading]

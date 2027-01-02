@@ -13,14 +13,15 @@ on GitHub Pages. Model calls in CI happen in two places, both with the
 `TOFAREV_API_KEY` secret: inside ToFaRev's reusable workflow (plus the optional
 `TAVILY_API_KEY` for PDFs that block runners), and in
 `scripts/generate_projects.py`, which reads recording transcripts in the Digest
-Bot's `propose` job and in Links Refresh. The scan uses `TAVILY_API_KEY`
+Bot's `propose` job and in Links Refresh. `scripts/propose_digest.py` adds one
+short call in that job when the writer left search tags out. The scan uses `TAVILY_API_KEY`
 for nanog.org, TNC date probes (both approved 2026-11-01), and Sched only
 after three direct attempts fail (approved 2026-11-10). Probing dead
 file/video links through it (`link_alive`) was approved 2026-11-04, and
 recording transcripts, with Tavily as the preferred source, 2027-01-01. Do not
 route other blocked sources around their bot protection without the same
 explicit approval. The model is `zai-org/GLM-5.4`, set by `"model"` in
-`digest-bot.yml`'s `trusted_config` and, for reading transcripts, by `TAGS_MODEL`
+`digest-bot.yml`'s `trusted_config` and, for transcripts and missing tags, by `TAGS_MODEL`
 in `digest-bot.yml` and `links-refresh.yml`; change all three together.
 
 ## The pipeline
@@ -107,8 +108,8 @@ pipeline.
    `conferences/talk-projects/<key>.yaml` to its own PR branches (`tofarev/digest-<key>`, and `tofarev/links-<key>` for
    Links Refresh), and `site.yml` pushes only the
    `gh-pages` branch. The site sources `docs/posts/`, `docs/<key>/` (talk
-   pages; each holds its own `.gitignore`), `docs/companies/`, `docs/tags/`
-   and `docs/conferences.md` are generated at build time and gitignored.
+   pages; each holds its own `.gitignore`), `docs/companies/`,
+   `docs/projects/`, `docs/tags/` and `docs/conferences.md` are generated at build time and gitignored.
    `run_summary.json`, `issues.json` and `discovery_summary.json` are ephemeral,
    gitignored, and passed between steps in one job — never commit them.
 4. **`state.json` is bookkeeping, not truth.** It tracks
@@ -205,11 +206,13 @@ scripts/enrich_links.py <key>` locally (USENIX pages need a non-datacenter IP or
 `TAVILY_API_KEY`), or run Links Refresh with `conference: <key>`. It only adds
 links and rewrites nothing else.
 
-**Tag digests for search** (when one has no `conferences/tags.yaml` entry —
-new bot digests get theirs from the writer's keywords block automatically):
+**Tag digests for search** (new bot digests get theirs from the writer's
+keywords block; when the writer leaves the block or a pick out, which happened in
+about one digest in four, `propose_digest.py` asks the model for the missing tags
+with `generate_tags.fill()`, and the PR warns only if that fails too. By hand):
 `python3 scripts/generate_tags.py --model <model>` with a local LLM endpoint
 (Ollama default; `--base-url`/`$TAGS_MODEL` for anything OpenAI-compatible),
-which only tags digests missing from tags.yaml, reports tags outside the
+which only tags picks that have no tags yet, reports tags outside the
 vocabulary (add good ones to `conferences/tag-vocabulary.yaml`), and keeps
 hand edits unless `--force`. A hand-written digest that still carries the
 writer's keywords block: `--from-digest <key>`. Without any model:
@@ -222,18 +225,20 @@ tier/pick markup; the digest text is unchanged except that employer names in
 a pick's speaker line link to that employer's page, and each pick heading
 links to its talk page), writes `docs/<key>/<slug>.md` (one page per pick at
 `/<key>/<slug>/`, under the digest's `/<key>/`: its links, recording, speakers
-and write-up, plus clickable tag chips. `docs/tags/<tag>.md` lists every talk
+and write-up, plus clickable tag chips. `docs/tags/index.md` is the Tags tab, `docs/tags/<tag>.md` lists every talk
 carrying that tag, grouped by conference. The talk folder's own `.gitignore` of
 `*` keeps it out of git and
 marks it for cleanup on the next run, and a hand-made `docs/<key>/` stops the
 build), builds `docs/companies/`
 (one page per employer in `build_site.py`'s `EMPLOYER_VARIANTS` map, listing
-every pick with a speaker from that employer — the Companies tab) and writes the
+every pick with a speaker from that employer — the Companies tab) and
+`docs/projects/` (one page per project, listing every pick that mentions it —
+the Projects tab, see "Projects mentioned" below) and writes the
 Conferences tracker. `docs/tags/` is likewise generated and gitignored.
 Style lives in `docs/stylesheets/extra.css` and `overrides/`,
 adapted from containerlab.dev. The tracker carries a client-side name filter
 (`docs/javascripts/conf-filter.js`), styled in `extra.css`. Never edit
-`docs/posts/`, `docs/<key>/`, `docs/companies/` or `docs/tags/` — edit the
+`docs/posts/`, `docs/<key>/`, `docs/companies/`, `docs/projects/` or `docs/tags/` — edit the
 digest or its tags.yaml entry.
 
 **Search** indexes each pick once, from its talk page. A digest post is found
@@ -280,7 +285,15 @@ discusses. Nobody has to run anything for a new digest; three sources add up:
    timestamp from where they are. An unread talk is tried again on the next
    run, so a failure never blocks a PR.
 
-A project outside the catalog shows without a link (never a guessed one) and is
+A name on a talk page links to the project's page under `docs/projects/`, which
+lists every talk that mentions it; the arrow after it leads to the project's own
+site. The Projects tab lists them all from A to Z with the number of talks, 100 to a
+page; every row is in the HTML, and `conf-filter.js` filters first, then pages.
+Spellings that differ only in case, spaces or hyphens share a page
+(`project_slug`); for others ("NAF", "Network Automation Framework (NAF)") add
+`also` to the catalog or correct the name in `talk-projects/`.
+
+A project outside the catalog has no link to its site (never a guessed one) and is
 named in the digest PR; adding it to `projects.yaml` links it everywhere. In
 the catalog, leave out an ambiguous name or narrow it with `only` or `not`.
 

@@ -1,5 +1,6 @@
 """Offline regressions for media viewers in generated site pages."""
 
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
@@ -23,8 +24,10 @@ from scripts.build_site import (
     links_block,
     load_registry,
     media_block,
+    project_slug,
     render_companies,
     render_post,
+    render_projects,
     render_tag_pages,
     render_talks,
     talk_projects,
@@ -262,12 +265,15 @@ class ProjectsMentionedTests(TestCase):
                     {"tier": "core", "heading": "Nothing named here", "lines": ["", "**Why:** It matters."]}]
         prompt = ("==== PROGRAM TEXT ====\n### Scaling proxies\nSpeakers: Someone (Temporal)\n"
                   "page: https://example.com/Spark\nWe run Ray behind Envoy.\n")
-        pages, _ = render_talks("x-2026", "X 2026", "X 2026", None, None, sections,
+        pages, _, mentions = render_talks("x-2026", "X 2026", "X 2026", None, None, sections,
                                 {"Scaling proxies": ["bgp"]}, catalog=self.CATALOG, prompt=prompt)
         page = pages[0][1]
         block = BeautifulSoup(page[page.index("<section"):page.index("</section>")], "html.parser")
-        self.assertEqual([(a.text, a["href"]) for a in block.select("li a")],
-                         [("Envoy", "https://github.com/envoyproxy/envoy"), ("Ray", "https://github.com/ray-project/ray")])
+        self.assertEqual([(li.a.text, li.a["href"], li.select_one(".talk-projects__out")["href"]) for li in block.select("li")],
+                         [("Envoy", "../../projects/envoy/", "https://github.com/envoyproxy/envoy"),
+                          ("Ray", "../../projects/ray/", "https://github.com/ray-project/ray")])
+        self.assertEqual([(m["path"], [p["name"] for p in m["projects"]]) for m in mentions],
+                         [("x-2026/scaling-proxies", ["Envoy", "Ray"]), ("x-2026/nothing-named-here", [])])
         self.assertEqual(block.select("li span")[1].text, "AI & data")
         self.assertLess(page.index("**Why:**"), page.index("talk-projects"))
         self.assertLess(page.index("talk-projects"), page.index("talk-tags"))
@@ -276,6 +282,51 @@ class ProjectsMentionedTests(TestCase):
     def test_committed_catalog_loads(self):
         names = [p.name for p in load_catalog().find("Cilium on K8s; T(SN)-Ray; Salt Typhoon; PyTorch Foundation")]
         self.assertEqual(names, ["Cilium", "Kubernetes"])
+
+
+class ProjectPagesTests(TestCase):
+    def render(self):
+        def talk(path, *projects):
+            return {"path": path, "title": "A <b> & B", "tier": "core", "projects": [
+                {"name": n, "url": url, "about": "About it" if url else "", "use": use, "moment": moment}
+                for n, url, use, moment in projects]}
+        moment = ("https://www.youtube.com/watch?v=abcdefghijk&t=65s", "1:05")
+        posts = {
+            "old": {"title": "Old conf", "date": date(2025, 1, 1), "mentions": [
+                talk("old/one", ("zeta", "https://github.com/z/zeta", "Runs <it>", moment), ("OVS DOCA", "", "", None))]},
+            "new": {"title": "New conf", "date": date(2026, 1, 1), "mentions": [
+                talk("new/one", ("zeta", "https://github.com/z/zeta", "", None), ("OVS-DOCA", "", "", None)),
+                talk("new/two", ("OVS-DOCA", "", "", None), ("Alpha", "", "", None))]},
+        }
+        with TemporaryDirectory() as tmp, patch("scripts.build_site.PROJECTS", Path(tmp) / "projects"):
+            count = render_projects(posts)
+            return count, {f.stem: f.read_text(encoding="utf-8") for f in (Path(tmp) / "projects").iterdir()}
+
+    def test_index_is_alphabetical_and_counts_talks(self):
+        count, pages = self.render()
+        self.assertEqual(count, 3)
+        rows = [l for l in pages["index"].splitlines() if l.startswith("| [")]
+        self.assertEqual(rows, ["| [Alpha](alpha.md) | 1 |", "| [OVS-DOCA](ovs-doca.md) | 3 |", "| [zeta](zeta.md) | 2 |"])
+        self.assertIn('id="project-search"', pages["index"])
+        self.assertIn('data-page-size="100"', pages["index"])
+
+    def test_project_page_lists_its_talks_newest_conference_first(self):
+        page = self.render()[1]["zeta"]
+        self.assertIn("About it · [github.com/z/zeta](https://github.com/z/zeta)", page)
+        self.assertIn("Mentioned in 2 picked talks across 2 digests", page)
+        self.assertLess(page.index("## [New conf](../posts/new.md) { data-search-exclude }"), page.index("## [Old conf]"))
+        talks = BeautifulSoup(page, "html.parser").select(".project-talks li")
+        self.assertEqual([t.a["href"] for t in talks], ["../../new/one/", "../../old/one/"])
+        self.assertEqual(talks[1].a.text, "A <b> & B")
+        self.assertEqual(talks[1].span.text, "Runs <it>")
+        self.assertEqual(talks[1].select_one(".talk-projects__at").text, "1:05")
+        self.assertEqual(page.count("<ul"), page.count("</ul>"))
+
+    def test_slugs_join_spellings_but_not_different_projects(self):
+        self.assertEqual(project_slug("OVS DOCA"), project_slug("ovs-doca"))
+        self.assertEqual(len({project_slug(n) for n in ("C", "C++", "C#", "index")}), 4)
+        self.assertNotIn(project_slug("index"), ("", "index"))
+        self.assertEqual(project_slug("GÉANT"), "geant")
 
 
 class TalkTagTests(TestCase):
@@ -305,11 +356,14 @@ class TalkTagTests(TestCase):
         with TemporaryDirectory() as tmp, patch("scripts.build_site.TAG_PAGES", Path(tmp) / "tags"):
             render_tag_pages(tagged, posts)
             page = (Path(tmp) / "tags" / "bgp.md").read_text(encoding="utf-8")
+            index = (Path(tmp) / "tags" / "index.md").read_text(encoding="utf-8")
         self.assertEqual(page.splitlines()[1], 'title: "Tag: bgp"')
         self.assertIn("2 picked talks tagged `bgp`", page)
         self.assertIn("- [New BGP talk](../new/bgp.md)", page)
         self.assertIn("- [Old routing talk](../old/routing.md)", page)
         self.assertLess(page.index("New Conference"), page.index("Old Conference"))
+        self.assertIn("| Tag | Talks |\n|---|---|\n| [bgp](bgp.md) | 2 |", index)
+        self.assertIn('id="tag-search"', index)
 
 
 class RecordingTests(TestCase):
@@ -354,7 +408,7 @@ class RecordingTests(TestCase):
     def test_player_placement_in_digest_and_talk_page(self):
         lines = [f"**Links:** [Recording]({RECORDING})", "", "*Jane Doe*", "", "**Why:** Routing matters."]
         digest = decorate("## Core\n### Routing\n" + "\n".join(lines))
-        pages, _ = render_talks("ripe-93", "RIPE 93", "RIPE 93", None, None,
+        pages, _, _ = render_talks("ripe-93", "RIPE 93", "RIPE 93", None, None,
                                 [{"heading": "Routing", "tier": "core", "lines": lines}])
         for page in (digest, pages[0][1]):
             with self.subTest(page=page):

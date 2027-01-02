@@ -35,7 +35,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_site import extract_tags_block  # noqa: E402
 from conferences.links import context_for, enrich  # noqa: E402
 from generate_projects import from_writer  # noqa: E402
-from generate_tags import load_tags, parse_reply, save_tags, validate, load_vocabulary  # noqa: E402
+import generate_tags  # noqa: E402
+from generate_tags import load_tags, parse_reply, save_tags, untagged, validate, load_vocabulary  # noqa: E402
 
 REGISTRY = ROOT / "conferences" / "registry.yaml"
 STATE = ROOT / "conferences" / "state.json"
@@ -151,8 +152,7 @@ def main() -> int:
     # The writer's keywords block becomes this digest's entry in
     # conferences/tags.yaml - the search keywords build_site.py puts into the
     # front matter. Converted here, stripped from the digest above, so the
-    # published file keeps its plain structure; a missing block just means no
-    # tags for this digest until one is run by hand (generate_tags --from-digest).
+    # published file keeps its plain structure.
     unlisted: list[str] = []
     if tags_block:
         try:
@@ -171,6 +171,14 @@ def main() -> int:
             tag_warning = tag_note(key, markdown, tags_block, error=str(e))
     else:
         tag_warning = tag_note(key, markdown, tags_block)
+    # The writer forgets the block or a pick now and then: ask once more, for
+    # the tags alone. Best effort, and only where an endpoint is configured.
+    if tag_warning and generate_tags.MODEL and generate_tags.API_KEY:
+        tagged = load_tags()
+        if generate_tags.fill(key, tagged, load_vocabulary(), set(), generate_tags.MODEL, generate_tags.BASE_URL):
+            save_tags(tagged)
+            if not untagged(key, tagged):
+                tag_warning = ""
 
     state = json.loads(STATE.read_text(encoding="utf-8")).get(key, {}) if STATE.exists() else {}
     if state.get("status") == "manual":

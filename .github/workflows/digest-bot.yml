@@ -168,7 +168,8 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           KEYS: ${{ needs.queue.outputs.keys }}
           SOURCE_REF: ${{ needs.queue.outputs.source_ref }}
-          # generate_projects.py reads the recordings that are already online;
+          # propose_digest.py asks this model for search tags the writer left out;
+          # generate_projects.py reads the recordings that are already online:
           # their transcripts come through Tavily, with YouTube as the fallback.
           TAGS_BASE_URL: https://api.tokenfactory.nebius.com/v1
           TAGS_API_KEY: ${{ secrets.TOFAREV_API_KEY }}

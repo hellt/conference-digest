@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -571,23 +655,23 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/openshift/dpu-operator">DPU Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=657s" aria-label="DPU Operator in the recording, at 10:57">10:57</a><span>Reconciles DPU lifecycle across a two-tier host/DPU cluster topology; upstreamed from OpenShift into the OPI project</span></li>
-<li><a href="https://github.com/opiproject/opi">OPI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=419s" aria-label="OPI in the recording, at 6:59">6:59</a><span>Hosts the upstreamed DPU Operator and provides shared labs and mentorship that turn hardware access from luck into a path</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=642s" aria-label="Kubernetes in the recording, at 10:42">10:42</a><span>The operator was decoupled from OpenShift to run on vanilla clusters, including ones not using OVN-Kubernetes</span></li>
-<li><a href="https://github.com/openshift/origin">OpenShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=797s" aria-label="OpenShift in the recording, at 13:17">13:17</a><span>The DPU Operator was originally built against it, needing a Red Hat license and internal build sources</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/sriov-network-operator">SR-IOV Network Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=860s" aria-label="SR-IOV Network Operator in the recording, at 14:20">14:20</a><span>Maintained by the speaker and studied as the template for moving an OpenShift-built operator fully upstream</span></li>
-<li><a href="https://github.com/openshift/microshift">MicroShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1002s" aria-label="MicroShift in the recording, at 16:42">16:42</a><span>Runs on the DPU as the OpenShift edge distribution; its OKD build avoids needing Red Hat entitlements</span></li>
-<li><a href="https://github.com/flannel-io/flannel">Flannel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1089s" aria-label="Flannel in the recording, at 18:09">18:09</a><span>Deployed as the demo cluster&#x27;s CNI to prove the operator works beyond OpenShift&#x27;s default networking</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1097s" aria-label="OVN-Kubernetes in the recording, at 18:17">18:17</a><span>The OpenShift default CNI whose presence the operator previously assumed and can no longer require</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=892s" aria-label="Multus in the recording, at 14:52">14:52</a><span>Secondary-network interface support OpenShift supplied, which the upstreaming work had to account for</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/whereabouts">Whereabouts</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=892s" aria-label="Whereabouts in the recording, at 14:52">14:52</a><span>IP management that OpenShift provided, added as a cluster add-on in the vanilla Kubernetes demo</span></li>
-<li><a href="https://fedoraproject.org">Fedora</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1112s" aria-label="Fedora in the recording, at 18:32">18:32</a><span>Ran on every system in the OPI lab demo and is one of the image-mode validated distributions</span></li>
-<li><b>CentOS Stream</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1358s" aria-label="CentOS Stream in the recording, at 22:38">22:38</a><span>One of the distributions, alongside Fedora and AlmaLinux, validated for the operator using image mode</span></li>
-<li><b>AlmaLinux</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1358s" aria-label="AlmaLinux in the recording, at 22:38">22:38</a><span>Listed with Fedora and CentOS as an OS the upstreamed DPU Operator was tested on via image mode</span></li>
-<li><b>DPU Simulator</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1130s" aria-label="DPU Simulator in the recording, at 18:50">18:50</a><span>Used like lightweight CI in the demo before an actual bare-metal node with a DPU was onboarded</span></li>
-<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1254s" aria-label="NGINX in the recording, at 20:54">20:54</a><span>Deployed as a network function on the DPU running simple inferencing, mirroring the earlier OpenShift demo</span></li>
-<li><a href="https://github.com/sonic-net/SONiC">SONiC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=435s" aria-label="SONiC in the recording, at 7:15">7:15</a><span>Cited as switch software falling within OPI&#x27;s scope alongside SuperNICs, DPUs and IPUs</span></li>
-<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=779s" aria-label="gRPC in the recording, at 12:59">12:59</a><span>How vendor plugins written in Go or other languages communicate with the DPU Operator</span></li>
+<li><a href="../../../projects/dpu-operator/">DPU Operator</a><a class="talk-projects__out" href="https://github.com/openshift/dpu-operator" aria-label="DPU Operator project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=657s" aria-label="DPU Operator in the recording, at 10:57">10:57</a><span>Reconciles DPU lifecycle across a two-tier host/DPU cluster topology; upstreamed from OpenShift into the OPI project</span></li>
+<li><a href="../../../projects/opi/">OPI</a><a class="talk-projects__out" href="https://github.com/opiproject/opi" aria-label="OPI project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=419s" aria-label="OPI in the recording, at 6:59">6:59</a><span>Hosts the upstreamed DPU Operator and provides shared labs and mentorship that turn hardware access from luck into a path</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=642s" aria-label="Kubernetes in the recording, at 10:42">10:42</a><span>The operator was decoupled from OpenShift to run on vanilla clusters, including ones not using OVN-Kubernetes</span></li>
+<li><a href="../../../projects/openshift/">OpenShift</a><a class="talk-projects__out" href="https://github.com/openshift/origin" aria-label="OpenShift project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=797s" aria-label="OpenShift in the recording, at 13:17">13:17</a><span>The DPU Operator was originally built against it, needing a Red Hat license and internal build sources</span></li>
+<li><a href="../../../projects/sr-iov-network-operator/">SR-IOV Network Operator</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/sriov-network-operator" aria-label="SR-IOV Network Operator project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=860s" aria-label="SR-IOV Network Operator in the recording, at 14:20">14:20</a><span>Maintained by the speaker and studied as the template for moving an OpenShift-built operator fully upstream</span></li>
+<li><a href="../../../projects/microshift/">MicroShift</a><a class="talk-projects__out" href="https://github.com/openshift/microshift" aria-label="MicroShift project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1002s" aria-label="MicroShift in the recording, at 16:42">16:42</a><span>Runs on the DPU as the OpenShift edge distribution; its OKD build avoids needing Red Hat entitlements</span></li>
+<li><a href="../../../projects/flannel/">Flannel</a><a class="talk-projects__out" href="https://github.com/flannel-io/flannel" aria-label="Flannel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1089s" aria-label="Flannel in the recording, at 18:09">18:09</a><span>Deployed as the demo cluster&#x27;s CNI to prove the operator works beyond OpenShift&#x27;s default networking</span></li>
+<li><a href="../../../projects/ovn-kubernetes/">OVN-Kubernetes</a><a class="talk-projects__out" href="https://github.com/ovn-kubernetes/ovn-kubernetes" aria-label="OVN-Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1097s" aria-label="OVN-Kubernetes in the recording, at 18:17">18:17</a><span>The OpenShift default CNI whose presence the operator previously assumed and can no longer require</span></li>
+<li><a href="../../../projects/multus/">Multus</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/multus-cni" aria-label="Multus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=892s" aria-label="Multus in the recording, at 14:52">14:52</a><span>Secondary-network interface support OpenShift supplied, which the upstreaming work had to account for</span></li>
+<li><a href="../../../projects/whereabouts/">Whereabouts</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/whereabouts" aria-label="Whereabouts project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=892s" aria-label="Whereabouts in the recording, at 14:52">14:52</a><span>IP management that OpenShift provided, added as a cluster add-on in the vanilla Kubernetes demo</span></li>
+<li><a href="../../../projects/fedora/">Fedora</a><a class="talk-projects__out" href="https://fedoraproject.org" aria-label="Fedora project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1112s" aria-label="Fedora in the recording, at 18:32">18:32</a><span>Ran on every system in the OPI lab demo and is one of the image-mode validated distributions</span></li>
+<li><a href="../../../projects/centos-stream/">CentOS Stream</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1358s" aria-label="CentOS Stream in the recording, at 22:38">22:38</a><span>One of the distributions, alongside Fedora and AlmaLinux, validated for the operator using image mode</span></li>
+<li><a href="../../../projects/almalinux/">AlmaLinux</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1358s" aria-label="AlmaLinux in the recording, at 22:38">22:38</a><span>Listed with Fedora and CentOS as an OS the upstreamed DPU Operator was tested on via image mode</span></li>
+<li><a href="../../../projects/dpu-simulator/">DPU Simulator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1130s" aria-label="DPU Simulator in the recording, at 18:50">18:50</a><span>Used like lightweight CI in the demo before an actual bare-metal node with a DPU was onboarded</span></li>
+<li><a href="../../../projects/nginx/">NGINX</a><a class="talk-projects__out" href="https://github.com/nginx/nginx" aria-label="NGINX project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=1254s" aria-label="NGINX in the recording, at 20:54">20:54</a><span>Deployed as a network function on the DPU running simple inferencing, mirroring the earlier OpenShift demo</span></li>
+<li><a href="../../../projects/sonic/">SONiC</a><a class="talk-projects__out" href="https://github.com/sonic-net/SONiC" aria-label="SONiC project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=435s" aria-label="SONiC in the recording, at 7:15">7:15</a><span>Cited as switch software falling within OPI&#x27;s scope alongside SuperNICs, DPUs and IPUs</span></li>
+<li><a href="../../../projects/grpc/">gRPC</a><a class="talk-projects__out" href="https://github.com/grpc/grpc" aria-label="gRPC project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=779s" aria-label="gRPC in the recording, at 12:59">12:59</a><span>How vendor plugins written in Go or other languages communicate with the DPU Operator</span></li>
 </ul>
 </section>
 

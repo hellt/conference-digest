@@ -1,0 +1,1967 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions Kubernetes.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/kubernetes/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Kubernetes - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="Kubernetes · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions Kubernetes." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/kubernetes.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/kubernetes/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Kubernetes · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions Kubernetes." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/kubernetes.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kubernetes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-japan-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit Japan 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grnog-21-serafio-city-of-athens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GRNOG 21 (Serafio City of Athens)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ietf-127-san-francisco" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IETF 127 (San Francisco)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acm-ccs-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ACM CCS 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-code-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer Code Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-93" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 93
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pytorch-conference-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PyTorch Conference 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #42
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opi-summit-on-dpusipus-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OPI Summit on DPUs/IPUs 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-new-york-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer New York 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-worlds-fair-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer World's Fair 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-systems-reliability-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        @Scale: Systems &amp; Reliability 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tnc26-geant-research-networking-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TNC26 (GÉANT research networking conference)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-us-2026-las-vegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live US 2026 (Las Vegas)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 45
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '26
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arin-57-public-policy-and-members-meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ARIN 57 Public Policy and Members Meeting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-dev-summit-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MCP Dev Summit North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gtc-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GTC 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-europe-2026-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live Europe 2026 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cfgmgmtcamp-ghent-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CfgMgmtCamp Ghent 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fosdem-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FOSDEM 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acm-conext-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ACM CoNEXT 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-4-austin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 4 (Austin)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netnod-tech-meeting-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netnod Tech Meeting 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sigcomm-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SIGCOMM 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usenix-security-25-34th-usenix-security-symposium" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USENIX Security '25 (34<sup>th</sup> USENIX Security Symposium)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk2-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK2 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-us-2025-san-diego" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live US 2025 (San Diego)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-ip-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MORE-IP 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-3-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 3 (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '25
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-networking-edge-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Networking &amp; Edge Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#srecon25-americas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SREcon25 Americas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-europe-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live Europe 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2024-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2024 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="kubernetes">Kubernetes<a class="headerlink" href="#kubernetes" title="Permanent link">#</a></h1>
+<p>Container orchestration · <a href="https://github.com/kubernetes/kubernetes">github.com/kubernetes/kubernetes</a></p>
+<p>Mentioned in 276 picked talks across 63 digests, newest first.</p>
+<h2 id="one-summit-japan-2026"><a href="../../onesummit-2026/">ONE Summit Japan 2026</a><a class="headerlink" href="#one-summit-japan-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2026/operaid-benchmarking-llm-agents-for-autonomous-5g-core-fault-remediation/">OperAID: Benchmarking LLM Agents for Autonomous 5G Core Fault Remediation on Kubernetes - Andreas Spanner &amp; Klaus Raizer, Ericsson</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/green-ai-factory-more-tokens-per-watt-with-multi-cluster-controller-with/">Green AI Factory: More Tokens per Watt with Multi Cluster Controller with HAMi GPU Slicing - Kenji Shimizu, Midokura Japan</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/ebpf-powered-agentic-network-steering-dynamic-l7-traffic-allocation-for/">eBPF-Powered Agentic Network Steering: Dynamic L7 Traffic Allocation for Multi-Agent Swarms - Anmol Krishan Sachdeva &amp; Ayo Salawu, Google</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/keynote-lessons-from-moving-a-live-mobile-network-to-kubernetes-ryota-mi/">Keynote: Lessons from Moving a Live Mobile Network to Kubernetes - Ryota Mibu, General Manager, Cloud Platform Department, Rakuten Mobile, Inc.</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/we-measured-server-side-post-quantum-readiness-across-cloud-native-data/">We Measured Server-Side Post-Quantum Readiness Across Cloud Native Data Planes. One Was Missing - Sea Jung, Kakaopay Insurance</a> · <em>Adjacent</em></li>
+<li><a href="../../../onesummit-2026/cloud-native-configuration-for-yang-based-devices-the-sdc-project-gergel/">Cloud Native Configuration for Yang Based Devices - The SDC Project - Gergely Csatari, Nokia</a> · <em>Adjacent</em></li>
+<li><a href="../../../onesummit-2026/reinventing-nephio-timo-perala-nokia-liam-fallon-ericsson-software-techn/">Reinventing Nephio - Timo Perala, Nokia &amp; Liam Fallon, Ericsson Software Technology</a> · <em>Adjacent</em></li>
+<li><a href="../../../onesummit-2026/watt-bit-collaboration-a-next-generation-infrastructure-strategy-haruhis/">Watt-Bit Collaboration: A Next-Generation Infrastructure Strategy - Haruhisa Fukano &amp; Mina Kusano, 1Finity; Keiichi Sato, TAKAOKA TOKO CO, LTD; Masaharu Takano, MESH-X Inc</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="grnog-21-serafio-city-of-athens"><a href="../../grnog-21/">GRNOG 21 (Serafio City of Athens)</a><a class="headerlink" href="#grnog-21-serafio-city-of-athens" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../grnog-21/aws-expansion-in-greece-aws-local-zone-in-athens-and-design-patterns-for/">AWS expansion in Greece: AWS Local Zone in Athens and Design Patterns for Combining Local and Multi-Region Cloud Deployments</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMmSErFYNsY&amp;t=5265s" aria-label="Kubernetes in the recording, at 1:27:45">1:27:45</a><span>Named as the basis of EKS, which the Athens Local Zone offers so container-based environments can run locally</span></li>
+<li><a href="../../../grnog-21/pharos-ai-factory-large-scale-ai-infrastructures-for-smes-research-and-e/">Pharos AI Factory: Large Scale AI Infrastructures for SMEs, Research and Education</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMmSErFYNsY&amp;t=4064s" aria-label="Kubernetes in the recording, at 1:07:44">1:07:44</a><span>Runs the cloud and inference side of the platform while Slurm handles HPC, all behind one user entry point</span></li>
+</ul>
+
+<h2 id="aws-reinvent-2026"><a href="../../reinvent-2026/">AWS re:Invent 2026</a><a class="headerlink" href="#aws-reinvent-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2026/make-every-gpu-count-maximizing-gpu-efficiency-for-inference-at-scale/">Make every GPU count: Maximizing GPU efficiency for inference at scale</a> · <em>Core</em></li>
+<li><a href="../../../reinvent-2026/deep-dive-into-networking-architectures-for-amazon-eks-hybrid-nodes/">Deep dive into networking architectures for Amazon EKS Hybrid Nodes</a> · <em>Core</em></li>
+<li><a href="../../../reinvent-2026/scale-optimize-and-deploy-inference-with-karpenter-and-eks-auto-mode/">Scale, optimize and deploy inference with Karpenter and EKS Auto Mode</a> · <em>Core</em></li>
+<li><a href="../../../reinvent-2026/from-1-to-20000-scale-reliably-on-aws-trainium-with-aws-eks/">From 1 to 20,000: Scale reliably on AWS Trainium with AWS EKS</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/from-poc-to-the-noc-a-multi-agent-network-troubleshooting-platform-at-in/">From PoC to the NOC: A Multi-Agent Network Troubleshooting Platform at Internet2</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lryvfSLkuww&amp;t=532s" aria-label="Kubernetes in the recording, at 8:52">8:52</a><span>Hosts the kagent operator that stands up their declarative troubleshooting agents</span></li>
+<li><a href="../../../autocon-6/agentic-networking-is-here-introducing-the-tools-and-techniques-required/">Agentic Networking is here - Introducing the Tools and Techniques Required to be Successful</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=d-AR266-O6M&amp;t=2063s" aria-label="Kubernetes in the recording, at 34:23">34:23</a><span>Cited as the counterexample to avoid: no kubectl-style tooling barrier, aiming instead for low entry friction</span></li>
+<li><a href="../../../autocon-6/network-automation-agentified-self-serving-network-deployments-using-ai/">Network Automation Agentified: Self-serving Network Deployments using AI Agents Soup to Nuts</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1578s" aria-label="Kubernetes in the recording, at 26:18">26:18</a><span>Knowledge graphs map which applications run on stacks of its containers to speed troubleshooting</span></li>
+<li><a href="../../../autocon-6/human-driven-ai-whos-actually-driving-your-networks-ai/">Human Driven AI: Who&#x27;s Actually Driving Your Network&#x27;s AI?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QrCqQR8rSv0&amp;t=297s" aria-label="Kubernetes in the recording, at 4:57">4:57</a><span>Cited as the example of the industry copying hyperscaler tools and workflows without weighing the maintenance burden they add</span></li>
+<li><a href="../../../autocon-6/digital-twinning-at-scale/">Digital Twinning at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=3290s" aria-label="Kubernetes in the recording, at 54:50">54:50</a><span>Cloud clusters enable ~2000-router emulations for testing, but tuned results come out close, not quite right</span></li>
+<li><a href="../../../autocon-6/every-automation-demo-lies-what-building-a-disposable-network-lab-platfo/">Every Automation Demo Lies: What Building a Disposable Network Lab Platform Taught Me</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2QBxtQETEfI&amp;t=378s" aria-label="Kubernetes in the recording, at 6:18">6:18</a><span>Underlying platform that scales out by adding nodes and lets many other services be onboarded onto it</span></li>
+<li><a href="../../../autocon-6/test-before-you-touch-the-network-reproducing-real-device-behavior-with/">Test Before You Touch the Network: Reproducing Real Device Behavior with Mock Devices</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9J9REqJjLjg&amp;t=1188s" aria-label="Kubernetes in the recording, at 19:48">19:48</a><span>Named as one of the platforms the fully containerized simulator can run on</span></li>
+</ul>
+
+<h2 id="ietf-127-san-francisco"><a href="../../ietf-127/">IETF 127 (San Francisco)</a><a class="headerlink" href="#ietf-127-san-francisco" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ietf-127/hpcai-scheduler-job-metadata-model/">HPC/AI Scheduler Job Metadata Model</a> · <em>Core</em></li>
+<li><a href="../../../ietf-127/hierarchical-cryptographically-generated-addresses-hcga/">Hierarchical Cryptographically Generated Addresses (HCGA)</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="acm-ccs-2026"><a href="../../ccs-2026/">ACM CCS 2026</a><a class="headerlink" href="#acm-ccs-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ccs-2026/ldbf-deep-exploration-of-ebpf-runtime-via-llm-driven-program-generation/">LDBF: Deep Exploration of eBPF Runtime via LLM-Driven Program Generation and Adaptive Context Orchestration</a> · <em>Core</em></li>
+<li><a href="../../../ccs-2026/enforcement-of-in-kernel-stateful-security-policies-via-ebpf/">Enforcement of In-Kernel Stateful Security Policies via eBPF</a> · <em>Core</em></li>
+<li><a href="../../../ccs-2026/emicro-real-time-multi-hop-access-control-for-microservices-with-ebpf/">eMicro: Real-Time Multi-Hop Access Control for Microservices with eBPF</a> · <em>Core</em></li>
+<li><a href="../../../ccs-2026/gone-in-8-seconds-uncovering-malicious-bots-operating-on-public-containe/">Gone in 8 Seconds: Uncovering Malicious Bots Operating on Public Container Registries</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/wire-api-fleet-wide-vendor-neutral-network-automation/">Wire-API: fleet-wide, vendor-neutral network automation</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ai-engineer-code-summit-2026"><a href="../../aiengineer-code-2026/">AI Engineer Code Summit 2026</a><a class="headerlink" href="#ai-engineer-code-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-code-2026/keep-the-harness-own-your-inference/">Keep the Harness, Own Your Inference</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1826s" aria-label="Kubernetes in the recording, at 30:26">30:26</a><span>Hosts fleets of pods for the agentic serving demo, with separate prefill and decode pods spun up on a DGX</span></li>
+<li><a href="../../../aiengineer-code-2026/multiplayer-software-factories/">Multiplayer software factories</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=1790s" aria-label="Kubernetes in the recording, at 29:50">29:50</a><span>Cited as where CI players already ran sandboxes and orchestrators for years before returning to the agent field</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2026"><a href="../../kubecon-na-2026/">KubeCon + CloudNativeCon North America 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2026/here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium/">Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1418s" aria-label="Kubernetes in the recording, at 23:38">23:38</a><span>Needs 1.34 or newer with DRA consumable capacity, so pods can claim NIC queues through the scheduler</span></li>
+<li><a href="../../../kubecon-na-2026/two-drivers-one-topology-gpunic-rail-alignment-for-rdma-vms-with-kubevir/">Two Drivers, One Topology: GPU:NIC Rail Alignment for RDMA VMs with KubeVirt DRA</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ozNm287638s&amp;t=970s" aria-label="Kubernetes in the recording, at 16:10">16:10</a><span>DRA, GA since 1.34, lets the scheduler pick GPU and NIC pairs that share a PCIe root</span></li>
+<li><a href="../../../kubecon-na-2026/from-pod-creation-to-first-packet/">From Pod Creation to First Packet</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rQY8--37GYk&amp;t=905s" aria-label="Kubernetes in the recording, at 15:05">15:05</a><span>Does no networking itself; kubelet waits until a network plugin has written its config file on the node</span></li>
+<li><a href="../../../kubecon-na-2026/extending-networkpolicy-to-rdma-hardware-enforced-tenant-isolation-for-a/">Extending NetworkPolicy to RDMA: Hardware-Enforced Tenant Isolation for AI Clusters</a> · <em>Core</em></li>
+<li><a href="../../../kubecon-na-2026/new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes/">New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kwJTUGK4FPM&amp;t=1056s" aria-label="Kubernetes in the recording, at 17:36">17:36</a><span>EndpointSelector proposal would let controllers get a group of pods from a label selector without creating a Service</span></li>
+<li><a href="../../../kubecon-na-2026/anthropics-kubernetes-scheduler-for-frontier-ai-what-worked-what-broke/">Anthropic’s Kubernetes Scheduler for Frontier AI: What Worked, What Broke</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Gw1kY1vp21k&amp;t=449s" aria-label="Kubernetes in the recording, at 7:29">7:29</a><span>Default scheduler replaced with a whole-job scheduler; API server lacks transactions to bind 64 pods together</span></li>
+<li><a href="../../../kubecon-na-2026/quota-isnt-enough-topology-aware-scheduling-on-modern-gpu-clusters/">Quota Isn&#x27;t Enough: Topology Aware Scheduling on Modern GPU Clusters</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_njXLk28JT0&amp;t=83s" aria-label="Kubernetes in the recording, at 1:23">1:23</a><span>Its default scheduler places pods one at a time without seeing racks, so admitted jobs can land scattered</span></li>
+<li><a href="../../../kubecon-na-2026/one-workload-to-rule-them-all-workload-aware-scheduling-for-distributed/">One Workload to Rule Them All: Workload Aware Scheduling for Distributed AI Training on Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3O1MewPx8oA&amp;t=351s" aria-label="Kubernetes in the recording, at 5:51">5:51</a><span>Kube-scheduler now admits whole pod groups all-or-nothing; the Workload and PodGroup APIs are beta in 1.37</span></li>
+<li><a href="../../../kubecon-na-2026/topograph-your-ai-clusters-missing-live-transit-map/">Topograph - Your AI Cluster&#x27;s Missing Live Transit Map</a> · <em>Core</em></li>
+<li><a href="../../../kubecon-na-2026/when-gpus-become-numa-nodes-challenges-running-kubernetes-with-memory-co/">When GPUs Become NUMA Nodes: Challenges Running Kubernetes with Memory-Coherent Hardware</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s8iVl8zx8dk&amp;t=1185s" aria-label="Kubernetes in the recording, at 19:45">19:45</a><span>Kubelet patch in 1.36 skips empty NUMA nodes, ending a topology manager hang over 2^34 combinations</span></li>
+<li><a href="../../../kubecon-na-2026/fine-tuning-a-vision-language-model-across-hundreds-of-gpus-on-kubernete/">Fine-Tuning a Vision Language Model Across Hundreds of GPUs on Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pf3Us20bfow&amp;t=792s" aria-label="Kubernetes in the recording, at 13:12">13:12</a><span>On EKS it sees 32 pods where training sees one group, so one weak node stalls the whole job</span></li>
+<li><a href="../../../kubecon-na-2026/inside-the-inference-load-balancer-proxycontroller-patterns-for-llm-serv/">Inside the Inference Load Balancer: Proxy/Controller Patterns for LLM Serving on Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wNJVJ8PhFO0&amp;t=756s" aria-label="Kubernetes in the recording, at 12:36">12:36</a><span>Its kube-proxy and controller split inspired OpenAI&#x27;s load balancer: routing weights computed centrally, applied locally per request</span></li>
+<li><a href="../../../kubecon-na-2026/from-gpu-to-fleet-the-llm-d-kv-cache-hierarchy/">From GPU to Fleet. The llm-d KV Cache Hierarchy</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gC7GfYxrZgI&amp;t=758s" aria-label="Kubernetes in the recording, at 12:38">12:38</a><span>Whole cluster shares one external block of KV cache, so cached data outlives agent pauses</span></li>
+<li><a href="../../../kubecon-na-2026/what-the-docs-dont-tell-you-a-telecoms-year-operating-cache-aware-llm-in/">What the Docs Don&#x27;t Tell You: A Telecom&#x27;s Year Operating Cache-Aware LLM Inference on Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5zMMBlLl_kg&amp;t=1147s" aria-label="Kubernetes in the recording, at 19:07">19:07</a><span>Needs a network operator and an RDMA CNI to give pods direct access to RDMA devices</span></li>
+<li><a href="../../../kubecon-na-2026/groundhog-pod-scaling-ai-inference-with-kata-pod-snapshots/">Groundhog Pod: Scaling AI Inference with Kata Pod Snapshots</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4FzdSErl41M&amp;t=1404s" aria-label="Kubernetes in the recording, at 23:24">23:24</a><span>Has open SIG Node proposals for snapshot and restore, which the Kata work plans to integrate with</span></li>
+<li><a href="../../../kubecon-na-2026/simulate-evolve-validate-ship-ai-discovered-algorithms-for-llm-serving-s/">Simulate, Evolve, Validate, Ship: AI-Discovered Algorithms for LLM Serving Stacks</a> · <em>Core</em></li>
+<li><a href="../../../kubecon-na-2026/how-anthropic-almost-melted-gke-and-the-prs-that-saved-it/">How Anthropic Almost Melted GKE (And the PRs That Saved It)</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QuoQlCSXQbA&amp;t=405s" aria-label="Kubernetes in the recording, at 6:45">6:45</a><span>Six large-cluster incidents led to upstream fixes, such as charging list requests by response size in 1.34</span></li>
+<li><a href="../../../kubecon-na-2026/pushing-beyond-the-breaking-point-linked-runners-and-tees-for-frontier-a/">Pushing Beyond the Breaking Point: Linked Runners and TEEs for Frontier AI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0J5SqBQwcTU&amp;t=1093s" aria-label="Kubernetes in the recording, at 18:13">18:13</a><span>Hypercluster puts 64 machines behind one node, which broke daemon sets, service account tokens and topology scheduling</span></li>
+<li><a href="../../../kubecon-na-2026/from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open/">From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-5gmLoBnfWw&amp;t=1970s" aria-label="Kubernetes in the recording, at 32:50">32:50</a><span>Largest single cluster is about 3,000 nodes; they prefer one big cluster over multi-cluster setups</span></li>
+<li><a href="../../../kubecon-na-2026/beyond-provisioning-multi-tenancy-rack-awareness-and-declarative-network/">Beyond Provisioning: Multi-Tenancy, Rack Awareness, and Declarative Networking in Metal3</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=10Ft8fkDpr0&amp;t=114s" aria-label="Kubernetes in the recording, at 1:54">1:54</a><span>Each physical server is declared as an object in YAML, then provisioned by Metal3 and brought up as a node</span></li>
+<li><a href="../../../kubecon-na-2026/from-packets-to-paychecks-ebpf-based-network-cost-attribution-at-scale/">From Packets to Paychecks: eBPF-Based Network Cost Attribution at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=n_Zgd7lAeqU&amp;t=148s" aria-label="Kubernetes in the recording, at 2:28">2:28</a><span>Pods come and go and IPs get reused, so traffic must be tied to its namespace at that moment</span></li>
+<li><a href="../../../kubecon-na-2026/cloud-native-infrastructure-in-the-ai-era-a-tag-infrastructure-panel/">Cloud Native Infrastructure in the AI Era: A TAG Infrastructure Panel</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WQ1q68vETAY&amp;t=506s" aria-label="Kubernetes in the recording, at 8:26">8:26</a><span>Named with Argo CD as standard DevOps tooling that universities run alongside Slurm for scientific AI</span></li>
+<li><a href="../../../kubecon-na-2026/no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-ai/">No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vnYfzOENEDQ&amp;t=1266s" aria-label="Kubernetes in the recording, at 21:06">21:06</a><span>Separate control plane runs as pods on the vendor&#x27;s managed cluster and serves scanner nodes with no egress</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/lost-in-the-layers-scaling-ovn-kubernetes-user-defined-networks-from-k8s/">Lost in the Layers - Scaling OVN-Kubernetes User-Defined Networks from K8S API to the kernel</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=346s" aria-label="Kubernetes in the recording, at 5:46">5:46</a><span>Has just one node and pod object shared across networks, so every per-network controller reacted to the same events</span></li>
+<li><a href="../../../ovscon-2026/from-user-defined-networks-to-evpn-scaling-ovn-kubernetes/">From User Defined Networks to EVPN: Scaling OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GVttEEnWPaI&amp;t=96s" aria-label="Kubernetes in the recording, at 1:36">1:36</a><span>Historically gives all pods one flat shared network; UDN replaces that with multiple isolated per-tenant networks</span></li>
+<li><a href="../../../ovscon-2026/one-tunnel-too-many-no-overlay-mode-in-ovn-kubernetes/">One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes</a> · <em>Core</em></li>
+<li><a href="../../../ovscon-2026/a-switch-a-load-balancer-and-an-acl-walk-into-a-pipeline-and-conntrack-r/">A Switch, a Load Balancer, and an ACL Walk into a Pipeline…. And Conntrack Ruins Everything</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eFuXhw6urgI&amp;t=1065s" aria-label="Kubernetes in the recording, at 17:45">17:45</a><span>Its objects must apply after load balancing, so load balancers cannot simply be moved onto routers</span></li>
+<li><a href="../../../ovscon-2026/a-unified-networking-fabric-for-vms-and-multi-cluster-kubernetes-workloa/">A Unified Networking Fabric for VMs and Multi-Cluster Kubernetes workloads</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4uGTA_wEjlA&amp;t=42s" aria-label="Kubernetes in the recording, at 0:42">0:42</a><span>Pods and ClusterIP services share one VPC with VMs, extended across multiple clusters that each keep their own control plane</span></li>
+<li><a href="../../../ovscon-2026/how-we-are-scaling-crusoe-cloud-using-ovn-interconnect-approach/">How we are scaling Crusoe cloud using OVN interconnect approach</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=430s" aria-label="Kubernetes in the recording, at 7:10">7:10</a><span>Chose its api-server and etcd with eight custom CRDs and label-selector watches because level-triggered controllers guarantee convergence</span></li>
+<li><a href="../../../ovscon-2026/one-shared-gateway-a-thousand-routers-scaling-arpndp-in-ovn-kubernetes/">One Shared Gateway, a Thousand Routers: Scaling ARP/NDP in OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AJynz_xjAzk&amp;t=1193s" aria-label="Kubernetes in the recording, at 19:53">19:53</a><span>Five hundred worker nodes sharing one L2 domain would multiply MAC-binding entries to 500,500 without the shared scope</span></li>
+<li><a href="../../../ovscon-2026/two-ovn-kubernetes-one-dpu/">Two OVN-Kubernetes, One DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LHXE4lkpM6s&amp;t=157s" aria-label="Kubernetes in the recording, at 2:37">2:37</a><span>Spans two clusters, host and DPU, each with its own API server, kubelet and ovn-kubernetes instance</span></li>
+<li><a href="../../../ovscon-2026/upgrading-network-control-plane-and-ovs-vswitchd-with-kernel-datapath-wi/">Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=1jyohj6dfvE&amp;t=771s" aria-label="Kubernetes in the recording, at 12:51">12:51</a><span>Runs vpc-agent and OVS; a separate DaemonSet pre-caches images on nodes because new containers may not start promptly</span></li>
+<li><a href="../../../ovscon-2026/teaching-ai-to-debug-ovn-layer-aware-troubleshooting-with-the-ovn-kubern/">Teaching AI to Debug OVN: Layer-Aware Troubleshooting with the ovn-kubernetes MCP Server</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ilGClp_4oqA&amp;t=427s" aria-label="Kubernetes in the recording, at 7:07">7:07</a><span>Its network policy was the top layer the agent checked first, before descending to OVN databases and the kernel</span></li>
+<li><a href="../../../ovscon-2026/death-by-kernel-locks-hyperscalers-road-to-dpdk/">Death by Kernel locks: Hyperscalers road to DPDK</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cB6hQSuaiVc&amp;t=512s" aria-label="Kubernetes in the recording, at 8:32">8:32</a><span>DPDK bridge rebinding made gateway nodes appear down, so a custom kubelet schedules OVS containers on dedicated nodes</span></li>
+</ul>
+
+<h2 id="ripe-93"><a href="../../ripe-93/">RIPE 93</a><a class="headerlink" href="#ripe-93" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-93/nothing-left-to-take-away/">Nothing left to take away</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="hacklu-2026"><a href="../../hacklu-2026/">hack.lu 2026</a><a class="headerlink" href="#hacklu-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2026/a-container-in-a-pod-is-not-a-security-boundary-lateral-movement-into-en/">A Container in a Pod Is Not a Security Boundary - Lateral Movement into Envoy Sidecars</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/ai-training-parallelism-from-a-network-engineers-point-of-view/">AI Training Parallelism, From a Network Engineer&#x27;s Point of View</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xk2yoQhWPnI&amp;t=1444s" aria-label="Kubernetes in the recording, at 24:04">24:04</a><span>Named with Slurm as a scheduler that should be given the fabric topology to place GPUs close together</span></li>
+<li><a href="../../../nanog-98/a-journey-of-accelerating-and-offloading-ovs-with-a-dpu/">A Journey of Accelerating and Offloading OVS with a DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3Pg7atxbx6U&amp;t=2637s" aria-label="Kubernetes in the recording, at 43:57">43:57</a><span>Named as the cloud environment where the centralized OVN controller approach is often deployed</span></li>
+<li><a href="../../../nanog-98/your-change-deserves-a-dress-rehearsal-digital-twins-from-production-sta/">Your Change Deserves a Dress Rehearsal: Digital Twins from Production State with Containerlab and OTG</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=633Z0dxvMzg&amp;t=1928s" aria-label="Kubernetes in the recording, at 32:08">32:08</a><span>Base for the Clabernetes approach that had problems with the link impairment feature, keeping the platform homegrown</span></li>
+</ul>
+
+<h2 id="pytorch-conference-2026"><a href="../../pytorch-2026/">PyTorch Conference 2026</a><a class="headerlink" href="#pytorch-conference-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../pytorch-2026/self-healing-pytorch-training-through-live-gpu-migration/">Self-Healing PyTorch Training Through Live GPU Migration</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FxfZrJ9wU48&amp;t=794s" aria-label="Kubernetes in the recording, at 13:14">13:14</a><span>A scheduler the failover plugin integrates with, alongside Slurm, to pull in replacement nodes for live migration</span></li>
+<li><a href="../../../pytorch-2026/crossing-the-divide-co-evolving-kubernetes-and-ray-for-the-ai-era/">Crossing the Divide: Co-Evolving Kubernetes and Ray for the AI Era</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=21JiuNY9_RY&amp;t=119s" aria-label="Kubernetes in the recording, at 1:59">1:59</a><span>Now hosts the majority of Ray runs worldwide; evolving from VM provisioning into a distributed operating system for AI</span></li>
+<li><a href="../../../pytorch-2026/guardrails-at-the-infrastructure-layer-sandboxing-and-governing-agentic/">Guardrails at the Infrastructure Layer: Sandboxing and governing Agentic AI in production</a> · <em>Core</em></li>
+<li><a href="../../../pytorch-2026/monarch-single-machine-devx-at-distributed-scale/">Monarch - Single-Machine DevX at Distributed Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=sg_9q7jjquw&amp;t=681s" aria-label="Kubernetes in the recording, at 11:21">11:21</a><span>Demo allocates four AWS hosts through a Kubernetes job spec and monarch apply, one of Monarch&#x27;s scheduler integrations</span></li>
+<li><a href="../../../pytorch-2026/who-owns-production-when-the-agent-does-the-fixing-governance-in-ai-assi/">Who Owns Production When the Agent Does the Fixing? Governance in AI-Assisted SRE</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=f1TgMHRos30&amp;t=932s" aria-label="Kubernetes in the recording, at 15:32">15:32</a><span>Example tool in a scaling policy: replica deltas above 20% or 500% cost require human approval</span></li>
+</ul>
+
+<h2 id="swinog-42"><a href="../../swinog-42/">SwiNOG #42</a><a class="headerlink" href="#swinog-42" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-42/the-cloud-native-advantage-intent-based-network-automation/">The Cloud-Native Advantage: Intent-based Network Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WmebR1Lf5lE&amp;t=239s" aria-label="Kubernetes in the recording, at 3:59">3:59</a><span>Its resource model, custom resources and operator control loops are the pattern SDC applies to network device configuration</span></li>
+<li><a href="../../../swinog-42/automating-target-discovery-in-the-gnmic-operator/">Automating Target Discovery in the gNMIc Operator</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=376s" aria-label="Kubernetes in the recording, at 6:16">6:16</a><span>Hosts the operator; a controller manages its custom resources and collector pods scale like any other pod</span></li>
+<li><a href="../../../swinog-42/the-accidental-platform-team-kubernetes-operators-at-swisscom/">The Accidental Platform Team: Kubernetes Operators at Swisscom</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7kWNTz5mPek&amp;t=17s" aria-label="Kubernetes in the recording, at 0:17">0:17</a><span>Hosts Swisscom&#x27;s 5G mobile core, about 2,000 network functions on 32 servers per core, with operators reconciling high-level network intents</span></li>
+</ul>
+
+<h2 id="ocp-global-summit-2026"><a href="../../ocp-2026/">OCP Global Summit 2026</a><a class="headerlink" href="#ocp-global-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2026/beyond-traditional-bgp-decoupling-route-distribution-for-large-scale-ai/">Beyond Traditional BGP: Decoupling Route Distribution for Large-Scale AI Clusters at Alibaba</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=1087s" aria-label="Kubernetes in the recording, at 18:07">18:07</a><span>Explicitly avoided for managing the 20-30 route-reflector containers because it was judged too heavy; plain Docker is used instead</span></li>
+<li><a href="../../../ocp-2026/clock-aligned-telemetry-for-ai-clusters-from-bmc-to-gpu-to-fleet/">Clock-Aligned Telemetry for AI Clusters: From BMC to GPU to Fleet</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=N_4_1orETrc&amp;t=174s" aria-label="Kubernetes in the recording, at 2:54">2:54</a><span>Provides scheduler placement evidence for jobs, one of six evidence lanes to correlate with GPU incidents</span></li>
+</ul>
+
+<h2 id="opi-summit-on-dpusipus-2026"><a href="../../opi-2026/">OPI Summit on DPUs/IPUs 2026</a><a class="headerlink" href="#opi-summit-on-dpusipus-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../opi-2026/from-platform-baseline-to-platform-handoff-automating-dpu-onboarding-wit/">From Platform Baseline to Platform Handoff: Automating DPU Onboarding with sZTP - Anssi Söderena, Fusionlayer, Inc</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QFNrSKinfYY&amp;t=485s" aria-label="Kubernetes in the recording, at 8:05">8:05</a><span>Scripts join the BlueField-3 to a running vanilla cluster as a worker; BIG-IP Next deployment continues from the control plane</span></li>
+<li><a href="../../../opi-2026/one-control-plane-many-dpuipus-sonic-dash-and-open-dse-powered-by-opi-se/">One Control Plane, Many DPU/IPUs: SONiC DASH and Open DSE Powered by OPI - Serey Kong, Intel Corporation &amp; Mounire El Houmaidi, BE-NET</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lekF_DDMKNA&amp;t=575s" aria-label="Kubernetes in the recording, at 9:35">9:35</a><span>Named as a next target for applying the same offload framework to pods, beyond the current VM-to-VM case</span></li>
+<li><a href="../../../opi-2026/reimagining-dpus-for-storage-control-and-end-to-end-confidential-ai-jite/">Reimagining DPUs for Storage Control and End-to-End Confidential AI - Jitendra Singh &amp; Anshuman Ghosh, Microsoft</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ydaEIXprp-Q&amp;t=1060s" aria-label="Kubernetes in the recording, at 17:40">17:40</a><span>Named as a place where comparable key services are already used, same pattern as the demo&#x27;s key broker</span></li>
+<li><a href="../../../opi-2026/feeding-the-ai-factory-the-role-of-dpuipus-in-ai-infrastructure-tina-tso/">Feeding the AI Factory: The Role of DPU/IPUs in AI Infrastructure - Tina Tsou, Board Chair, LF Edge; Rajalaxmi Angadi, Senior Engineering Manager, Intel &amp; Moderated by Paul Pindell, F5 Networks</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RMVzDWcRIZI&amp;t=1054s" aria-label="Kubernetes in the recording, at 17:34">17:34</a><span>Named only as the platform for F5&#x27;s BIG-IP Next, which with a DPU showed 2x GPU utilization gains</span></li>
+<li><a href="../../../opi-2026/kv-cache-in-the-agentic-era-the-five-forces-that-decide-where-the-cache/">KV Cache in the Agentic Era: The Five Forces that Decide Where the Cache Lives, and What a DPU Can Do About It - Jigar Kuverji Savla, Tensordyne</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=noXNOdN-rsA&amp;t=1079s" aria-label="Kubernetes in the recording, at 17:59">17:59</a><span>Freed HBM only pays off if replicas gain more accelerator value and deliver more tokens per dollar</span></li>
+<li><a href="../../../opi-2026/how-open-hardware-access-builds-the-next-generation-of-infrastructure-en/">How Open Hardware Access Builds the Next Generation of Infrastructure Engineers - Sam Dasilva, Red Hat</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=642s" aria-label="Kubernetes in the recording, at 10:42">10:42</a><span>The operator was decoupled from OpenShift to run on vanilla clusters, including ones not using OVN-Kubernetes</span></li>
+</ul>
+
+<h2 id="ai-engineer-new-york-2026"><a href="../../aiengineer-nyc-2026/">AI Engineer New York 2026</a><a class="headerlink" href="#ai-engineer-new-york-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-nyc-2026/great-agents-start-with-great-infrastructure/">Great Agents Start with Great Infrastructure</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_0SQh8a1Osk&amp;t=957s" aria-label="Kubernetes in the recording, at 15:57">15:57</a><span>Credited with turning servers into homogeneous templates that scale and self-heal, the cattle stage where most agent deployments are today</span></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/kubernetes-for-network-engineers/">Kubernetes for Network Engineers</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=0s" aria-label="Kubernetes in the recording, at 0:00">0:00</a><span>Bottom-up tour of its networking: pods with disposable IPs, Services, namespaces, pod and service CIDRs, then CNI plugins</span></li>
+</ul>
+
+<h2 id="chnug-4"><a href="../../chnug-4/">CHNUG #4</a><a class="headerlink" href="#chnug-4" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-4/network-monitoring-with-the-gnmic-operator/">Network Monitoring with the gNMIc Operator</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tq85WB6UK7c&amp;t=267s" aria-label="Kubernetes in the recording, at 4:27">4:27</a><span>Supplies the declarative YAML configuration, high availability and automatic reconciliation the operator relies on</span></li>
+<li><a href="../../../chnug-4/ddi-managing-ip-allocation-with-an-open-source-ddi/">DDI: Managing IP Allocation with an Open-Source DDI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=249s" aria-label="Kubernetes in the recording, at 4:09">4:09</a><span>Named as a dependency risk that hardware DDI appliances avoid: DNS keeps working when the cluster or its quorum fails</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/srv6-workshop/">SRv6 Workshop</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=VWlH9D7FSCU&amp;t=7858s" aria-label="Kubernetes in the recording, at 2:10:58">2:10:58</a><span>Named with OVN as a target for replacing VXLAN-style encapsulation in hyperconverged deployments</span></li>
+<li><a href="../../../netdev-0x1a/macsec-protected-rdma-on-dpus-from-linux-netdev-state-to-workload-schedu/">MACsec-Protected RDMA on DPUs: From Linux Netdev State to Workload Scheduling</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uetdaP9m11s&amp;t=873s" aria-label="Kubernetes in the recording, at 14:33">14:33</a><span>Pods request MACsec-protected RDMA through DRA resource claims, and the scheduler pins them to nodes advertising both capabilities</span></li>
+<li><a href="../../../netdev-0x1a/thrice-the-charm-an-skb-extension-for-bpf-metadata/">Thrice the charm: an skb extension for BPF metadata</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ot2K4-PFQDc&amp;t=1997s" aria-label="Kubernetes in the recording, at 33:17">33:17</a><span>You don&#x27;t control every loaded BPF program there, so letting metadata persist across network namespaces is a problem</span></li>
+<li><a href="../../../netdev-0x1a/dpu-offloaded-tls-termination-and-session-routing-for-stateful-mcp-traff/">DPU-Offloaded TLS Termination and Session Routing for Stateful MCP Traffic</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=841s" aria-label="Kubernetes in the recording, at 14:01">14:01</a><span>Schedules MCP servers and the proxy onto matching host and DPU pairs via node selectors, fixing wrong card placement</span></li>
+<li><a href="../../../netdev-0x1a/networking-headless-cxl-devices-for-ai-memory-services/">Networking Headless CXL Devices for AI Memory Services</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JaqEdCahElA&amp;t=451s" aria-label="Kubernetes in the recording, at 7:31">7:31</a><span>Every service needs a reachable IP, so a host proxy pod gives the CXL device cluster identity with hardware-aware scheduling</span></li>
+</ul>
+
+<h2 id="ai-engineer-worlds-fair-2026"><a href="../../aiengineer-worldsfair-2026/">AI Engineer World's Fair 2026</a><a class="headerlink" href="#ai-engineer-worlds-fair-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-worldsfair-2026/kv-cache-aware-routing-and-pd-disaggregation-on-kubernetes-the-parts-pub/">KV Cache-Aware Routing and P/D Disaggregation on Kubernetes: The Parts Public Benchmarks Don&#x27;t Show</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YXowceUKYJI&amp;t=845s" aria-label="Kubernetes in the recording, at 14:05">14:05</a><span>Default scheduling of the aggregated baseline was compared against llm-d&#x27;s KV-cache-aware routing across concurrency levels</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/fault-tolerant-training-at-scale-making-hardware-failures-a-non-event/">Fault-Tolerant Training at Scale: Making Hardware Failures a Non-Event</a> · <em>Core</em></li>
+<li><a href="../../../aiengineer-worldsfair-2026/kubernetes-is-not-your-sandbox/">Kubernetes Is Not Your Sandbox</a> · <em>Core</em></li>
+<li><a href="../../../aiengineer-worldsfair-2026/sandboxes-arent-optional-runtime-isolation-patterns-for-coding-agents-at/">Sandboxes Aren&#x27;t Optional: Runtime Isolation Patterns for Coding Agents at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=iH_wV8BbS24&amp;t=599s" aria-label="Kubernetes in the recording, at 9:59">9:59</a><span>Most robust strategy: one pod per agent session, cloud-scale agent counts, cron and HTTP event triggers, fresh environment every run</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/from-fork-to-fleet-designing-an-agent-sandbox-cloud-pt-1/">From fork() to Fleet: Designing an Agent Sandbox Cloud Pt 1</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OqM67QG_Ikk&amp;t=2486s" aria-label="Kubernetes in the recording, at 41:26">41:26</a><span>Named only to be skipped: the orchestration section deliberately avoids it in this first-principles talk</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/operating-distributed-inference-systems-at-scale/">Operating Distributed Inference Systems at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7c9FSUVcXR0&amp;t=1040s" aria-label="Kubernetes in the recording, at 17:20">17:20</a><span>The control plane that absorbed VM-era scheduling; inference routing, batching and caching are now converging into an equivalent layer</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/are-llm-performance-benchmarks-reliable/">Are LLM Performance Benchmarks Reliable?</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l1-D89bAuOA&amp;t=532s" aria-label="Kubernetes in the recording, at 8:52">8:52</a><span>Inference Perf spun out of its serving working group; a simple service fronting eight model replicas was the baseline</span></li>
+</ul>
+
+<h2 id="scale-systems-reliability-2026"><a href="../../atscale-systems-reliability-2026/">@Scale: Systems &amp; Reliability 2026</a><a class="headerlink" href="#scale-systems-reliability-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../atscale-systems-reliability-2026/our-journey-to-safely-unleash-agents-at-meta-scale/">Our Journey to Safely Unleash Agents at Meta Scale</a> · <em>Core</em></li>
+<li><a href="../../../atscale-systems-reliability-2026/the-agentic-infrastructure-gap-in-distribution-languages-make-it-a-codin/">The Agentic Infrastructure Gap: In-Distribution Languages Make It a Coding Problem</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=P4PpoTH9ADc&amp;t=199s" aria-label="Kubernetes in the recording, at 3:19">3:19</a><span>Named as the config era&#x27;s YAML dialect, more text than code; the demo&#x27;s RL training cluster also runs on it</span></li>
+<li><a href="../../../atscale-systems-reliability-2026/experience-productionizing-and-operating-gb200-clusters/">Experience Productionizing and Operating GB200 clusters</a> · <em>Core</em></li>
+<li><a href="../../../atscale-systems-reliability-2026/securing-production-debugging-at-hyperscale/">Securing Production Debugging at Hyperscale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UAs6-gNzFks&amp;t=290s" aria-label="Kubernetes in the recording, at 4:50">4:50</a><span>Cosmic hosts M365 workloads on 12,000 clusters with hundreds of thousands of nodes, which engineers debug without standing access</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/why-gpus-are-awful-to-virtualize/">(Why) GPUs are awful (to virtualize)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oWQ01D2VZz0&amp;t=934s" aria-label="Kubernetes in the recording, at 15:34">15:34</a><span>A driver update on the Kubernetes side crashed all GPUs at once instead of a single one</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/network-operations-automation-at-de-cix/">Network Operations Automation at DE-CIX</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=k1TMAgNROh8&amp;t=748s" aria-label="Kubernetes in the recording, at 12:28">12:28</a><span>Runs all NetOps cron jobs and web services, with 500+ executions per day in a locked-down cluster</span></li>
+</ul>
+
+<h2 id="tnc26-geant-research-networking-conference"><a href="../../tnc-2026/">TNC26 (GÉANT research networking conference)</a><a class="headerlink" href="#tnc26-geant-research-networking-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../tnc-2026/distributed-active-network-monitoring-with-nmaas-insights-from-an-nren-p/">Distributed Active Network Monitoring with nmaas – Insights from an NREN production deployment</a> · <em>Core</em></li>
+<li><a href="../../../tnc-2026/exploring-nmaas-platform-use-cases-beyond-network-and-service-monitoring/">Exploring nmaas Platform Use Cases – Beyond network and service monitoring (Plugged-in)</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="cisco-live-us-2026-las-vegas"><a href="../../ciscolive-us-2026/">Cisco Live US 2026 (Las Vegas)</a><a class="headerlink" href="#cisco-live-us-2026-las-vegas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-us-2026/beyond-the-switch-port-exploring-the-world-of-host-networking-brknwt-262/">Beyond the (Switch)-Port: Exploring the World of Host Networking - BRKNWT-2620</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2026/life-of-a-packet-in-kubernetes-a-network-engineers-guide-brkcld-3734/">Life of a Packet in Kubernetes: A Network Engineer&#x27;s Guide - BRKCLD-3734</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2026/unifying-kubernetes-and-the-data-center-isovalent-private-networks-over/">Unifying Kubernetes and the Data Center: Isovalent Private Networks over EVPN/VXLAN - BRKDCN-3668</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2026/ai-gave-every-attacker-a-kubernetes-playbook-isovalent-takes-it-away-pso/">AI Gave Every Attacker a Kubernetes Playbook. Isovalent Takes It Away - PSOSEC-2345</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/migrating-from-bespoke-hardware-to-an-open-load-balancing-for-kubernetes/">Migrating From Bespoke Hardware To An Open Load Balancing For Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=1310s" aria-label="Kubernetes in the recording, at 21:50">21:50</a><span>Service type LoadBalancer strictly dictates which ports open, and kube-proxy auto-sizes conntrack limits from CPU count</span></li>
+<li><a href="../../../nanog-97/paraglider-streamlining-cloud-networking/">Paraglider: Streamlining Cloud Networking</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WCwhY4D3eKA&amp;t=2100s" aria-label="Kubernetes in the recording, at 35:00">35:00</a><span>Supported as a resource but treated as plain compute nodes, with integration into its networking stack a future goal</span></li>
+<li><a href="../../../nanog-97/the-hidden-costs-of-ssh-at-scale-remote-presentation/">The Hidden Costs of SSH at Scale (Remote Presentation)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1142s" aria-label="Kubernetes in the recording, at 19:02">19:02</a><span>Also named as a place you can run the NAAS proxy, alongside Docker Compose</span></li>
+</ul>
+
+<h2 id="chnug-3"><a href="../../chnug-3/">CHNUG #3</a><a class="headerlink" href="#chnug-3" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-3/change-with-confidence-containerlab-at-proton/">Change with Confidence: Containerlab at Proton</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RtJqWRYKf88&amp;t=1519s" aria-label="Kubernetes in the recording, at 25:19">25:19</a><span>Named as the cluster where Clabernetes spreads containerlab topologies across many machines</span></li>
+</ul>
+
+<h2 id="lacnic-45"><a href="../../lacnic-45/">LACNIC 45</a><a class="headerlink" href="#lacnic-45" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-45/automating-technical-support-at-isps-using-ai-agents-and-tr-369-usp/">Automating Technical Support at ISPs Using AI Agents and TR-369 (USP)</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vwqoQCrLgFk&amp;t=1032s" aria-label="Kubernetes in the recording, at 17:12">17:12</a><span>Mentioned alongside Docker as a deployment target for the n8n automation platform in public clouds</span></li>
+</ul>
+
+<h2 id="nsdi-26"><a href="../../nsdi-2026/">NSDI '26</a><a class="headerlink" href="#nsdi-26" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2026/hybridmesh-a-hardware-software-hybrid-approach-for-accelerating-service/">HybridMesh: A Hardware-software Hybrid Approach for Accelerating Service Mesh Ingress</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yri05pdgdMw&amp;t=268s" aria-label="Kubernetes in the recording, at 4:28">4:28</a><span>Testbed where one URI-routing policy through the gateway already halved throughput and doubled latency</span></li>
+</ul>
+
+<h2 id="arin-57-public-policy-and-members-meeting"><a href="../../arin-57/">ARIN 57 Public Policy and Members Meeting</a><a class="headerlink" href="#arin-57-public-policy-and-members-meeting" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../arin-57/engineering-update/">Engineering Update</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HGTbhKYk_0g&amp;t=1057s" aria-label="Kubernetes in the recording, at 17:37">17:37</a><span>ARIN migrated its public-facing services to Kubernetes alongside its data center move, which also enabled bringing ARIN Online into SOC 2 scope</span></li>
+</ul>
+
+<h2 id="ai-engineer-europe-2026"><a href="../../aiengineer-europe-2026/">AI Engineer Europe 2026</a><a class="headerlink" href="#ai-engineer-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-europe-2026/scaling-agents-on-kubernetes-with-acpx-and-acp/">Scaling Agents on Kubernetes with acpx and ACP</a> · <em>Core</em></li>
+<li><a href="../../../aiengineer-europe-2026/lobster-trap-openclaw-in-containers-from-local-to-k8s-and-back/">Lobster Trap: OpenClaw in Containers from Local to K8s and Back</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="mcp-dev-summit-north-america-2026"><a href="../../mcpdevsummit-na-2026/">MCP Dev Summit North America 2026</a><a class="headerlink" href="#mcp-dev-summit-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../mcpdevsummit-na-2026/kubernetes-native-agent-discovery-a-unified-registry-for-mcp-servers-and/">Kubernetes-Native Agent Discovery: A Unified Registry for MCP Servers and Skills - Carlos Santana, AWS</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nznog-2026"><a href="../../nznog-2026/">NZNOG 2026</a><a class="headerlink" href="#nznog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2026/the-evolution-of-network-configuration-management/">The Evolution of Network Configuration Management</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qzUslAh9M8&amp;t=18457s" aria-label="Kubernetes in the recording, at 5:07:37">5:07:37</a><span>Example of declarative operation via the operator pattern, but lacks the atomic commits and rollback networks expect</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/multi-network-step-by-step-enabling-sr-iov-support-from-kubernetes-netwo/">Multi-Network Step-by-Step: Enabling SR-IOV Support From Kubernetes Network (DRA) Drivers</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vINwfpvvpKI&amp;t=300s" aria-label="Kubernetes in the recording, at 5:00">5:00</a><span>Its multi-network subproject builds first-class multi-network support on DRA, with KEPs for consumable capacity, partitionable devices and a proposed shared-capacity KEP 5941</span></li>
+<li><a href="../../../kubecon-eu-2026/kubernetes-network-driver-unpacked-modularity-trade-offs-and-the-road-ah/">Kubernetes Network Driver Unpacked: Modularity, Trade-offs and the Road Ahead</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xJ9R7NNZMyQ&amp;t=4s" aria-label="Kubernetes in the recording, at 0:04">0:04</a><span>Its DRA framework moves network allocation into the scheduler, making placement NUMA/PCI-topology-aware and exposing devices as extended resources</span></li>
+<li><a href="../../../kubecon-eu-2026/the-latest-in-gpu-tpu-nic-and-other-device-support-wg-device-management/">The Latest in GPU, TPU, NIC and Other Device Support — WG Device Management</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=82s" aria-label="Kubernetes in the recording, at 1:22">1:22</a><span>DRA is GA since 1.34; 1.36 brings partitionable devices to beta, and DRA pod preemption is targeted for 1.37</span></li>
+<li><a href="../../../kubecon-eu-2026/bridging-islands-evpn-overlays-for-multi-cluster-kubevirt/">Bridging Islands: EVPN Overlays for Multi-Cluster KubeVirt</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=P0V_IiI3Qh4&amp;t=651s" aria-label="Kubernetes in the recording, at 10:51">10:51</a><span>Users throw YAML at the cluster to express intent, which generates the FRR, VRF and VXLAN configuration</span></li>
+<li><a href="../../../kubecon-eu-2026/making-topology-aware-scheduling-practical-for-ai-workloads-from-discove/">Making Topology-Aware Scheduling Practical for AI Workloads: From Discovery to Simulation at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jj8DNLA5hYc&amp;t=344s" aria-label="Kubernetes in the recording, at 5:44">5:44</a><span>Native scheduler with node labels and pod affinity fails for AI: manual labeling, topology drift, flat view, no gang scheduling</span></li>
+<li><a href="../../../kubecon-eu-2026/navigating-the-gateway-api-maze-40-implementations-55-features-and-a-pat/">Navigating the Gateway API Maze: 40+ Implementations, 55+ Features, and a Path to Portability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aBoqH0wf4Yk&amp;t=168s" aria-label="Kubernetes in the recording, at 2:48">2:48</a><span>Ingress is its stable, frozen core API; Gateway API is developed outside it and its CRDs don&#x27;t ship with clusters</span></li>
+<li><a href="../../../kubecon-eu-2026/when-dns-blinks-scaling-and-hardening-coredns-in-critical-cloud-infrastr/">When DNS Blinks: Scaling and Hardening CoreDNS in Critical Cloud Infrastructure</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9UIPskZ07dY&amp;t=98s" aria-label="Kubernetes in the recording, at 1:38">1:38</a><span>CoreDNS has been its default DNS since 2017; talk recommends replacing node-proportional CoreDNS autoscaling with CPU-based scaling</span></li>
+<li><a href="../../../kubecon-eu-2026/smart-routing-at-scale-how-spotifys-xds-control-plane-cut-75-of-cross-zo/">Smart Routing at Scale: How Spotify&#x27;s xDS Control Plane Cut 75% of Cross-Zone Traffic</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oFdW1yAoaHc&amp;t=885s" aria-label="Kubernetes in the recording, at 14:45">14:45</a><span>Its API supplies endpoint slices to the control plane; an HPA scale-up into a small zone triggered the overload incident</span></li>
+<li><a href="../../../kubecon-eu-2026/from-nlb-sprawl-to-mesh-efficiency-how-skyscanner-handles-60m-requests-p/">From NLB Sprawl to Mesh Efficiency: How Skyscanner Handles 60M Requests Per Minute With Istio</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2ZvvGdHfknM&amp;t=148s" aria-label="Kubernetes in the recording, at 2:28">2:28</a><span>Runs 24 production clusters across four AWS regions, serving about 600 services and 35,000 pods at 60M requests per minute</span></li>
+<li><a href="../../../kubecon-eu-2026/wit-happens-exploring-the-latest-evolution-of-the-spiffe-and-wimse-workl/">WIT Happens: Exploring the Latest Evolution of the SPIFFE and WIMSE Workload Identity Standards</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bwCYG6NWh44&amp;t=974s" aria-label="Kubernetes in the recording, at 16:14">16:14</a><span>Its service account tokens are bearer tokens that remain usable once stolen, helping motivate the key-bound WIT</span></li>
+<li><a href="../../../kubecon-eu-2026/from-static-tokens-to-attestation-the-evolution-of-secure-node-joining/">From Static Tokens to Attestation: The Evolution of Secure Node Joining</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MIO3tDk0GnI&amp;t=729s" aria-label="Kubernetes in the recording, at 12:09">12:09</a><span>Its join token was a convenience that is not secure enough across clouds, and the project has no attestation standard</span></li>
+<li><a href="../../../kubecon-eu-2026/sig-network-the-state-of-networking-for-ai-on-kubernetes/">SIG Network: The State of Networking for AI on Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=DO1PVnly9cU&amp;t=79s" aria-label="Kubernetes in the recording, at 1:19">1:19</a><span>SIG Network maintains its networking components and APIs to keep it a tier-one platform for AI workloads</span></li>
+<li><a href="../../../kubecon-eu-2026/spiffe-meets-oauth-federated-identity-for-cloud-native-workloads/">SPIFFE Meets OAuth: Federated Identity for Cloud Native Workloads</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qVWLU2sLnw&amp;t=118s" aria-label="Kubernetes in the recording, at 1:58">1:58</a><span>Modern applications span multiple clusters, each acting as its own trust domain; the demo runs two of them</span></li>
+<li><a href="../../../kubecon-eu-2026/when-an-agent-acts-on-your-behalf-who-holds-the-keys/">When an Agent Acts on Your Behalf, Who Holds the Keys?</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1473s" aria-label="Kubernetes in the recording, at 24:33">24:33</a><span>SPIRE interrogates the kubelet for attestation attributes; long-lived API keys would otherwise sit in its secrets</span></li>
+<li><a href="../../../kubecon-eu-2026/let-your-network-speak/">Let Your Network Speak!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PHLfqvgaYq4&amp;t=523s" aria-label="Kubernetes in the recording, at 8:43">8:43</a><span>Its NetworkPolicy API isolates pods; the newer cluster-scoped AdminNetworkPolicy adds admin rules namespace owners may not even know exist</span></li>
+<li><a href="../../../kubecon-eu-2026/evolving-baremetal-as-a-service-secure-multi-cluster-networking-and-serv/">Evolving Baremetal-as-a-Service: Secure Multi-Cluster Networking and Service Identity Automation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MgerB2Tl0MQ&amp;t=951s" aria-label="Kubernetes in the recording, at 15:51">15:51</a><span>Hosts the entire control plane; custom controllers reconcile per-rack compute managers, cutting deployment from two hours to ten minutes</span></li>
+<li><a href="../../../kubecon-eu-2026/kubevirt-on-gb200-virtualizing-a-rack-scale-supercomputer/">KubeVirt on GB200: Virtualizing a Rack-Scale Supercomputer</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jtnRFgu4tdI&amp;t=716s" aria-label="Kubernetes in the recording, at 11:56">11:56</a><span>Its Topology Manager stalls enumerating 2^34 NUMA-node combinations on GB200, burning kubelet CPU so pods stay pending</span></li>
+<li><a href="../../../kubecon-eu-2026/virtualizing-large-scale-gpu-cluster-for-sovereign-ai-petasus-ai-cloud-j/">Virtualizing Large Scale GPU Cluster for Sovereign AI: Petasus AI Cloud Journey with Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=m1buNUEmXTg&amp;t=492s" aria-label="Kubernetes in the recording, at 8:12">8:12</a><span>Orchestrates KubeVirt virtual machines like containers, extended with CRDs and a custom operator that automates GPU cluster setup</span></li>
+<li><a href="../../../kubecon-eu-2026/why-is-it-so-hard-to-run-a-5g-core-on-kubernetes-and-what-needs-to-chang/">Why Is It So Hard to Run a 5G Core on Kubernetes — And What Needs to Change for 6G</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=duYk-FjcKAg&amp;t=1480s" aria-label="Kubernetes in the recording, at 24:40">24:40</a><span>The platform is capable and maturing; telco designs bypass its IPAM, networking, services and self-healing instead of using them</span></li>
+<li><a href="../../../kubecon-eu-2026/beyond-the-edge-cloud-native-application-management-under-extreme-networ/">Beyond the Edge: Cloud Native Application Management Under Extreme Network Conditions</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9YjpYZVz6_4&amp;t=568s" aria-label="Kubernetes in the recording, at 9:28">9:28</a><span>Chosen as the cluster software for satellites and rovers, but tightly coupled components expecting timely heartbeats prevent clusters spanning planets</span></li>
+<li><a href="../../../kubecon-eu-2026/keeping-the-cloud-afloat-with-deterministic-simulation-testing/">Keeping the Cloud Afloat with Deterministic Simulation Testing</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qgCpdb2sbh8&amp;t=81s" aria-label="Kubernetes in the recording, at 1:21">1:21</a><span>etcd is its source of truth, so etcd&#x27;s correctness is called the critical foundation of the cloud native ecosystem</span></li>
+</ul>
+
+<h2 id="gtc-2026"><a href="../../gtc-2026/">GTC 2026</a><a class="headerlink" href="#gtc-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../gtc-2026/building-sovereign-ai-scaling-100b-model-training-on-nvidia-blackwell-in/">Building Sovereign AI: Scaling 100B+ Model Training on NVIDIA Blackwell Infrastructure (Presented by Lablup, Inc.)</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=INlnVX4IDFY&amp;t=158s" aria-label="Kubernetes in the recording, at 2:38">2:38</a><span>Entire GPU cluster ran on it as a virtual cluster solution, keeping the same API while using VMs underneath</span></li>
+<li><a href="../../../gtc-2026/build-a-software-defined-multi-tenant-nvlinked-cluster/">Build a Software-Defined Multi-Tenant NVLinked Cluster</a> · <em>Core</em></li>
+<li><a href="../../../gtc-2026/solve-the-day-1-challenge-of-landing-llm-inference-in-enterprise/">Solve the Day 1 Challenge of Landing LLM Inference in Enterprise</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="cisco-live-europe-2026-amsterdam"><a href="../../ciscolive-eu-2026/">Cisco Live Europe 2026 (Amsterdam)</a><a class="headerlink" href="#cisco-live-europe-2026-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-eu-2026/life-of-a-packet-in-kubernetes-a-network-engineers-guide-brkcld-3734/">Life of a Packet in Kubernetes: A Network Engineer&#x27;s Guide - BRKCLD-3734</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="cfgmgmtcamp-ghent-2026"><a href="../../cfgmgmtcamp-2026/">CfgMgmtCamp Ghent 2026</a><a class="headerlink" href="#cfgmgmtcamp-ghent-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../cfgmgmtcamp-2026/inspecting-your-kubernetes-cluster-with-ebpf-and-inspektor-gadget/">Inspecting your Kubernetes cluster with eBPF and Inspektor Gadget</a> · <em>Core</em></li>
+<li><a href="../../../cfgmgmtcamp-2026/crowdsec-and-mikrotik-integration/">Crowdsec and Mikrotik integration</a> · <em>Adjacent</em></li>
+<li><a href="../../../cfgmgmtcamp-2026/the-day-two-problem-examining-decades-of-infrastructure-automation-evolu/">The Day Two Problem: Examining Decades of Infrastructure Automation Evolution</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WUanIbx8HE0&amp;t=136s" aria-label="Kubernetes in the recording, at 2:16">2:16</a><span>This far into its journey people still edit YAML directly, though its creators expected YAML to disappear quickly</span></li>
+</ul>
+
+<h2 id="fosdem-2026"><a href="../../fosdem-2026/">FOSDEM 2026</a><a class="headerlink" href="#fosdem-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../fosdem-2026/openperouter-turning-your-kubernetes-nodes-into-a-provide-edge-router/">OpenPERouter: Turning Your Kubernetes Nodes into a Provide Edge Router</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/weaving-the-fabric-evpn-overlays-for-multi-cluster-kubevirt-deployments/">Weaving the Fabric: EVPN overlays for multi-cluster KubeVirt deployments</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/building-cloud-infrastructure-for-ai/">Building Cloud Infrastructure for AI</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/going-full-ipv6-in-kubernetes-no-limits-just-128-bits/">Going full IPv6 in Kubernetes: No limits, just 128 bits!</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="aws-reinvent-2025"><a href="../../reinvent-2025/">AWS re:Invent 2025</a><a class="headerlink" href="#aws-reinvent-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2025/deep-dive-the-evolution-of-aws-load-balancing-and-new-capabilities/">Deep dive: The evolution of AWS load balancing and new capabilities</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=1793s" aria-label="Kubernetes in the recording, at 29:53">29:53</a><span>EKS pods are fronted by ALB ingress or NLB direct-to-pod IP targets, all set through Kubernetes configuration</span></li>
+<li><a href="../../../reinvent-2025/under-the-hood-architecting-amazon-eks-for-scale-and-performance/">Under the hood: Architecting Amazon EKS for scale and performance</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eFrSL5efkk0&amp;t=1587s" aria-label="Kubernetes in the recording, at 26:27">26:27</a><span>EKS runs single clusters of 100,000 nodes and 8 million pods without changing core Kubernetes semantics</span></li>
+<li><a href="../../../reinvent-2025/networking-and-observability-strategies-for-kubernetes/">Networking and observability strategies for Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=37s" aria-label="Kubernetes in the recording, at 0:37">0:37</a><span>The environment the whole session targets: multi-tenant clusters where teams otherwise bounce between overly permissive and overly restrictive policies</span></li>
+<li><a href="../../../reinvent-2025/generative-and-agentic-ai-on-amazon-eks/">Generative and Agentic AI on Amazon EKS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2T4aYAoDOkk&amp;t=212s" aria-label="Kubernetes in the recording, at 3:32">3:32</a><span>Chosen for AI workloads for infrastructure control, portability across clouds and on-prem, and as one platform for all workloads</span></li>
+<li><a href="../../../reinvent-2025/sagemaker-hyperpod-checkpointless-elastic-training-for-ai-models/">SageMaker HyperPod: Checkpointless &amp; elastic training for AI models</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=r9J10L2K0F4&amp;t=1082s" aria-label="Kubernetes in the recording, at 18:02">18:02</a><span>Elastic training jobs launch via the kubectl command or the HyperPod CLI once minimum and maximum node counts are set</span></li>
+<li><a href="../../../reinvent-2025/accelerate-ai-workloads-with-ultraservers-on-amazon-sagemaker-hyperpod/">Accelerate AI workloads with UltraServers on Amazon SageMaker HyperPod</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4LR7wkddw1o&amp;t=1998s" aria-label="Kubernetes in the recording, at 33:18">33:18</a><span>Orchestrates HyperPod clusters on Amazon EKS, while the HyperPod CLI hides it so users can submit training jobs without expertise</span></li>
+<li><a href="../../../reinvent-2025/scaling-foundation-model-inference-on-amazon-sagemaker-ai/">Scaling foundation model inference on Amazon SageMaker AI</a> · <em>Core</em></li>
+<li><a href="../../../reinvent-2025/amazon-eks-auto-mode-evolving-kubernetes-ops-to-enable-innovation/">Amazon EKS Auto Mode: Evolving Kubernetes ops to enable innovation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=335s" aria-label="Kubernetes in the recording, at 5:35">5:35</a><span>Its cluster operations are what Auto Mode automates; 93% of surveyed organizations run it in production or are evaluating it</span></li>
+<li><a href="../../../reinvent-2025/state-of-the-art-aws-data-protection-in-2025-ft-vanguard/">State of the Art: AWS data protection in 2025 (ft. Vanguard)</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MMdXKVcSH-o&amp;t=549s" aria-label="Kubernetes in the recording, at 9:09">9:09</a><span>Cited as a driver of Private CA integrations because every cluster and node needs its own PKI identity certificate</span></li>
+</ul>
+
+<h2 id="acm-conext-2025"><a href="../../conext-2025/">ACM CoNEXT 2025</a><a class="headerlink" href="#acm-conext-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../conext-2025/demystifying-performance-of-ebpf-network-applications/">Demystifying Performance of eBPF Network Applications</a> · <em>Core</em></li>
+<li><a href="../../../conext-2025/inside-job-defending-kubernetes-clusters-against-network-misconfiguratio/">Inside Job: Defending Kubernetes Clusters Against Network Misconfigurations</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="autocon-4-austin"><a href="../../autocon-4/">AutoCon 4 (Austin)</a><a class="headerlink" href="#autocon-4-austin" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-4/kubernetes-network-emulation-a-standard-interface-to-design-and-validate/">Kubernetes Network Emulation, a standard interface to design and validate networks</a> · <em>Core</em></li>
+<li><a href="../../../autocon-4/overhauling-data-center-network-automation-intels-data-centric-journey/">Overhauling Data Center Network Automation: Intel&#x27;s Data-Centric Journey</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wl1STXalmEQ&amp;t=702s" aria-label="Kubernetes in the recording, at 11:42">11:42</a><span>Intel&#x27;s internal CaaS provides self-service Kubernetes hosting for Nautobot, scaling jobs by adding worker containers</span></li>
+<li><a href="../../../autocon-4/esnets-new-micro-service-based-discovery-service/">ESnet&#x27;s new Micro-Service based Discovery Service</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1164s" aria-label="Kubernetes in the recording, at 19:24">19:24</a><span>Hosts the microservices on two production clusters, one opened to the management network, plus a new staging cluster</span></li>
+<li><a href="../../../autocon-4/scaling-network-operations-with-modular-ansible-a-multi-environment-auto/">Scaling Network Operations with Modular Ansible: A Multi-Environment Automation Framework</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mVq5bdkiskg&amp;t=2691s" aria-label="Kubernetes in the recording, at 44:51">44:51</a><span>Speaker had to learn it to install AWX as its instructions require, finding that painful as a non-sysadmin</span></li>
+<li><a href="../../../autocon-4/the-secret-to-network-config-security-compliance-at-scale/">The Secret to Network Config &amp; Security Compliance at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nSlSDb8B2Ks&amp;t=946s" aria-label="Kubernetes in the recording, at 15:46">15:46</a><span>Cited as the ecosystem where the policy compliance engine is commonly used</span></li>
+<li><a href="../../../autocon-4/is-mcp-just-an-api-abstraction/">Is MCP just an API Abstraction?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-SKWJhKseEE&amp;t=2677s" aria-label="Kubernetes in the recording, at 44:37">44:37</a><span>Predicted home for private MCP servers in enterprise data centers, clustered the same way things are architected today</span></li>
+<li><a href="../../../autocon-4/bridging-infrastructure-and-data/">Bridging Infrastructure and Data</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eU6-fYqch8Y&amp;t=428s" aria-label="Kubernetes in the recording, at 7:08">7:08</a><span>Its Terraform provider was studied as a dynamic, modern example but didn&#x27;t help solve the dynamic-schema problem</span></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/multiple-nics-as-encapsulation-endpoints-for-large-scale-gpu-cloud/">Multiple NICs as Encapsulation Endpoints for Large Scale GPU Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fis9WHQ6IiY&amp;t=202s" aria-label="Kubernetes in the recording, at 3:22">3:22</a><span>Service networking, including NAT and load balancing, is hardware-offloaded because pods always receive switchdev SR-IOV VFs</span></li>
+<li><a href="../../../ovscon-2025/the-bgp-fork-in-the-road-a-tale-of-two-implementations/">The BGP Fork in the Road: A Tale of Two Implementations</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2kYhodVu6bM&amp;t=27s" aria-label="Kubernetes in the recording, at 0:27">0:27</a><span>Its pods and user-defined networks are advertised to and imported from provider networks via the RouteAdvertisements custom resource</span></li>
+<li><a href="../../../ovscon-2025/you-want-to-upgrade-what-a-field-guide-to-risky-network-changes/">You Want to Upgrade WHAT? A Field Guide to Risky Network Changes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=545s" aria-label="Kubernetes in the recording, at 9:05">9:05</a><span>Its rolling node upgrade, draining and rebooting one node at a time, provided the disruption-free window to rewire the topology</span></li>
+<li><a href="../../../ovscon-2025/a-nightmare-on-kube-street-slicing-kubernetes-networks-like-freddy-krueg/">A Nightmare on Kube Street: Slicing Kubernetes Networks like Freddy Krueger</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HvmjDHWJheY&amp;t=381s" aria-label="Kubernetes in the recording, at 6:21">6:21</a><span>Using OVS and OVN underneath lets features like VPCs be assembled from logical building blocks</span></li>
+<li><a href="../../../ovscon-2025/ovn-kubernetes-meets-dpus-enabling-service-function-chaining-and-shared/">OVN-Kubernetes Meets DPUs: Enabling Service Function Chaining and Shared OVN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Ssm4DqJ8awc&amp;t=920s" aria-label="Kubernetes in the recording, at 15:20">15:20</a><span>Runs on the host and as a second cluster across the DPUs, each DPU acting as its own node</span></li>
+<li><a href="../../../ovscon-2025/baremetal-network-isolation-for-cloud-providers-with-ovn-on-dpus/">Baremetal network isolation for cloud providers with OVN on DPUs</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=214s" aria-label="Kubernetes in the recording, at 3:34">3:34</a><span>A cluster of DPUs hosts CRDs (DPUVPC, DPUVirtualNetwork, DPUServiceInterface) that map bare-metal hosts to tenants via node labels</span></li>
+<li><a href="../../../ovscon-2025/openflow-classifier-arcane-knowledge-and-common-pitfalls/">OpenFlow Classifier: Arcane knowledge and common pitfalls</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pbr2lR1wyKc&amp;t=887s" aria-label="Kubernetes in the recording, at 14:47">14:47</a><span>A network policy with an accept block can generate many OpenFlow rules with single or few-bit masks via OVN</span></li>
+<li><a href="../../../ovscon-2025/beam-me-through-the-datapath-vduse-for-openshift-virtualization/">Beam Me Through the Datapath: VDUSE for OpenShift Virtualization</a> · <em>Adjacent</em></li>
+<li><a href="../../../ovscon-2025/turbocharge-kubernetes-with-offloaded-ovn-kubernetes-and-ovs-on-dpus/">Turbocharge Kubernetes with offloaded OVN-Kubernetes and OVS on DPUs</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=t-BPwTzb_1I&amp;t=455s" aria-label="Kubernetes in the recording, at 7:35">7:35</a><span>Its CRD and controller mechanism is the foundation DPF builds all its provisioning and orchestration abstractions on</span></li>
+<li><a href="../../../ovscon-2025/ai-powered-performance-insights-integrating-ovsovn-automatic-performance/">AI-Powered Performance Insights: Integrating OVS/OVN automatic performance regression analysis with LLMs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LT6FQG9fR3k&amp;t=211s" aria-label="Kubernetes in the recording, at 3:31">3:31</a><span>Performance tests run against ephemeral clusters in Prow CI, meeting developers in their own pipelines</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/tiktoks-ipv6-journey-to-cilium-pitfalls-and-lessons-learned/">TikTok&#x27;s IPv6 Journey To Cilium: Pitfalls and Lessons Learned</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=y0qlhiKtDGo&amp;t=469s" aria-label="Kubernetes in the recording, at 7:49">7:49</a><span>Runs the team&#x27;s internal security services; each cluster handles roughly 300-400K concurrent connections on large bare-metal nodes</span></li>
+<li><a href="../../../kubecon-na-2025/qemu-in-the-fast-lane-accelerating-kubevirt-networking-with-ebpf/">QEMU in the Fast Lane: Accelerating KubeVirt Networking With eBPF</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3X0X4az_E_4&amp;t=67s" aria-label="Kubernetes in the recording, at 1:07">1:07</a><span>Lets teams run VMs beside containers, converging two separate stacks for logging, metrics and monitoring into one</span></li>
+<li><a href="../../../kubecon-na-2025/on-prem-load-balancing-reimagined-serving-20-million-qps-with-gateway-ap/">On-Prem Load Balancing Reimagined: Serving 20 Million QPS With Gateway API and EnvoyGateway</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=121s" aria-label="Kubernetes in the recording, at 2:01">2:01</a><span>Platform for roughly 40-50 clusters across clouds and metal data centers, where the most critical workloads run</span></li>
+<li><a href="../../../kubecon-na-2025/authenticating-and-authorizing-every-connection-at-uber/">Authenticating and Authorizing Every Connection at Uber</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GYVNg0_FpwQ&amp;t=1258s" aria-label="Kubernetes in the recording, at 20:58">20:58</a><span>Its Secrets now distribute SPIRE-issued certificates to the data plane, cutting distribution latency from roughly 70 seconds to 1-2 seconds</span></li>
+<li><a href="../../../kubecon-na-2025/from-bespoke-to-bulletproof-spiffespire-with-eso-for-enterprise-zero-tru/">From Bespoke To Bulletproof: SPIFFE/SPIRE With ESO for Enterprise Zero Trust</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EVbFeCipis8&amp;t=153s" aria-label="Kubernetes in the recording, at 2:33">2:33</a><span>Runs SPIRE across a fleet of over 40 clusters in two AWS regions, with separate test and prod environments</span></li>
+<li><a href="../../../kubecon-na-2025/adminnetworkpolicy-from-alpha-to-beta-and-beyond/">AdminNetworkPolicy: From Alpha To Beta and Beyond</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SWf3Z3fV0ic&amp;t=224s" aria-label="Kubernetes in the recording, at 3:44">3:44</a><span>Core NetworkPolicy lives in the core Kubernetes repo, maintained by the same working group as the new admin-tier APIs</span></li>
+<li><a href="../../../kubecon-na-2025/strengthening-kubernetes-trust-sig-auths-latest-security-enhancements/">Strengthening Kubernetes Trust: SIG Auth&#x27;s Latest Security Enhancements</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SqdD9waaeno&amp;t=358s" aria-label="Kubernetes in the recording, at 5:58">5:58</a><span>Releases 1.34/1.35 add constrained impersonation, structured auth config, pod certificates, DRA admin access and external service account token signing</span></li>
+<li><a href="../../../kubecon-na-2025/kubernetes-ip-management-from-core-concepts-to-strategic-solutions/">Kubernetes IP Management: From Core Concepts To Strategic Solutions</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EXxa7Qxdveg&amp;t=80s" aria-label="Kubernetes in the recording, at 1:20">1:20</a><span>Its IP-per-pod flat network delegates networking to CNI plugins; multi-service CIDR is GA and usable from GKE 1.33</span></li>
+<li><a href="../../../kubecon-na-2025/navigating-the-aiml-networking-maze-in-kubernetes-lessons-from-the-trenc/">Navigating the AI/ML Networking Maze in Kubernetes: Lessons From the Trenches</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=liHY_dy-W0w&amp;t=679s" aria-label="Kubernetes in the recording, at 11:19">11:19</a><span>Gained a DNS programming delay SLI, a service field selector easing kubelet/kube-proxy watch load, plus DRA for topology-aware allocation</span></li>
+<li><a href="../../../kubecon-na-2025/fix-first-investigate-later-when-an-ebpf-rollout-brought-down-our-networ/">Fix First, Investigate Later: When an eBPF Rollout Brought Down Our Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=323s" aria-label="Kubernetes in the recording, at 5:23">5:23</a><span>Mutating webhooks were extended to neuter the Retina DaemonSet with an unsatisfiable node selector, without bumping resource version</span></li>
+<li><a href="../../../kubecon-na-2025/lessons-applied-building-a-next-generation-ai-proxy/">Lessons Applied Building a Next-generation AI Proxy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qa5vSE86z-s&amp;t=455s" aria-label="Kubernetes in the recording, at 7:35">7:35</a><span>Chosen as the day-one target runtime, with internal config, code and logs reusing the same names as Kubernetes resources</span></li>
+<li><a href="../../../kubecon-na-2025/ai-inference-without-boundaries-dynamic-routing-with-multi-cluster-infer/">AI Inference Without Boundaries: Dynamic Routing With Multi-Cluster Inference Gateway</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UJy8n8uX8G4&amp;t=550s" aria-label="Kubernetes in the recording, at 9:10">9:10</a><span>InferencePool is introduced as a new kind of backend inside it, alongside Service</span></li>
+<li><a href="../../../kubecon-na-2025/routing-stateful-ai-workloads-in-kubernetes/">Routing Stateful AI Workloads in Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-C76naL3PRc&amp;t=36s" aria-label="Kubernetes in the recording, at 0:36">0:36</a><span>Its naive load balancing is blind to KV-cache state, so requests land on cold replicas and redo prefill work</span></li>
+<li><a href="../../../kubecon-na-2025/gateway-api-table-stakes/">Gateway API: Table Stakes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RWFDjA6ZeWc&amp;t=116s" aria-label="Kubernetes in the recording, at 1:56">1:56</a><span>Gateway API is described as the next generation of its routing and load-balancing APIs, succeeding Ingress</span></li>
+<li><a href="../../../kubecon-na-2025/istio-project-updates-ai-inference-ambient-multicluster-default-deny/">Istio Project Updates: AI Inference, Ambient Multicluster &amp; Default Deny</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vdCMLZ-4vUo&amp;t=49s" aria-label="Kubernetes in the recording, at 0:49">0:49</a><span>Named as where attendees serve AI models and as the home of the new inference extension subproject</span></li>
+<li><a href="../../../kubecon-na-2025/its-2025-why-are-you-ok-with-an-insecure-network/">It&#x27;s 2025; Why Are You OK With an Insecure Network?</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=550s" aria-label="Kubernetes in the recording, at 9:10">9:10</a><span>Its NetworkPolicy authenticates pods by IP via CNI caches hydrated from the API, which can lag and misassign reused IPs</span></li>
+<li><a href="../../../kubecon-na-2025/end-to-end-security-with-grpc-in-kubernetes/">End-to-End Security With gRPC in Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fhjiLyntYBg&amp;t=94s" aria-label="Kubernetes in the recording, at 1:34">1:34</a><span>Pods come and go, IPs change and the flat default network lets any pod reach any other, defeating static firewalls</span></li>
+<li><a href="../../../kubecon-na-2025/design-patterns-for-consistent-centralized-authorization/">Design Patterns for Consistent Centralized Authorization</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v-Qt6op7BLU&amp;t=1819s" aria-label="Kubernetes in the recording, at 30:19">30:19</a><span>Dapr workflows are namespaced within it, and a failed pod resumes its workflow on restart</span></li>
+<li><a href="../../../kubecon-na-2025/fast-and-the-furious-cicd-pipeline-for-ebpf-programs-at-meta-scale/">Fast and the Furious: CICD Pipeline for eBPF Programs at Meta Scale</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wXuykaYSFCQ&amp;t=1665s" aria-label="Kubernetes in the recording, at 27:45">27:45</a><span>Speaker says most eBPF use in Kubernetes today is observability and monitoring, unlike Meta&#x27;s state-changing programs</span></li>
+<li><a href="../../../kubecon-na-2025/debugging-your-cluster-when-its-on-fire/">Debugging Your Cluster When It&#x27;s on Fire</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jy0d9QXZXrQ&amp;t=704s" aria-label="Kubernetes in the recording, at 11:44">11:44</a><span>The demo&#x27;s polyglot app runs on it; OBI runs as a DaemonSet per node and also works on bare metal</span></li>
+<li><a href="../../../kubecon-na-2025/sponsored-keynote-anchoring-trust-in-the-age-of-ai-identities-across-hum/">Sponsored Keynote: Anchoring Trust in the Age of AI — Identities Across Humans, Machines, and Models</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Sw5uT4VkCHA&amp;t=208s" aria-label="Kubernetes in the recording, at 3:28">3:28</a><span>Anchors the new trust fabric, making the complex manageable and, in the AI age, making the untrustworthy trustworthy</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/ultra-ethernet-addressing-aihpc-interconnect-challenges-beyond-the-infin/">Ultra Ethernet: Addressing AI/HPC Interconnect Challenges Beyond the InfiniBand Monopoly</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8XWOzSVJHHA&amp;t=279s" aria-label="Kubernetes in the recording, at 4:39">4:39</a><span>Cited as the workload shift that raised endpoint density from tens to hundreds or thousands per server</span></li>
+<li><a href="../../../denog-17/containerlab-a-guide-to-building-your-own-virtual-datacenter-and-monitor/">Containerlab: A guide to building your own virtual datacenter and monitoring it</a> · <em>Adjacent</em></li>
+<li><a href="../../../denog-17/ultra-ethernet-addressing-aihpc-interconnect-challenges-beyond-the-infin-2/">Ultra Ethernet: Addressing AI/HPC Interconnect Challenges Beyond the InfiniBand Monopoly</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8XWOzSVJHHA&amp;t=279s" aria-label="Kubernetes in the recording, at 4:39">4:39</a><span>Cited as the workload shift that raised endpoint density from tens to hundreds or thousands per server</span></li>
+<li><a href="../../../denog-17/containerlab-a-guide-to-building-your-own-virtual-datacenter-and-monitor-2/">Containerlab: A guide to building your own virtual datacenter and monitoring it</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="hacklu-2025"><a href="../../hacklu-2025/">hack.lu 2025</a><a class="headerlink" href="#hacklu-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2025/attacking-the-developer-environment-through-drive-by-localhost-attacks/">Attacking The Developer Environment Through Drive-by Localhost Attacks</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="netnod-tech-meeting-2025"><a href="../../netnod-2025/">Netnod Tech Meeting 2025</a><a class="headerlink" href="#netnod-tech-meeting-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netnod-2025/building-modern-and-scalable-dc-fabrics/">Building Modern and Scalable DC Fabrics</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nlnog-day-2025-amsterdam"><a href="../../nlnog-2025/">NLNOG Day 2025 (Amsterdam)</a><a class="headerlink" href="#nlnog-day-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2025/the-living-source-of-truth-network-automation-with-infrahub-and-terrafor/">The Living Source of Truth: Network Automation with Infrahub and Terraform</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=591s" aria-label="Kubernetes in the recording, at 9:51">9:51</a><span>Hosts the right-hand side of the pipeline where the operator applies artifacts and SDC runs</span></li>
+</ul>
+
+<h2 id="sigcomm-2025"><a href="../../sigcomm-2025/">SIGCOMM 2025</a><a class="headerlink" href="#sigcomm-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../sigcomm-2025/zenith-towards-a-formally-verified-highly-available-control-plane/">ZENITH: Towards a Formally Verified Highly-Available Control Plane</a> · <em>Adjacent</em></li>
+<li><a href="../../../sigcomm-2025/inter-domain-routing-with-extensible-criteria-irec/">Inter-domain Routing with Extensible Criteria (IREC)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=05Kfy4C3Ljc&amp;t=1014s" aria-label="Kubernetes in the recording, at 16:54">16:54</a><span>The proof-of-concept emulation ran in a Kubernetes cluster on a CAIDA-derived topology with 600 links</span></li>
+</ul>
+
+<h2 id="usenix-security-25-34th-usenix-security-symposium"><a href="../../usenix-security-2025/">USENIX Security '25 (34<sup>th</sup> USENIX Security Symposium)</a><a class="headerlink" href="#usenix-security-25-34th-usenix-security-symposium" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../usenix-security-2025/an-industry-interview-study-of-software-signing-for-supply-chain-securit/">An Industry Interview Study of Software Signing for Supply Chain Security</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OhHwC7LXuvM&amp;t=224s" aria-label="Kubernetes in the recording, at 3:44">3:44</a><span>Named as an ecosystem that has widely adopted Sigstore for software signing in practice</span></li>
+</ul>
+
+<h2 id="netuk2-the-brewery"><a href="../../netuk-2/">NetUK2 (The Brewery)</a><a class="headerlink" href="#netuk2-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-2/slash-your-cloud-network-costs-with-ebpf-network-monitoring/">Slash your cloud network costs with eBPF network monitoring</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h6jysoUwyFE&amp;t=833s" aria-label="Kubernetes in the recording, at 13:53">13:53</a><span>Its API and informers supply pod, owner, node and availability-zone metadata that enrich low-level eBPF flows into per-workload traffic views</span></li>
+</ul>
+
+<h2 id="cisco-live-us-2025-san-diego"><a href="../../ciscolive-us-2025/">Cisco Live US 2025 (San Diego)</a><a class="headerlink" href="#cisco-live-us-2025-san-diego" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-us-2025/security-superpowers-with-ebpf-and-tetragon-brksec-2167/">Security superpowers with eBPF and Tetragon - BRKSEC-2167</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2025/the-swiss-army-knife-of-cloud-native-networking-brkcld-1012/">The Swiss Army Knife of Cloud Native Networking - BRKCLD-1012</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2025/multi-tier-fabrics-network-designs-for-the-modern-data-center-brkdcn-299/">Multi-Tier Fabrics: Network Designs for the Modern Data Center - BRKDCN-2999</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="more-ip-2025"><a href="../../moreip-2025/">MORE-IP 2025</a><a class="headerlink" href="#more-ip-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../moreip-2025/from-zero-to-ssl-automation/">From zero to SSL Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aGz2qWU3wrg&amp;t=664s" aria-label="Kubernetes in the recording, at 11:04">11:04</a><span>Named as one of the chosen certificate manager&#x27;s built-in integrations, alongside ACME and Windows</span></li>
+</ul>
+
+<h2 id="autocon-3-prague"><a href="../../autocon-3/">AutoCon 3 (Prague)</a><a class="headerlink" href="#autocon-3-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-3/from-clicks-to-code-optical-network-automation-journey-at-garr/">From Clicks to Code: Optical Network Automation Journey at GARR</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5ZhNN28xgmo&amp;t=1680s" aria-label="Kubernetes in the recording, at 28:00">28:00</a><span>Named as part of the deployment work a colleague handled while the speaker built the models and workflows</span></li>
+<li><a href="../../../autocon-3/coding-for-infrastructure-is-just-coding-on-how-we-moved-from-a-script-b/">Coding for infrastructure is just coding, on how we moved from a script based model to an object oriented architecture</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rtzYbAPlkAs&amp;t=479s" aria-label="Kubernetes in the recording, at 7:59">7:59</a><span>Hosted the automation workers whose memory graphs revealed a serialization spike that broke overnight backups</span></li>
+<li><a href="../../../autocon-3/building-trustworthy-network-automation-from-principles-to-practice/">Building Trustworthy Network Automation, From Principles to Practice</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=G3XqT-UhQ6Q&amp;t=626s" aria-label="Kubernetes in the recording, at 10:26">10:26</a><span>Named as another tool with dry-run built in</span></li>
+<li><a href="../../../autocon-3/taking-automation-to-next-level-drive-your-network-with-microservices/">Taking Automation to next level: Drive your network with Microservices</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ab0QTB7xTOk&amp;t=465s" aria-label="Kubernetes in the recording, at 7:45">7:45</a><span>Given as an example platform where a microservice hit by heavy API traffic scales out without other functions scaling</span></li>
+</ul>
+
+<h2 id="nsdi-25"><a href="../../nsdi-2025/">NSDI '25</a><a class="headerlink" href="#nsdi-25" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2025/oncache-a-cache-based-low-overhead-container-overlay-network/">ONCache: A Cache-Based Low-Overhead Container Overlay Network</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nznog-2025"><a href="../../nznog-2025/">NZNOG 2025</a><a class="headerlink" href="#nznog-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2025/communications-resilience/">Communications Resilience</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Q-sPQ7p5n9c&amp;t=25325s" aria-label="Kubernetes in the recording, at 7:02:05">7:02:05</a><span>NZIX&#x27;s new compute stack is mostly driven by it, with three control nodes, three workers and a smaller staging cluster</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/iam-agent-identity-for-autonomous-ai/">IAM, Agent: Identity for Autonomous AI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CvGbwn5ZrFg&amp;t=912s" aria-label="Kubernetes in the recording, at 15:12">15:12</a><span>Its API is the source of truth SPIRE agents query to attest a workload is registered and running where expected</span></li>
+<li><a href="../../../kubecon-eu-2025/beyond-classical-cryptography-building-quantum-resistant-cloud-native-in/">Beyond Classical Cryptography: Building Quantum-Resistant Cloud Native Infrastructure With SPIFFE</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LEiFzJnqU-E&amp;t=1058s" aria-label="Kubernetes in the recording, at 17:38">17:38</a><span>The demo runs as a three-node cluster on tactical edge hardware, with Cilium and the PQC-enabled SPIRE deployed</span></li>
+<li><a href="../../../kubecon-eu-2025/zero-trust-at-shopify-scale-automating-mtls-across-thousands-of-services/">Zero Trust at Shopify Scale: Automating MTLS Across Thousands of Services</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=664s" aria-label="Kubernetes in the recording, at 11:04">11:04</a><span>Hundreds of clusters and millions of pods; certificates stored as secrets, mounted by an initial Job and renewed by CronJobs</span></li>
+<li><a href="../../../kubecon-eu-2025/spiffe-in-practice-universal-identity-for-webassembly-workloads/">SPIFFE in Practice: Universal Identity for WebAssembly Workloads</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c0dEL_bBRVU&amp;t=484s" aria-label="Kubernetes in the recording, at 8:04">8:04</a><span>Speaker wanted to avoid managing 30-40 separate clusters; workload identity was merely nice to have versus required in wasmCloud</span></li>
+<li><a href="../../../kubecon-eu-2025/workload-identity-for-humans-a-twelve-factor-approach/">Workload Identity for Humans: A Twelve-Factor Approach</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dNb1m84Bp4c&amp;t=1117s" aria-label="Kubernetes in the recording, at 18:37">18:37</a><span>Its service accounts are one of the identity sources the prototype factor CLI can use</span></li>
+<li><a href="../../../kubecon-eu-2025/simplifying-the-networking-and-security-stack-with-cilium-hubble-and-tet/">Simplifying the Networking and Security Stack With Cilium, Hubble, and Tetragon</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYT7KV_Cijs&amp;t=919s" aria-label="Kubernetes in the recording, at 15:19">15:19</a><span>Cilium began as its CNI; at 65,000 nodes its control plane, not the networking, becomes the scaling bottleneck</span></li>
+<li><a href="../../../kubecon-eu-2025/making-the-leap-what-gateway-api-needs-to-support-ingress-nginx-users/">Making the Leap: What Gateway API Needs To Support Ingress-NGINX Users</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EeegJKZ_4g0&amp;t=830s" aria-label="Kubernetes in the recording, at 13:50">13:50</a><span>Gateway API CRDs install on the five most recent Kubernetes versions, so new features arrive without a Kubernetes upgrade</span></li>
+<li><a href="../../../kubecon-eu-2025/uncharted-waters-dynamic-resource-allocation-for-networking/">Uncharted Waters: Dynamic Resource Allocation for Networking</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PgCaIyeRn6Y&amp;t=118s" aria-label="Kubernetes in the recording, at 1:58">1:58</a><span>After SIG-Network rejected pod-spec KEP-3698, multi-network moves to DRA, v1beta1 in 1.32 and targeting GA in 1.34</span></li>
+<li><a href="../../../kubecon-eu-2025/encryption-identities-and-everything-in-between-building-secure-kubernet/">Encryption, Identities, and Everything in Between; Building Secure Kubernetes Networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Q15XbASxHM0&amp;t=270s" aria-label="Kubernetes in the recording, at 4:30">4:30</a><span>Surveys its network policy and admin network policy APIs, their IP-based gaps, and service accounts as immutable pod identity</span></li>
+<li><a href="../../../kubecon-eu-2025/the-great-sidecar-debate/">The Great Sidecar Debate</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=625s" aria-label="Kubernetes in the recording, at 10:25">10:25</a><span>Added native sidecar containers as init containers with restartPolicy Always, so sidecars start before and terminate after app containers</span></li>
+<li><a href="../../../kubecon-eu-2025/cncf-project-demos-bgp-beyond-loadbalancers-with-metallb-and-frr-k8s/">CNCF Project Demos | BGP Beyond Loadbalancers with MetalLB and FRR-K8s</a> · <em>Adjacent</em></li>
+<li><a href="../../../kubecon-eu-2025/sig-network-intro-and-updates/">SIG Network Intro and Updates</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lBOdQHNNgEU&amp;t=76s" aria-label="Kubernetes in the recording, at 1:16">1:16</a><span>SIG Network owns its networking components, interfaces and APIs; version 1.33 brings nftables GA, traffic distribution and other networking changes</span></li>
+<li><a href="../../../kubecon-eu-2025/cncf-tag-network-and-cloud-native-network-landscape/">CNCF TAG Network and Cloud Native Network Landscape</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gMDC1zzHabk&amp;t=545s" aria-label="Kubernetes in the recording, at 9:05">9:05</a><span>Its clusters form the regional deployment across which KubeSlice provides failover routing</span></li>
+<li><a href="../../../kubecon-eu-2025/tutorial-mind-your-pods-business-network-isolation-workshop/">Tutorial: Mind Your Pod&#x27;s Business: Network Isolation Workshop</a> · <em>Adjacent</em></li>
+<li><a href="../../../kubecon-eu-2025/debugging-envoy-tunnels-a-deep-dive/">Debugging Envoy Tunnels: A Deep Dive</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vrG5tBDsdd0&amp;t=198s" aria-label="Kubernetes in the recording, at 3:18">3:18</a><span>Hosts Adobe Experience Manager cloud service across 60+ clusters with 200,000+ deployments and 20,000+ namespaces</span></li>
+<li><a href="../../../kubecon-eu-2025/tuf-en-up-your-software-supply-chain/">TUF-en up Your Software Supply Chain</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=305s" aria-label="Kubernetes in the recording, at 5:05">5:05</a><span>Hosts the demo invoice service; an admission controller denying images that fail TUF verification was proposed, not yet built</span></li>
+<li><a href="../../../kubecon-eu-2025/istio-the-past-present-and-future-of-the-project-and-community/">Istio: The Past, Present and Future of the Project and Community</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1571s" aria-label="Kubernetes in the recording, at 26:11">26:11</a><span>Istio&#x27;s stated job is &#x27;Kubernetes first but definitely not Kubernetes only&#x27;, also supporting VMs and Windows</span></li>
+<li><a href="../../../kubecon-eu-2025/using-ebpf-for-non-invasive-performant-instant-network-monitoring/">Using eBPF for Non-invasive, Performant, Instant Network Monitoring</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HV3Nb_wUro4&amp;t=1230s" aria-label="Kubernetes in the recording, at 20:30">20:30</a><span>Uses informers from its Go client to watch pods, services and nodes, enriching eBPF data with namespace and service names</span></li>
+<li><a href="../../../kubecon-eu-2025/a-cloud-native-workflow-for-hardware-in-the-loop-software-development/">A Cloud Native Workflow for Hardware-in-the-Loop Software Development</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=40OmDwTgl1A&amp;t=1419s" aria-label="Kubernetes in the recording, at 23:39">23:39</a><span>Hosts Jumpstarter as a thin deployment whose CRDs register exporters, clients and hardware leases</span></li>
+<li><a href="../../../kubecon-eu-2025/stateful-connections-in-kubernetes-the-scaling-secrets-nobody-talks-abou/">Stateful Connections in Kubernetes: The Scaling Secrets Nobody Talks About</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=326s" aria-label="Kubernetes in the recording, at 5:26">5:26</a><span>Compute platform rebuilt on it; the WebSocket manager moved from stateful EC2 to stateless EKS pods with graceful connection draining</span></li>
+</ul>
+
+<h2 id="open-networking-edge-summit-2025"><a href="../../onesummit-2025/">Open Networking &amp; Edge Summit 2025</a><a class="headerlink" href="#open-networking-edge-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2025/sonic-the-global-networking-operating-system-for-all/">SONiC: The Global Networking Operating System for All</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hoHknEPG8EE&amp;t=1068s" aria-label="Kubernetes in the recording, at 17:48">17:48</a><span>Manages SONiC switch fleets like servers: inventory, container deployment, config and OS updates, and repair operations</span></li>
+<li><a href="../../../onesummit-2025/an-industry-analysts-perspective-on-telco-cloud/">An Industry Analyst&#x27;s Perspective on Telco Cloud</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eP8TX-aLkKk&amp;t=742s" aria-label="Kubernetes in the recording, at 12:22">12:22</a><span>Provides declarative scaling, self-healing clusters and standard APIs, letting higher orchestration use operators and Helm charts instead of black-box systems</span></li>
+<li><a href="../../../onesummit-2025/sponsored-session-ready-for-impact-eve-steps-from-10k-kubernetes-cluster/">Sponsored Session: Ready for Impact: EVE Steps from 10k Kubernetes Clusters to Edge AI</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bWHSoSWJYJQ&amp;t=164s" aria-label="Kubernetes in the recording, at 2:44">2:44</a><span>Runs as single-node clusters at the edge, 10,000+ at one user; EVE now uses it for compute and storage failover</span></li>
+<li><a href="../../../onesummit-2025/ai-ran-and-open-source-building-scalable-dataset-pipelines-for-ai-traini/">AI-RAN and Open Source: Building Scalable Dataset Pipelines for AI Training</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ojI8g4WvXqE&amp;t=1048s" aria-label="Kubernetes in the recording, at 17:28">17:28</a><span>Named as the container orchestration layer for running AI workloads together with traditional RAN network functions in distributed environments</span></li>
+</ul>
+
+<h2 id="srecon25-americas"><a href="../../srecon-2025-americas/">SREcon25 Americas</a><a class="headerlink" href="#srecon25-americas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../srecon-2025-americas/network-flow-data-in-the-cloud/">Network Flow Data in the Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uIfw0FBPpaQ&amp;t=509s" aria-label="Kubernetes in the recording, at 8:29">8:29</a><span>sFlow source IPs are looked up against its infrastructure data to map flows to services for annotation</span></li>
+<li><a href="../../../srecon-2025-americas/chaos-experiments-datacenter-stress-testing/">Chaos Experiments - Datacenter Stress Testing</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4QLtRKinRA&amp;t=495s" aria-label="Kubernetes in the recording, at 8:15">8:15</a><span>Named as the modern stack replacing the legacy WebSphere cell diagrams when picturing today&#x27;s single-datacenter test runs</span></li>
+<li><a href="../../../srecon-2025-americas/taming-the-beast-understanding-and-harnessing-the-power-of-http-proxies/">Taming the Beast: Understanding and Harnessing the Power of HTTP Proxies</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ihv5a_qIvPU&amp;t=214s" aria-label="Kubernetes in the recording, at 3:34">3:34</a><span>Its ingresses and gateways are cited as examples of HTTP reverse proxies</span></li>
+<li><a href="../../../srecon-2025-americas/hijacking-service-discovery-to-simulate-dependency-degradation/">Hijacking Service Discovery to Simulate Dependency Degradation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ljrZo3j41b8&amp;t=516s" aria-label="Kubernetes in the recording, at 8:36">8:36</a><span>Hosts the game day operator, which uses the hostAliases field to override /etc/hosts so pods resolve dependencies to Toxiproxy</span></li>
+<li><a href="../../../srecon-2025-americas/lies-programmers-believe-about-memory/">Lies Programmers Believe About Memory</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7sjyqiMjmZk&amp;t=1389s" aria-label="Kubernetes in the recording, at 23:09">23:09</a><span>Named among container runtimes and orchestrators that all use cgroups under the hood for resource control</span></li>
+</ul>
+
+<h2 id="cisco-live-europe-2025-amsterdam"><a href="../../ciscolive-eu-2025/">Cisco Live Europe 2025 (Amsterdam)</a><a class="headerlink" href="#cisco-live-europe-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-eu-2025/kubernetes-k8s-infrastructure-connectivity-for-aci-network-designs-for-t/">Kubernetes (K8s) Infrastructure Connectivity for ACI Network Designs for the Modern Data Center - BRKDCN-2663</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-eu-2025/observing-genai-infrastructure-you-cant-protect-what-you-cant-see-devnet/">Observing GenAI-Infrastructure: You Can&#x27;t Protect What You Can&#x27;t See - DEVNET-3310</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2024-fall-conference-prague"><a href="../../ovscon-2024/">Open vSwitch and OVN 2024 Fall Conference (Prague)</a><a class="headerlink" href="#open-vswitch-and-ovn-2024-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2024/integrating-ovn-into-the-network-fabric/">Integrating OVN into the Network Fabric</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dCKNrAdISWY&amp;t=179s" aria-label="Kubernetes in the recording, at 2:59">2:59</a><span>Named among the projects that can all use OVN as their networking solution</span></li>
+<li><a href="../../../ovscon-2024/running-open-vswitch-on-a-large-cpu-system/">Running Open vSwitch on a large CPU System</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jX5dVJVSUoc&amp;t=78s" aria-label="Kubernetes in the recording, at 1:18">1:18</a><span>Pod creation was simulated with OVN ports because the host lacked memory to run a real cluster</span></li>
+<li><a href="../../../ovscon-2024/openshift-networking-transformed-fully-embracing-dpdk-datapaths-in-ovn-k/">OpenShift Networking Transformed: Fully Embracing DPDK Datapaths in OVN-K8s!</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KwznQq8f7LM&amp;t=56s" aria-label="Kubernetes in the recording, at 0:56">0:56</a><span>The de facto standard for orchestrating containers, declarative and extensible; workloads can consume all hugepages, leaving none for OVS</span></li>
+<li><a href="../../../ovscon-2024/psampling-kubernetes-network-policies/">(P)sampling kubernetes network policies</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gLwDsaiUuN4&amp;t=43s" aria-label="Kubernetes in the recording, at 0:43">0:43</a><span>NetworkPolicy allows or denies pod connections; with thousands deployed, discovering which policy denied a connection is the pain point</span></li>
+<li><a href="../../../ovscon-2024/introducing-exact-match-hardware-offload-for-ovs/">Introducing exact-match hardware offload for OVS</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=1397s" aria-label="Kubernetes in the recording, at 23:17">23:17</a><span>A questioner warns the exact-match approach could bring back flow explosion in Kubernetes deployments and urges testing there</span></li>
+<li><a href="../../../ovscon-2024/scalable-multi-node-ai-workloads-in-multi-tenant-ai-clouds-using-sdn-k8s/">Scalable Multi-Node AI Workloads in Multi-Tenant AI Clouds using SDN K8s Networking</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=233s" aria-label="Kubernetes in the recording, at 3:53">3:53</a><span>Acts as the orchestration layer; its network policies enforce tenant isolation and paying tenants get higher QoS</span></li>
+<li><a href="../../../ovscon-2024/improving-megaflow-cache-performance-in-open-vswitch-with-branch-predict/">Improving megaflow cache performance in Open vSwitch with branch prediction</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hCVegvOWrqk&amp;t=113s" aria-label="Kubernetes in the recording, at 1:53">1:53</a><span>OCP is described as Red Hat&#x27;s Kubernetes distribution, with OVS as the virtual switch in its clusters</span></li>
+<li><a href="../../../ovscon-2024/automating-root-cause-analysis-in-ovsovn-based-deployments-using-aiml/">Automating Root Cause Analysis in OVS/OVN-Based Deployments Using AI/ML</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2OB29dygaH0&amp;t=1722s" aria-label="Kubernetes in the recording, at 28:42">28:42</a><span>Mentioned with OpenStack and OpenShift as deployments whose exposed metrics Red Hat has reviewed for this work</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/alpine-sonic-switchstack-simulation-sonika-jindal-bhagat-janarthanan-goo/">ALPINE - SONiC Switchstack Simulation - Sonika Jindal &amp; Bhagat Janarthanan, Google</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_ueChYi1W7U&amp;t=732s" aria-label="Kubernetes in the recording, at 12:12">12:12</a><span>Each virtual switch runs as a pod, letting fabrics spread across multiple cloud worker nodes for large-scale testing</span></li>
+<li><a href="../../../onesummit-2024/how-open-programmable-infrastructure-opi-improves-portability-of-cloud-d/">How Open Programmable Infrastructure (OPI) Improves Portability of Cloud &amp; Data Center Applications - Paul Pindell, F5</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TtMsnVS_L4U&amp;t=1420s" aria-label="Kubernetes in the recording, at 23:40">23:40</a><span>Booth demo shows offloading pod-to-pod connectivity policy and load balancing across replica-set pods to an IPU</span></li>
+<li><a href="../../../onesummit-2024/applying-aiml-methods-to-diagnose-network-issues-using-telemetry-data-fr/">Applying AI/ML Methods to Diagnose Network Issues Using Telemetry Data - Frank Brockners, Cisco</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rF03xTqYW6Y&amp;t=404s" aria-label="Kubernetes in the recording, at 6:44">6:44</a><span>GPT-4&#x27;s diagnosis of the flannel log identifies the issue as coming from a Kubernetes node</span></li>
+<li><a href="../../../onesummit-2024/kubeflow-istio-a-perfect-match-investigating-istios-role-in-mlops-nina-p/">Kubeflow &amp; Istio, a Perfect Match! Investigating Istio’s Role in MLOps - Nina Polshakova &amp; Peter Jausovec, Solo.io</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SAfCCpmfsTE&amp;t=623s" aria-label="Kubernetes in the recording, at 10:23">10:23</a><span>Orchestration layer running the cluster nodes that the Knative, Istio and KServe ML stack sits on top of</span></li>
+<li><a href="../../../onesummit-2024/embracing-a-data-driven-approach-to-network-automation-jason-edelman-net/">Embracing a Data-Driven Approach to Network Automation - Jason Edelman, Network to Code</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SzMCe6HamHI&amp;t=171s" aria-label="Kubernetes in the recording, at 2:51">2:51</a><span>Cited alongside cloud-native as the network type dominating media coverage, unlike the enterprise networks this talk addresses</span></li>
+<li><a href="../../../onesummit-2024/sdn-journey-in-verizon-experiences-challenges-and-path-forward-yueping-z/">SDN Journey in Verizon: Experiences, Challenges and Path Forward - Yueping Zhang &amp; Sanjay Nayak, Verizon</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=BSav94evejQ&amp;t=1528s" aria-label="Kubernetes in the recording, at 25:28">25:28</a><span>NEP&#x27;s southbound interface modules run as stateful sets, each interface with two parts and redundant device connectivity</span></li>
+<li><a href="../../../onesummit-2024/code-vs-data-optimizing-nfv-orchestration-with-nephio-tal-liron-google/">Code Vs. Data: Optimizing NFV Orchestration with Nephio - Tal Liron, Google</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CoUDp8LbfjY&amp;t=766s" aria-label="Kubernetes in the recording, at 12:46">12:46</a><span>An extensible orchestrator that lets operators run at the edge, right where the data they reconcile lives</span></li>
+<li><a href="../../../onesummit-2024/lessons-learned-from-using-nephio-to-manage-a-real-world-5g-core-istvan/">Lessons Learned from Using Nephio to Manage a Real-World 5G Core - István Kispál, Nokia</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rjWZQv8DkZ0&amp;t=164s" aria-label="Kubernetes in the recording, at 2:44">2:44</a><span>Everything is managed as Kubernetes resources; the claim/class/provider design mirrors storage classes, ingress classes and Gateway API</span></li>
+<li><a href="../../../onesummit-2024/harnessing-observability-with-ai-for-edge-applications-innovations-in-ap/">Harnessing Observability with AI for Edge Applications: Innovations in APM/T - Fatih E. Nar, Red Hat</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O7EsZriRTXo&amp;t=536s" aria-label="Kubernetes in the recording, at 8:56">8:56</a><span>Its declarative-state construct reconciles drift by killing and respawning pods; the platform layer yields metrics, events, logs and traces</span></li>
+<li><a href="../../../onesummit-2024/ran-in-the-cloud-utilization-and-new-services-breakthroughs-amar-kapadia/">RAN-in-the-Cloud: Utilization and New Services Breakthroughs - Amar Kapadia, Aarna Networks &amp; Shuvo Chowdhury, NVIDIA</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4cMv25sRo_A&amp;t=1106s" aria-label="Kubernetes in the recording, at 18:26">18:26</a><span>Clusters are created with day-zero configurations as the first step of the closed loop</span></li>
+<li><a href="../../../onesummit-2024/network-and-computing-infrastructure-for-the-2030s-haruhisa-fukano-inoue/">Network and Computing Infrastructure for the 2030s - Haruhisa Fukano &amp; Inoue Reo, Fujitsu</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kdkrP0A07dI&amp;t=1220s" aria-label="Kubernetes in the recording, at 20:20">20:20</a><span>Manages the infrastructure in the joint PoC of video inference on a simulated photonic disaggregated computer</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

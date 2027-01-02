@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -565,24 +649,24 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=335s" aria-label="Kubernetes in the recording, at 5:35">5:35</a><span>Its cluster operations are what Auto Mode automates; 93% of surveyed organizations run it in production or are evaluating it</span></li>
-<li><a href="https://github.com/kubernetes-sigs/karpenter">Karpenter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1098s" aria-label="Karpenter in the recording, at 18:18">18:18</a><span>Powers Auto Mode&#x27;s node autoscaling, selecting instances by requirements like spot, G5/G6 class and architecture instead of fixed lists</span></li>
-<li><b>SOCI</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1534s" aria-label="SOCI in the recording, at 25:34">25:34</a><span>Parallel pull and unpack, auto-enabled on GPU and NVMe instances, pulled a 14GB model image in about a minute</span></li>
-<li><a href="https://github.com/aws/amazon-vpc-cni-k8s">Amazon VPC CNI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1462s" aria-label="Amazon VPC CNI in the recording, at 24:22">24:22</a><span>Provides pod-to-pod networking, run and upgraded by Auto Mode rather than by teams in the data plane</span></li>
-<li><a href="https://github.com/coredns/coredns">CoreDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1462s" aria-label="CoreDNS in the recording, at 24:22">24:22</a><span>Ships managed in Auto Mode clusters, one of the core add-ons teams no longer patch or upgrade themselves</span></li>
-<li><b>Amazon EBS CSI driver</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1391s" aria-label="Amazon EBS CSI driver in the recording, at 23:11">23:11</a><span>Comes out of the box for stateful block storage; Capital One stopped troubleshooting its crash loops and upgrading it</span></li>
-<li><a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller">AWS Load Balancer Controller</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=2161s" aria-label="AWS Load Balancer Controller in the recording, at 36:01">36:01</a><span>Creates ALBs and NLBs from Kubernetes objects; Capital One&#x27;s team no longer spends hours upgrading it</span></li>
-<li><a href="https://github.com/NVIDIA/k8s-device-plugin">NVIDIA device plugin for Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1445s" aria-label="NVIDIA device plugin for Kubernetes in the recording, at 24:05">24:05</a><span>Normally installed manually with matching driver and kernel versions; Auto Mode includes GPU support out of the box</span></li>
-<li><b>DCGM Exporter</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1448s" aria-label="DCGM Exporter in the recording, at 24:08">24:08</a><span>Ships NVIDIA GPU metrics to Prometheus and comes out of the box in Auto Mode clusters</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1448s" aria-label="Prometheus in the recording, at 24:08">24:08</a><span>Receives GPU metrics via DCGM exporter, streaming out of the box in the LLM demo</span></li>
-<li><a href="https://github.com/bottlerocket-os/bottlerocket">Bottlerocket</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=2901s" aria-label="Bottlerocket in the recording, at 48:21">48:21</a><span>Chosen as Auto Mode&#x27;s operating system, part of its security-by-default posture since launch</span></li>
-<li><a href="https://github.com/kubernetes/autoscaler">Cluster Autoscaler</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1092s" aria-label="Cluster Autoscaler in the recording, at 18:12">18:12</a><span>Part of the managed node group and ASG setup that Karpenter&#x27;s requirement-based instance selection replaces</span></li>
-<li><b>eksctl</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1336s" aria-label="eksctl in the recording, at 22:16">22:16</a><span>The console&#x27;s create-recommended-role flow now does the cluster and node IAM role setup it automates</span></li>
-<li><b>EKS Node Viewer</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=153s" aria-label="EKS Node Viewer in the recording, at 2:33">2:33</a><span>Used in the demo to watch nodes appear, scale and consolidate in the Auto Mode cluster</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kro">Kro</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=503s" aria-label="Kro in the recording, at 8:23">8:23</a><span>Named with Karpenter and ACK as a brand-new AWS-created open-source project that became an industry standard</span></li>
-<li><a href="https://github.com/aws-controllers-k8s/community">AWS Controllers for Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=503s" aria-label="AWS Controllers for Kubernetes in the recording, at 8:23">8:23</a><span>Named with Karpenter and Kro as an AWS-created open-source project that has become an industry standard</span></li>
-<li><b>jq</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1648s" aria-label="jq in the recording, at 27:28">27:28</a><span>Piped the LLM&#x27;s response through it to pretty-print the JSON output in the demo</span></li>
-<li><a href="https://github.com/curl/curl">curl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1639s" aria-label="curl in the recording, at 27:19">27:19</a><span>Queries the port-forwarded GPT-OSS service on localhost:8000 with a machine-learning question in the demo</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=335s" aria-label="Kubernetes in the recording, at 5:35">5:35</a><span>Its cluster operations are what Auto Mode automates; 93% of surveyed organizations run it in production or are evaluating it</span></li>
+<li><a href="../../../projects/karpenter/">Karpenter</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/karpenter" aria-label="Karpenter project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1098s" aria-label="Karpenter in the recording, at 18:18">18:18</a><span>Powers Auto Mode&#x27;s node autoscaling, selecting instances by requirements like spot, G5/G6 class and architecture instead of fixed lists</span></li>
+<li><a href="../../../projects/soci/">SOCI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1534s" aria-label="SOCI in the recording, at 25:34">25:34</a><span>Parallel pull and unpack, auto-enabled on GPU and NVMe instances, pulled a 14GB model image in about a minute</span></li>
+<li><a href="../../../projects/amazon-vpc-cni/">Amazon VPC CNI</a><a class="talk-projects__out" href="https://github.com/aws/amazon-vpc-cni-k8s" aria-label="Amazon VPC CNI project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1462s" aria-label="Amazon VPC CNI in the recording, at 24:22">24:22</a><span>Provides pod-to-pod networking, run and upgraded by Auto Mode rather than by teams in the data plane</span></li>
+<li><a href="../../../projects/coredns/">CoreDNS</a><a class="talk-projects__out" href="https://github.com/coredns/coredns" aria-label="CoreDNS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1462s" aria-label="CoreDNS in the recording, at 24:22">24:22</a><span>Ships managed in Auto Mode clusters, one of the core add-ons teams no longer patch or upgrade themselves</span></li>
+<li><a href="../../../projects/amazon-ebs-csi-driver/">Amazon EBS CSI driver</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1391s" aria-label="Amazon EBS CSI driver in the recording, at 23:11">23:11</a><span>Comes out of the box for stateful block storage; Capital One stopped troubleshooting its crash loops and upgrading it</span></li>
+<li><a href="../../../projects/aws-load-balancer-controller/">AWS Load Balancer Controller</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/aws-load-balancer-controller" aria-label="AWS Load Balancer Controller project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=2161s" aria-label="AWS Load Balancer Controller in the recording, at 36:01">36:01</a><span>Creates ALBs and NLBs from Kubernetes objects; Capital One&#x27;s team no longer spends hours upgrading it</span></li>
+<li><a href="../../../projects/nvidia-device-plugin-for-kubernetes/">NVIDIA device plugin for Kubernetes</a><a class="talk-projects__out" href="https://github.com/NVIDIA/k8s-device-plugin" aria-label="NVIDIA device plugin for Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1445s" aria-label="NVIDIA device plugin for Kubernetes in the recording, at 24:05">24:05</a><span>Normally installed manually with matching driver and kernel versions; Auto Mode includes GPU support out of the box</span></li>
+<li><a href="../../../projects/dcgm-exporter/">DCGM Exporter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1448s" aria-label="DCGM Exporter in the recording, at 24:08">24:08</a><span>Ships NVIDIA GPU metrics to Prometheus and comes out of the box in Auto Mode clusters</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1448s" aria-label="Prometheus in the recording, at 24:08">24:08</a><span>Receives GPU metrics via DCGM exporter, streaming out of the box in the LLM demo</span></li>
+<li><a href="../../../projects/bottlerocket/">Bottlerocket</a><a class="talk-projects__out" href="https://github.com/bottlerocket-os/bottlerocket" aria-label="Bottlerocket project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=2901s" aria-label="Bottlerocket in the recording, at 48:21">48:21</a><span>Chosen as Auto Mode&#x27;s operating system, part of its security-by-default posture since launch</span></li>
+<li><a href="../../../projects/cluster-autoscaler/">Cluster Autoscaler</a><a class="talk-projects__out" href="https://github.com/kubernetes/autoscaler" aria-label="Cluster Autoscaler project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1092s" aria-label="Cluster Autoscaler in the recording, at 18:12">18:12</a><span>Part of the managed node group and ASG setup that Karpenter&#x27;s requirement-based instance selection replaces</span></li>
+<li><a href="../../../projects/eksctl/">eksctl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1336s" aria-label="eksctl in the recording, at 22:16">22:16</a><span>The console&#x27;s create-recommended-role flow now does the cluster and node IAM role setup it automates</span></li>
+<li><a href="../../../projects/eks-node-viewer/">EKS Node Viewer</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=153s" aria-label="EKS Node Viewer in the recording, at 2:33">2:33</a><span>Used in the demo to watch nodes appear, scale and consolidate in the Auto Mode cluster</span></li>
+<li><a href="../../../projects/kro/">Kro</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/kro" aria-label="Kro project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=503s" aria-label="Kro in the recording, at 8:23">8:23</a><span>Named with Karpenter and ACK as a brand-new AWS-created open-source project that became an industry standard</span></li>
+<li><a href="../../../projects/aws-controllers-for-kubernetes/">AWS Controllers for Kubernetes</a><a class="talk-projects__out" href="https://github.com/aws-controllers-k8s/community" aria-label="AWS Controllers for Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=503s" aria-label="AWS Controllers for Kubernetes in the recording, at 8:23">8:23</a><span>Named with Karpenter and Kro as an AWS-created open-source project that has become an industry standard</span></li>
+<li><a href="../../../projects/jq/">jq</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1648s" aria-label="jq in the recording, at 27:28">27:28</a><span>Piped the LLM&#x27;s response through it to pretty-print the JSON output in the demo</span></li>
+<li><a href="../../../projects/curl/">curl</a><a class="talk-projects__out" href="https://github.com/curl/curl" aria-label="curl project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v9i5L37PmtE&amp;t=1639s" aria-label="curl in the recording, at 27:19">27:19</a><span>Queries the port-forwarded GPT-OSS service on localhost:8000 with a machine-learning question in the demo</span></li>
 </ul>
 </section>
 

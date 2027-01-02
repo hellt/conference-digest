@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -571,20 +655,20 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>VDUSE</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=451s" aria-label="VDUSE in the recording, at 7:31">7:31</a><span>Software vDPA device run by the OVS-DPDK vhost backend, giving KubeVirt VMs a userspace datapath through shared-memory virtio rings</span></li>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=524s" aria-label="Open vSwitch in the recording, at 8:44">8:44</a><span>Hosts the VDUSE device in its DPDK vhost backend; OVS-kernel still beats OVS-DPDK on large TCP buffers between nodes</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=534s" aria-label="DPDK in the recording, at 8:54">8:54</a><span>Its virtio library implements the VDUSE device; a prototyped vhost IRQ-coalescing feature cuts guest interrupts without PMD sleeps</span></li>
-<li><a href="https://github.com/openshift/origin">OpenShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=704s" aria-label="OpenShift in the recording, at 11:44">11:44</a><span>Workload partitioning extended with a third CPU set exclusively for OVS threads; benchmarks ran on 4.19 plus patches</span></li>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=275s" aria-label="KubeVirt in the recording, at 4:35">4:35</a><span>VMs move from TAP to vhost-vDPA char devices; fixed 256-descriptor virtio rings caused drops until QEMU defaults were patched</span></li>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=1819s" aria-label="OVN-Kubernetes in the recording, at 30:19">30:19</a><span>Extended so VM traffic uses userspace datapaths for primary and secondary networks; the patches are not yet merged</span></li>
-<li><a href="https://github.com/qemu/qemu">QEMU</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=667s" aria-label="QEMU in the recording, at 11:07">11:07</a><span>Implements the vhost-vDPA backend for VMs; its 256-descriptor virtio ring default was patched to 1K to reduce drops</span></li>
-<li><b>vDPA</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=451s" aria-label="vDPA in the recording, at 7:31">7:31</a><span>Kernel framework originally for vendor NICs; VDUSE devices attach to its bus and bind to virtio-vDPA or vhost-vDPA drivers</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=62s" aria-label="Linux kernel in the recording, at 1:02">1:02</a><span>Its networking stack is what the talk replaces; the kernel datapath still wins large-buffer inter-node TCP tests</span></li>
-<li><a href="https://github.com/esnet/iperf">iperf3</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=896s" aria-label="iperf3 in the recording, at 14:56">14:56</a><span>Inter-node TCP benchmark where OVS-kernel beat initial OVS-DPDK results on large buffers until segmentation offload was fixed</span></li>
-<li><b>Node Tuning Operator</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=755s" aria-label="Node Tuning Operator in the recording, at 12:35">12:35</a><span>Its PerformanceProfile API was enhanced to add a third CPU partition used exclusively for networking</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=1775s" aria-label="OVN in the recording, at 29:35">29:35</a><span>A planned new CNI would drop it from the datapath, trading features for performance closer to SR-IOV</span></li>
-<li><a href="https://github.com/iproute2/iproute2">iproute2</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=620s" aria-label="iproute2 in the recording, at 10:20">10:20</a><span>Its netlink vdpa tool can manually attach an initialized VDUSE device to the vDPA bus</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><span>Container orchestration</span></li>
+<li><a href="../../../projects/vduse/">VDUSE</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=451s" aria-label="VDUSE in the recording, at 7:31">7:31</a><span>Software vDPA device run by the OVS-DPDK vhost backend, giving KubeVirt VMs a userspace datapath through shared-memory virtio rings</span></li>
+<li><a href="../../../projects/open-vswitch/">Open vSwitch</a><a class="talk-projects__out" href="https://github.com/openvswitch/ovs" aria-label="Open vSwitch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=524s" aria-label="Open vSwitch in the recording, at 8:44">8:44</a><span>Hosts the VDUSE device in its DPDK vhost backend; OVS-kernel still beats OVS-DPDK on large TCP buffers between nodes</span></li>
+<li><a href="../../../projects/dpdk/">DPDK</a><a class="talk-projects__out" href="https://github.com/DPDK/dpdk" aria-label="DPDK project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=534s" aria-label="DPDK in the recording, at 8:54">8:54</a><span>Its virtio library implements the VDUSE device; a prototyped vhost IRQ-coalescing feature cuts guest interrupts without PMD sleeps</span></li>
+<li><a href="../../../projects/openshift/">OpenShift</a><a class="talk-projects__out" href="https://github.com/openshift/origin" aria-label="OpenShift project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=704s" aria-label="OpenShift in the recording, at 11:44">11:44</a><span>Workload partitioning extended with a third CPU set exclusively for OVS threads; benchmarks ran on 4.19 plus patches</span></li>
+<li><a href="../../../projects/kubevirt/">KubeVirt</a><a class="talk-projects__out" href="https://github.com/kubevirt/kubevirt" aria-label="KubeVirt project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=275s" aria-label="KubeVirt in the recording, at 4:35">4:35</a><span>VMs move from TAP to vhost-vDPA char devices; fixed 256-descriptor virtio rings caused drops until QEMU defaults were patched</span></li>
+<li><a href="../../../projects/ovn-kubernetes/">OVN-Kubernetes</a><a class="talk-projects__out" href="https://github.com/ovn-kubernetes/ovn-kubernetes" aria-label="OVN-Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=1819s" aria-label="OVN-Kubernetes in the recording, at 30:19">30:19</a><span>Extended so VM traffic uses userspace datapaths for primary and secondary networks; the patches are not yet merged</span></li>
+<li><a href="../../../projects/qemu/">QEMU</a><a class="talk-projects__out" href="https://github.com/qemu/qemu" aria-label="QEMU project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=667s" aria-label="QEMU in the recording, at 11:07">11:07</a><span>Implements the vhost-vDPA backend for VMs; its 256-descriptor virtio ring default was patched to 1K to reduce drops</span></li>
+<li><a href="../../../projects/vdpa/">vDPA</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=451s" aria-label="vDPA in the recording, at 7:31">7:31</a><span>Kernel framework originally for vendor NICs; VDUSE devices attach to its bus and bind to virtio-vDPA or vhost-vDPA drivers</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=62s" aria-label="Linux kernel in the recording, at 1:02">1:02</a><span>Its networking stack is what the talk replaces; the kernel datapath still wins large-buffer inter-node TCP tests</span></li>
+<li><a href="../../../projects/iperf3/">iperf3</a><a class="talk-projects__out" href="https://github.com/esnet/iperf" aria-label="iperf3 project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=896s" aria-label="iperf3 in the recording, at 14:56">14:56</a><span>Inter-node TCP benchmark where OVS-kernel beat initial OVS-DPDK results on large buffers until segmentation offload was fixed</span></li>
+<li><a href="../../../projects/node-tuning-operator/">Node Tuning Operator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=755s" aria-label="Node Tuning Operator in the recording, at 12:35">12:35</a><span>Its PerformanceProfile API was enhanced to add a third CPU partition used exclusively for networking</span></li>
+<li><a href="../../../projects/ovn/">OVN</a><a class="talk-projects__out" href="https://github.com/ovn-org/ovn" aria-label="OVN project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=1775s" aria-label="OVN in the recording, at 29:35">29:35</a><span>A planned new CNI would drop it from the datapath, trading features for performance closer to SR-IOV</span></li>
+<li><a href="../../../projects/iproute2/">iproute2</a><a class="talk-projects__out" href="https://github.com/iproute2/iproute2" aria-label="iproute2 project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=620s" aria-label="iproute2 in the recording, at 10:20">10:20</a><span>Its netlink vdpa tool can manually attach an initialized VDUSE device to the vDPA bus</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><span>Container orchestration</span></li>
 </ul>
 </section>
 

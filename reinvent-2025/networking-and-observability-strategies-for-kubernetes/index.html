@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -565,22 +649,22 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=37s" aria-label="Kubernetes in the recording, at 0:37">0:37</a><span>The environment the whole session targets: multi-tenant clusters where teams otherwise bounce between overly permissive and overly restrictive policies</span></li>
-<li><a href="https://github.com/aws/amazon-vpc-cni-k8s">Amazon VPC CNI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1576s" aria-label="Amazon VPC CNI in the recording, at 26:16">26:16</a><span>Enforces network policies with eBPF through an endpoint CRD, with default allow or deny configured per Karpenter node class</span></li>
-<li><a href="https://github.com/kubernetes-sigs/karpenter">Karpenter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1002s" aria-label="Karpenter in the recording, at 16:42">16:42</a><span>Scales nodes from pending pods in seconds inside Auto Mode, and its node pools roll out network policy changes gradually</span></li>
-<li><a href="https://github.com/coredns/coredns">CoreDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1074s" aria-label="CoreDNS in the recording, at 17:54">17:54</a><span>Runs as an Auto Mode managed component for in-cluster name resolution; its bandwidth is visible in the new observability metrics</span></li>
-<li><b>kube-proxy</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1074s" aria-label="kube-proxy in the recording, at 17:54">17:54</a><span>Auto Mode managed component that directs ingress and egress communication to the right pods across node ENIs</span></li>
-<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2465s" aria-label="Grafana in the recording, at 41:05">41:05</a><span>Demoed dashboard of new metrics: top ten pods by ingress and egress bandwidth, packet rates and TCP flow counts</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2374s" aria-label="Prometheus in the recording, at 39:34">39:34</a><span>Scrapes the new pod- and node-level network metrics, which are exposed in open metrics format from the flow monitor agent</span></li>
-<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=508s" aria-label="Istio in the recording, at 8:28">8:28</a><span>Cited for locality-based routing and as a mesh adopted mainly for observability, a role the new native feature now covers</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=508s" aria-label="Envoy in the recording, at 8:28">8:28</a><span>Named as an option for locality-based routing; emits rich statistics that service mesh users rely on for observability</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3341s" aria-label="Argo CD in the recording, at 55:41">55:41</a><span>Open-source tooling leveraged by the newly announced EKS managed capabilities for platform and application lifecycle management</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kro">Kro</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3341s" aria-label="Kro in the recording, at 55:41">55:41</a><span>Named among the open-source tools underlying the new EKS managed capabilities announced the day before the talk</span></li>
-<li><b>ACK</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3350s" aria-label="ACK in the recording, at 55:50">55:50</a><span>Named with Argo CD and KRO as open-source tooling behind the new EKS managed capabilities</span></li>
-<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2207s" aria-label="tcpdump in the recording, at 36:47">36:47</a><span>Called out as the lengthy, painful in-cluster investigation method that the new service map and flow table replace</span></li>
-<li><b>Metrics Server</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1381s" aria-label="Metrics Server in the recording, at 23:01">23:01</a><span>The only add-on not embedded in Auto Mode clusters; still required for the scalability and cost optimization discussed</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1550s" aria-label="Linux kernel in the recording, at 25:50">25:50</a><span>Its eBPF engine inspects syscalls and packets in kernel, powering both network policy enforcement and the flow-capturing agent</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kustomize">Kustomize</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1671s" aria-label="Kustomize in the recording, at 27:51">27:51</a><span>Used to quickly deploy the demo application&#x27;s namespaces and deployments during the network policy demo</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=37s" aria-label="Kubernetes in the recording, at 0:37">0:37</a><span>The environment the whole session targets: multi-tenant clusters where teams otherwise bounce between overly permissive and overly restrictive policies</span></li>
+<li><a href="../../../projects/amazon-vpc-cni/">Amazon VPC CNI</a><a class="talk-projects__out" href="https://github.com/aws/amazon-vpc-cni-k8s" aria-label="Amazon VPC CNI project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1576s" aria-label="Amazon VPC CNI in the recording, at 26:16">26:16</a><span>Enforces network policies with eBPF through an endpoint CRD, with default allow or deny configured per Karpenter node class</span></li>
+<li><a href="../../../projects/karpenter/">Karpenter</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/karpenter" aria-label="Karpenter project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1002s" aria-label="Karpenter in the recording, at 16:42">16:42</a><span>Scales nodes from pending pods in seconds inside Auto Mode, and its node pools roll out network policy changes gradually</span></li>
+<li><a href="../../../projects/coredns/">CoreDNS</a><a class="talk-projects__out" href="https://github.com/coredns/coredns" aria-label="CoreDNS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1074s" aria-label="CoreDNS in the recording, at 17:54">17:54</a><span>Runs as an Auto Mode managed component for in-cluster name resolution; its bandwidth is visible in the new observability metrics</span></li>
+<li><a href="../../../projects/kube-proxy/">kube-proxy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1074s" aria-label="kube-proxy in the recording, at 17:54">17:54</a><span>Auto Mode managed component that directs ingress and egress communication to the right pods across node ENIs</span></li>
+<li><a href="../../../projects/grafana/">Grafana</a><a class="talk-projects__out" href="https://github.com/grafana/grafana" aria-label="Grafana project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2465s" aria-label="Grafana in the recording, at 41:05">41:05</a><span>Demoed dashboard of new metrics: top ten pods by ingress and egress bandwidth, packet rates and TCP flow counts</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2374s" aria-label="Prometheus in the recording, at 39:34">39:34</a><span>Scrapes the new pod- and node-level network metrics, which are exposed in open metrics format from the flow monitor agent</span></li>
+<li><a href="../../../projects/istio/">Istio</a><a class="talk-projects__out" href="https://github.com/istio/istio" aria-label="Istio project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=508s" aria-label="Istio in the recording, at 8:28">8:28</a><span>Cited for locality-based routing and as a mesh adopted mainly for observability, a role the new native feature now covers</span></li>
+<li><a href="../../../projects/envoy/">Envoy</a><a class="talk-projects__out" href="https://github.com/envoyproxy/envoy" aria-label="Envoy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=508s" aria-label="Envoy in the recording, at 8:28">8:28</a><span>Named as an option for locality-based routing; emits rich statistics that service mesh users rely on for observability</span></li>
+<li><a href="../../../projects/argo-cd/">Argo CD</a><a class="talk-projects__out" href="https://github.com/argoproj/argo-cd" aria-label="Argo CD project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3341s" aria-label="Argo CD in the recording, at 55:41">55:41</a><span>Open-source tooling leveraged by the newly announced EKS managed capabilities for platform and application lifecycle management</span></li>
+<li><a href="../../../projects/kro/">Kro</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/kro" aria-label="Kro project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3341s" aria-label="Kro in the recording, at 55:41">55:41</a><span>Named among the open-source tools underlying the new EKS managed capabilities announced the day before the talk</span></li>
+<li><a href="../../../projects/ack/">ACK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=3350s" aria-label="ACK in the recording, at 55:50">55:50</a><span>Named with Argo CD and KRO as open-source tooling behind the new EKS managed capabilities</span></li>
+<li><a href="../../../projects/tcpdump/">tcpdump</a><a class="talk-projects__out" href="https://github.com/the-tcpdump-group/tcpdump" aria-label="tcpdump project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=2207s" aria-label="tcpdump in the recording, at 36:47">36:47</a><span>Called out as the lengthy, painful in-cluster investigation method that the new service map and flow table replace</span></li>
+<li><a href="../../../projects/metrics-server/">Metrics Server</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1381s" aria-label="Metrics Server in the recording, at 23:01">23:01</a><span>The only add-on not embedded in Auto Mode clusters; still required for the scalability and cost optimization discussed</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1550s" aria-label="Linux kernel in the recording, at 25:50">25:50</a><span>Its eBPF engine inspects syscalls and packets in kernel, powering both network policy enforcement and the flow-capturing agent</span></li>
+<li><a href="../../../projects/kustomize/">Kustomize</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/kustomize" aria-label="Kustomize project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1671s" aria-label="Kustomize in the recording, at 27:51">27:51</a><span>Used to quickly deploy the demo application&#x27;s namespaces and deployments during the network policy demo</span></li>
 </ul>
 </section>
 

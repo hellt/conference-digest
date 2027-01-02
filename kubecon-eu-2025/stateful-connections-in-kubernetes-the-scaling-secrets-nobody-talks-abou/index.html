@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,17 +652,17 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=326s" aria-label="Kubernetes in the recording, at 5:26">5:26</a><span>Compute platform rebuilt on it; the WebSocket manager moved from stateful EC2 to stateless EKS pods with graceful connection draining</span></li>
-<li><a href="https://github.com/kedacore/keda">KEDA</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1222s" aria-label="KEDA in the recording, at 20:22">20:22</a><span>Scales the RTC gateway on active-connection metrics, with unlimited fast scale-up and scale-down capped at one pod per five minutes</span></li>
-<li><a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller">AWS Load Balancer Controller</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=962s" aria-label="AWS Load Balancer Controller in the recording, at 16:02">16:02</a><span>Uses its target group binding CRD to route ALB traffic to pods and trigger draining when Kubernetes readiness changes</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=715s" aria-label="Linux kernel in the recording, at 11:55">11:55</a><span>Ephemeral port range (~28k default per pod, tunable via security context) and conntrack table size cap connection scaling</span></li>
-<li><a href="https://github.com/cert-manager/cert-manager">cert-manager</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1012s" aria-label="cert-manager in the recording, at 16:52">16:52</a><span>Automates cluster PKI, issuing certificates valid for a year and rotated monthly so every pod starts with a fresh certificate</span></li>
-<li><b>Fabio</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=212s" aria-label="Fabio in the recording, at 3:32">3:32</a><span>Legacy reverse proxy that path-routed clients to board servers via Consul; replaced by the in-house RTC gateway</span></li>
-<li><a href="https://github.com/hashicorp/consul">Consul</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=219s" aria-label="Consul in the recording, at 3:39">3:39</a><span>Service discovery board servers registered with, letting the proxy update routing tables; could drift out of sync with application logic</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1647s" aria-label="Prometheus in the recording, at 27:27">27:27</a><span>Fed KEDA&#x27;s scaler through a read endpoint; wrong data points made the HPA double pods until scale-up policies were set</span></li>
-<li><a href="https://github.com/kubernetes-sigs/karpenter">Karpenter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=361s" aria-label="Karpenter in the recording, at 6:01">6:01</a><span>Runs as the cluster autoscaler on AWS in Miro&#x27;s Kubernetes compute platform</span></li>
-<li><a href="https://github.com/kyverno/kyverno">Kyverno</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=368s" aria-label="Kyverno in the recording, at 6:08">6:08</a><span>Serves as the dynamic admission controller reviewing every request through the Kubernetes API server</span></li>
-<li><a href="https://github.com/jemalloc/jemalloc">jemalloc</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=940s" aria-label="jemalloc in the recording, at 15:40">15:40</a><span>Swapped in as the RTC gateway&#x27;s memory allocator to avoid fragmentation from packet sizes of wildly differing frequencies</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=326s" aria-label="Kubernetes in the recording, at 5:26">5:26</a><span>Compute platform rebuilt on it; the WebSocket manager moved from stateful EC2 to stateless EKS pods with graceful connection draining</span></li>
+<li><a href="../../../projects/keda/">KEDA</a><a class="talk-projects__out" href="https://github.com/kedacore/keda" aria-label="KEDA project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1222s" aria-label="KEDA in the recording, at 20:22">20:22</a><span>Scales the RTC gateway on active-connection metrics, with unlimited fast scale-up and scale-down capped at one pod per five minutes</span></li>
+<li><a href="../../../projects/aws-load-balancer-controller/">AWS Load Balancer Controller</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/aws-load-balancer-controller" aria-label="AWS Load Balancer Controller project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=962s" aria-label="AWS Load Balancer Controller in the recording, at 16:02">16:02</a><span>Uses its target group binding CRD to route ALB traffic to pods and trigger draining when Kubernetes readiness changes</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=715s" aria-label="Linux kernel in the recording, at 11:55">11:55</a><span>Ephemeral port range (~28k default per pod, tunable via security context) and conntrack table size cap connection scaling</span></li>
+<li><a href="../../../projects/cert-manager/">cert-manager</a><a class="talk-projects__out" href="https://github.com/cert-manager/cert-manager" aria-label="cert-manager project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1012s" aria-label="cert-manager in the recording, at 16:52">16:52</a><span>Automates cluster PKI, issuing certificates valid for a year and rotated monthly so every pod starts with a fresh certificate</span></li>
+<li><a href="../../../projects/fabio/">Fabio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=212s" aria-label="Fabio in the recording, at 3:32">3:32</a><span>Legacy reverse proxy that path-routed clients to board servers via Consul; replaced by the in-house RTC gateway</span></li>
+<li><a href="../../../projects/consul/">Consul</a><a class="talk-projects__out" href="https://github.com/hashicorp/consul" aria-label="Consul project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=219s" aria-label="Consul in the recording, at 3:39">3:39</a><span>Service discovery board servers registered with, letting the proxy update routing tables; could drift out of sync with application logic</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=1647s" aria-label="Prometheus in the recording, at 27:27">27:27</a><span>Fed KEDA&#x27;s scaler through a read endpoint; wrong data points made the HPA double pods until scale-up policies were set</span></li>
+<li><a href="../../../projects/karpenter/">Karpenter</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/karpenter" aria-label="Karpenter project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=361s" aria-label="Karpenter in the recording, at 6:01">6:01</a><span>Runs as the cluster autoscaler on AWS in Miro&#x27;s Kubernetes compute platform</span></li>
+<li><a href="../../../projects/kyverno/">Kyverno</a><a class="talk-projects__out" href="https://github.com/kyverno/kyverno" aria-label="Kyverno project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=368s" aria-label="Kyverno in the recording, at 6:08">6:08</a><span>Serves as the dynamic admission controller reviewing every request through the Kubernetes API server</span></li>
+<li><a href="../../../projects/jemalloc/">jemalloc</a><a class="talk-projects__out" href="https://github.com/jemalloc/jemalloc" aria-label="jemalloc project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=940s" aria-label="jemalloc in the recording, at 15:40">15:40</a><span>Swapped in as the RTC gateway&#x27;s memory allocator to avoid fragmentation from packet sizes of wildly differing frequencies</span></li>
 </ul>
 </section>
 

@@ -14,7 +14,7 @@
       
       
       
-        <link rel="prev" href="../companies/">
+        <link rel="prev" href="../tags/">
       
       
         <link rel="next" href="../archive/">
@@ -264,6 +264,38 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -416,6 +448,58 @@
     
   
   Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
 
     
   </span>
@@ -943,7 +1027,7 @@
 <p>The proposal job opens one <code>digest: &lt;key&gt;</code> pull request containing the digest and its search tags. A person reviews and merges it. The merged <code>digests/&lt;key&gt;.md</code> file is the only signal that an edition is done; it also closes the tracking issue and triggers site publication.</p>
 <p>Slides and recordings often arrive after the digest. Every day, Links Refresh reruns the same deterministic link builder for digests whose events ended in the last 120 days, processing up to four conferences in parallel. It rechecks talk pages, searches for missing recordings, and removes links confirmed dead. An unsuccessful recording search is cached for 48 hours so each daily run does not repeat the same sequence of external requests; a new recording can therefore take up to two days to appear. If anything changed, the job opens a separate <code>links: &lt;key&gt;</code> PR; the write-ups are not rewritten. Older editions can be refreshed through manual workflow dispatch.</p>
 <h2 id="search">Search<a class="headerlink" href="#search" title="Permanent link">#</a></h2>
-<p>Digest and talk pages carry topic keywords when the writer's keywords block validates. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as <code>ebpf</code> or <code>Kubernetes</code> can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.</p>
+<p>Digest and talk pages carry topic keywords, and the <a href="../tags/">Tags</a> tab lists them all. When the writer leaves some out, the proposal job asks the model for the missing ones. The writer chooses them from a controlled vocabulary covering the reader's areas, including BGP, AI clusters, optics, Kubernetes, and cloud. The pipeline stores them as hand-editable repository metadata, and the site's search indexes them like a page title. Searching for a topic such as <code>ebpf</code> or <code>Kubernetes</code> can therefore find a relevant talk even when that word is absent from its title. Talk pages also show their tags as clickable chips; each tag opens a page listing every picked talk with that tag, grouped by conference.</p>
 <h2 id="projects-mentioned">Projects mentioned<a class="headerlink" href="#projects-mentioned" title="Permanent link">#</a></h2>
 <p>A talk page lists the open-source projects the talk discusses. The list is built automatically, from three sources:</p>
 <ol>
@@ -951,7 +1035,8 @@
 <li><strong>The digest's writer.</strong> With each pick, the model that writes the digest also lists the projects its sources name and what the talk does with each.</li>
 <li><strong>The recording.</strong> Once a talk is on YouTube, a model reads its transcript from start to end, questions included. Those entries say what the talk says about the project and link to the moment in the recording.</li>
 </ol>
-<p>Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog is shown without a link. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.</p>
+<p>Transcripts are fetched through Tavily, or from YouTube when Tavily has none. They are automatic captions and often garble names, so the model reads them next to the abstract, and code checks every entry: the words that name the project must occur in the transcript, or the entry is dropped. A project that is not in the catalog has no link to its own site. Recordings that appear after the digest are read by the daily links refresh; one without captions is left out.</p>
+<p>The <a href="../projects/">Projects</a> tab lists every project from A to Z with the number of talks that mention it. A project's page shows those talks, newest conference first, with what each one says about it.</p>
 <h2 id="reading-a-digest">Reading a digest<a class="headerlink" href="#reading-a-digest" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -1068,7 +1153,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../companies/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Companies">
+          <a href="../tags/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Tags">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1078,7 +1163,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Companies
+                Tags
               </div>
             </div>
           </a>

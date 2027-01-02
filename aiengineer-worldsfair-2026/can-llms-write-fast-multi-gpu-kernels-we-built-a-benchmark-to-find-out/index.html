@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,26 +652,26 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>ParallelKernelBench</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1327s" aria-label="ParallelKernelBench in the recording, at 22:07">22:07</a><span>Open-source benchmark of 87 real multi-GPU problems where models rewrite PyTorch+NCCL code into CUDA kernels that move data over NVLink</span></li>
-<li><b>ParallelKittens</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1241s" aria-label="ParallelKittens in the recording, at 20:41">20:41</a><span>Minimal primitives and templates for multi-GPU kernels, used in production, achieving state-of-the-art results across data, sequence and expert parallelism</span></li>
-<li><a href="https://github.com/NVIDIA/nccl">NCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=681s" aria-label="NCCL in the recording, at 11:21">11:21</a><span>NVIDIA&#x27;s communication library, tuned for bulk transfers, breaks down for fine-grained communication and fusing non-trivial collectives</span></li>
-<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=723s" aria-label="PyTorch in the recording, at 12:03">12:03</a><span>Stacked with NCCL it forms the naive baseline, and most such baselines fall below 50% of their communication-aware roofline bound</span></li>
-<li><a href="https://github.com/ROCm/rocm-systems">RCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=681s" aria-label="RCCL in the recording, at 11:21">11:21</a><span>AMD&#x27;s counterpart communication library, which like NCCL is tuned for bulk transfers rather than peak fine-grained communication</span></li>
-<li><b>Triton-distributed</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=795s" aria-label="Triton-distributed in the recording, at 13:15">13:15</a><span>Its kernels, originally tuned around 8 H800 GPUs, fail to adapt efficiently to other architectures like H100s</span></li>
-<li><a href="https://github.com/NVIDIA/Megatron-LM">Megatron-LM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="Megatron-LM in the recording, at 12:33">12:33</a><span>Named among frameworks that primarily orchestrate bulk NCCL collectives and require synchronization before and after data transfers</span></li>
-<li><b>FlexFlow</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="FlexFlow in the recording, at 12:33">12:33</a><span>Also named among systems orchestrating bulk NCCL collectives with synchronization around each data transfer</span></li>
-<li><b>NanoFlow</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="NanoFlow in the recording, at 12:33">12:33</a><span>Cited with Megatron-LM and FlexFlow as systems built on bulk NCCL collectives requiring synchronization around transfers</span></li>
-<li><b>CUTLASS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=823s" aria-label="CUTLASS in the recording, at 13:43">13:43</a><span>Its distributed GEMM kernels reach peak performance, but hand-tuned methods take months to scale to another precision</span></li>
-<li><a href="https://github.com/deepseek-ai/DeepEP">DeepEP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="DeepEP in the recording, at 13:36">13:36</a><span>Named among popular hand-tuned multi-GPU operator work that achieves peak performance but scales poorly across precisions</span></li>
-<li><b>Comet</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="Comet in the recording, at 13:36">13:36</a><span>Named among popular hand-tuned multi-GPU operator implementations that reach peak performance</span></li>
-<li><a href="https://github.com/fluxcd/flux2">Flux</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="Flux in the recording, at 13:36">13:36</a><span>Listed with other hand-tuned operator kernels that hit peak performance but are slow to extend to new precisions</span></li>
-<li><a href="https://github.com/NVIDIA-NeMo/RL">NeMo RL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1705s" aria-label="NeMo RL in the recording, at 28:25">28:25</a><span>A model-generated vocab-parallel filtering kernel for its GRPO training loop has no prior optimized public reference</span></li>
-<li><b>mini-swe-agent</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1637s" aria-label="mini-swe-agent in the recording, at 27:17">27:17</a><span>Multi-turn agent harness run with Gemini 3 Pro and a bash environment, raising solved problems from 24 to 35</span></li>
-<li><a href="https://github.com/Dao-AILab/flash-attention">FlashAttention</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=61s" aria-label="FlashAttention in the recording, at 1:01">1:01</a><span>Cited as an example of the better single-GPU kernels that shifted the bottleneck to multi-GPU communication</span></li>
-<li><b>ThunderKittens</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="ThunderKittens in the recording, at 6:08">6:08</a><span>Named among DSLs that map AI algorithms to hardware, with a port for Apple silicon</span></li>
-<li><b>HipKittens</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=384s" aria-label="HipKittens in the recording, at 6:24">6:24</a><span>Named as the AMD port enabling the same kernel-writing approach across vendor silicon platforms</span></li>
-<li><b>TileLang</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="TileLang in the recording, at 6:08">6:08</a><span>Named among the DSLs that make it easy to map AI algorithms to GPU hardware</span></li>
-<li><a href="https://github.com/triton-lang/triton">Triton</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="Triton in the recording, at 6:08">6:08</a><span>Listed among the DSLs that make it easy to map AI algorithms to GPU hardware</span></li>
+<li><a href="../../../projects/parallelkernelbench/">ParallelKernelBench</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1327s" aria-label="ParallelKernelBench in the recording, at 22:07">22:07</a><span>Open-source benchmark of 87 real multi-GPU problems where models rewrite PyTorch+NCCL code into CUDA kernels that move data over NVLink</span></li>
+<li><a href="../../../projects/parallelkittens/">ParallelKittens</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1241s" aria-label="ParallelKittens in the recording, at 20:41">20:41</a><span>Minimal primitives and templates for multi-GPU kernels, used in production, achieving state-of-the-art results across data, sequence and expert parallelism</span></li>
+<li><a href="../../../projects/nccl/">NCCL</a><a class="talk-projects__out" href="https://github.com/NVIDIA/nccl" aria-label="NCCL project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=681s" aria-label="NCCL in the recording, at 11:21">11:21</a><span>NVIDIA&#x27;s communication library, tuned for bulk transfers, breaks down for fine-grained communication and fusing non-trivial collectives</span></li>
+<li><a href="../../../projects/pytorch/">PyTorch</a><a class="talk-projects__out" href="https://github.com/pytorch/pytorch" aria-label="PyTorch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=723s" aria-label="PyTorch in the recording, at 12:03">12:03</a><span>Stacked with NCCL it forms the naive baseline, and most such baselines fall below 50% of their communication-aware roofline bound</span></li>
+<li><a href="../../../projects/rccl/">RCCL</a><a class="talk-projects__out" href="https://github.com/ROCm/rocm-systems" aria-label="RCCL project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=681s" aria-label="RCCL in the recording, at 11:21">11:21</a><span>AMD&#x27;s counterpart communication library, which like NCCL is tuned for bulk transfers rather than peak fine-grained communication</span></li>
+<li><a href="../../../projects/triton-distributed/">Triton-distributed</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=795s" aria-label="Triton-distributed in the recording, at 13:15">13:15</a><span>Its kernels, originally tuned around 8 H800 GPUs, fail to adapt efficiently to other architectures like H100s</span></li>
+<li><a href="../../../projects/megatron-lm/">Megatron-LM</a><a class="talk-projects__out" href="https://github.com/NVIDIA/Megatron-LM" aria-label="Megatron-LM project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="Megatron-LM in the recording, at 12:33">12:33</a><span>Named among frameworks that primarily orchestrate bulk NCCL collectives and require synchronization before and after data transfers</span></li>
+<li><a href="../../../projects/flexflow/">FlexFlow</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="FlexFlow in the recording, at 12:33">12:33</a><span>Also named among systems orchestrating bulk NCCL collectives with synchronization around each data transfer</span></li>
+<li><a href="../../../projects/nanoflow/">NanoFlow</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=753s" aria-label="NanoFlow in the recording, at 12:33">12:33</a><span>Cited with Megatron-LM and FlexFlow as systems built on bulk NCCL collectives requiring synchronization around transfers</span></li>
+<li><a href="../../../projects/cutlass/">CUTLASS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=823s" aria-label="CUTLASS in the recording, at 13:43">13:43</a><span>Its distributed GEMM kernels reach peak performance, but hand-tuned methods take months to scale to another precision</span></li>
+<li><a href="../../../projects/deepep/">DeepEP</a><a class="talk-projects__out" href="https://github.com/deepseek-ai/DeepEP" aria-label="DeepEP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="DeepEP in the recording, at 13:36">13:36</a><span>Named among popular hand-tuned multi-GPU operator work that achieves peak performance but scales poorly across precisions</span></li>
+<li><a href="../../../projects/comet/">Comet</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="Comet in the recording, at 13:36">13:36</a><span>Named among popular hand-tuned multi-GPU operator implementations that reach peak performance</span></li>
+<li><a href="../../../projects/flux/">Flux</a><a class="talk-projects__out" href="https://github.com/fluxcd/flux2" aria-label="Flux project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=816s" aria-label="Flux in the recording, at 13:36">13:36</a><span>Listed with other hand-tuned operator kernels that hit peak performance but are slow to extend to new precisions</span></li>
+<li><a href="../../../projects/nemo-rl/">NeMo RL</a><a class="talk-projects__out" href="https://github.com/NVIDIA-NeMo/RL" aria-label="NeMo RL project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1705s" aria-label="NeMo RL in the recording, at 28:25">28:25</a><span>A model-generated vocab-parallel filtering kernel for its GRPO training loop has no prior optimized public reference</span></li>
+<li><a href="../../../projects/mini-swe-agent/">mini-swe-agent</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=1637s" aria-label="mini-swe-agent in the recording, at 27:17">27:17</a><span>Multi-turn agent harness run with Gemini 3 Pro and a bash environment, raising solved problems from 24 to 35</span></li>
+<li><a href="../../../projects/flashattention/">FlashAttention</a><a class="talk-projects__out" href="https://github.com/Dao-AILab/flash-attention" aria-label="FlashAttention project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=61s" aria-label="FlashAttention in the recording, at 1:01">1:01</a><span>Cited as an example of the better single-GPU kernels that shifted the bottleneck to multi-GPU communication</span></li>
+<li><a href="../../../projects/thunderkittens/">ThunderKittens</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="ThunderKittens in the recording, at 6:08">6:08</a><span>Named among DSLs that map AI algorithms to hardware, with a port for Apple silicon</span></li>
+<li><a href="../../../projects/hipkittens/">HipKittens</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=384s" aria-label="HipKittens in the recording, at 6:24">6:24</a><span>Named as the AMD port enabling the same kernel-writing approach across vendor silicon platforms</span></li>
+<li><a href="../../../projects/tilelang/">TileLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="TileLang in the recording, at 6:08">6:08</a><span>Named among the DSLs that make it easy to map AI algorithms to GPU hardware</span></li>
+<li><a href="../../../projects/triton/">Triton</a><a class="talk-projects__out" href="https://github.com/triton-lang/triton" aria-label="Triton project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pOvWgX7IJsc&amp;t=368s" aria-label="Triton in the recording, at 6:08">6:08</a><span>Listed among the DSLs that make it easy to map AI algorithms to GPU hardware</span></li>
 </ul>
 </section>
 

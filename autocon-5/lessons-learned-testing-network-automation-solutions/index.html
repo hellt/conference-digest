@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -574,20 +658,20 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ipspace/netlab">netlab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=14s" aria-label="netlab in the recording, at 0:14">0:14</a><span>Release testing runs ~100 transformation, ~100 error and 250 integration tests across ~30 devices, taking about three days</span></li>
-<li><a href="https://github.com/srl-labs/containerlab">containerlab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=811s" aria-label="containerlab in the recording, at 13:31">13:31</a><span>Starts the labs; parallel runs are relatively safe, and it configures Arista images into a single bridge domain</span></li>
-<li><a href="https://github.com/FRRouting/frr">FRRouting</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=722s" aria-label="FRRouting in the recording, at 12:02">12:02</a><span>Serves as outside probe running JSON show commands to validate devices; boots so fast config scripts needed sleep commands</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=590s" aria-label="Ansible in the recording, at 9:50">9:50</a><span>Pushes already-rendered configs to devices; skips error checking on some devices, and is slow enough to avoid race conditions</span></li>
-<li><b>Vagrant</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=819s" aria-label="Vagrant in the recording, at 13:39">13:39</a><span>Alternative lab backend that hiccups when labs run in parallel; boxes are pre-built up to initial configuration</span></li>
-<li><a href="https://github.com/pallets/jinja">Jinja</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=520s" aria-label="Jinja in the recording, at 8:40">8:40</a><span>Renders device data into device configs; rendering tests caught syntax errors in templates already merged after review</span></li>
-<li><b>pre-commit</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=938s" aria-label="pre-commit in the recording, at 15:38">15:38</a><span>Git-hook framework running mypy, Ruff and yamllint locally before commits so GitHub Actions runs don&#x27;t fail</span></li>
-<li><b>coverage.py</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=388s" aria-label="coverage.py in the recording, at 6:28">6:28</a><span>Measures how much transformation code sample topologies exercise, guiding new topologies added to raise coverage</span></li>
-<li><a href="https://github.com/git/git">Git</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=998s" aria-label="Git in the recording, at 16:38">16:38</a><span>Its push hook runs transformation tests, so git push now takes about three minutes</span></li>
-<li><a href="https://github.com/pytest-dev/pytest">pytest</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=1005s" aria-label="pytest in the recording, at 16:45">16:45</a><span>Test runner needing a multi-core setup so push-time tests can use all MacBook Pro cores</span></li>
-<li><b>mypy</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="mypy in the recording, at 15:56">15:56</a><span>Type checking run at commit time through the pre-commit hook</span></li>
-<li><b>Ruff</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="Ruff in the recording, at 15:56">15:56</a><span>Import checking run at commit time through the pre-commit hook</span></li>
-<li><b>yamllint</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="yamllint in the recording, at 15:56">15:56</a><span>Verifies YAML files are correct at commit time through the pre-commit hook</span></li>
-<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=1341s" aria-label="gRPC in the recording, at 22:21">22:21</a><span>Grouped with NETCONF and YANG as device APIs he won&#x27;t rely on because some vendors can&#x27;t even spell them</span></li>
+<li><a href="../../../projects/netlab/">netlab</a><a class="talk-projects__out" href="https://github.com/ipspace/netlab" aria-label="netlab project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=14s" aria-label="netlab in the recording, at 0:14">0:14</a><span>Release testing runs ~100 transformation, ~100 error and 250 integration tests across ~30 devices, taking about three days</span></li>
+<li><a href="../../../projects/containerlab/">containerlab</a><a class="talk-projects__out" href="https://github.com/srl-labs/containerlab" aria-label="containerlab project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=811s" aria-label="containerlab in the recording, at 13:31">13:31</a><span>Starts the labs; parallel runs are relatively safe, and it configures Arista images into a single bridge domain</span></li>
+<li><a href="../../../projects/frrouting/">FRRouting</a><a class="talk-projects__out" href="https://github.com/FRRouting/frr" aria-label="FRRouting project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=722s" aria-label="FRRouting in the recording, at 12:02">12:02</a><span>Serves as outside probe running JSON show commands to validate devices; boots so fast config scripts needed sleep commands</span></li>
+<li><a href="../../../projects/ansible/">Ansible</a><a class="talk-projects__out" href="https://github.com/ansible/ansible" aria-label="Ansible project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=590s" aria-label="Ansible in the recording, at 9:50">9:50</a><span>Pushes already-rendered configs to devices; skips error checking on some devices, and is slow enough to avoid race conditions</span></li>
+<li><a href="../../../projects/vagrant/">Vagrant</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=819s" aria-label="Vagrant in the recording, at 13:39">13:39</a><span>Alternative lab backend that hiccups when labs run in parallel; boxes are pre-built up to initial configuration</span></li>
+<li><a href="../../../projects/jinja/">Jinja</a><a class="talk-projects__out" href="https://github.com/pallets/jinja" aria-label="Jinja project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=520s" aria-label="Jinja in the recording, at 8:40">8:40</a><span>Renders device data into device configs; rendering tests caught syntax errors in templates already merged after review</span></li>
+<li><a href="../../../projects/pre-commit/">pre-commit</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=938s" aria-label="pre-commit in the recording, at 15:38">15:38</a><span>Git-hook framework running mypy, Ruff and yamllint locally before commits so GitHub Actions runs don&#x27;t fail</span></li>
+<li><a href="../../../projects/coverage-py/">coverage.py</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=388s" aria-label="coverage.py in the recording, at 6:28">6:28</a><span>Measures how much transformation code sample topologies exercise, guiding new topologies added to raise coverage</span></li>
+<li><a href="../../../projects/git/">Git</a><a class="talk-projects__out" href="https://github.com/git/git" aria-label="Git project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=998s" aria-label="Git in the recording, at 16:38">16:38</a><span>Its push hook runs transformation tests, so git push now takes about three minutes</span></li>
+<li><a href="../../../projects/pytest/">pytest</a><a class="talk-projects__out" href="https://github.com/pytest-dev/pytest" aria-label="pytest project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=1005s" aria-label="pytest in the recording, at 16:45">16:45</a><span>Test runner needing a multi-core setup so push-time tests can use all MacBook Pro cores</span></li>
+<li><a href="../../../projects/mypy/">mypy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="mypy in the recording, at 15:56">15:56</a><span>Type checking run at commit time through the pre-commit hook</span></li>
+<li><a href="../../../projects/ruff/">Ruff</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="Ruff in the recording, at 15:56">15:56</a><span>Import checking run at commit time through the pre-commit hook</span></li>
+<li><a href="../../../projects/yamllint/">yamllint</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=956s" aria-label="yamllint in the recording, at 15:56">15:56</a><span>Verifies YAML files are correct at commit time through the pre-commit hook</span></li>
+<li><a href="../../../projects/grpc/">gRPC</a><a class="talk-projects__out" href="https://github.com/grpc/grpc" aria-label="gRPC project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=1341s" aria-label="gRPC in the recording, at 22:21">22:21</a><span>Grouped with NETCONF and YANG as device APIs he won&#x27;t rely on because some vendors can&#x27;t even spell them</span></li>
 </ul>
 </section>
 

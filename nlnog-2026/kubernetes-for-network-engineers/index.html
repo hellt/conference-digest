@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -571,22 +655,22 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=0s" aria-label="Kubernetes in the recording, at 0:00">0:00</a><span>Bottom-up tour of its networking: pods with disposable IPs, Services, namespaces, pod and service CIDRs, then CNI plugins</span></li>
-<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=754s" aria-label="Cilium in the recording, at 12:34">12:34</a><span>Swapped in to announce pod-CIDR and LoadBalancer prefixes over BGP so pods are directly reachable without source NAT</span></li>
-<li><a href="https://github.com/metallb/metallb">MetalLB</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=466s" aria-label="MetalLB in the recording, at 7:46">7:46</a><span>Deployed so LoadBalancer services get real IPs from an address pool, advertised to the network via BGP or layer 2</span></li>
-<li><a href="https://github.com/flannel-io/flannel">Flannel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=363s" aria-label="Flannel in the recording, at 6:03">6:03</a><span>First and most basic CNI in the demo, usually VXLAN based; fine at home if you don&#x27;t need network policies</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/multus-cni">Multus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=834s" aria-label="Multus in the recording, at 13:54">13:54</a><span>Meta-plugin that overrides the main CNI to attach extra interfaces, demoed by adding a VLAN interface to a pod</span></li>
-<li><a href="https://github.com/projectcalico/calico">Calico</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=1075s" aria-label="Calico in the recording, at 17:55">17:55</a><span>Recommended over Cilium when you have two big racks and want a route collector between them</span></li>
-<li><a href="https://github.com/CZ-NIC/bird">BIRD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=602s" aria-label="BIRD in the recording, at 10:02">10:02</a><span>Runs as the external BGP daemon on the speaker&#x27;s machine to verify that cluster routes actually arrive</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/whereabouts">Whereabouts</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=965s" aria-label="Whereabouts in the recording, at 16:05">16:05</a><span>IPAM add-on that ensures you don&#x27;t get duplicate IPs across nodes for the same network definition</span></li>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="KubeVirt in the recording, at 15:58">15:58</a><span>Named for running VMs in Kubernetes on bare metal, integrating nicely with Multus</span></li>
-<li><a href="https://github.com/rook/rook">Rook</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="Rook in the recording, at 15:58">15:58</a><span>Pointed to, with Ceph, as the way to run storage inside Kubernetes</span></li>
-<li><a href="https://github.com/k8snetworkplumbingwg/sriov-cni">SR-IOV CNI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="SR-IOV CNI in the recording, at 15:58">15:58</a><span>Mentioned as a CNI that would let you run VPP inside Kubernetes</span></li>
-<li><a href="https://github.com/FDio/vpp">VPP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=965s" aria-label="VPP in the recording, at 16:05">16:05</a><span>Named as something fun to run in Kubernetes with the SR-IOV CNI</span></li>
-<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=564s" aria-label="NGINX in the recording, at 9:24">9:24</a><span>Deployed as a simple demo web server, then exposed via a LoadBalancer service to test the announced IPs</span></li>
-<li><a href="https://github.com/coredns/coredns">CoreDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=143s" aria-label="CoreDNS in the recording, at 2:23">2:23</a><span>Provides the DNS entry that each Service gets inside the cluster</span></li>
-<li><a href="https://github.com/etcd-io/etcd">etcd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=79s" aria-label="etcd in the recording, at 1:19">1:19</a><span>Described as the database among the core Kubernetes components</span></li>
-<li><a href="https://github.com/home-assistant/core">Home Assistant</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=937s" aria-label="Home Assistant in the recording, at 15:37">15:37</a><span>Example workload for Multus: running it in two networks so it also receives broadcast messages</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=0s" aria-label="Kubernetes in the recording, at 0:00">0:00</a><span>Bottom-up tour of its networking: pods with disposable IPs, Services, namespaces, pod and service CIDRs, then CNI plugins</span></li>
+<li><a href="../../../projects/cilium/">Cilium</a><a class="talk-projects__out" href="https://github.com/cilium/cilium" aria-label="Cilium project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=754s" aria-label="Cilium in the recording, at 12:34">12:34</a><span>Swapped in to announce pod-CIDR and LoadBalancer prefixes over BGP so pods are directly reachable without source NAT</span></li>
+<li><a href="../../../projects/metallb/">MetalLB</a><a class="talk-projects__out" href="https://github.com/metallb/metallb" aria-label="MetalLB project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=466s" aria-label="MetalLB in the recording, at 7:46">7:46</a><span>Deployed so LoadBalancer services get real IPs from an address pool, advertised to the network via BGP or layer 2</span></li>
+<li><a href="../../../projects/flannel/">Flannel</a><a class="talk-projects__out" href="https://github.com/flannel-io/flannel" aria-label="Flannel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=363s" aria-label="Flannel in the recording, at 6:03">6:03</a><span>First and most basic CNI in the demo, usually VXLAN based; fine at home if you don&#x27;t need network policies</span></li>
+<li><a href="../../../projects/multus/">Multus</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/multus-cni" aria-label="Multus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=834s" aria-label="Multus in the recording, at 13:54">13:54</a><span>Meta-plugin that overrides the main CNI to attach extra interfaces, demoed by adding a VLAN interface to a pod</span></li>
+<li><a href="../../../projects/calico/">Calico</a><a class="talk-projects__out" href="https://github.com/projectcalico/calico" aria-label="Calico project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=1075s" aria-label="Calico in the recording, at 17:55">17:55</a><span>Recommended over Cilium when you have two big racks and want a route collector between them</span></li>
+<li><a href="../../../projects/bird/">BIRD</a><a class="talk-projects__out" href="https://github.com/CZ-NIC/bird" aria-label="BIRD project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=602s" aria-label="BIRD in the recording, at 10:02">10:02</a><span>Runs as the external BGP daemon on the speaker&#x27;s machine to verify that cluster routes actually arrive</span></li>
+<li><a href="../../../projects/whereabouts/">Whereabouts</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/whereabouts" aria-label="Whereabouts project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=965s" aria-label="Whereabouts in the recording, at 16:05">16:05</a><span>IPAM add-on that ensures you don&#x27;t get duplicate IPs across nodes for the same network definition</span></li>
+<li><a href="../../../projects/kubevirt/">KubeVirt</a><a class="talk-projects__out" href="https://github.com/kubevirt/kubevirt" aria-label="KubeVirt project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="KubeVirt in the recording, at 15:58">15:58</a><span>Named for running VMs in Kubernetes on bare metal, integrating nicely with Multus</span></li>
+<li><a href="../../../projects/rook/">Rook</a><a class="talk-projects__out" href="https://github.com/rook/rook" aria-label="Rook project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="Rook in the recording, at 15:58">15:58</a><span>Pointed to, with Ceph, as the way to run storage inside Kubernetes</span></li>
+<li><a href="../../../projects/sr-iov-cni/">SR-IOV CNI</a><a class="talk-projects__out" href="https://github.com/k8snetworkplumbingwg/sriov-cni" aria-label="SR-IOV CNI project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=958s" aria-label="SR-IOV CNI in the recording, at 15:58">15:58</a><span>Mentioned as a CNI that would let you run VPP inside Kubernetes</span></li>
+<li><a href="../../../projects/vpp/">VPP</a><a class="talk-projects__out" href="https://github.com/FDio/vpp" aria-label="VPP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=965s" aria-label="VPP in the recording, at 16:05">16:05</a><span>Named as something fun to run in Kubernetes with the SR-IOV CNI</span></li>
+<li><a href="../../../projects/nginx/">NGINX</a><a class="talk-projects__out" href="https://github.com/nginx/nginx" aria-label="NGINX project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=564s" aria-label="NGINX in the recording, at 9:24">9:24</a><span>Deployed as a simple demo web server, then exposed via a LoadBalancer service to test the announced IPs</span></li>
+<li><a href="../../../projects/coredns/">CoreDNS</a><a class="talk-projects__out" href="https://github.com/coredns/coredns" aria-label="CoreDNS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=143s" aria-label="CoreDNS in the recording, at 2:23">2:23</a><span>Provides the DNS entry that each Service gets inside the cluster</span></li>
+<li><a href="../../../projects/etcd/">etcd</a><a class="talk-projects__out" href="https://github.com/etcd-io/etcd" aria-label="etcd project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=79s" aria-label="etcd in the recording, at 1:19">1:19</a><span>Described as the database among the core Kubernetes components</span></li>
+<li><a href="../../../projects/home-assistant/">Home Assistant</a><a class="talk-projects__out" href="https://github.com/home-assistant/core" aria-label="Home Assistant project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TkUj9hZs3ys&amp;t=937s" aria-label="Home Assistant in the recording, at 15:37">15:37</a><span>Example workload for Multus: running it in two networks so it also receives broadcast messages</span></li>
 </ul>
 </section>
 

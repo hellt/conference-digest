@@ -1,0 +1,1478 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions FRRouting.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/frrouting/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>FRRouting - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="FRRouting · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions FRRouting." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/frrouting.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/frrouting/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="FRRouting · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions FRRouting." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/frrouting.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FRRouting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-japan-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit Japan 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grnog-21-serafio-city-of-athens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GRNOG 21 (Serafio City of Athens)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202611" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.11
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-93" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 93
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 46
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #42
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausnog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AusNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ietf-126-vienna" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IETF 126 (Vienna)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk3-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK3 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 45
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '26
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #41
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peering-days-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Peering Days 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ietf-125-shenzhen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IETF 125 (Shenzhen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apricot-2026-jakarta" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        APRICOT 2026 (Jakarta)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-96" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 96
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fosdem-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FOSDEM 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-91-bucharest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 91 (Bucharest)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausnog-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AusNOG 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usenix-security-25-34th-usenix-security-symposium" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USENIX Security '25 (34<sup>th</sup> USENIX Security Symposium)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-ip-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MORE-IP 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#itnog9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ITNOG9
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '25
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-europe-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live Europe 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2024-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2024 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="frrouting">FRRouting<a class="headerlink" href="#frrouting" title="Permanent link">#</a></h1>
+<p>Routing protocol suite for Linux and Unix · <a href="https://github.com/FRRouting/frr">github.com/FRRouting/frr</a></p>
+<p>Mentioned in 72 picked talks across 44 digests, newest first.</p>
+<h2 id="one-summit-japan-2026"><a href="../../onesummit-2026/">ONE Summit Japan 2026</a><a class="headerlink" href="#one-summit-japan-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2026/the-network-at-t5-minutes-temporal-state-for-autonomous-operations-shuva/">The Network at T−5 Minutes: Temporal State for Autonomous Operations - Shuva Jyoti Kar, Palo Alto Networks &amp; Aditi Gupta, JioHotstar</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/no-signal-is-not-healthy-safe-autonomous-networking-during-telemetry-bro/">No Signal Is Not Healthy: Safe Autonomous Networking During Telemetry Brownouts - Shuva Jyoti Kar, Palo Alto Networks &amp; Aditi Gupta, JioHotstar</a> · <em>Core</em></li>
+<li><a href="../../../onesummit-2026/sonic-workshop-new-routing-stack-zebra-rs-on-sonic-kunihiro-ishiguro-has/">SONiC Workshop: New Routing Stack zebra-rs on SONiC - Kunihiro Ishiguro, Hash - Set</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="grnog-21-serafio-city-of-athens"><a href="../../grnog-21/">GRNOG 21 (Serafio City of Athens)</a><a class="headerlink" href="#grnog-21-serafio-city-of-athens" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../grnog-21/bgp-related-software-in-the-debian-ecosystem/">BGP-related software in the Debian ecosystem</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMmSErFYNsY&amp;t=21001s" aria-label="FRRouting in the recording, at 5:50:01">5:50:01</a><span>Not maintained by Marco; packaged in Debian directly by one of its upstream developers</span></li>
+<li><a href="../../../grnog-21/aspa-autonomous-system-provider-authorisation/">ASPA - Autonomous System Provider Authorisation</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nogfi-meeting-202611"><a href="../../nogfi-2026-11/">nog.fi meeting 2026.11</a><a class="headerlink" href="#nogfi-meeting-202611" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-11/a-dietary-plan-for-bgp-frrouting/">A dietary plan for BGP (FRRouting)</a> · <em>Adjacent</em></li>
+<li><a href="../../../nogfi-2026-11/eu-sovereign-tech-fund-survey/">EU Sovereign Tech Fund Survey</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/digital-twinning-at-scale/">Digital Twinning at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=987s" aria-label="FRRouting in the recording, at 16:27">16:27</a><span>Containerized routing stack for his example; cutting unused daemons aids scale and an IS-IS flooding PR cuts CPU 40-50%</span></li>
+</ul>
+
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/evpn-for-humans/">EVPN for humans</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=435s" aria-label="FRRouting in the recording, at 7:15">7:15</a><span>Conflates EVI and L2VNI in documentation and code; still the de facto standard for hosts joining an EVPN fabric</span></li>
+<li><a href="../../../denog-18/ipv4-as-a-service-on-an-ipv6-only-network/">IPv4 as a service on an IPv6-only network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bJka_8xe89Q&amp;t=1101s" aria-label="FRRouting in the recording, at 18:21">18:21</a><span>Needs &#x27;allow martian next-hop&#x27; for recursive resolution; redistributes but cannot inject RFC 8950 routes; older versions sent stray router advertisements</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/vpp-evpn-control-plane/">VPP: eVPN Control Plane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2077s" aria-label="FRRouting in the recording, at 34:37">34:37</a><span>Named as one of the routing suites that could program VPP through netlink instead of bespoke direct integrations</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/from-user-defined-networks-to-evpn-scaling-ovn-kubernetes/">From User Defined Networks to EVPN: Scaling OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GVttEEnWPaI&amp;t=673s" aria-label="FRRouting in the recording, at 11:13">11:13</a><span>Node and external FRR instances peer to exchange CUDN routes; kube-burner detects received routes via netlink to time advertisements</span></li>
+<li><a href="../../../ovscon-2026/one-tunnel-too-many-no-overlay-mode-in-ovn-kubernetes/">One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EsFbcXU6tCI&amp;t=410s" aria-label="FRRouting in the recording, at 6:50">6:50</a><span>Unmanaged routing mode expects the cluster admin to configure it themselves, defining BGP speakers, peers and subnet route advertisements</span></li>
+</ul>
+
+<h2 id="ripe-93"><a href="../../ripe-93/">RIPE 93</a><a class="headerlink" href="#ripe-93" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-93/expanding-routing-visibility-at-ixps-with-bmp/">Expanding Routing Visibility at IXPs with BMP</a> · <em>Core</em></li>
+<li><a href="../../../ripe-93/debugging-stupid-things-if-it-only-was-dns-for-once/">Debugging Stupid Things: If it only was DNS for once...</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="lacnic-46"><a href="../../lacnic-46/">LACNIC 46</a><a class="headerlink" href="#lacnic-46" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-46/beyond-rpki-origin-validation-how-to-close-the-route-leak-gap-with-aspa/">Beyond RPKI Origin Validation: How to Close the Route Leak Gap with ASPA, Today.</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/a-journey-of-accelerating-and-offloading-ovs-with-a-dpu/">A Journey of Accelerating and Offloading OVS with a DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3Pg7atxbx6U&amp;t=2659s" aria-label="FRRouting in the recording, at 44:19">44:19</a><span>Packaged as NVIDIA&#x27;s HBN router on the DPU, programming the OVS data plane from routes received over BGP</span></li>
+<li><a href="../../../nanog-98/your-change-deserves-a-dress-rehearsal-digital-twins-from-production-sta/">Your Change Deserves a Dress Rehearsal: Digital Twins from Production State with Containerlab and OTG</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=633Z0dxvMzg&amp;t=1523s" aria-label="FRRouting in the recording, at 25:23">25:23</a><span>Tried for peer twins but took longer to configure large tables with full attributes, so GoBGP won</span></li>
+<li><a href="../../../nanog-98/enforcing-the-first-as-in-bgp-aspaths/">Enforcing the First AS in BGP ASPATHs</a> · <em>Core</em></li>
+<li><a href="../../../nanog-98/bgp-role-model-tracking-the-adoption-of-rfc-9234/">BGP Role model: tracking the adoption of RFC 9234</a> · <em>Core</em></li>
+<li><a href="../../../nanog-98/building-a-network-troubleshooting-agent-architecture-tools-guardrails-a/">Building a Network Troubleshooting Agent: Architecture, Tools, Guardrails, and Lessons Learned</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eC-W7yGgXC4&amp;t=162s" aria-label="FRRouting in the recording, at 2:42">2:42</a><span>Runs on an Azure VM as the virtual router whose BGP state the agent reads via typed tools, never shell</span></li>
+<li><a href="../../../nanog-98/salvaged-silicon-building-an-open-network-os-for-a-switch-the-industry-l/">Salvaged Silicon: Building an Open Network OS for a Switch the Industry Left for Dead</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=NN5yK6MDkQo&amp;t=593s" aria-label="FRRouting in the recording, at 9:53">9:53</a><span>Runs as the routing daemon; IPv6 forwarding failed until the agent learned to read the second kernel routing table</span></li>
+</ul>
+
+<h2 id="swinog-42"><a href="../../swinog-42/">SwiNOG #42</a><a class="headerlink" href="#swinog-42" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-42/beyond-rpki-origin-validation-what-do-we-gain-with-rfc9234-bgp-roles-and/">Beyond RPKI Origin Validation, what do we gain with RFC9234 (BGP roles) and ASPA</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ECjCo7pNnyg&amp;t=1325s" aria-label="FRRouting in the recording, at 22:05">22:05</a><span>Long-time RFC 9234 supporter whose ASPA code merged to mainline yesterday, shipping in the next release, probably 10.9</span></li>
+<li><a href="../../../swinog-42/frrouting-open-discussion/">FRRouting Open Discussion</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ivgjZ7B6Xo8&amp;t=55s" aria-label="FRRouting in the recording, at 0:55">0:55</a><span>Open-source routing suite forked from Quagga; the session collected operator feedback on config reloads, feature pace, monitoring and YANG gaps</span></li>
+</ul>
+
+<h2 id="ocp-global-summit-2026"><a href="../../ocp-2026/">OCP Global Summit 2026</a><a class="headerlink" href="#ocp-global-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2026/beyond-traditional-bgp-decoupling-route-distribution-for-large-scale-ai/">Beyond Traditional BGP: Decoupling Route Distribution for Large-Scale AI Clusters at Alibaba</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=930s" aria-label="FRRouting in the recording, at 15:30">15:30</a><span>Runs in Docker containers as the virtual route reflectors that redistribute service routes, needing no data-plane behavior</span></li>
+<li><a href="../../../ocp-2026/612x-route-programming-acceleration-in-sonic-a-collaborative-profiling-a/">6–12x Route Programming Acceleration in SONiC: A Collaborative Profiling and Optimization Journey</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ausnog-2026"><a href="../../ausnog-2026/">AusNOG 2026</a><a class="headerlink" href="#ausnog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ausnog-2026/securing-modern-telco-networks/">Securing modern telco networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YGl8yffnySs&amp;t=1638s" aria-label="FRRouting in the recording, at 27:18">27:18</a><span>Cited as having BGP enforce-first-AS on by default, though operators may have disabled it at IX route servers</span></li>
+<li><a href="../../../ausnog-2026/migrating-a-large-telco-networks-igp-from-ospfospfv3-to-isis/">Migrating a Large Telco Networks IGP from OSPF/OSPFv3 to ISIS</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/internet-exchanges-in-space/">Internet exchanges in space</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PW6IcB7dOW4&amp;t=797s" aria-label="FRRouting in the recording, at 13:17">13:17</a><span>Virtual routers in Docker; fast external failover, BFD and proactive session shutdown left a few tenths of a percent loss</span></li>
+</ul>
+
+<h2 id="ietf-126-vienna"><a href="../../ietf-126/">IETF 126 (Vienna)</a><a class="headerlink" href="#ietf-126-vienna" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ietf-126/bgp-link-state-extensions-for-bgp-only-networks/">BGP Link-State Extensions for BGP-only Networks</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/srv6-workshop/">SRv6 Workshop</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=VWlH9D7FSCU&amp;t=4197s" aria-label="FRRouting in the recording, at 1:09:57">1:09:57</a><span>SRv6 since 8.1 across 400+ PRs: BGP L3VPN and global routing table, IS-IS underlay, static SIDs, traffic steering, BGP link-state</span></li>
+</ul>
+
+<h2 id="netuk3-the-brewery"><a href="../../netuk-3/">NetUK3 (The Brewery)</a><a class="headerlink" href="#netuk3-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-3/when-uk-traffic-takes-an-unplanned-detour-routing-security-for-the-uk-pe/">When UK Traffic Takes an Unplanned Detour: Routing Security for the UK Peering Community</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dXdWl9ZkpS0&amp;t=1161s" aria-label="FRRouting in the recording, at 19:21">19:21</a><span>Named as one of the router platforms, with Nokia, Cisco, Juniper and Arista, whose BMP feeds the tool ingests</span></li>
+<li><a href="../../../netuk-3/evaluation-of-bgp-roles-rfc-9234-with-the-aid-of-an-ai-assistant/">Evaluation of BGP Roles (RFC 9234) with the aid of an AI Assistant</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yRt_72zC9EA&amp;t=1967s" aria-label="FRRouting in the recording, at 32:47">32:47</a><span>Used in local containerlab as the routing software for an LLM-built fake worldwide network</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/rfc8950-for-a-v4less-as-world-diving-into-the-magic-of-ipv4-with-ipv6-ne/">RFC8950 for a V4LESS(-AS) World: Diving into the magic of IPv4-with-IPv6 Next-Hops</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AWK9bjlpux0&amp;t=743s" aria-label="FRRouting in the recording, at 12:23">12:23</a><span>Works with extended next-hop capability plus allowing Martian next-hops; had a bug sending router advertisements on IXP LANs when enabled</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/lessons-learned-testing-network-automation-solutions/">Lessons Learned Testing Network Automation Solutions</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=722s" aria-label="FRRouting in the recording, at 12:02">12:02</a><span>Serves as outside probe running JSON show commands to validate devices; boots so fast config scripts needed sleep commands</span></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/migrating-from-bespoke-hardware-to-an-open-load-balancing-for-kubernetes/">Migrating From Bespoke Hardware To An Open Load Balancing For Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IOXM7ur8QS0&amp;t=615s" aria-label="FRRouting in the recording, at 10:15">10:15</a><span>Selected as MetalLB&#x27;s operating mode to enable BFD sub-second failover, with vtysh inside the speaker pod for debugging</span></li>
+<li><a href="../../../nanog-97/monitoring-2800-bgp-sessions-using-bmp-protocol/">Monitoring 2,800 BGP Sessions using BMP Protocol</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lI5RxNt6jYc&amp;t=2368s" aria-label="FRRouting in the recording, at 39:28">39:28</a><span>Supports BMP, but early versions crashed under the protocol&#x27;s data load; newer releases did not reproduce the crash</span></li>
+</ul>
+
+<h2 id="chnug-3"><a href="../../chnug-3/">CHNUG #3</a><a class="headerlink" href="#chnug-3" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-3/change-with-confidence-containerlab-at-proton/">Change with Confidence: Containerlab at Proton</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RtJqWRYKf88&amp;t=562s" aria-label="FRRouting in the recording, at 9:22">9:22</a><span>Under SONiC, accepted configurations that then did nothing — a real bug found during the evaluation</span></li>
+</ul>
+
+<h2 id="lacnic-45"><a href="../../lacnic-45/">LACNIC 45</a><a class="headerlink" href="#lacnic-45" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-45/evpn-vxlan-the-new-language-of-modern-peering/">EVPN &amp; VXLAN: The New Language of Modern Peering</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mrgn6HbzmmY&amp;t=170s" aria-label="FRRouting in the recording, at 2:50">2:50</a><span>Serves as the lab&#x27;s open-source router software with a Cisco-like CLI, fully Linux-based, so no vendor-brand routers are needed</span></li>
+</ul>
+
+<h2 id="nsdi-26"><a href="../../nsdi-2026/">NSDI '26</a><a class="headerlink" href="#nsdi-26" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2026/express-lane-to-efficiency-and-reliability-multi-dimensional-control-in/">Express Lane to Efficiency and Reliability: Multi-Dimensional Control in Meta’s Express Backbone Network</a> · <em>Core</em></li>
+<li><a href="../../../nsdi-2026/eywa-automating-model-based-testing-using-llms/">Eywa: Automating Model-Based Testing using LLMs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ddYbCjDXntg&amp;t=719s" aria-label="FRRouting in the recording, at 11:59">11:59</a><span>One of several BGP implementations where Eywa found a confederation bug where mismatched eBGP/iBGP session attempts break connectivity</span></li>
+</ul>
+
+<h2 id="swinog-41"><a href="../../swinog-41/">SwiNOG #41</a><a class="headerlink" href="#swinog-41" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-41/building-a-vendor-agnostic-e2e-testing-ecosystem-with-netlab/">Building a Vendor-Agnostic E2E Testing Ecosystem with Netlab</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="nznog-2026"><a href="../../nznog-2026/">NZNOG 2026</a><a class="headerlink" href="#nznog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2026/routeviews-update/">Routeviews Update</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zHCJov9WM-c&amp;t=13178s" aria-label="FRRouting in the recording, at 3:39:38">3:39:38</a><span>Runs on every collector as software on VMs; version 10.5.1 roughly halved BGP convergence time</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/bridging-islands-evpn-overlays-for-multi-cluster-kubevirt/">Bridging Islands: EVPN Overlays for Multi-Cluster KubeVirt</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=P0V_IiI3Qh4&amp;t=627s" aria-label="FRRouting in the recording, at 10:27">10:27</a><span>Used as the router implementation, learning MAC-to-port bindings via netlink and advertising them as EVPN type-2 routes</span></li>
+</ul>
+
+<h2 id="peering-days-2026"><a href="../../peeringdays-2026/">Peering Days 2026</a><a class="headerlink" href="#peering-days-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../peeringdays-2026/evpn-one-control-plane-to-rule-them-all/">EVPN - One control plane to rule them all</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ietf-125-shenzhen"><a href="../../ietf-125/">IETF 125 (Shenzhen)</a><a class="headerlink" href="#ietf-125-shenzhen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ietf-125/ip-fast-reroute-for-aiml-fabrics/">IP Fast Reroute for AI/ML Fabrics</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="apricot-2026-jakarta"><a href="../../apricot-2026/">APRICOT 2026 (Jakarta)</a><a class="headerlink" href="#apricot-2026-jakarta" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../apricot-2026/bgproutesio-a-next-generation-bgp-data-collection-platform/">bgproutes.io: A Next-Generation BGP Data Collection Platform</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uktSxm_ZZs0&amp;t=685s" aria-label="FRRouting in the recording, at 11:25">11:25</a><span>Software router example implementing many features, like filtering and forwarding, that a pure data collector does not need</span></li>
+</ul>
+
+<h2 id="nanog-96"><a href="../../nanog-96/">NANOG 96</a><a class="headerlink" href="#nanog-96" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-96/ai-backend-deploying-srv6-usid-and-sonic-for-deterministic-load-balancin/">AI Backend: Deploying SRv6 uSID and SONiC for Deterministic Load Balancing</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yB-_4lkSsEs&amp;t=1705s" aria-label="FRRouting in the recording, at 28:25">28:25</a><span>Serves as the BGP routing stack inside SONiC, where a daemon renders the SRv6 configuration for programming</span></li>
+</ul>
+
+<h2 id="fosdem-2026"><a href="../../fosdem-2026/">FOSDEM 2026</a><a class="headerlink" href="#fosdem-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../fosdem-2026/scaling-gobgp-lessons-from-building-a-dynamic-apidriven-bgp-control-plan/">Scaling GoBGP: Lessons from Building a Dynamic, API‑Driven BGP Control Plane</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/openperouter-turning-your-kubernetes-nodes-into-a-provide-edge-router/">OpenPERouter: Turning Your Kubernetes Nodes into a Provide Edge Router</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/weaving-the-fabric-evpn-overlays-for-multi-cluster-kubevirt-deployments/">Weaving the Fabric: EVPN overlays for multi-cluster KubeVirt deployments</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/a-native-way-of-integrating-ovn-into-the-fabric-through-bgp-evpn/">A native way of integrating OVN into the fabric through BGP-EVPN.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=501s" aria-label="FRRouting in the recording, at 8:21">8:21</a><span>Runs on OVN nodes as the BGP-EVPN control plane, peering with the fabric and exposing learned state via the kernel</span></li>
+<li><a href="../../../ovscon-2025/the-bgp-fork-in-the-road-a-tale-of-two-implementations/">The BGP Fork in the Road: A Tale of Two Implementations</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2kYhodVu6bM&amp;t=507s" aria-label="FRRouting in the recording, at 8:27">8:27</a><span>Serves as the BGP engine under FRR-k8s and is also an example daemon OVN users can bring for peering</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/evpn-for-the-rest-of-us-what-happens-when-software-people-try-to-use-evp/">EVPN for the rest of us – what happens when software people try to use EVPN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=prhgpr7hcz4&amp;t=817s" aria-label="FRRouting in the recording, at 13:37">13:37</a><span>Only usable EVPN-VXLAN implementation on Linux; a failover race leaves stale gateway ARP entries, so they disabled its neighbor management</span></li>
+<li><a href="../../../denog-17/ipv6-multihoming-without-bgp-quo-vadis/">IPv6 multihoming without BGP, quo vadis?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aLwVM0TT3os&amp;t=758s" aria-label="FRRouting in the recording, at 12:38">12:38</a><span>Carries experimental, ugly-hack, non-shipping code for giving a router multiple link-local addresses, one per uplink</span></li>
+<li><a href="../../../denog-17/containerlab-a-guide-to-building-your-own-virtual-datacenter-and-monitor/">Containerlab: A guide to building your own virtual datacenter and monitoring it</a> · <em>Adjacent</em></li>
+<li><a href="../../../denog-17/evpn-for-the-rest-of-us-what-happens-when-software-people-try-to-use-evp-2/">EVPN for the rest of us – what happens when software people try to use EVPN</a> · <em>Core</em><span>Only usable EVPN-VXLAN implementation on Linux; a failover race leaves stale gateway ARP entries, so they disabled its neighbor management</span></li>
+<li><a href="../../../denog-17/ipv6-multihoming-without-bgp-quo-vadis-2/">IPv6 multihoming without BGP, quo vadis?</a> · <em>Core</em><span>Carries experimental, ugly-hack, non-shipping code for giving a router multiple link-local addresses, one per uplink</span></li>
+<li><a href="../../../denog-17/containerlab-a-guide-to-building-your-own-virtual-datacenter-and-monitor-2/">Containerlab: A guide to building your own virtual datacenter and monitoring it</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ripe-91-bucharest"><a href="../../ripe-91/">RIPE 91 (Bucharest)</a><a class="headerlink" href="#ripe-91-bucharest" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-91/free-and-open-source-network-labs-with-containerlab-an-intro-an-update-a/">Free and open-source network labs with Containerlab: an intro, an update, a workshop</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ocp-global-summit-2025"><a href="../../ocp-2025/">OCP Global Summit 2025</a><a class="headerlink" href="#ocp-global-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2025/enabling-technologies-for-next-generation-large-scale-ai-backend-network/">Enabling Technologies for Next Generation Large Scale AI Backend Networking</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WzBI4sW2tzg&amp;t=556s" aria-label="FRRouting in the recording, at 9:16">9:16</a><span>Upgraded to 10.0.1 with about 20 community patches so a pizza-box switch runs 512 BGP sessions, converging in 100-150 seconds</span></li>
+<li><a href="../../../ocp-2025/driving-innovation-in-network-infrastructure-key-advances-from-the-sonic/">Driving Innovation in Network Infrastructure: Key Advances from the Sonic Routing Workgroup</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=I1eKLX-Qy6E&amp;t=869s" aria-label="FRRouting in the recording, at 14:29">14:29</a><span>A merged SRv6 PR was backed out over complexity, prompting RIB/FIB separation; proposal rotates maintainers from 12 to 6 months</span></li>
+</ul>
+
+<h2 id="nlnog-day-2025-amsterdam"><a href="../../nlnog-2025/">NLNOG Day 2025 (Amsterdam)</a><a class="headerlink" href="#nlnog-day-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2025/why-would-anyone-want-to-run-a-personal-asn/">Why would anyone want to run a personal ASN?!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4DFNQ5vacF8&amp;t=1956s" aria-label="FRRouting in the recording, at 32:36">32:36</a><span>Audience asked why Bird instead of FRR; answer was that Coloclue already used Bird</span></li>
+</ul>
+
+<h2 id="ausnog-2025"><a href="../../ausnog-2025/">AusNOG 2025</a><a class="headerlink" href="#ausnog-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ausnog-2025/no-packet-left-behind-awss-approach-to-building-and-operating-reliable-n/">No Packet Left Behind: AWS&#x27;s approach to building and operating reliable networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GeE-4V7iXek&amp;t=1780s" aria-label="FRRouting in the recording, at 29:40">29:40</a><span>Day-zero bug: eBGP confederation cluster lists exceeding 64 cluster IDs crash BGP repeatedly; the upstream fix apparently never landed</span></li>
+<li><a href="../../../ausnog-2025/transport-protocols-evolution-or-how-to-migrate-your-configuration-today/">Transport Protocols Evolution or how to migrate your configuration today.</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="usenix-security-25-34th-usenix-security-symposium"><a href="../../usenix-security-2025/">USENIX Security '25 (34<sup>th</sup> USENIX Security Symposium)</a><a class="headerlink" href="#usenix-security-25-34th-usenix-security-symposium" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../usenix-security-2025/bgp-vortex-update-message-floods-can-create-internet-instabilities/">BGP Vortex: Update Message Floods Can Create Internet Instabilities</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dd6L1mdQLmk&amp;t=961s" aria-label="FRRouting in the recording, at 16:01">16:01</a><span>Open-source BGP implementation found susceptible, with the slowest oscillation speed; also ran the upstream and bystander ASes in experiments</span></li>
+</ul>
+
+<h2 id="more-ip-2025"><a href="../../moreip-2025/">MORE-IP 2025</a><a class="headerlink" href="#more-ip-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../moreip-2025/ipv6-only-ixps-are-coming/">IPv6-only IXPs Are Coming?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mYbkT1vVC6k&amp;t=1496s" aria-label="FRRouting in the recording, at 24:56">24:56</a><span>Named as an open-source routing platform that already widely supports RFC 8950 IPv4 routes with IPv6 next hops</span></li>
+</ul>
+
+<h2 id="itnog9"><a href="../../itnog-9/">ITNOG9</a><a class="headerlink" href="#itnog9" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../itnog-9/evpnvxlan-outside-the-data-center/">EVPN/VxLAN outside the data center</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nsdi-25"><a href="../../nsdi-2025/">NSDI '25</a><a class="headerlink" href="#nsdi-25" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2025/from-address-blocks-to-authorized-prefixes-redesigning-rpki-rov-with-a-h/">From Address Blocks to Authorized Prefixes: Redesigning RPKI ROV with a Hierarchical Hashing Scheme</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WuRsC_IO2R0&amp;t=698s" aria-label="FRRouting in the recording, at 11:38">11:38</a><span>Software router used to verify the design by modifying only the PDU handler and the route origin validator</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/cncf-project-demos-bgp-beyond-loadbalancers-with-metallb-and-frr-k8s/">CNCF Project Demos | BGP Beyond Loadbalancers with MetalLB and FRR-K8s</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="cisco-live-europe-2025-amsterdam"><a href="../../ciscolive-eu-2025/">Cisco Live Europe 2025 (Amsterdam)</a><a class="headerlink" href="#cisco-live-europe-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-eu-2025/advanced-innovations-in-srv6-usid-and-ip-measurements-brkspg-3198/">Advanced Innovations in SRv6 uSID and IP Measurements - BRKSPG-3198</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2024-fall-conference-prague"><a href="../../ovscon-2024/">Open vSwitch and OVN 2024 Fall Conference (Prague)</a><a class="headerlink" href="#open-vswitch-and-ovn-2024-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2024/integrating-ovn-into-the-network-fabric/">Integrating OVN into the Network Fabric</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dCKNrAdISWY&amp;t=864s" aria-label="FRRouting in the recording, at 14:24">14:24</a><span>Runs inside the VRF redistributing kernel routes; OVN picks up whatever routes it installs in the kernel table</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

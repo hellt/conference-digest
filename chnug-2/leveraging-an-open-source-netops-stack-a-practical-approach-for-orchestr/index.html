@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -571,21 +655,21 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=554s" aria-label="Model Context Protocol in the recording, at 9:14">9:14</a><span>Anthropic&#x27;s open standard linking the chat client to self-built servers that expose tools and data sources for the LLM</span></li>
-<li><a href="https://github.com/netbox-community/netbox">NetBox</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=347s" aria-label="NetBox in the recording, at 5:47">5:47</a><span>Single source of truth holding sites, devices and primary management IPs, queried by the LLM via an MCP server</span></li>
-<li><a href="https://gitlab.com/gitlab-org/gitlab">GitLab</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=233s" aria-label="GitLab in the recording, at 3:53">3:53</a><span>Hosts the config repo and runs CI/CD pipelines that deploy or roll back device configs via Ansible, triggered from chat</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=240s" aria-label="Ansible in the recording, at 4:00">4:00</a><span>Deterministic automation engine applying configurations from the GitLab repo to devices, with a dry run before the real deployment</span></li>
-<li><b>LibreChat</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=385s" aria-label="LibreChat in the recording, at 6:25">6:25</a><span>Open-source chat interface serving as the MCP client, pluggable with local or cloud LLMs; he uses Claude on AWS Bedrock</span></li>
-<li><a href="https://github.com/openconfig/gnmic">gNMIc</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=139s" aria-label="gNMIc in the recording, at 2:19">2:19</a><span>Collects telemetry streamed from the Cisco devices into the observability stack; one lab device only supported IPFIX instead</span></li>
-<li><a href="https://github.com/ClickHouse/ClickHouse">ClickHouse</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=320s" aria-label="ClickHouse in the recording, at 5:20">5:20</a><span>Stores the syslog data mapped in via Vector, queried through an MCP server during troubleshooting</span></li>
-<li><b>Vector</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=331s" aria-label="Vector in the recording, at 5:31">5:31</a><span>Maps the incoming syslog data before shipping it into ClickHouse</span></li>
-<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=457s" aria-label="Grafana in the recording, at 7:37">7:37</a><span>Dashboards visualizing the telemetry and syslog data streamed in from the devices</span></li>
-<li><b>HyperDX</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=471s" aria-label="HyperDX in the recording, at 7:51">7:51</a><span>Web interface from the ClickStack stack for checking the syslog data stored in ClickHouse</span></li>
-<li><a href="https://github.com/PrefectHQ/fastmcp">FastMCP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=610s" aria-label="FastMCP in the recording, at 10:10">10:10</a><span>Python library he considers the current standard for building MCP servers</span></li>
-<li><a href="https://github.com/ktbyers/netmiko">Netmiko</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=716s" aria-label="Netmiko in the recording, at 11:56">11:56</a><span>Library used by his SSH MCP server to log into switches and run LLM-generated show commands</span></li>
-<li><b>Paramiko</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=723s" aria-label="Paramiko in the recording, at 12:03">12:03</a><span>Alternative SSH library behind the MCP server for logging into network devices</span></li>
-<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=1492s" aria-label="Docker in the recording, at 24:52">24:52</a><span>The tools in his published NetOps stack can be deployed in Docker containers</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><span>Metrics and alerting</span></li>
+<li><a href="../../../projects/model-context-protocol/">Model Context Protocol</a><a class="talk-projects__out" href="https://github.com/modelcontextprotocol/modelcontextprotocol" aria-label="Model Context Protocol project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=554s" aria-label="Model Context Protocol in the recording, at 9:14">9:14</a><span>Anthropic&#x27;s open standard linking the chat client to self-built servers that expose tools and data sources for the LLM</span></li>
+<li><a href="../../../projects/netbox/">NetBox</a><a class="talk-projects__out" href="https://github.com/netbox-community/netbox" aria-label="NetBox project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=347s" aria-label="NetBox in the recording, at 5:47">5:47</a><span>Single source of truth holding sites, devices and primary management IPs, queried by the LLM via an MCP server</span></li>
+<li><a href="../../../projects/gitlab/">GitLab</a><a class="talk-projects__out" href="https://gitlab.com/gitlab-org/gitlab" aria-label="GitLab project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=233s" aria-label="GitLab in the recording, at 3:53">3:53</a><span>Hosts the config repo and runs CI/CD pipelines that deploy or roll back device configs via Ansible, triggered from chat</span></li>
+<li><a href="../../../projects/ansible/">Ansible</a><a class="talk-projects__out" href="https://github.com/ansible/ansible" aria-label="Ansible project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=240s" aria-label="Ansible in the recording, at 4:00">4:00</a><span>Deterministic automation engine applying configurations from the GitLab repo to devices, with a dry run before the real deployment</span></li>
+<li><a href="../../../projects/librechat/">LibreChat</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=385s" aria-label="LibreChat in the recording, at 6:25">6:25</a><span>Open-source chat interface serving as the MCP client, pluggable with local or cloud LLMs; he uses Claude on AWS Bedrock</span></li>
+<li><a href="../../../projects/gnmic/">gNMIc</a><a class="talk-projects__out" href="https://github.com/openconfig/gnmic" aria-label="gNMIc project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=139s" aria-label="gNMIc in the recording, at 2:19">2:19</a><span>Collects telemetry streamed from the Cisco devices into the observability stack; one lab device only supported IPFIX instead</span></li>
+<li><a href="../../../projects/clickhouse/">ClickHouse</a><a class="talk-projects__out" href="https://github.com/ClickHouse/ClickHouse" aria-label="ClickHouse project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=320s" aria-label="ClickHouse in the recording, at 5:20">5:20</a><span>Stores the syslog data mapped in via Vector, queried through an MCP server during troubleshooting</span></li>
+<li><a href="../../../projects/vector/">Vector</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=331s" aria-label="Vector in the recording, at 5:31">5:31</a><span>Maps the incoming syslog data before shipping it into ClickHouse</span></li>
+<li><a href="../../../projects/grafana/">Grafana</a><a class="talk-projects__out" href="https://github.com/grafana/grafana" aria-label="Grafana project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=457s" aria-label="Grafana in the recording, at 7:37">7:37</a><span>Dashboards visualizing the telemetry and syslog data streamed in from the devices</span></li>
+<li><a href="../../../projects/hyperdx/">HyperDX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=471s" aria-label="HyperDX in the recording, at 7:51">7:51</a><span>Web interface from the ClickStack stack for checking the syslog data stored in ClickHouse</span></li>
+<li><a href="../../../projects/fastmcp/">FastMCP</a><a class="talk-projects__out" href="https://github.com/PrefectHQ/fastmcp" aria-label="FastMCP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=610s" aria-label="FastMCP in the recording, at 10:10">10:10</a><span>Python library he considers the current standard for building MCP servers</span></li>
+<li><a href="../../../projects/netmiko/">Netmiko</a><a class="talk-projects__out" href="https://github.com/ktbyers/netmiko" aria-label="Netmiko project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=716s" aria-label="Netmiko in the recording, at 11:56">11:56</a><span>Library used by his SSH MCP server to log into switches and run LLM-generated show commands</span></li>
+<li><a href="../../../projects/paramiko/">Paramiko</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=723s" aria-label="Paramiko in the recording, at 12:03">12:03</a><span>Alternative SSH library behind the MCP server for logging into network devices</span></li>
+<li><a href="../../../projects/docker/">Docker</a><a class="talk-projects__out" href="https://github.com/moby/moby" aria-label="Docker project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=1492s" aria-label="Docker in the recording, at 24:52">24:52</a><span>The tools in his published NetOps stack can be deployed in Docker containers</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><span>Metrics and alerting</span></li>
 </ul>
 </section>
 

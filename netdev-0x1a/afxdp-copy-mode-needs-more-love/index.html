@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -569,14 +653,14 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>AF_XDP</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=22s" aria-label="AF_XDP in the recording, at 0:22">0:22</a><span>Copy mode serves virtio-net and veth deployments where zero-copy is unavailable; correctness fixes and batching optimizations approach 2x TX throughput</span></li>
-<li><a href="https://github.com/xdp-project/xdp-tools">XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=1147s" aria-label="XDP in the recording, at 19:07">19:07</a><span>Will soon coexist with devmap/io_uring zero-copy per queue; workshop also weighed deduplicating driver code and a batched-program API</span></li>
-<li><a href="https://github.com/axboe/liburing">io_uring</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=1189s" aria-label="io_uring in the recording, at 19:49">19:49</a><span>Zero-copy RX is per-queue and conflicts with interface-wide XDP programs; unreadable payload buffers currently block coexistence</span></li>
-<li><b>AF_PACKET</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=461s" aria-label="AF_PACKET in the recording, at 7:41">7:41</a><span>Benchmarked against AF_XDP, which grew from its TPACKET_V3 design and outperformed it</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=31s" aria-label="DPDK in the recording, at 0:31">0:31</a><span>Cited as the kernel-bypass technology that AF_XDP resembles</span></li>
-<li><b>perf</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=286s" aria-label="perf in the recording, at 4:46">4:46</a><span>Used to identify the hot spot that led to moving the TX lock into a different structure</span></li>
-<li><a href="https://www.kernel.org/pub/software/network/ethtool/">ethtool</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=400s" aria-label="ethtool in the recording, at 6:40">6:40</a><span>Recommended, among other tuning settings, to enlarge how many descriptors can be sent in copy mode</span></li>
-<li><b>grubby</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=394s" aria-label="grubby in the recording, at 6:34">6:34</a><span>Recommended for disabling CPU mitigations as one of several copy-mode tuning settings</span></li>
+<li><a href="../../../projects/af-xdp/">AF_XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=22s" aria-label="AF_XDP in the recording, at 0:22">0:22</a><span>Copy mode serves virtio-net and veth deployments where zero-copy is unavailable; correctness fixes and batching optimizations approach 2x TX throughput</span></li>
+<li><a href="../../../projects/xdp/">XDP</a><a class="talk-projects__out" href="https://github.com/xdp-project/xdp-tools" aria-label="XDP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=1147s" aria-label="XDP in the recording, at 19:07">19:07</a><span>Will soon coexist with devmap/io_uring zero-copy per queue; workshop also weighed deduplicating driver code and a batched-program API</span></li>
+<li><a href="../../../projects/io-uring/">io_uring</a><a class="talk-projects__out" href="https://github.com/axboe/liburing" aria-label="io_uring project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=1189s" aria-label="io_uring in the recording, at 19:49">19:49</a><span>Zero-copy RX is per-queue and conflicts with interface-wide XDP programs; unreadable payload buffers currently block coexistence</span></li>
+<li><a href="../../../projects/af-packet/">AF_PACKET</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=461s" aria-label="AF_PACKET in the recording, at 7:41">7:41</a><span>Benchmarked against AF_XDP, which grew from its TPACKET_V3 design and outperformed it</span></li>
+<li><a href="../../../projects/dpdk/">DPDK</a><a class="talk-projects__out" href="https://github.com/DPDK/dpdk" aria-label="DPDK project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=31s" aria-label="DPDK in the recording, at 0:31">0:31</a><span>Cited as the kernel-bypass technology that AF_XDP resembles</span></li>
+<li><a href="../../../projects/perf/">perf</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=286s" aria-label="perf in the recording, at 4:46">4:46</a><span>Used to identify the hot spot that led to moving the TX lock into a different structure</span></li>
+<li><a href="../../../projects/ethtool/">ethtool</a><a class="talk-projects__out" href="https://www.kernel.org/pub/software/network/ethtool/" aria-label="ethtool project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=400s" aria-label="ethtool in the recording, at 6:40">6:40</a><span>Recommended, among other tuning settings, to enlarge how many descriptors can be sent in copy mode</span></li>
+<li><a href="../../../projects/grubby/">grubby</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=394s" aria-label="grubby in the recording, at 6:34">6:34</a><span>Recommended for disabling CPU mitigations as one of several copy-mode tuning settings</span></li>
 </ul>
 </section>
 

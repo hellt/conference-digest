@@ -1,0 +1,1439 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions Model Context Protocol.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/model-context-protocol/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Model Context Protocol - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="Model Context Protocol · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions Model Context Protocol." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/model-context-protocol.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/model-context-protocol/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Model Context Protocol · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions Model Context Protocol." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/model-context-protocol.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Model Context Protocol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-japan-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit Japan 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grnog-21-serafio-city-of-athens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GRNOG 21 (Serafio City of Athens)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acm-ccs-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ACM CCS 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-code-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer Code Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 46
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #42
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-new-york-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer New York 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cphautomate-2026-copenhagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CPH^Automate 2026 (Copenhagen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk3-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK3 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-worlds-fair-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer World's Fair 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-systems-reliability-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        @Scale: Systems &amp; Reliability 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tnc26-geant-research-networking-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TNC26 (GÉANT research networking conference)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-us-2026-las-vegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live US 2026 (Las Vegas)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mlsys-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MLSys 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-dev-summit-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MCP Dev Summit North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peering-days-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Peering Days 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ietf-125-shenzhen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IETF 125 (Shenzhen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cisco-live-europe-2026-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cisco Live Europe 2026 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fosdem-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FOSDEM 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-4-austin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 4 (Austin)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ietf-124-montreal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IETF 124 (Montreal)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-3-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 3 (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-networking-edge-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Networking &amp; Edge Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="model-context-protocol">Model Context Protocol<a class="headerlink" href="#model-context-protocol" title="Permanent link">#</a></h1>
+<p>Protocol that connects AI apps to tools and data · <a href="https://github.com/modelcontextprotocol/modelcontextprotocol">github.com/modelcontextprotocol/modelcontextprotocol</a></p>
+<p>Mentioned in 93 picked talks across 40 digests, newest first.</p>
+<h2 id="one-summit-japan-2026"><a href="../../onesummit-2026/">ONE Summit Japan 2026</a><a class="headerlink" href="#one-summit-japan-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2026/when-ai-becomes-the-network-operator-intent-meets-ontology-kunihiro-ishi/">When AI Becomes the Network Operator: Intent Meets Ontology - Kunihiro Ishiguro, Hash-Set</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="grnog-21-serafio-city-of-athens"><a href="../../grnog-21/">GRNOG 21 (Serafio City of Athens)</a><a class="headerlink" href="#grnog-21-serafio-city-of-athens" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../grnog-21/ipduh-request-for-comments/">IPduh – Request for Comments</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMmSErFYNsY&amp;t=30179s" aria-label="Model Context Protocol in the recording, at 8:22:59">8:22:59</a><span>Named among outputs the future stable API should offer, alongside YAML and JSON; the current API is unstable</span></li>
+</ul>
+
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/6040-how-meta-taught-ai-to-triage-its-own-network/">60/40: How Meta Taught AI to Triage Its Own Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ee5EeVt4khg&amp;t=623s" aria-label="Model Context Protocol in the recording, at 10:23">10:23</a><span>Preloaded into warmed-up containers alongside skills so triage agents can act in under a second when an alert fires</span></li>
+<li><a href="../../../autocon-6/from-poc-to-the-noc-a-multi-agent-network-troubleshooting-platform-at-in/">From PoC to the NOC: A Multi-Agent Network Troubleshooting Platform at Internet2</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lryvfSLkuww&amp;t=562s" aria-label="Model Context Protocol in the recording, at 9:22">9:22</a><span>They wrapped internal APIs as MCP servers for the configuration database, TSDS metrics, NSI provisioning and the looking glass</span></li>
+<li><a href="../../../autocon-6/agentic-networking-is-here-introducing-the-tools-and-techniques-required/">Agentic Networking is here - Introducing the Tools and Techniques Required to be Successful</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=d-AR266-O6M&amp;t=1631s" aria-label="Model Context Protocol in the recording, at 27:11">27:11</a><span>Two-year-old protocol for exposing tools to agents; speaker predicts skills will gate every MCP tool call</span></li>
+<li><a href="../../../autocon-6/network-automation-agentified-self-serving-network-deployments-using-ai/">Network Automation Agentified: Self-serving Network Deployments using AI Agents Soup to Nuts</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=1745s" aria-label="Model Context Protocol in the recording, at 29:05">29:05</a><span>HAL connects through it to Nautobot, the knowledge-graph server, BigPanda and log systems for outage triage</span></li>
+<li><a href="../../../autocon-6/human-driven-ai-whos-actually-driving-your-networks-ai/">Human Driven AI: Who&#x27;s Actually Driving Your Network&#x27;s AI?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QrCqQR8rSv0&amp;t=1122s" aria-label="Model Context Protocol in the recording, at 18:42">18:42</a><span>Gave tool-calling workflows a standard communication channel, replacing messy JSON and REST plumbing between scripts and models</span></li>
+<li><a href="../../../autocon-6/stop-funding-hallucinations-a-seasoned-technologists-guide-to-business-s/">Stop Funding Hallucinations: A Seasoned Technologist&#x27;s Guide to Business Success with AI Evaluation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MFKgJKlcmzo&amp;t=479s" aria-label="Model Context Protocol in the recording, at 7:59">7:59</a><span>New MCP servers installed ad hoc are cited as undocumented changes that silently drift agent behavior in production</span></li>
+<li><a href="../../../autocon-6/every-automation-demo-lies-what-building-a-disposable-network-lab-platfo/">Every Automation Demo Lies: What Building a Disposable Network Lab Platform Taught Me</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2QBxtQETEfI&amp;t=647s" aria-label="Model Context Protocol in the recording, at 10:47">10:47</a><span>Both Encore and SkyForge expose MCP servers so agents can do everything the web GUI does</span></li>
+</ul>
+
+<h2 id="acm-ccs-2026"><a href="../../ccs-2026/">ACM CCS 2026</a><a class="headerlink" href="#acm-ccs-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ccs-2026/contractguard-auditing-semantic-contracts-of-mcp-tools-for-security-viol/">ContractGuard: Auditing Semantic Contracts of MCP Tools for Security Violations</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ai-engineer-code-summit-2026"><a href="../../aiengineer-code-2026/">AI Engineer Code Summit 2026</a><a class="headerlink" href="#ai-engineer-code-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-code-2026/building-a-shared-ai-assistant-the-platform-challenges-beyond-mcp/">Building a Shared AI Assistant: The Platform Challenges Beyond MCP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CPFzXqnxIfk&amp;t=484s" aria-label="Model Context Protocol in the recording, at 8:04">8:04</a><span>Solved connecting enterprise data to the assistant, but not disagreements between tools that expose the same entity</span></li>
+<li><a href="../../../aiengineer-code-2026/multiplayer-software-factories/">Multiplayer software factories</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=99s" aria-label="Model Context Protocol in the recording, at 1:39">1:39</a><span>Named among the skills and context that people share with colleagues in a share factory</span></li>
+<li><a href="../../../aiengineer-code-2026/i-deleted-90-of-my-harness-and-it-got-better/">I deleted 90% of my harness (And It Got Better)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AnUH-wLTizU&amp;t=870s" aria-label="Model Context Protocol in the recording, at 14:30">14:30</a><span>Servers can now return structured output, letting models script more actions per turn and enabling security inspection of calls</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2026"><a href="../../kubecon-na-2026/">KubeCon + CloudNativeCon North America 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2026/new-traffic-new-rules-standardizing-ai-aware-networking-in-kubernetes/">New Traffic, New Rules: Standardizing AI-Aware Networking in Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kwJTUGK4FPM&amp;t=876s" aria-label="Model Context Protocol in the recording, at 14:36">14:36</a><span>Support could be added to Gateway API later through the new Backend resource, since Service is basically frozen</span></li>
+<li><a href="../../../kubecon-na-2026/from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open/">From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-5gmLoBnfWw&amp;t=446s" aria-label="Model Context Protocol in the recording, at 7:26">7:26</a><span>A server on their compute API lets agents create clusters and node pools to find bugs without scripted tests</span></li>
+<li><a href="../../../kubecon-na-2026/no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-ai/">No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vnYfzOENEDQ&amp;t=103s" aria-label="Model Context Protocol in the recording, at 1:43">1:43</a><span>Scanner detects MCP servers in customer environments from disk snapshots and analyzes their tools</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/teaching-ai-to-debug-ovn-layer-aware-troubleshooting-with-the-ovn-kubern/">Teaching AI to Debug OVN: Layer-Aware Troubleshooting with the ovn-kubernetes MCP Server</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ilGClp_4oqA&amp;t=31s" aria-label="Model Context Protocol in the recording, at 0:31">0:31</a><span>Chosen so agents get structured, least-privilege wrapper tools per layer instead of generic exec access to the cluster</span></li>
+</ul>
+
+<h2 id="hacklu-2026"><a href="../../hacklu-2026/">hack.lu 2026</a><a class="headerlink" href="#hacklu-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2026/inside-the-stalkerware-factory-reversing-c2-protocols-and-building-mock/">Inside the Stalkerware Factory: Reversing C2 Protocols and Building Mock Servers for Three Commercial Stalkerware Families</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="lacnic-46"><a href="../../lacnic-46/">LACNIC 46</a><a class="headerlink" href="#lacnic-46" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-46/from-cli-to-autonomous-networks-how-the-evolution-of-protocols-made-oper/">From CLI to Autonomous Networks: How the Evolution of Protocols Made Operational AI Possible</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TtdnnsSlssQ&amp;t=639s" aria-label="Model Context Protocol in the recording, at 10:39">10:39</a><span>Client sends events to a server whose tools trigger agents, consolidating their queries into richer information for the operator</span></li>
+</ul>
+
+<h2 id="swinog-42"><a href="../../swinog-42/">SwiNOG #42</a><a class="headerlink" href="#swinog-42" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-42/from-lab-to-production-the-hard-parts-of-agentic-netops/">From Lab to Production: The Hard Parts of Agentic NetOps</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MTVdgd6WK_8&amp;t=1257s" aria-label="Model Context Protocol in the recording, at 20:57">20:57</a><span>The past way for agents to interact with tools, now shifting toward CLI use and then full code generation</span></li>
+<li><a href="../../../swinog-42/on-prem-llm-cluster-for-network-and-security-analyses/">On-prem LLM cluster for network and security analyses</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KHmfNnx535U&amp;t=1221s" aria-label="Model Context Protocol in the recording, at 20:21">20:21</a><span>Integration layer that lets agents talk to network data without polluting the context window; enterprise-managed authorization is very new</span></li>
+</ul>
+
+<h2 id="ai-engineer-new-york-2026"><a href="../../aiengineer-nyc-2026/">AI Engineer New York 2026</a><a class="headerlink" href="#ai-engineer-new-york-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-nyc-2026/security-in-the-age-of-ai-recent-attacks-incidents-defenses/">Security in the Age of AI: Recent Attacks, Incidents &amp; Defenses</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5O6jLtoeKrg&amp;t=582s" aria-label="Model Context Protocol in the recording, at 9:42">9:42</a><span>One server let users read other customers&#x27; data for months unnoticed, motivating hard tenant isolation checked on every query</span></li>
+<li><a href="../../../aiengineer-nyc-2026/your-agent-is-a-lethal-trifecta-and-what-to-do-about-it/">Your Agent Is a Lethal Trifecta (and What to Do About It)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ws9XcGGPBDk&amp;t=641s" aria-label="Model Context Protocol in the recording, at 10:41">10:41</a><span>Sits between the agent and its resources, providing defined tools and brokering access with a token exchanged per tool call</span></li>
+</ul>
+
+<h2 id="cphautomate-2026-copenhagen"><a href="../../cph-automate-2026/">CPH^Automate 2026 (Copenhagen)</a><a class="headerlink" href="#cphautomate-2026-copenhagen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../cph-automate-2026/what-should-you-build-when-you-can-build-anything/">What Should You Build When You Can Build Anything?</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="chnug-4"><a href="../../chnug-4/">CHNUG #4</a><a class="headerlink" href="#chnug-4" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-4/whats-next-for-nornir-project-update-and-roadmap/">What&#x27;s Next for Nornir: Project Update and Roadmap</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=U_eGZHYqObg&amp;t=1717s" aria-label="Model Context Protocol in the recording, at 28:37">28:37</a><span>Agents today reach single devices via an MCP server; Operations could be exposed through one as a safer pre-validated catalog</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/dpu-offloaded-tls-termination-and-session-routing-for-stateful-mcp-traff/">DPU-Offloaded TLS Termination and Session Routing for Stateful MCP Traffic</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=peHxKX72H7U&amp;t=8s" aria-label="Model Context Protocol in the recording, at 0:08">0:08</a><span>Its stateful sessions are pinned to a backend via an application-layer id readable only after TLS termination, defeating connection-time routing</span></li>
+</ul>
+
+<h2 id="netuk3-the-brewery"><a href="../../netuk-3/">NetUK3 (The Brewery)</a><a class="headerlink" href="#netuk3-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-3/telecoms-inventory-for-gpon-using-kuwaiba/">Telecoms Inventory for GPON using Kuwaiba</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gyK6saFGk-c&amp;t=165s" aria-label="Model Context Protocol in the recording, at 2:45">2:45</a><span>Planned interface to feed inventory and fault-management data to AI for LLM-driven alarm correlation</span></li>
+<li><a href="../../../netuk-3/evaluation-of-bgp-roles-rfc-9234-with-the-aid-of-an-ai-assistant/">Evaluation of BGP Roles (RFC 9234) with the aid of an AI Assistant</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yRt_72zC9EA&amp;t=258s" aria-label="Model Context Protocol in the recording, at 4:18">4:18</a><span>Described as the technology letting an LLM call server-exposed functions to extract information from and configure underlying systems</span></li>
+</ul>
+
+<h2 id="ai-engineer-worlds-fair-2026"><a href="../../aiengineer-worldsfair-2026/">AI Engineer World's Fair 2026</a><a class="headerlink" href="#ai-engineer-worlds-fair-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-worldsfair-2026/sandboxes-arent-optional-runtime-isolation-patterns-for-coding-agents-at/">Sandboxes Aren&#x27;t Optional: Runtime Isolation Patterns for Coding Agents at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=iH_wV8BbS24&amp;t=392s" aria-label="Model Context Protocol in the recording, at 6:32">6:32</a><span>Its servers can run on the developer&#x27;s laptop or inside the agent&#x27;s Docker container as part of the sandbox</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/move-fast-and-dont-break-things/">Move fast and (don&#x27;t) break things</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uKUA1a0Kdfc&amp;t=1105s" aria-label="Model Context Protocol in the recording, at 18:25">18:25</a><span>PlanetScale exposes its database operations through an MCP server alongside the CLI, letting AI agents operate databases safely</span></li>
+</ul>
+
+<h2 id="scale-systems-reliability-2026"><a href="../../atscale-systems-reliability-2026/">@Scale: Systems &amp; Reliability 2026</a><a class="headerlink" href="#scale-systems-reliability-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../atscale-systems-reliability-2026/the-agentic-infrastructure-gap-in-distribution-languages-make-it-a-codin/">The Agentic Infrastructure Gap: In-Distribution Languages Make It a Coding Problem</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=P4PpoTH9ADc&amp;t=567s" aria-label="Model Context Protocol in the recording, at 9:27">9:27</a><span>Named, via MCP servers, as one way to put out-of-distribution knowledge into an agent&#x27;s context</span></li>
+<li><a href="../../../atscale-systems-reliability-2026/securing-production-debugging-at-hyperscale/">Securing Production Debugging at Hyperscale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UAs6-gNzFks&amp;t=687s" aria-label="Model Context Protocol in the recording, at 11:27">11:27</a><span>Tools exposed to the agent allow only get, list and describe operations, with no write APIs</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/veeam-mcp-server/">Veeam MCP server</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=G9dG-sejQuo&amp;t=43s" aria-label="Model Context Protocol in the recording, at 0:43">0:43</a><span>Explained as the way AI agents talk to systems, which the Veeam server implements</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/network-operations-automation-at-de-cix/">Network Operations Automation at DE-CIX</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=k1TMAgNROh8&amp;t=140s" aria-label="Model Context Protocol in the recording, at 2:20">2:20</a><span>Cited as the modern AI-agent automation approach this talk deliberately does not cover</span></li>
+<li><a href="../../../autocon-5/from-data-to-decisions-real-time-network-context/">From Data to Decisions: Real-Time Network Context</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GvZjayObzWQ&amp;t=915s" aria-label="Model Context Protocol in the recording, at 15:15">15:15</a><span>Serves the pre-built network context graph to agents so they read connected data instead of assembling context at runtime</span></li>
+<li><a href="../../../autocon-5/how-netops-can-embrace-ai-to-lead-enterprise-innovation/">How NetOps Can Embrace AI to Lead Enterprise Innovation</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KmXwu7354os&amp;t=631s" aria-label="Model Context Protocol in the recording, at 10:31">10:31</a><span>Bottom agent-stack layer connecting agents to infrastructure, providing the &#x27;what&#x27;; vendors are urged to ship quality servers with appropriate context</span></li>
+</ul>
+
+<h2 id="tnc26-geant-research-networking-conference"><a href="../../tnc-2026/">TNC26 (GÉANT research networking conference)</a><a class="headerlink" href="#tnc26-geant-research-networking-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../tnc-2026/building-ai-that-works-esnets-pragmatic-approach-to-ai-driven-operationa/">Building AI That Works: ESnet&#x27;s Pragmatic Approach to AI-Driven Operational Excellence</a> · <em>Core</em></li>
+<li><a href="../../../tnc-2026/exploring-nmaas-platform-use-cases-beyond-network-and-service-monitoring/">Exploring nmaas Platform Use Cases – Beyond network and service monitoring (Plugged-in)</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="cisco-live-us-2026-las-vegas"><a href="../../ciscolive-us-2026/">Cisco Live US 2026 (Las Vegas)</a><a class="headerlink" href="#cisco-live-us-2026-las-vegas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-us-2026/reclaiming-your-agency-mcp-oauth-21-and-the-power-to-automate-anything-b/">Reclaiming Your Agency: MCP, OAuth 2.1 and the Power to Automate Anything - BRKSEC-2065</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-us-2026/failure-patterns-in-modern-distributed-systems-lessons-from-major-intern/">Failure Patterns in Modern Distributed Systems: Lessons from Major Internet Outages - BRKOPS-2000</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="mlsys-2026"><a href="../../mlsys-2026/">MLSys 2026</a><a class="headerlink" href="#mlsys-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../mlsys-2026/adr-an-agentic-detection-systemforenterprise-agentic-ai-security/">ADR: AN AGENTIC DETECTION SYSTEMFORENTERPRISE AGENTIC AI SECURITY</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ai-engineer-europe-2026"><a href="../../aiengineer-europe-2026/">AI Engineer Europe 2026</a><a class="headerlink" href="#ai-engineer-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-europe-2026/lessons-from-scaling-githubs-remote-mcp-server/">Lessons from Scaling GitHub&#x27;s Remote MCP Server</a> · <em>Core</em></li>
+<li><a href="../../../aiengineer-europe-2026/one-login-to-rule-them-all-cross-app-access-for-mcp/">One Login to Rule Them All: Cross-App Access for MCP</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="mcp-dev-summit-north-america-2026"><a href="../../mcpdevsummit-na-2026/">MCP Dev Summit North America 2026</a><a class="headerlink" href="#mcp-dev-summit-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../mcpdevsummit-na-2026/keynote-mcp-amazon-scale-james-hood-principal-software-engineer-amazon-w/">Keynote: MCP @ Amazon Scale - James Hood, Principal Software Engineer, Amazon Web Services</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/keynote-operating-mcps-at-enterprise-scale-ubers-journey-meghana-somasun/">Keynote: Operating MCPs at Enterprise Scale: Uber&#x27;s Journey - Meghana Somasundara, Agentic AI Lead &amp; Rush Tehrani, Head of Engineering, Agentic AI Platform, Uber Technologies, Inc.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yVqMxBahjfA&amp;t=209s" aria-label="Model Context Protocol in the recording, at 3:29">3:29</a><span>Uber&#x27;s gateway and registry control plane auto-generates servers from 10,000+ service IDLs with central auth, PII redaction and code scanning</span></li>
+<li><a href="../../../mcpdevsummit-na-2026/keynote-duolingos-ai-slackbot-an-enterprise-assistant-with-180-mcp-tools/">Keynote: Duolingo&#x27;s AI Slackbot: An Enterprise Assistant With 180+ MCP Tools - Aaron Wang, Software Engineer, Duolingo Inc</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/stateless-the-future-of-mcp-transports-shaun-smith-hugging-face-kurtis-v/">Stateless: The Future of MCP Transports - Shaun Smith, Hugging Face &amp; Kurtis Van Gent, Google</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/bridging-kernel-space-and-ai-building-an-mcp-server-for-linux-scheduler/">Bridging Kernel Space and AI: Building an MCP Server for Linux Scheduler Observability - Daniel Hodges, Meta</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/from-one-mcp-server-to-an-ecosystem-when-mcp-stops-being-a-server-and-be/">From One MCP Server To an Ecosystem: When MCP Stops Being a Server and Becomes a Platform - Vaibhav Tupe, Equinix</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/mcp-traffic-handling-at-scale-stateless-design-proxies-and-the-road-ahea/">MCP Traffic Handling at Scale: Stateless Design, Proxies, and the Road Ahead - Erica Hughberg, Tetrate &amp; Boteng Yao, Google</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/durable-asynchronous-and-tricky-implementing-mcp-tasks-in-practice-corne/">Durable, Asynchronous, and Tricky: Implementing MCP Tasks in Practice - Cornelia Davis, Temporal</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/kubernetes-native-agent-discovery-a-unified-registry-for-mcp-servers-and/">Kubernetes-Native Agent Discovery: A Unified Registry for MCP Servers and Skills - Carlos Santana, AWS</a> · <em>Core</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/mcp-at-18-months-protocols-patterns-and-what-we-didnt-see-coming-shaun-s/">MCP at 18 Months: Protocols, Patterns, and What We Didn&#x27;t See Coming - Shaun Smith, Hugging Face</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/one-spec-ten-sdks-zero-excuses-conformance-testing-mcp-paul-carleton-ant/">One Spec, Ten SDKs, Zero Excuses: Conformance Testing MCP - Paul Carleton, Anthropic</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/evolution-not-revolution-how-mcp-is-reshaping-oauth-aaron-parecki-okta/">Evolution, Not Revolution: How MCP Is Reshaping OAuth - Aaron Parecki, Okta</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/interceptors-for-mcp-a-production-tested-standard-for-agentic-middleware/">Interceptors for MCP: A Production-Tested Standard for Agentic Middleware - Kurt Degiorgio &amp; Cannis Chan, Bloomberg</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/every-api-is-a-tool-for-agents-matt-carey-cloudflare/">Every API Is a Tool for Agents - Matt Carey, Cloudflare</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/mcp-servers-in-the-wild-managing-tool-complexity-at-scale-arnav-balyan-c/">MCP Servers in the Wild: Managing Tool Complexity at Scale - Arnav Balyan, Concierge AI</a> · <em>Adjacent</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/mcpwned-hacking-mcp-servers-with-one-skeleton-key-vulnerability-jonathan/">MCPwned: Hacking MCP Servers With One Skeleton Key Vulnerability - Jonathan Leitschuh, Independent</a> · <em>Wildcard</em></li>
+<li><a href="../../../mcpdevsummit-na-2026/what-if-mcp-was-symmetric-jerome-swannack-anthropic/">What if MCP was Symmetric? - Jerome Swannack, Anthropic</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="nznog-2026"><a href="../../nznog-2026/">NZNOG 2026</a><a class="headerlink" href="#nznog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2026/the-evolution-of-network-configuration-management/">The Evolution of Network Configuration Management</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qzUslAh9M8&amp;t=18707s" aria-label="Model Context Protocol in the recording, at 5:11:47">5:11:47</a><span>Cited as tooling that makes LLM agents useful, since agents are only as good as the tools given</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/sig-network-the-state-of-networking-for-ai-on-kubernetes/">SIG Network: The State of Networking for AI on Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=DO1PVnly9cU&amp;t=754s" aria-label="Model Context Protocol in the recording, at 12:34">12:34</a><span>Platform engineers want agentic policies controlling which agents can access tools on MCP servers</span></li>
+<li><a href="../../../kubecon-eu-2026/when-an-agent-acts-on-your-behalf-who-holds-the-keys/">When an Agent Acts on Your Behalf, Who Holds the Keys?</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=436s" aria-label="Model Context Protocol in the recording, at 7:16">7:16</a><span>Cited as the emerging standard for connecting agents to tools, which the team targeted with its gateway implementation</span></li>
+</ul>
+
+<h2 id="peering-days-2026"><a href="../../peeringdays-2026/">Peering Days 2026</a><a class="headerlink" href="#peering-days-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../peeringdays-2026/agentic-ddos-opsai-powered-operations-layer-for-genieatm/">Agentic DDoS OPS/AI-Powered Operations Layer for GenieATM</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="ietf-125-shenzhen"><a href="../../ietf-125/">IETF 125 (Shenzhen)</a><a class="headerlink" href="#ietf-125-shenzhen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ietf-125/oauth-spiffe-client-authentication/">OAuth SPIFFE Client Authentication</a> · <em>Core</em></li>
+<li><a href="../../../ietf-125/dns-for-ai-discovery/">DNS for AI Discovery</a> · <em>Wildcard</em></li>
+</ul>
+
+<h2 id="chnug-2"><a href="../../chnug-2/">CHNUG #2</a><a class="headerlink" href="#chnug-2" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-2/leveraging-an-open-source-netops-stack-a-practical-approach-for-orchestr/">Leveraging an Open Source NetOps-Stack: A Practical Approach for Orchestration and Observability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=554s" aria-label="Model Context Protocol in the recording, at 9:14">9:14</a><span>Anthropic&#x27;s open standard linking the chat client to self-built servers that expose tools and data sources for the LLM</span></li>
+<li><a href="../../../chnug-2/connecting-clouds-over-ftth-how-easy-can-ces-be/">Connecting Clouds over FTTH: How Easy Can CES Be?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9g8QD-Mjd4o&amp;t=937s" aria-label="Model Context Protocol in the recording, at 15:37">15:37</a><span>Cited as what a typical on-premises customer wants to build for AI, one driver for private connectivity to cloud services</span></li>
+</ul>
+
+<h2 id="cisco-live-europe-2026-amsterdam"><a href="../../ciscolive-eu-2026/">Cisco Live Europe 2026 (Amsterdam)</a><a class="headerlink" href="#cisco-live-europe-2026-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ciscolive-eu-2026/rethinking-identity-policy-and-access-control-ipac-for-agentic-ai-brketi/">Rethinking Identity, Policy, and Access Control (IPAC) for Agentic AI - BRKETI-2623</a> · <em>Core</em></li>
+<li><a href="../../../ciscolive-eu-2026/enterprise-ready-agentic-workflows-hardening-mcp-with-policy-as-code-dev/">Enterprise-Ready Agentic Workflows: Hardening MCP with Policy-as-Code - DEVNET-2685</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="fosdem-2026"><a href="../../fosdem-2026/">FOSDEM 2026</a><a class="headerlink" href="#fosdem-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../fosdem-2026/lima-v20-expanding-the-focus-to-hardening-ai/">Lima v2.0: expanding the focus to hardening AI</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="aws-reinvent-2025"><a href="../../reinvent-2025/">AWS re:Invent 2025</a><a class="headerlink" href="#aws-reinvent-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2025/generative-and-agentic-ai-on-amazon-eks/">Generative and Agentic AI on Amazon EKS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2T4aYAoDOkk&amp;t=586s" aria-label="Model Context Protocol in the recording, at 9:46">9:46</a><span>Wraps agent tools in servers to consolidate API and database calls; AWS launched a hosted EKS MCP server in preview</span></li>
+<li><a href="../../../reinvent-2025/building-agentic-workflows-for-augmented-observability/">Building agentic workflows for augmented observability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fLDjHr6eEIw&amp;t=1320s" aria-label="Model Context Protocol in the recording, at 22:00">22:00</a><span>Servers expose LLM-friendly tools and a security boundary; token cost is cut with narrow prompts and bulk tools</span></li>
+<li><a href="../../../reinvent-2025/behind-the-scenes-how-aws-drives-operational-excellence-reliability/">Behind the scenes: How AWS drives operational excellence &amp; reliability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Z-eo1FMhksg&amp;t=2253s" aria-label="Model Context Protocol in the recording, at 37:33">37:33</a><span>CloudWatch exposes MCP servers so IDE agents like Kiro can list SLOs and investigate breaches without opening the console</span></li>
+<li><a href="../../../reinvent-2025/aws-cloud-wan-mcp-server-transform-network-operations-with-genai/">AWS Cloud WAN MCP Server: Transform network operations with GenAI</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7e4UeHMMOXo&amp;t=603s" aria-label="Model Context Protocol in the recording, at 10:03">10:03</a><span>Open-source protocol from Anthropic standardizing how AI models connect to external data sources and tools; implemented by this server</span></li>
+</ul>
+
+<h2 id="autocon-4-austin"><a href="../../autocon-4/">AutoCon 4 (Austin)</a><a class="headerlink" href="#autocon-4-austin" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-4/is-mcp-just-an-api-abstraction/">Is MCP just an API Abstraction?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-SKWJhKseEE&amp;t=408s" aria-label="Model Context Protocol in the recording, at 6:48">6:48</a><span>Compared point-by-point with REST: stateful, session-based JSON-RPC with resources, prompts and tools, built for models rather than human developers</span></li>
+<li><a href="../../../autocon-4/toward-autonomy/">Toward Autonomy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=esVkHChgSg8&amp;t=1570s" aria-label="Model Context Protocol in the recording, at 26:10">26:10</a><span>Cited among new AI-era tools operators must figure out; speaker points to William Collins&#x27;s concurrent talk on its state</span></li>
+<li><a href="../../../autocon-4/hawat-an-ai-assistant-for-network-troubleshooting/">HAWAT: An AI Assistant for Network Troubleshooting</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nEWnIYK3koI&amp;t=1502s" aria-label="Model Context Protocol in the recording, at 25:02">25:02</a><span>Looking glass is also wrapped in an MCP server, but the hand-written API-spec tools currently give better results</span></li>
+<li><a href="../../../autocon-4/the-netdevops-journey-manual-firefighting-to-agentic-autonomy/">The NetDevOps Journey: Manual Firefighting to Agentic Autonomy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=woGsjPS7cro&amp;t=2344s" aria-label="Model Context Protocol in the recording, at 39:04">39:04</a><span>Connects over a thousand internal APIs and 350 workflows to agents, with a supervisor agent coordinating above them</span></li>
+<li><a href="../../../autocon-4/a-harmonized-standards-based-ontology-for-telco-grade-agents/">A Harmonized, Standards-based Ontology for Telco-grade Agents</a> · <em>Wildcard</em></li>
+<li><a href="../../../autocon-4/battle-of-the-bots-which-ai-models-actually-work-for-network-engineering/">Battle of the Bots: Which AI Models Actually Work for Network Engineering Tasks</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=77doPhGapwE&amp;t=384s" aria-label="Model Context Protocol in the recording, at 6:24">6:24</a><span>Named as what gentic tools call; buyers should require vendors to surface each decision point and how conclusions were reached</span></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/when-ci-shouts-back-llms-in-the-ovs-ci-pipeline/">When CI Shouts Back: LLMs in the OVS CI Pipeline</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JCmHuCVmOVs&amp;t=172s" aria-label="Model Context Protocol in the recording, at 2:52">2:52</a><span>Named among CodeRabbit&#x27;s extra integrations, alongside Jira and Linear</span></li>
+<li><a href="../../../ovscon-2025/ai-powered-performance-insights-integrating-ovsovn-automatic-performance/">AI-Powered Performance Insights: Integrating OVS/OVN automatic performance regression analysis with LLMs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LT6FQG9fR3k&amp;t=1260s" aria-label="Model Context Protocol in the recording, at 21:00">21:00</a><span>Protocol behind Orion-MCP, letting LLMs call tools that check regressions and report on PRs</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/lessons-applied-building-a-next-generation-ai-proxy/">Lessons Applied Building a Next-generation AI Proxy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qa5vSE86z-s&amp;t=272s" aria-label="Model Context Protocol in the recording, at 4:32">4:32</a><span>Stateful streaming protocol that lets LLMs use tools; too complex for Envoy&#x27;s extension layers, it forced a ground-up proxy</span></li>
+<li><a href="../../../kubecon-na-2025/gateway-api-table-stakes/">Gateway API: Table Stakes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RWFDjA6ZeWc&amp;t=1529s" aria-label="Model Context Protocol in the recording, at 25:29">25:29</a><span>Named as an AI-first protocol whose body-encoded details make networking for agent workloads harder</span></li>
+<li><a href="../../../kubecon-na-2025/istio-project-updates-ai-inference-ambient-multicluster-default-deny/">Istio Project Updates: AI Inference, Ambient Multicluster &amp; Default Deny</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vdCMLZ-4vUo&amp;t=97s" aria-label="Model Context Protocol in the recording, at 1:37">1:37</a><span>Audience survey asked who deploys MCP servers today and who plans to deploy them</span></li>
+<li><a href="../../../kubecon-na-2025/its-2025-why-are-you-ok-with-an-insecure-network/">It&#x27;s 2025; Why Are You OK With an Insecure Network?</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J_Cf9TTOW98&amp;t=1277s" aria-label="Model Context Protocol in the recording, at 21:17">21:17</a><span>Linkerd announced support for it, with early access sign-up for running MCP workloads on the mesh</span></li>
+<li><a href="../../../kubecon-na-2025/sponsored-keynote-anchoring-trust-in-the-age-of-ai-identities-across-hum/">Sponsored Keynote: Anchoring Trust in the Age of AI — Identities Across Humans, Machines, and Models</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Sw5uT4VkCHA&amp;t=243s" aria-label="Model Context Protocol in the recording, at 4:03">4:03</a><span>Named in a plug for a same-day tutorial on using trusted agents with MCP servers and SPIFFE/SPIRE</span></li>
+</ul>
+
+<h2 id="ietf-124-montreal"><a href="../../ietf-124/">IETF 124 (Montreal)</a><a class="headerlink" href="#ietf-124-montreal" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ietf-124/wimse-applicability-for-ai-agents/">WIMSE Applicability for AI Agents</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="hacklu-2025"><a href="../../hacklu-2025/">hack.lu 2025</a><a class="headerlink" href="#hacklu-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2025/attacking-the-developer-environment-through-drive-by-localhost-attacks/">Attacking The Developer Environment Through Drive-by Localhost Attacks</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ZHPlhhINd5o&amp;t=1221s" aria-label="Model Context Protocol in the recording, at 20:21">20:21</a><span>Anthropic-created protocol for LLM agents; its HTTP/SSE transport with JSON-RPC left localhost MCP servers reachable by drive-by requests</span></li>
+</ul>
+
+<h2 id="autocon-3-prague"><a href="../../autocon-3/">AutoCon 3 (Prague)</a><a class="headerlink" href="#autocon-3-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-3/teaching-old-llms-new-tricks/">Teaching &quot;old&quot; LLMs new tricks</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=X073YnquOho&amp;t=738s" aria-label="Model Context Protocol in the recording, at 12:18">12:18</a><span>Suggested so a function can compute IP-to-CIDR conversions instead of the LLM guessing</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/iam-agent-identity-for-autonomous-ai/">IAM, Agent: Identity for Autonomous AI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CvGbwn5ZrFg&amp;t=272s" aria-label="Model Context Protocol in the recording, at 4:32">4:32</a><span>Cited as the open protocol championed by Anthropic for plugging tools like APIs and databases into LLMs</span></li>
+</ul>
+
+<h2 id="open-networking-edge-summit-2025"><a href="../../onesummit-2025/">Open Networking &amp; Edge Summit 2025</a><a class="headerlink" href="#open-networking-edge-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2025/ai-lessons-learnt-from-worlds-largest-network/">AI - Lessons Learnt from World&#x27;s Largest Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ongBnSCNlXc&amp;t=500s" aria-label="Model Context Protocol in the recording, at 8:20">8:20</a><span>Named as a recent protocol for getting agents built on foundation models to work together on complex tasks</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

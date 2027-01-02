@@ -1,0 +1,893 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions OVN.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/ovn/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>OVN - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="OVN · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions OVN." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/ovn.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/ovn/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="OVN · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions OVN." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/ovn.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              OVN
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2024-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2024 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="ovn">OVN<a class="headerlink" href="#ovn" title="Permanent link">#</a></h1>
+<p>Virtual networking on top of Open vSwitch · <a href="https://github.com/ovn-org/ovn">github.com/ovn-org/ovn</a></p>
+<p>Mentioned in 57 picked talks across 6 digests, newest first.</p>
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/lost-in-the-layers-scaling-ovn-kubernetes-user-defined-networks-from-k8s/">Lost in the Layers - Scaling OVN-Kubernetes User-Defined Networks from K8S API to the kernel</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=928s" aria-label="OVN in the recording, at 15:28">15:28</a><span>Fixed northd and ovn-controller incremental-processing bugs, cutting northbound change processing from 5.8 seconds to about 100 milliseconds</span></li>
+<li><a href="../../../ovscon-2026/from-user-defined-networks-to-evpn-scaling-ovn-kubernetes/">From User Defined Networks to EVPN: Scaling OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GVttEEnWPaI&amp;t=240s" aria-label="OVN in the recording, at 4:00">4:00</a><span>kube-burner identifies its bottlenecks along with OVS&#x27;s; the talk skipped explaining how it configures the node FRR</span></li>
+<li><a href="../../../ovscon-2026/one-tunnel-too-many-no-overlay-mode-in-ovn-kubernetes/">One Tunnel Too Many: No-Overlay Mode in OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EsFbcXU6tCI&amp;t=254s" aria-label="OVN in the recording, at 4:14">4:14</a><span>Keeps handling local networking while no-overlay mode removes its transit switch and imports BGP-learned routes into the gateway router</span></li>
+<li><a href="../../../ovscon-2026/a-switch-a-load-balancer-and-an-acl-walk-into-a-pipeline-and-conntrack-r/">A Switch, a Load Balancer, and an ACL Walk into a Pipeline…. And Conntrack Ruins Everything</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eFuXhw6urgI&amp;t=273s" aria-label="OVN in the recording, at 4:33">4:33</a><span>Its transit router and switch-attached load balancers implement the feature; conntrack DNATs established flows before ACLs, breaking service-only rules</span></li>
+<li><a href="../../../ovscon-2026/a-unified-networking-fabric-for-vms-and-multi-cluster-kubernetes-workloa/">A Unified Networking Fabric for VMs and Multi-Cluster Kubernetes workloads</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4uGTA_wEjlA&amp;t=255s" aria-label="OVN in the recording, at 4:15">4:15</a><span>Interconnect transit switches and a shared interconnect database federate VM and Kubernetes domains; an upstream patch propagates load balancer VIPs</span></li>
+<li><a href="../../../ovscon-2026/how-we-are-scaling-crusoe-cloud-using-ovn-interconnect-approach/">How we are scaling Crusoe cloud using OVN interconnect approach</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=198s" aria-label="OVN in the recording, at 3:18">3:18</a><span>Re-architected from central relays to per-node interconnect deployments; speakers propose making northd and controller pluggable to replace the Southbound DB</span></li>
+<li><a href="../../../ovscon-2026/route-scope-delimitation-as-a-control-plane-scalability-mechanism-for-ov/">Route scope delimitation as a control plane scalability mechanism for OVN Interconnect using route tags</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mXd0k-eRtMc&amp;t=123s" aria-label="OVN in the recording, at 2:03">2:03</a><span>ic-route-tag, ic-route-filter-tag and ic-route-learn-tag-rules scope OVN-IC route exchange on a shared transit switch, cutting logical flows ~60% versus per-peering switches</span></li>
+<li><a href="../../../ovscon-2026/one-shared-gateway-a-thousand-routers-scaling-arpndp-in-ovn-kubernetes/">One Shared Gateway, a Thousand Routers: Scaling ARP/NDP in OVN-Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AJynz_xjAzk&amp;t=1046s" aria-label="OVN in the recording, at 17:26">17:26</a><span>New Shared MAC-binding scope table lets related logical router ports share learned neighbor bindings; patch submitted upstream</span></li>
+<li><a href="../../../ovscon-2026/two-ovn-kubernetes-one-dpu/">Two OVN-Kubernetes, One DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LHXE4lkpM6s&amp;t=245s" aria-label="OVN in the recording, at 4:05">4:05</a><span>Co-hosted ovn-controller, experimental since 23.03 and no longer experimental in 26.09, is the prerequisite for the two-instance deployment</span></li>
+<li><a href="../../../ovscon-2026/ovn-local-a-new-proposed-architecture-for-ovn/">ovn-local: A new proposed architecture for OVN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HHH0On8jtk8&amp;t=336s" aria-label="OVN in the recording, at 5:36">5:36</a><span>Proposed &#x27;OVN local&#x27; redesign merges northd and ovn-controller into one per-hypervisor daemon and deletes the southbound database</span></li>
+<li><a href="../../../ovscon-2026/upgrading-network-control-plane-and-ovs-vswitchd-with-kernel-datapath-wi/">Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=1jyohj6dfvE&amp;t=1342s" aria-label="OVN in the recording, at 22:22">22:22</a><span>Not used by Nebius; a questioner contrasts its atomic OpenFlow-bundle flow replacement with the speaker&#x27;s cookie-based cleanup</span></li>
+<li><a href="../../../ovscon-2026/targeted-megaflow-revalidation-in-open-vswitch/">Targeted Megaflow Revalidation in Open vSwitch</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2hU9Em-c0pc&amp;t=1289s" aria-label="OVN in the recording, at 21:29">21:29</a><span>Modeled a typical pipeline: ACL changes revalidate some flows, link-state changes need zero, VM migration still forces a full reconfigure</span></li>
+<li><a href="../../../ovscon-2026/teaching-ai-to-debug-ovn-layer-aware-troubleshooting-with-the-ovn-kubern/">Teaching AI to Debug OVN: Layer-Aware Troubleshooting with the ovn-kubernetes MCP Server</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ilGClp_4oqA&amp;t=515s" aria-label="OVN in the recording, at 8:35">8:35</a><span>The injected fault was a missing address-set entry in its Northbound database, found by the agent&#x27;s layer-by-layer trace</span></li>
+<li><a href="../../../ovscon-2026/stateless-load-balancing-in-ovn/">Stateless Load Balancing in OVN</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=McyIStcTexI&amp;t=2s" aria-label="OVN in the recording, at 0:02">0:02</a><span>New deferred-nat load balancer option selects backends statelessly per packet and creates DNAT and conntrack on the backend&#x27;s hypervisor</span></li>
+<li><a href="../../../ovscon-2026/death-by-kernel-locks-hyperscalers-road-to-dpdk/">Death by Kernel locks: Hyperscalers road to DPDK</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cB6hQSuaiVc&amp;t=637s" aria-label="OVN in the recording, at 10:37">10:37</a><span>Gateway chassis run its controller containerized; the same deployment serves both kernel and DPDK datapaths</span></li>
+<li><a href="../../../ovscon-2026/ovens-freezers-and-radiofrequency-cavities-the-ongoing-migration-of-the/">Ovens, freezers, and radiofrequency cavities: The ongoing migration of the CERN Cloud to OVN</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QpxEnAsjBlo&amp;t=532s" aria-label="OVN in the recording, at 8:52">8:52</a><span>Migration target replacing LinuxBridge; at 16,000 ports they hit leader flapping, relay overload and 370-second flow recomputes blocking hypervisors</span></li>
+<li><a href="../../../ovscon-2026/conntrack-semantics-and-scale/">Conntrack: Semantics and Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8EOa7boBU9w&amp;t=726s" aria-label="OVN in the recording, at 12:06">12:06</a><span>Uses one conntrack zone per port; a developer asked that kernel-versus-userspace conntrack differences be documented as implementation-dependent</span></li>
+<li><a href="../../../ovscon-2026/rebuilding-an-openflow-controller-in-rust/">Rebuilding an OpenFlow Controller in Rust</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=H-4662nG2oM&amp;t=9s" aria-label="OVN in the recording, at 0:09">0:09</a><span>Explicitly distinguished: the rewritten controller is an OpenFlow controller that is not OVN</span></li>
+<li><a href="../../../ovscon-2026/99-patches-but-reviews-aint-one/">99 Patches, but Reviews Ain&#x27;t One</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Wbw5L6nE95o&amp;t=16s" aria-label="OVN in the recording, at 0:16">0:16</a><span>Noted that the review-workload findings for OVS likely apply to OVN as well, and reviewers should check patches fit its architecture</span></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/a-journey-of-accelerating-and-offloading-ovs-with-a-dpu/">A Journey of Accelerating and Offloading OVS with a DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3Pg7atxbx6U&amp;t=259s" aria-label="OVN in the recording, at 4:19">4:19</a><span>Controller on each BlueField-3 DPU receives flows from a central controller over OpenFlow to program customer VPCs</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/srv6-workshop/">SRv6 Workshop</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=VWlH9D7FSCU&amp;t=7858s" aria-label="OVN in the recording, at 2:10:58">2:10:58</a><span>Named as a hyperconverged orchestrator where the sr6 pseudowire device could replace VXLAN-style encapsulation</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/let-your-network-speak/">Let Your Network Speak!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PHLfqvgaYq4&amp;t=652s" aria-label="OVN in the recording, at 10:52">10:52</a><span>Turns its database entries into Open vSwitch flows; its ACL sampling primitives could be set by OVN users like OpenStack</span></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/a-native-way-of-integrating-ovn-into-the-fabric-through-bgp-evpn/">A native way of integrating OVN into the fabric through BGP-EVPN.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=344s" aria-label="OVN in the recording, at 5:44">5:44</a><span>Adds experimental native BGP-EVPN in 25.09, stretching logical L2 domains across the fabric; per-VRF L3 EVPN is planned for 26.03</span></li>
+<li><a href="../../../ovscon-2025/multiple-nics-as-encapsulation-endpoints-for-large-scale-gpu-cloud/">Multiple NICs as Encapsulation Endpoints for Large Scale GPU Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fis9WHQ6IiY&amp;t=16s" aria-label="OVN in the recording, at 0:16">0:16</a><span>Extended so one chassis holds multiple encapsulation IPs, building full-mesh tunnels and selecting per-VIF endpoints via an Encap-ID register</span></li>
+<li><a href="../../../ovscon-2025/the-bgp-fork-in-the-road-a-tale-of-two-implementations/">The BGP Fork in the Road: A Tale of Two Implementations</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2kYhodVu6bM&amp;t=96s" aria-label="OVN in the recording, at 1:36">1:36</a><span>Native BGP support is daemon-agnostic: routes are exchanged with a bring-your-own BGP daemon through a kernel VRF over Netlink</span></li>
+<li><a href="../../../ovscon-2025/transit-router-the-distributed-router-for-ovn-interconnect/">Transit router - The distributed router for OVN interconnect.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Sf-I7kgc6zo&amp;t=102s" aria-label="OVN in the recording, at 1:42">1:42</a><span>Gains a distributed Transit Router across interconnect availability zones; router support shipped in 25.03, ovn-ic-nbctl commands in 26.03</span></li>
+<li><a href="../../../ovscon-2025/you-want-to-upgrade-what-a-field-guide-to-risky-network-changes/">You Want to Upgrade WHAT? A Field Guide to Risky Network Changes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Xwkwelz9ZBY&amp;t=353s" aria-label="OVN in the recording, at 5:53">5:53</a><span>Its new transit router gave every node the same gateway IP and MAC; its flexibility allowed all the upgrade workarounds</span></li>
+<li><a href="../../../ovscon-2025/a-nightmare-on-kube-street-slicing-kubernetes-networks-like-freddy-krueg/">A Nightmare on Kube Street: Slicing Kubernetes Networks like Freddy Krueger</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HvmjDHWJheY&amp;t=352s" aria-label="OVN in the recording, at 5:52">5:52</a><span>Its logical switches and routers isolate each network, and a router in the middle connects grouped networks</span></li>
+<li><a href="../../../ovscon-2025/ovn-kubernetes-meets-dpus-enabling-service-function-chaining-and-shared/">OVN-Kubernetes Meets DPUs: Enabling Service Function Chaining and Shared OVN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Ssm4DqJ8awc&amp;t=1022s" aria-label="OVN in the recording, at 17:02">17:02</a><span>Gains a proposed Service_Function_Chain table (local and immutable-global modes) and a shared mode serving multiple CMSs with RBAC</span></li>
+<li><a href="../../../ovscon-2025/baremetal-network-isolation-for-cloud-providers-with-ovn-on-dpus/">Baremetal network isolation for cloud providers with OVN on DPUs</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wDhPPEG16bQ&amp;t=161s" aria-label="OVN in the recording, at 2:41">2:41</a><span>Runs on the BlueField-3 DPU in a separate trust domain, enforcing tenant VPC isolation transparently to the host</span></li>
+<li><a href="../../../ovscon-2025/virtual-network-function-integration-in-ovn/">Virtual Network Function integration in OVN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-dxVEMlJlLE&amp;t=20s" aria-label="OVN in the recording, at 0:20">0:20</a><span>Adds inline VNF insertion: ACL-matched traffic is steered through a VNF port pair, with conntrack labels keeping responses symmetric</span></li>
+<li><a href="../../../ovscon-2025/openflow-classifier-arcane-knowledge-and-common-pitfalls/">OpenFlow Classifier: Arcane knowledge and common pitfalls</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pbr2lR1wyKc&amp;t=1407s" aria-label="OVN in the recording, at 23:27">23:27</a><span>Recent fix stops its inequality matches creating single-bit masks; it now enables prefix tracking for IPv4/IPv6 addresses by default</span></li>
+<li><a href="../../../ovscon-2025/beam-me-through-the-datapath-vduse-for-openshift-virtualization/">Beam Me Through the Datapath: VDUSE for OpenShift Virtualization</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=1775s" aria-label="OVN in the recording, at 29:35">29:35</a><span>A planned new CNI would drop it from the datapath, trading features for performance closer to SR-IOV</span></li>
+<li><a href="../../../ovscon-2025/observing-open-vswitch-with-native-prometheus-metrics/">Observing Open vSwitch with native prometheus metrics</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=awHSbUbCNoo&amp;t=1491s" aria-label="OVN in the recording, at 24:51">24:51</a><span>Can use the metrics library since any process building against the OVS library gets the framework</span></li>
+<li><a href="../../../ovscon-2025/ovs-doca-upstream-roadmap/">OVS-DOCA upstream roadmap</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3QGWH54xdfE&amp;t=125s" aria-label="OVN in the recording, at 2:05">2:05</a><span>Named as an existing controller that keeps working because OVS-DOCA preserves all northbound OpenFlow APIs</span></li>
+<li><a href="../../../ovscon-2025/space-building-a-cms-with-ovn-concepts/">Space - building a CMS with OVN Concepts</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=joVVeEklhZA&amp;t=141s" aria-label="OVN in the recording, at 2:21">2:21</a><span>spaced acts as a custom northd, translating the spacebound schema into its northbound database using a northd-like processing engine</span></li>
+<li><a href="../../../ovscon-2025/programming-ovs-bridges-using-ovn-bridge-controller/">Programming OVS bridges using OVN Bridge Controller</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MR0pG26JsoE&amp;t=194s" aria-label="OVN in the recording, at 3:14">3:14</a><span>Community chose to merge the bridge controller into it; the daemon and OVN Bridge database ship in the 26.03 release</span></li>
+<li><a href="../../../ovscon-2025/ovs-and-socket-maps-beyond-ports-as-endpoints/">OvS and Socket Maps - Beyond ports as endpoints</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1595s" aria-label="OVN in the recording, at 26:35">26:35</a><span>Some workflows invoke conntrack up to three times per packet, so bypassing CT actions would save considerable data-path overhead</span></li>
+<li><a href="../../../ovscon-2025/when-ci-shouts-back-llms-in-the-ovs-ci-pipeline/">When CI Shouts Back: LLMs in the OVS CI Pipeline</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JCmHuCVmOVs&amp;t=323s" aria-label="OVN in the recording, at 5:23">5:23</a><span>Its robot also runs on the PW-CI infrastructure being reworked with UNH</span></li>
+<li><a href="../../../ovscon-2025/ai-powered-performance-insights-integrating-ovsovn-automatic-performance/">AI-Powered Performance Insights: Integrating OVS/OVN automatic performance regression analysis with LLMs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LT6FQG9fR3k&amp;t=1841s" aria-label="OVN in the recording, at 30:41">30:41</a><span>Run metadata is being decorated with OVN, OVN-Kubernetes and OVS versions so developers can segment results by version</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2024-fall-conference-prague"><a href="../../ovscon-2024/">Open vSwitch and OVN 2024 Fall Conference (Prague)</a><a class="headerlink" href="#open-vswitch-and-ovn-2024-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2024/integrating-ovn-into-the-network-fabric/">Integrating OVN into the Network Fabric</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=dCKNrAdISWY&amp;t=48s" aria-label="OVN in the recording, at 0:48">0:48</a><span>Gains experimental BGP control-plane integration plus an unmerged patchset adding a &#x27;magic router&#x27; that replaces stretched L2 with dynamic routing</span></li>
+<li><a href="../../../ovscon-2024/running-open-vswitch-on-a-large-cpu-system/">Running Open vSwitch on a large CPU System</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jX5dVJVSUoc&amp;t=1082s" aria-label="OVN in the recording, at 18:02">18:02</a><span>Simulated pod churn used 128 of its switch ports with constant add/delete, showing ~50% more recvmsg() time at 128 cores</span></li>
+<li><a href="../../../ovscon-2024/openshift-networking-transformed-fully-embracing-dpdk-datapaths-in-ovn-k/">OpenShift Networking Transformed: Fully Embracing DPDK Datapaths in OVN-K8s!</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KwznQq8f7LM&amp;t=842s" aria-label="OVN in the recording, at 14:02">14:02</a><span>Populates OVS flow tables with logical entities like transit switches and external routers, itself fed by OVN-Kubernetes</span></li>
+<li><a href="../../../ovscon-2024/psampling-kubernetes-network-policies/">(P)sampling kubernetes network policies</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gLwDsaiUuN4&amp;t=526s" aria-label="OVN in the recording, at 8:46">8:46</a><span>24.09 adds sampling tables and per-ACL sample configs; encoding the observation point in ct_label collapses per-ACL reply flows to two</span></li>
+<li><a href="../../../ovscon-2024/low-on-stack-flexible-protocols-vs-limited-memory/">Low on Stack: Flexible protocols vs. Limited Memory</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=1669s" aria-label="OVN in the recording, at 27:49">27:49</a><span>Example where a router attached to many networks resubmits one ARP packet through a huge number of switches</span></li>
+<li><a href="../../../ovscon-2024/open-vswitch-ovs-performance-case-study-from-software-to-hardware-offloa/">Open vSwitch (OVS) performance case study - From software to hardware offloading, from kernel to userspace</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_7YEmJrqJJE&amp;t=86s" aria-label="OVN in the recording, at 1:26">1:26</a><span>Its access control and security groups rely on connection tracking, so cloud traffic heavily exercises conntrack; tests ran on OVN 24.09</span></li>
+<li><a href="../../../ovscon-2024/p4ovn-offloading-ovn-to-intel-ipu-for-intel-developer-cloud/">P4OVN: Offloading OVN to Intel IPU for Intel Developer Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CgecMK9EhPU&amp;t=274s" aria-label="OVN in the recording, at 4:34">4:34</a><span>Pipeline offloaded to Intel IPU: L2/L3 forwarding and flow cache in P4 hardware, stateful ACL/NAT/LB on OVS in ARM tiles</span></li>
+<li><a href="../../../ovscon-2024/composable-services-in-ovn/">Composable Services in OVN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Gf4M-ZSmTz4&amp;t=14s" aria-label="OVN in the recording, at 0:14">0:14</a><span>Proposal extracts ACL, NAT and load balancer logic from logical switches and routers into standalone, user-ordered service datapaths</span></li>
+<li><a href="../../../ovscon-2024/ovs-doca-the-evolution-of-hardware-acceleration/">OVS DOCA - The Evolution of hardware acceleration</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=1287s" aria-label="OVN in the recording, at 21:27">21:27</a><span>Qualified with OVS-DOCA; certified with 24.03, and each new OVS-DOCA release is tested against the latest OVN</span></li>
+<li><a href="../../../ovscon-2024/current-challenges-with-openstack-ironic-sr-iov-and-ovn/">Current Challenges with OpenStack Ironic, SR-IOV, and OVN</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=irHtlLm9ACw&amp;t=138s" aria-label="OVN in the recording, at 2:18">2:18</a><span>External ports deliver DHCP, DNS, IPv6 RA to bare-metal and SR-IOV ports; no core changes needed, fix belongs in Neutron</span></li>
+<li><a href="../../../ovscon-2024/harnessing-marvell-accelerators-with-ovs-hardware-offload-for-accelerate/">Harnessing Marvell Accelerators with OVS Hardware Offload for Accelerated Network Performance</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=80biE5L7jqw&amp;t=1315s" aria-label="OVN in the recording, at 21:55">21:55</a><span>Named alongside OpenShift as a standard framework the offload solution integrates with seamlessly</span></li>
+<li><a href="../../../ovscon-2024/vm-migration-enhancements/">VM Migration Enhancements</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aHHK5RUcRCw&amp;t=165s" aria-label="OVN in the recording, at 2:45">2:45</a><span>Upstreamed port options pkt_clone_type, disable_arp_nd_rsp and force_fdb_lookup, plus CT-zone reservation, for near-zero-downtime cross-AZ VM migration</span></li>
+<li><a href="../../../ovscon-2024/ofprotodetrace-the-missing-link/">ofproto/detrace - The missing link.</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OP3F1o3ozjM&amp;t=800s" aria-label="OVN in the recording, at 13:20">13:20</a><span>Its ovn-detrace tool decodes ofproto/detrace output through cookies and stage-hints into logical flows and the load balancer VIP</span></li>
+<li><a href="../../../ovscon-2024/tracing-packets-in-ovs-an-update-on-retis/">Tracing packets in OVS: an update on Retis</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=K0ldVsWkLJw&amp;t=1438s" aria-label="OVN in the recording, at 23:58">23:58</a><span>Demo enriches events with logical datapaths and flows via an ovn-detrace wrapper script, which speakers plan to upstream</span></li>
+<li><a href="../../../ovscon-2024/scalable-multi-node-ai-workloads-in-multi-tenant-ai-clouds-using-sdn-k8s/">Scalable Multi-Node AI Workloads in Multi-Tenant AI Clouds using SDN K8s Networking</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=68xaDx8mXqQ&amp;t=636s" aria-label="OVN in the recording, at 10:36">10:36</a><span>Supplies per-rail layer-2 logical switches with ACLs and QoS meters for isolation; interconnect adds a distributed control plane</span></li>
+<li><a href="../../../ovscon-2024/improving-megaflow-cache-performance-in-open-vswitch-with-branch-predict/">Improving megaflow cache performance in Open vSwitch with branch prediction</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hCVegvOWrqk&amp;t=129s" aria-label="OVN in the recording, at 2:09">2:09</a><span>Version 23.06.2 runs with OVS 3.3 in the VM under test to simulate the OCP cluster&#x27;s network</span></li>
+<li><a href="../../../ovscon-2024/automating-root-cause-analysis-in-ovsovn-based-deployments-using-aiml/">Automating Root Cause Analysis in OVS/OVN-Based Deployments Using AI/ML</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2OB29dygaH0&amp;t=243s" aria-label="OVN in the recording, at 4:03">4:03</a><span>Its controller and database scale/performance metrics are among the control-plane signals to collect for root cause analysis</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

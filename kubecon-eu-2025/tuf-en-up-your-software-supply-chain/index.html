@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,19 +652,19 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>The Update Framework (TUF)</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=319s" aria-label="The Update Framework (TUF) in the recording, at 5:19">5:19</a><span>Uses root, targets, snapshot and timestamp metadata roles so compromised keys or replayed old versions cannot reach consumers</span></li>
-<li><a href="https://github.com/in-toto/in-toto">in-toto</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1433s" aria-label="in-toto in the recording, at 23:53">23:53</a><span>Recommended for rich attestations like scan results; its policies can gate TUF signing, and TUF distributes its metadata securely</span></li>
-<li><b>Repository Service for TUF (RSTUF)</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1121s" aria-label="Repository Service for TUF (RSTUF) in the recording, at 18:41">18:41</a><span>OpenSSF project running a TUF repository for you, deployable via containers and Helm charts, backed by S3 or shared volumes</span></li>
-<li><a href="https://github.com/nginx/nginx">NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=603s" aria-label="NGINX in the recording, at 10:03">10:03</a><span>Demo dependency: new versions deploy only after signature into TUF metadata; revoking version 1.25.5 also requires a signature</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=305s" aria-label="Kubernetes in the recording, at 5:05">5:05</a><span>Hosts the demo invoice service; an admission controller denying images that fail TUF verification was proposed, not yet built</span></li>
-<li><a href="https://github.com/helm/helm">Helm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=824s" aria-label="Helm in the recording, at 13:44">13:44</a><span>Charts are available to deploy the Repository Service for TUF for demonstration or production</span></li>
-<li><a href="https://github.com/slsa-framework/slsa">SLSA</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1549s" aria-label="SLSA in the recording, at 25:49">25:49</a><span>Covers build provenance; TUF complements it by distributing those attestations securely and ensuring consumers get current versions</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1214s" aria-label="Argo CD in the recording, at 20:14">20:14</a><span>Named as a GitOps deployer lacking TUF support; verify images in a pipeline step before handing them to it</span></li>
-<li><a href="https://github.com/fluxcd/flux2">Flux</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1214s" aria-label="Flux in the recording, at 20:14">20:14</a><span>Grouped with Argo CD as GitOps tools without TUF verification today; integration work with such projects is ongoing</span></li>
-<li><a href="https://github.com/sigstore/cosign">Sigstore</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1223s" aria-label="Sigstore in the recording, at 20:23">20:23</a><span>Audience member cited its signatures as today&#x27;s common way to verify images in Kubernetes instead of a TUF client</span></li>
-<li><b>SonarQube</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1418s" aria-label="SonarQube in the recording, at 23:38">23:38</a><span>Raised as an example static analysis tool whose scan reports could be captured as signed in-toto attestations</span></li>
-<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1264s" aria-label="Docker in the recording, at 21:04">21:04</a><span>Speaker experimented with adding go-tuf verification of a TUF repository to its client via a parameter</span></li>
-<li><b>GNU Wget</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=961s" aria-label="GNU Wget in the recording, at 16:01">16:01</a><span>Plain download of an attestation would accept a malicious replacement that the TUF client rejects as untrusted</span></li>
+<li><a href="../../../projects/the-update-framework-tuf/">The Update Framework (TUF)</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=319s" aria-label="The Update Framework (TUF) in the recording, at 5:19">5:19</a><span>Uses root, targets, snapshot and timestamp metadata roles so compromised keys or replayed old versions cannot reach consumers</span></li>
+<li><a href="../../../projects/in-toto/">in-toto</a><a class="talk-projects__out" href="https://github.com/in-toto/in-toto" aria-label="in-toto project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1433s" aria-label="in-toto in the recording, at 23:53">23:53</a><span>Recommended for rich attestations like scan results; its policies can gate TUF signing, and TUF distributes its metadata securely</span></li>
+<li><a href="../../../projects/repository-service-for-tuf-rstuf/">Repository Service for TUF (RSTUF)</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1121s" aria-label="Repository Service for TUF (RSTUF) in the recording, at 18:41">18:41</a><span>OpenSSF project running a TUF repository for you, deployable via containers and Helm charts, backed by S3 or shared volumes</span></li>
+<li><a href="../../../projects/nginx/">NGINX</a><a class="talk-projects__out" href="https://github.com/nginx/nginx" aria-label="NGINX project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=603s" aria-label="NGINX in the recording, at 10:03">10:03</a><span>Demo dependency: new versions deploy only after signature into TUF metadata; revoking version 1.25.5 also requires a signature</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=305s" aria-label="Kubernetes in the recording, at 5:05">5:05</a><span>Hosts the demo invoice service; an admission controller denying images that fail TUF verification was proposed, not yet built</span></li>
+<li><a href="../../../projects/helm/">Helm</a><a class="talk-projects__out" href="https://github.com/helm/helm" aria-label="Helm project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=824s" aria-label="Helm in the recording, at 13:44">13:44</a><span>Charts are available to deploy the Repository Service for TUF for demonstration or production</span></li>
+<li><a href="../../../projects/slsa/">SLSA</a><a class="talk-projects__out" href="https://github.com/slsa-framework/slsa" aria-label="SLSA project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1549s" aria-label="SLSA in the recording, at 25:49">25:49</a><span>Covers build provenance; TUF complements it by distributing those attestations securely and ensuring consumers get current versions</span></li>
+<li><a href="../../../projects/argo-cd/">Argo CD</a><a class="talk-projects__out" href="https://github.com/argoproj/argo-cd" aria-label="Argo CD project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1214s" aria-label="Argo CD in the recording, at 20:14">20:14</a><span>Named as a GitOps deployer lacking TUF support; verify images in a pipeline step before handing them to it</span></li>
+<li><a href="../../../projects/flux/">Flux</a><a class="talk-projects__out" href="https://github.com/fluxcd/flux2" aria-label="Flux project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1214s" aria-label="Flux in the recording, at 20:14">20:14</a><span>Grouped with Argo CD as GitOps tools without TUF verification today; integration work with such projects is ongoing</span></li>
+<li><a href="../../../projects/sigstore/">Sigstore</a><a class="talk-projects__out" href="https://github.com/sigstore/cosign" aria-label="Sigstore project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1223s" aria-label="Sigstore in the recording, at 20:23">20:23</a><span>Audience member cited its signatures as today&#x27;s common way to verify images in Kubernetes instead of a TUF client</span></li>
+<li><a href="../../../projects/sonarqube/">SonarQube</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1418s" aria-label="SonarQube in the recording, at 23:38">23:38</a><span>Raised as an example static analysis tool whose scan reports could be captured as signed in-toto attestations</span></li>
+<li><a href="../../../projects/docker/">Docker</a><a class="talk-projects__out" href="https://github.com/moby/moby" aria-label="Docker project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1264s" aria-label="Docker in the recording, at 21:04">21:04</a><span>Speaker experimented with adding go-tuf verification of a TUF repository to its client via a parameter</span></li>
+<li><a href="../../../projects/gnu-wget/">GNU Wget</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=961s" aria-label="GNU Wget in the recording, at 16:01">16:01</a><span>Plain download of an attestation would accept a malicious replacement that the TUF client rejects as untrusted</span></li>
 </ul>
 </section>
 

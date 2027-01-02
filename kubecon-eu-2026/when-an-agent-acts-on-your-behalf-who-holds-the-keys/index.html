@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -410,6 +442,58 @@
     
   
   Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
 
     
   </span>
@@ -579,19 +663,19 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1522s" aria-label="SPIFFE / SPIRE in the recording, at 25:22">25:22</a><span>Workload attestation extended with new stackable attesters, proposed upstream, to bind agent semantic attributes into the signed identity</span></li>
-<li><a href="https://github.com/keycloak/keycloak">Keycloak</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=410s" aria-label="Keycloak in the recording, at 6:50">6:50</a><span>Acts as the OAuth 2.0 server for delegated identity and token exchange; login with SPIRE-issued credentials became a preview feature</span></li>
-<li><b>MCP Gateway</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=2139s" aria-label="MCP Gateway in the recording, at 35:39">35:39</a><span>Sits between agents and tools enforcing policy and audit, adding tool-level permissions and guardrail plugins under Keycloak&#x27;s coarse user permissions</span></li>
-<li><a href="https://github.com/rossoctl/rossoctl">Kagenti</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=340s" aria-label="Kagenti in the recording, at 5:40">5:40</a><span>Pluggable platform blueprint built entirely from open-source blocks, covering agent lifecycle, networking, security and observability via standards</span></li>
-<li><b>Obridge</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=534s" aria-label="Obridge in the recording, at 8:54">8:54</a><span>Injects sidecars so agents get automatic SPIFFE identity, Keycloak registration, inbound JWT validation and outbound token exchange without code changes</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=750s" aria-label="Envoy in the recording, at 12:30">12:30</a><span>Runs as the injected sidecars that validate inbound JWTs and perform outbound token exchange on the agent&#x27;s calls</span></li>
-<li><a href="https://github.com/modelcontextprotocol/modelcontextprotocol">Model Context Protocol</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=436s" aria-label="Model Context Protocol in the recording, at 7:16">7:16</a><span>Cited as the emerging standard for connecting agents to tools, which the team targeted with its gateway implementation</span></li>
-<li><a href="https://github.com/a2aproject/A2A">Agent2Agent</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1370s" aria-label="Agent2Agent in the recording, at 22:50">22:50</a><span>Its self-describing agent card was rejected as an identity source because it is self-asserted and the standard is young</span></li>
-<li><a href="https://github.com/hashicorp/vault">HashiCorp Vault</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=324s" aria-label="HashiCorp Vault in the recording, at 5:24">5:24</a><span>Bridges to non-OAuth applications by issuing stored API keys or personal access tokens at the trust-domain boundary</span></li>
-<li><a href="https://github.com/Kuadrant/kuadrant-operator">Kuadrant</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=452s" aria-label="Kuadrant in the recording, at 7:32">7:32</a><span>Organization that now hosts the open-source MCP Gateway the speakers started</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1473s" aria-label="Kubernetes in the recording, at 24:33">24:33</a><span>SPIRE interrogates the kubelet for attestation attributes; long-lived API keys would otherwise sit in its secrets</span></li>
-<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=744s" aria-label="iptables in the recording, at 12:24">12:24</a><span>Init container configures its rules to route agent traffic through the sidecars for validation and token exchange</span></li>
-<li><b>MCP Inspector</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=937s" aria-label="MCP Inspector in the recording, at 15:37">15:37</a><span>Appears in the demo&#x27;s tool list alongside the weather tool</span></li>
+<li><a href="../../../projects/spiffe-spire/">SPIFFE / SPIRE</a><a class="talk-projects__out" href="https://github.com/spiffe/spire" aria-label="SPIFFE / SPIRE project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1522s" aria-label="SPIFFE / SPIRE in the recording, at 25:22">25:22</a><span>Workload attestation extended with new stackable attesters, proposed upstream, to bind agent semantic attributes into the signed identity</span></li>
+<li><a href="../../../projects/keycloak/">Keycloak</a><a class="talk-projects__out" href="https://github.com/keycloak/keycloak" aria-label="Keycloak project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=410s" aria-label="Keycloak in the recording, at 6:50">6:50</a><span>Acts as the OAuth 2.0 server for delegated identity and token exchange; login with SPIRE-issued credentials became a preview feature</span></li>
+<li><a href="../../../projects/mcp-gateway/">MCP Gateway</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=2139s" aria-label="MCP Gateway in the recording, at 35:39">35:39</a><span>Sits between agents and tools enforcing policy and audit, adding tool-level permissions and guardrail plugins under Keycloak&#x27;s coarse user permissions</span></li>
+<li><a href="../../../projects/kagenti/">Kagenti</a><a class="talk-projects__out" href="https://github.com/rossoctl/rossoctl" aria-label="Kagenti project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=340s" aria-label="Kagenti in the recording, at 5:40">5:40</a><span>Pluggable platform blueprint built entirely from open-source blocks, covering agent lifecycle, networking, security and observability via standards</span></li>
+<li><a href="../../../projects/obridge/">Obridge</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=534s" aria-label="Obridge in the recording, at 8:54">8:54</a><span>Injects sidecars so agents get automatic SPIFFE identity, Keycloak registration, inbound JWT validation and outbound token exchange without code changes</span></li>
+<li><a href="../../../projects/envoy/">Envoy</a><a class="talk-projects__out" href="https://github.com/envoyproxy/envoy" aria-label="Envoy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=750s" aria-label="Envoy in the recording, at 12:30">12:30</a><span>Runs as the injected sidecars that validate inbound JWTs and perform outbound token exchange on the agent&#x27;s calls</span></li>
+<li><a href="../../../projects/model-context-protocol/">Model Context Protocol</a><a class="talk-projects__out" href="https://github.com/modelcontextprotocol/modelcontextprotocol" aria-label="Model Context Protocol project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=436s" aria-label="Model Context Protocol in the recording, at 7:16">7:16</a><span>Cited as the emerging standard for connecting agents to tools, which the team targeted with its gateway implementation</span></li>
+<li><a href="../../../projects/agent2agent/">Agent2Agent</a><a class="talk-projects__out" href="https://github.com/a2aproject/A2A" aria-label="Agent2Agent project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1370s" aria-label="Agent2Agent in the recording, at 22:50">22:50</a><span>Its self-describing agent card was rejected as an identity source because it is self-asserted and the standard is young</span></li>
+<li><a href="../../../projects/hashicorp-vault/">HashiCorp Vault</a><a class="talk-projects__out" href="https://github.com/hashicorp/vault" aria-label="HashiCorp Vault project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=324s" aria-label="HashiCorp Vault in the recording, at 5:24">5:24</a><span>Bridges to non-OAuth applications by issuing stored API keys or personal access tokens at the trust-domain boundary</span></li>
+<li><a href="../../../projects/kuadrant/">Kuadrant</a><a class="talk-projects__out" href="https://github.com/Kuadrant/kuadrant-operator" aria-label="Kuadrant project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=452s" aria-label="Kuadrant in the recording, at 7:32">7:32</a><span>Organization that now hosts the open-source MCP Gateway the speakers started</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=1473s" aria-label="Kubernetes in the recording, at 24:33">24:33</a><span>SPIRE interrogates the kubelet for attestation attributes; long-lived API keys would otherwise sit in its secrets</span></li>
+<li><a href="../../../projects/iptables/">iptables</a><a class="talk-projects__out" href="https://www.netfilter.org/projects/iptables/" aria-label="iptables project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=744s" aria-label="iptables in the recording, at 12:24">12:24</a><span>Init container configures its rules to route agent traffic through the sidecars for validation and token exchange</span></li>
+<li><a href="../../../projects/mcp-inspector/">MCP Inspector</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kc2NuTUt5Os&amp;t=937s" aria-label="MCP Inspector in the recording, at 15:37">15:37</a><span>Appears in the demo&#x27;s tool list alongside the weather tool</span></li>
 </ul>
 </section>
 

@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -571,22 +655,28 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/NLnetLabs/roto">Roto</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=404s" aria-label="Roto in the recording, at 6:44">6:44</a><span>In-house strongly typed language for filters, custom metrics and endpoints; type-checked, then compiled to native machine code via Cranelift</span></li>
-<li><b>Cranelift</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=578s" aria-label="Cranelift in the recording, at 9:38">9:38</a><span>Rust compiler backend used to compile Roto scripts down to native machine code</span></li>
-<li><b>Routefuse</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1120s" aria-label="Routefuse in the recording, at 18:40">18:40</a><span>Route collection project collaborating with NLnet Labs, supplying an internal BMP feed used to test and stress-test Rotonda</span></li>
-<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1753s" aria-label="Apache Kafka in the recording, at 29:13">29:13</a><span>Settled on for high-volume streaming out; input via Kafka is also planned, with ingress and egress to be combined</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1390s" aria-label="Prometheus in the recording, at 23:10">23:10</a><span>Rotonda exposes Prometheus-style metrics; built-ins are admittedly in bad shape, but custom counters and gauges can be defined in Roto</span></li>
-<li><a href="https://github.com/NLnetLabs/routinator">Routinator</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=36s" aria-label="Routinator in the recording, at 0:36">0:36</a><span>NLnet Labs&#x27; RPKI validator, cited as the reason most operators know the organization</span></li>
-<li><a href="https://ris.ripe.net/">RIPE RIS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1570s" aria-label="RIPE RIS in the recording, at 26:10">26:10</a><span>Named with Routefuse as a source of unicast routing data, while non-unicast captures remain hard to obtain</span></li>
-<li><a href="https://github.com/nats-io/nats-server">NATS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1864s" aria-label="NATS in the recording, at 31:04">31:04</a><span>Suggested by an attendee as an alternative to Kafka that is easier to configure and maintain</span></li>
-<li><b>bmp-to-kafka</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1881s" aria-label="bmp-to-kafka in the recording, at 31:21">31:21</a><span>Cloudflare&#x27;s package, based on bio-rd, that an attendee used for BMP before hitting data-store scaling problems</span></li>
-<li><b>bio-rd</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1881s" aria-label="bio-rd in the recording, at 31:21">31:21</a><span>The Go routing daemon that Cloudflare&#x27;s BMP-to-Kafka package is based on</span></li>
-<li><b>jq</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1797s" aria-label="jq in the recording, at 29:57">29:57</a><span>Piping a full JSON dump of the store through it is impractical, motivating high-volume streaming output</span></li>
-<li><a href="https://github.com/curl/curl">curl</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1514s" aria-label="curl in the recording, at 25:14">25:14</a><span>Named as the tool for pulling stored routes out of the HTTP API</span></li>
-<li><a href="https://github.com/NLnetLabs/rotonda">Rotonda</a><span>Programmable BGP collection and analysis</span></li>
-<li><a href="https://bgproutes.io/">bgproutes.io</a><span>BGP data collection platform</span></li>
+<li><a href="../../../projects/roto/">Roto</a><a class="talk-projects__out" href="https://github.com/NLnetLabs/roto" aria-label="Roto project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=404s" aria-label="Roto in the recording, at 6:44">6:44</a><span>In-house strongly typed language for filters, custom metrics and endpoints; type-checked, then compiled to native machine code via Cranelift</span></li>
+<li><a href="../../../projects/cranelift/">Cranelift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=578s" aria-label="Cranelift in the recording, at 9:38">9:38</a><span>Rust compiler backend used to compile Roto scripts down to native machine code</span></li>
+<li><a href="../../../projects/routefuse/">Routefuse</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1120s" aria-label="Routefuse in the recording, at 18:40">18:40</a><span>Route collection project collaborating with NLnet Labs, supplying an internal BMP feed used to test and stress-test Rotonda</span></li>
+<li><a href="../../../projects/apache-kafka/">Apache Kafka</a><a class="talk-projects__out" href="https://github.com/apache/kafka" aria-label="Apache Kafka project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1753s" aria-label="Apache Kafka in the recording, at 29:13">29:13</a><span>Settled on for high-volume streaming out; input via Kafka is also planned, with ingress and egress to be combined</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1390s" aria-label="Prometheus in the recording, at 23:10">23:10</a><span>Rotonda exposes Prometheus-style metrics; built-ins are admittedly in bad shape, but custom counters and gauges can be defined in Roto</span></li>
+<li><a href="../../../projects/routinator/">Routinator</a><a class="talk-projects__out" href="https://github.com/NLnetLabs/routinator" aria-label="Routinator project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=36s" aria-label="Routinator in the recording, at 0:36">0:36</a><span>NLnet Labs&#x27; RPKI validator, cited as the reason most operators know the organization</span></li>
+<li><a href="../../../projects/ripe-ris/">RIPE RIS</a><a class="talk-projects__out" href="https://ris.ripe.net/" aria-label="RIPE RIS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1570s" aria-label="RIPE RIS in the recording, at 26:10">26:10</a><span>Named with Routefuse as a source of unicast routing data, while non-unicast captures remain hard to obtain</span></li>
+<li><a href="../../../projects/nats/">NATS</a><a class="talk-projects__out" href="https://github.com/nats-io/nats-server" aria-label="NATS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1864s" aria-label="NATS in the recording, at 31:04">31:04</a><span>Suggested by an attendee as an alternative to Kafka that is easier to configure and maintain</span></li>
+<li><a href="../../../projects/bmp-to-kafka/">bmp-to-kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1881s" aria-label="bmp-to-kafka in the recording, at 31:21">31:21</a><span>Cloudflare&#x27;s package, based on bio-rd, that an attendee used for BMP before hitting data-store scaling problems</span></li>
+<li><a href="../../../projects/bio-rd/">bio-rd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1881s" aria-label="bio-rd in the recording, at 31:21">31:21</a><span>The Go routing daemon that Cloudflare&#x27;s BMP-to-Kafka package is based on</span></li>
+<li><a href="../../../projects/jq/">jq</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1797s" aria-label="jq in the recording, at 29:57">29:57</a><span>Piping a full JSON dump of the store through it is impractical, motivating high-volume streaming output</span></li>
+<li><a href="../../../projects/curl/">curl</a><a class="talk-projects__out" href="https://github.com/curl/curl" aria-label="curl project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B9cEQD5Mad0&amp;t=1514s" aria-label="curl in the recording, at 25:14">25:14</a><span>Named as the tool for pulling stored routes out of the HTTP API</span></li>
+<li><a href="../../../projects/rotonda/">Rotonda</a><a class="talk-projects__out" href="https://github.com/NLnetLabs/rotonda" aria-label="Rotonda project site"></a><span>Programmable BGP collection and analysis</span></li>
+<li><a href="../../../projects/bgproutes-io/">bgproutes.io</a><a class="talk-projects__out" href="https://bgproutes.io/" aria-label="bgproutes.io project site"></a><span>BGP data collection platform</span></li>
 </ul>
 </section>
+
+<footer aria-label="Talk tags" class="talk-tags">
+<p><a class="talk-tag" href="../../tags/bgp/">bgp</a>
+<a class="talk-tag" href="../../tags/observability/">observability</a>
+<a class="talk-tag" href="../../tags/open-source/">open-source</a></p>
+</footer>
 
 
 

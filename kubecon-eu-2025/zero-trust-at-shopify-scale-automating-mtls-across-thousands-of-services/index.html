@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,27 +652,27 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/spiffe/spire">SPIFFE / SPIRE</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=309s" aria-label="SPIFFE / SPIRE in the recording, at 5:09">5:09</a><span>Workload identity standard; Shopify embeds SPIFFE IDs in certificate SANs but skips SPIRE agents, using Google&#x27;s CA service instead</span></li>
-<li><a href="https://github.com/cert-manager/cert-manager">cert-manager</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1119s" aria-label="cert-manager in the recording, at 18:39">18:39</a><span>Automates certificate issuance and renewal for GKE workloads via a Google CA external issuer; exposes Prometheus metrics on port 9402</span></li>
-<li><a href="https://github.com/kubernetes/ingress-nginx">Ingress NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=672s" aria-label="Ingress NGINX in the recording, at 11:12">11:12</a><span>Internal auth tool since 2018; verifies client certs via annotations but forwards only the full PEM, not the SAN URI</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=664s" aria-label="Kubernetes in the recording, at 11:04">11:04</a><span>Hundreds of clusters and millions of pods; certificates stored as secrets, mounted by an initial Job and renewed by CronJobs</span></li>
-<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=509s" aria-label="Istio in the recording, at 8:29">8:29</a><span>Service mesh rejected for most services due to sidecar CPU/memory overhead at millions of pods and another control plane</span></li>
-<li><a href="https://github.com/apache/kafka">Apache Kafka</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=421s" aria-label="Apache Kafka in the recording, at 7:01">7:01</a><span>Default ACLs use distinguished names absent from reflected SPIFFE certificates, so Shopify built a custom principal builder parsing SAN URIs</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1345s" aria-label="Argo CD in the recording, at 22:25">22:25</a><span>Sync waves sequence the demo so the certificate-issuing Job runs before deployments mount the secret</span></li>
-<li><b>kapp</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1329s" aria-label="kapp in the recording, at 22:09">22:09</a><span>Waits for the certificate loader Job to complete before creating the deployment, ensuring certs exist at bootstrap</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1544s" aria-label="Prometheus in the recording, at 25:44">25:44</a><span>Collects certificate metrics; ephemeral cert Jobs push via Pushgateway because they terminate before scraping</span></li>
-<li><a href="https://github.com/grafana/grafana">Grafana</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1536s" aria-label="Grafana in the recording, at 25:36">25:36</a><span>Visualizes metrics and alerts; the demo finds a firing certificate-issuance alert in its alert rule section</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=581s" aria-label="Envoy in the recording, at 9:41">9:41</a><span>Used as proxies only for specific use cases such as Elasticsearch, not as a mesh for most services</span></li>
-<li><a href="https://github.com/hashicorp/vault">HashiCorp Vault</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1134s" aria-label="HashiCorp Vault in the recording, at 18:54">18:54</a><span>Was cert-manager&#x27;s initial issuer before Shopify transitioned to Google Certificate Authority Service</span></li>
-<li><a href="https://github.com/kubernetes-sigs/gateway-api">Gateway API</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=664s" aria-label="Gateway API in the recording, at 11:04">11:04</a><span>Some teams are exploring it, but Ingress NGINX remains the primary service-to-service authentication tool</span></li>
-<li><a href="https://github.com/grafana/tempo">Grafana Tempo</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1536s" aria-label="Grafana Tempo in the recording, at 25:36">25:36</a><span>Supplies application traces in Shopify&#x27;s certificate observability stack</span></li>
-<li><b>kube-state-metrics</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1663s" aria-label="kube-state-metrics in the recording, at 27:43">27:43</a><span>Watching kube_job_status_failed gives an early warning that a certificate-issuing Job failed</span></li>
-<li><b>StatsD</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1704s" aria-label="StatsD in the recording, at 28:24">28:24</a><span>Instruments the in-house cert tool, pushing metrics over UDP before Job pods terminate; exporters convert them for Prometheus</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kind">kind</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1740s" aria-label="kind in the recording, at 29:00">29:00</a><span>Hosts the demo&#x27;s two services communicating over mTLS in a local cluster</span></li>
-<li><b>kube-prometheus-stack</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1663s" aria-label="kube-prometheus-stack in the recording, at 27:43">27:43</a><span>Bundles kube-state-metrics out of the box for monitoring Job status</span></li>
-<li><b>Homebrew</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1176s" aria-label="Homebrew in the recording, at 19:36">19:36</a><span>Install method for Shopify&#x27;s in-house certificate-minting binary used in local development</span></li>
-<li><a href="https://github.com/elastic/elasticsearch">Elasticsearch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=588s" aria-label="Elasticsearch in the recording, at 9:48">9:48</a><span>A specific use case where Shopify deploys Envoy proxies</span></li>
-<li><a href="https://github.com/gravitational/teleport">Teleport</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=772s" aria-label="Teleport in the recording, at 12:52">12:52</a><span>Cited via an engineer&#x27;s post advocating zero trust access for GitHub over long-lived SSH keys and tokens</span></li>
+<li><a href="../../../projects/spiffe-spire/">SPIFFE / SPIRE</a><a class="talk-projects__out" href="https://github.com/spiffe/spire" aria-label="SPIFFE / SPIRE project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=309s" aria-label="SPIFFE / SPIRE in the recording, at 5:09">5:09</a><span>Workload identity standard; Shopify embeds SPIFFE IDs in certificate SANs but skips SPIRE agents, using Google&#x27;s CA service instead</span></li>
+<li><a href="../../../projects/cert-manager/">cert-manager</a><a class="talk-projects__out" href="https://github.com/cert-manager/cert-manager" aria-label="cert-manager project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1119s" aria-label="cert-manager in the recording, at 18:39">18:39</a><span>Automates certificate issuance and renewal for GKE workloads via a Google CA external issuer; exposes Prometheus metrics on port 9402</span></li>
+<li><a href="../../../projects/ingress-nginx/">Ingress NGINX</a><a class="talk-projects__out" href="https://github.com/kubernetes/ingress-nginx" aria-label="Ingress NGINX project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=672s" aria-label="Ingress NGINX in the recording, at 11:12">11:12</a><span>Internal auth tool since 2018; verifies client certs via annotations but forwards only the full PEM, not the SAN URI</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=664s" aria-label="Kubernetes in the recording, at 11:04">11:04</a><span>Hundreds of clusters and millions of pods; certificates stored as secrets, mounted by an initial Job and renewed by CronJobs</span></li>
+<li><a href="../../../projects/istio/">Istio</a><a class="talk-projects__out" href="https://github.com/istio/istio" aria-label="Istio project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=509s" aria-label="Istio in the recording, at 8:29">8:29</a><span>Service mesh rejected for most services due to sidecar CPU/memory overhead at millions of pods and another control plane</span></li>
+<li><a href="../../../projects/apache-kafka/">Apache Kafka</a><a class="talk-projects__out" href="https://github.com/apache/kafka" aria-label="Apache Kafka project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=421s" aria-label="Apache Kafka in the recording, at 7:01">7:01</a><span>Default ACLs use distinguished names absent from reflected SPIFFE certificates, so Shopify built a custom principal builder parsing SAN URIs</span></li>
+<li><a href="../../../projects/argo-cd/">Argo CD</a><a class="talk-projects__out" href="https://github.com/argoproj/argo-cd" aria-label="Argo CD project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1345s" aria-label="Argo CD in the recording, at 22:25">22:25</a><span>Sync waves sequence the demo so the certificate-issuing Job runs before deployments mount the secret</span></li>
+<li><a href="../../../projects/kapp/">kapp</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1329s" aria-label="kapp in the recording, at 22:09">22:09</a><span>Waits for the certificate loader Job to complete before creating the deployment, ensuring certs exist at bootstrap</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1544s" aria-label="Prometheus in the recording, at 25:44">25:44</a><span>Collects certificate metrics; ephemeral cert Jobs push via Pushgateway because they terminate before scraping</span></li>
+<li><a href="../../../projects/grafana/">Grafana</a><a class="talk-projects__out" href="https://github.com/grafana/grafana" aria-label="Grafana project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1536s" aria-label="Grafana in the recording, at 25:36">25:36</a><span>Visualizes metrics and alerts; the demo finds a firing certificate-issuance alert in its alert rule section</span></li>
+<li><a href="../../../projects/envoy/">Envoy</a><a class="talk-projects__out" href="https://github.com/envoyproxy/envoy" aria-label="Envoy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=581s" aria-label="Envoy in the recording, at 9:41">9:41</a><span>Used as proxies only for specific use cases such as Elasticsearch, not as a mesh for most services</span></li>
+<li><a href="../../../projects/hashicorp-vault/">HashiCorp Vault</a><a class="talk-projects__out" href="https://github.com/hashicorp/vault" aria-label="HashiCorp Vault project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1134s" aria-label="HashiCorp Vault in the recording, at 18:54">18:54</a><span>Was cert-manager&#x27;s initial issuer before Shopify transitioned to Google Certificate Authority Service</span></li>
+<li><a href="../../../projects/gateway-api/">Gateway API</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/gateway-api" aria-label="Gateway API project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=664s" aria-label="Gateway API in the recording, at 11:04">11:04</a><span>Some teams are exploring it, but Ingress NGINX remains the primary service-to-service authentication tool</span></li>
+<li><a href="../../../projects/grafana-tempo/">Grafana Tempo</a><a class="talk-projects__out" href="https://github.com/grafana/tempo" aria-label="Grafana Tempo project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1536s" aria-label="Grafana Tempo in the recording, at 25:36">25:36</a><span>Supplies application traces in Shopify&#x27;s certificate observability stack</span></li>
+<li><a href="../../../projects/kube-state-metrics/">kube-state-metrics</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1663s" aria-label="kube-state-metrics in the recording, at 27:43">27:43</a><span>Watching kube_job_status_failed gives an early warning that a certificate-issuing Job failed</span></li>
+<li><a href="../../../projects/statsd/">StatsD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1704s" aria-label="StatsD in the recording, at 28:24">28:24</a><span>Instruments the in-house cert tool, pushing metrics over UDP before Job pods terminate; exporters convert them for Prometheus</span></li>
+<li><a href="../../../projects/kind/">kind</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/kind" aria-label="kind project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1740s" aria-label="kind in the recording, at 29:00">29:00</a><span>Hosts the demo&#x27;s two services communicating over mTLS in a local cluster</span></li>
+<li><a href="../../../projects/kube-prometheus-stack/">kube-prometheus-stack</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1663s" aria-label="kube-prometheus-stack in the recording, at 27:43">27:43</a><span>Bundles kube-state-metrics out of the box for monitoring Job status</span></li>
+<li><a href="../../../projects/homebrew/">Homebrew</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=1176s" aria-label="Homebrew in the recording, at 19:36">19:36</a><span>Install method for Shopify&#x27;s in-house certificate-minting binary used in local development</span></li>
+<li><a href="../../../projects/elasticsearch/">Elasticsearch</a><a class="talk-projects__out" href="https://github.com/elastic/elasticsearch" aria-label="Elasticsearch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=588s" aria-label="Elasticsearch in the recording, at 9:48">9:48</a><span>A specific use case where Shopify deploys Envoy proxies</span></li>
+<li><a href="../../../projects/teleport/">Teleport</a><a class="talk-projects__out" href="https://github.com/gravitational/teleport" aria-label="Teleport project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=T-nN86wTebM&amp;t=772s" aria-label="Teleport in the recording, at 12:52">12:52</a><span>Cited via an engineer&#x27;s post advocating zero trust access for GitHub over long-lived SSH keys and tokens</span></li>
 </ul>
 </section>
 

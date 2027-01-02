@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -575,21 +659,21 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=82s" aria-label="Kubernetes in the recording, at 1:22">1:22</a><span>DRA is GA since 1.34; 1.36 brings partitionable devices to beta, and DRA pod preemption is targeted for 1.37</span></li>
-<li><a href="https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu">NVIDIA DRA Driver for GPUs</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=685s" aria-label="NVIDIA DRA Driver for GPUs in the recording, at 11:25">11:25</a><span>Being donated to Kubernetes together with a compute domain driver; claim parameters may configure MIG, time-slicing and MPS</span></li>
-<li><a href="https://github.com/kubernetes-sigs/dra-driver-cpu">dra-driver-cpu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=706s" aria-label="dra-driver-cpu in the recording, at 11:46">11:46</a><span>Announced as bringing CPUs under DRA management, enabling GPU, NIC and CPU alignment within a node for optimal performance</span></li>
-<li><b>TPU DRA driver</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=689s" aria-label="TPU DRA driver in the recording, at 11:29">11:29</a><span>Google is donating it to the Kubernetes project, as announced on the Google Cloud blog and at this talk</span></li>
-<li><a href="https://github.com/kubernetes-sigs/dranet">DraNet</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=218s" aria-label="DraNet in the recording, at 3:38">3:38</a><span>Cited as a DRA driver that barely depends on CDI, using NRI for node-internal device setup instead</span></li>
-<li><a href="https://github.com/containerd/nri">NRI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=218s" aria-label="NRI in the recording, at 3:38">3:38</a><span>Alternative to CDI for making the scheduler-selected device available inside the node</span></li>
-<li><a href="https://github.com/kubernetes-sigs/lws">LeaderWorkerSet</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=436s" aria-label="LeaderWorkerSet in the recording, at 7:16">7:16</a><span>Resource claims that program inter-node fabric should come and go with its replica groups, not individual pods</span></li>
-<li><a href="https://github.com/kubernetes-sigs/karpenter">Karpenter</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1470s" aria-label="Karpenter in the recording, at 24:30">24:30</a><span>Named as a downstream project still adapting to a world where more workloads use DRA</span></li>
-<li><b>cluster-autoscaler</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1446s" aria-label="cluster-autoscaler in the recording, at 24:06">24:06</a><span>DRA-aware autoscaling is already solved for it because it reuses the scheduler logic from Kubernetes source</span></li>
-<li><a href="https://github.com/etcd-io/etcd">etcd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1143s" aria-label="etcd in the recording, at 19:03">19:03</a><span>Its object size limits forced a redesign of the partitionable-devices API so partitions scale arbitrarily</span></li>
-<li><a href="https://github.com/SchedMD/slurm">Slurm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1634s" aria-label="Slurm in the recording, at 27:14">27:14</a><span>Cited as a native-resources use case because it wants hyper control over which CPUs are used</span></li>
-<li><a href="https://github.com/kubernetes-sigs/node-feature-discovery">Node Feature Discovery</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1533s" aria-label="Node Feature Discovery in the recording, at 25:33">25:33</a><span>Audience asked whether DRA native resources could replace its node labels; GPU-type labels are already replaceable via claims</span></li>
-<li><a href="https://github.com/elastic/elasticsearch">Elasticsearch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1547s" aria-label="Elasticsearch in the recording, at 25:47">25:47</a><span>Given as a workload needing node labels to schedule onto nodes with a required CPU feature</span></li>
-<li><a href="https://github.com/kubevirt/kubevirt">KubeVirt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=859s" aria-label="KubeVirt in the recording, at 14:19">14:19</a><span>Named as a consumer of new device metadata injected into containers so it can work with the devices</span></li>
-<li><b>DRA example driver</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1376s" aria-label="DRA example driver in the recording, at 22:56">22:56</a><span>Will gain profiles, including one showing consumable capacity, to help vendors see how to model hardware</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=82s" aria-label="Kubernetes in the recording, at 1:22">1:22</a><span>DRA is GA since 1.34; 1.36 brings partitionable devices to beta, and DRA pod preemption is targeted for 1.37</span></li>
+<li><a href="../../../projects/nvidia-dra-driver-for-gpus/">NVIDIA DRA Driver for GPUs</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu" aria-label="NVIDIA DRA Driver for GPUs project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=685s" aria-label="NVIDIA DRA Driver for GPUs in the recording, at 11:25">11:25</a><span>Being donated to Kubernetes together with a compute domain driver; claim parameters may configure MIG, time-slicing and MPS</span></li>
+<li><a href="../../../projects/dra-driver-cpu/">dra-driver-cpu</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/dra-driver-cpu" aria-label="dra-driver-cpu project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=706s" aria-label="dra-driver-cpu in the recording, at 11:46">11:46</a><span>Announced as bringing CPUs under DRA management, enabling GPU, NIC and CPU alignment within a node for optimal performance</span></li>
+<li><a href="../../../projects/tpu-dra-driver/">TPU DRA driver</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=689s" aria-label="TPU DRA driver in the recording, at 11:29">11:29</a><span>Google is donating it to the Kubernetes project, as announced on the Google Cloud blog and at this talk</span></li>
+<li><a href="../../../projects/dranet/">DraNet</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/dranet" aria-label="DraNet project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=218s" aria-label="DraNet in the recording, at 3:38">3:38</a><span>Cited as a DRA driver that barely depends on CDI, using NRI for node-internal device setup instead</span></li>
+<li><a href="../../../projects/nri/">NRI</a><a class="talk-projects__out" href="https://github.com/containerd/nri" aria-label="NRI project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=218s" aria-label="NRI in the recording, at 3:38">3:38</a><span>Alternative to CDI for making the scheduler-selected device available inside the node</span></li>
+<li><a href="../../../projects/leaderworkerset/">LeaderWorkerSet</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/lws" aria-label="LeaderWorkerSet project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=436s" aria-label="LeaderWorkerSet in the recording, at 7:16">7:16</a><span>Resource claims that program inter-node fabric should come and go with its replica groups, not individual pods</span></li>
+<li><a href="../../../projects/karpenter/">Karpenter</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/karpenter" aria-label="Karpenter project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1470s" aria-label="Karpenter in the recording, at 24:30">24:30</a><span>Named as a downstream project still adapting to a world where more workloads use DRA</span></li>
+<li><a href="../../../projects/cluster-autoscaler/">Cluster Autoscaler</a><a class="talk-projects__out" href="https://github.com/kubernetes/autoscaler" aria-label="Cluster Autoscaler project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1446s" aria-label="Cluster Autoscaler in the recording, at 24:06">24:06</a><span>DRA-aware autoscaling is already solved for it because it reuses the scheduler logic from Kubernetes source</span></li>
+<li><a href="../../../projects/etcd/">etcd</a><a class="talk-projects__out" href="https://github.com/etcd-io/etcd" aria-label="etcd project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1143s" aria-label="etcd in the recording, at 19:03">19:03</a><span>Its object size limits forced a redesign of the partitionable-devices API so partitions scale arbitrarily</span></li>
+<li><a href="../../../projects/slurm/">Slurm</a><a class="talk-projects__out" href="https://github.com/SchedMD/slurm" aria-label="Slurm project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1634s" aria-label="Slurm in the recording, at 27:14">27:14</a><span>Cited as a native-resources use case because it wants hyper control over which CPUs are used</span></li>
+<li><a href="../../../projects/node-feature-discovery/">Node Feature Discovery</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/node-feature-discovery" aria-label="Node Feature Discovery project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1533s" aria-label="Node Feature Discovery in the recording, at 25:33">25:33</a><span>Audience asked whether DRA native resources could replace its node labels; GPU-type labels are already replaceable via claims</span></li>
+<li><a href="../../../projects/elasticsearch/">Elasticsearch</a><a class="talk-projects__out" href="https://github.com/elastic/elasticsearch" aria-label="Elasticsearch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1547s" aria-label="Elasticsearch in the recording, at 25:47">25:47</a><span>Given as a workload needing node labels to schedule onto nodes with a required CPU feature</span></li>
+<li><a href="../../../projects/kubevirt/">KubeVirt</a><a class="talk-projects__out" href="https://github.com/kubevirt/kubevirt" aria-label="KubeVirt project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=859s" aria-label="KubeVirt in the recording, at 14:19">14:19</a><span>Named as a consumer of new device metadata injected into containers so it can work with the devices</span></li>
+<li><a href="../../../projects/dra-example-driver/">DRA example driver</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MAwL8A1WCjw&amp;t=1376s" aria-label="DRA example driver in the recording, at 22:56">22:56</a><span>Will gain profiles, including one showing consumable capacity, to help vendors see how to model hardware</span></li>
 </ul>
 </section>
 

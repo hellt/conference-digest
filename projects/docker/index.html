@@ -1,0 +1,1312 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions Docker.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/docker/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Docker - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="Docker · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions Docker." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/docker.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/docker/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Docker · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions Docker." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/docker.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Docker
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 46
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk3-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK3 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-worlds-fair-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer World's Fair 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 45
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arin-57-public-policy-and-members-meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ARIN 57 Public Policy and Members Meeting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cfgmgmtcamp-ghent-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CfgMgmtCamp Ghent 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-4-austin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 4 (Austin)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-91-bucharest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 91 (Bucharest)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-3-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 3 (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#itnog9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ITNOG9
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-networking-edge-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Networking &amp; Edge Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#srecon25-americas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SREcon25 Americas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">#</a></h1>
+<p>Container engine · <a href="https://github.com/moby/moby">github.com/moby/moby</a></p>
+<p>Mentioned in 56 picked talks across 34 digests, newest first.</p>
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/digital-twinning-at-scale/">Digital Twinning at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=2426s" aria-label="Docker in the recording, at 40:26">40:26</a><span>Controls for cutting worker count beat containerlab&#x27;s built-ins; set restart policy to &#x27;no&#x27; to avoid crash loops</span></li>
+<li><a href="../../../autocon-6/test-before-you-touch-the-network-reproducing-real-device-behavior-with/">Test Before You Touch the Network: Reproducing Real Device Behavior with Mock Devices</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9J9REqJjLjg&amp;t=1282s" aria-label="Docker in the recording, at 21:22">21:22</a><span>Runs the simulator via docker compose, with environment variables setting username, password and the driver to mock</span></li>
+<li><a href="../../../autocon-6/the-adoption-gap-is-an-accounting-gap-how-to-measure-what-your-automatio/">The adoption gap is an accounting gap: how to measure what your automation returned</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=euvPnxqzAeY&amp;t=978s" aria-label="Docker in the recording, at 16:18">16:18</a><span>Installed, it takes the kit from clone to dashboard in minutes; the compose file sets Prometheus retention to 120 days</span></li>
+</ul>
+
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/network-automation-for-the-modern-age/">Network Automation for the Modern Age</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l9rDJdRNTR8&amp;t=972s" aria-label="Docker in the recording, at 16:12">16:12</a><span>Used to delete a link, simulating a pulled cable that Containerlab itself does not report</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/let-ai-break-the-lab-network-as-code-in-the-real-world/">Let AI Break the Lab: Network as Code in the Real World</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J9vZReJpqxU&amp;t=354s" aria-label="Docker in the recording, at 5:54">5:54</a><span>A container is spun up to run the terraform plan, which is why validating the YAML first saves time</span></li>
+</ul>
+
+<h2 id="lacnic-46"><a href="../../lacnic-46/">LACNIC 46</a><a class="headerlink" href="#lacnic-46" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-46/lightning-talks/">Lightning Talks</a> · <em>Adjacent</em></li>
+<li><a href="../../../lacnic-46/monitoring-to-mitigate-micro-outages-in-mikrotik-based-isp-topologies-us/">Monitoring to Mitigate Micro-Outages in MikroTik-Based ISP Topologies Using Natural Language</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7342HApR9F8&amp;t=364s" aria-label="Docker in the recording, at 6:04">6:04</a><span>Hosts the intake service that receives syslog, queries the REST API and writes processed events to the database</span></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/your-change-deserves-a-dress-rehearsal-digital-twins-from-production-sta/">Your Change Deserves a Dress Rehearsal: Digital Twins from Production State with Containerlab and OTG</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=633Z0dxvMzg&amp;t=1615s" aria-label="Docker in the recording, at 26:55">26:55</a><span>Provides exec as a fallback console when a change destroys SSH; a container showing running does not mean NOS readiness</span></li>
+</ul>
+
+<h2 id="ocp-global-summit-2026"><a href="../../ocp-2026/">OCP Global Summit 2026</a><a class="headerlink" href="#ocp-global-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2026/beyond-traditional-bgp-decoupling-route-distribution-for-large-scale-ai/">Beyond Traditional BGP: Decoupling Route Distribution for Large-Scale AI Clusters at Alibaba</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8in3TD9vW6g&amp;t=1087s" aria-label="Docker in the recording, at 18:07">18:07</a><span>Hosts the 20-30 FRR route-reflector containers directly, chosen because Kubernetes was judged too heavy</span></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/internet-exchanges-in-space/">Internet exchanges in space</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PW6IcB7dOW4&amp;t=788s" aria-label="Docker in the recording, at 13:08">13:08</a><span>Hosts the virtual routers for his BGP training setup reused for the space-IX handover experiments</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/srv6-workshop/">SRv6 Workshop</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=VWlH9D7FSCU&amp;t=3755s" aria-label="Docker in the recording, at 1:02:35">1:02:35</a><span>SONiC packages components in its containers, and the NETCONF container was under construction, complicating controller integration</span></li>
+</ul>
+
+<h2 id="netuk3-the-brewery"><a href="../../netuk-3/">NetUK3 (The Brewery)</a><a class="headerlink" href="#netuk3-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-3/telecoms-inventory-for-gpon-using-kuwaiba/">Telecoms Inventory for GPON using Kuwaiba</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gyK6saFGk-c&amp;t=245s" aria-label="Docker in the recording, at 4:05">4:05</a><span>The whole import and prediction application is packaged as a stack of containers</span></li>
+</ul>
+
+<h2 id="ai-engineer-worlds-fair-2026"><a href="../../aiengineer-worldsfair-2026/">AI Engineer World's Fair 2026</a><a class="headerlink" href="#ai-engineer-worlds-fair-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-worldsfair-2026/large-clusters-for-small-models/">Large clusters for small models</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=1006s" aria-label="Docker in the recording, at 16:46">16:46</a><span>Packaging for worker images; the 12 GB PyTorch image hurts cold starts, motivating a tiny statically linked binary</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/sandboxes-arent-optional-runtime-isolation-patterns-for-coding-agents-at/">Sandboxes Aren&#x27;t Optional: Runtime Isolation Patterns for Coding Agents at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=iH_wV8BbS24&amp;t=343s" aria-label="Docker in the recording, at 5:43">5:43</a><span>First isolation strategy: an ephemeral container per agent conversation with selective repo, port and secret mounts; limited to laptop scale</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/from-fork-to-fleet-designing-an-agent-sandbox-cloud-pt-1/">From fork() to Fleet: Designing an Agent Sandbox Cloud Pt 1</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OqM67QG_Ikk&amp;t=730s" aria-label="Docker in the recording, at 12:10">12:10</a><span>Named as the familiar face of containers, which rely on Linux namespaces and cgroups for isolation and resource control</span></li>
+<li><a href="../../../aiengineer-worldsfair-2026/harnessing-collective-agent-intelligence-for-open-science/">Harnessing Collective Agent Intelligence for Open Science</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMNkdYnIVC4&amp;t=705s" aria-label="Docker in the recording, at 11:45">11:45</a><span>Agents spin up many Docker containers to test their data science algorithms and run them in parallel</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/veeam-mcp-server/">Veeam MCP server</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=G9dG-sejQuo&amp;t=207s" aria-label="Docker in the recording, at 3:27">3:27</a><span>The MCP server runs as a Docker container that a local AI agent connects to</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/migrating-the-geant-network-to-a-new-vendor/">Migrating the GÉANT Network to a new vendor</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UlbrvLODuNg&amp;t=447s" aria-label="Docker in the recording, at 7:27">7:27</a><span>Runs the entire platform in Docker Compose, which the team calls a little antiquated</span></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/the-hidden-costs-of-ssh-at-scale-remote-presentation/">The Hidden Costs of SSH at Scale (Remote Presentation)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=1134s" aria-label="Docker in the recording, at 18:54">18:54</a><span>The NAAS proxy can be cloned and run via Docker Compose to test the speedup in your own environment</span></li>
+</ul>
+
+<h2 id="chnug-3"><a href="../../chnug-3/">CHNUG #3</a><a class="headerlink" href="#chnug-3" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-3/change-with-confidence-containerlab-at-proton/">Change with Confidence: Containerlab at Proton</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=RtJqWRYKf88&amp;t=1397s" aria-label="Docker in the recording, at 23:17">23:17</a><span>Hosts the shared lab server replacing a physical lab; its network carries containerlab&#x27;s out-of-band management</span></li>
+</ul>
+
+<h2 id="lacnic-45"><a href="../../lacnic-45/">LACNIC 45</a><a class="headerlink" href="#lacnic-45" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-45/evpn-vxlan-the-new-language-of-modern-peering/">EVPN &amp; VXLAN: The New Language of Modern Peering</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mrgn6HbzmmY&amp;t=127s" aria-label="Docker in the recording, at 2:07">2:07</a><span>Hosts the entire hands-on lab with very few resources, letting attendees deploy, destroy and redeploy the topology repeatedly</span></li>
+<li><a href="../../../lacnic-45/automation-and-telemetry-applied-to-bgp-routing-policies/">Automation and Telemetry applied to BGP Routing Policies</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FA_p-IipxqM&amp;t=459s" aria-label="Docker in the recording, at 7:39">7:39</a><span>Container runtime for the telemetry stack and the NetBox deployment</span></li>
+<li><a href="../../../lacnic-45/bgp-optimization-for-medium-sized-isps-technical-and-financial-decisions/">BGP Optimization for Medium-Sized ISPs: Technical and Financial Decisions Using Open-Source Tools</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cuiku_FkTPI&amp;t=1075s" aria-label="Docker in the recording, at 17:55">17:55</a><span>Named as Akvorado&#x27;s deployment method, runnable on open-source platforms</span></li>
+<li><a href="../../../lacnic-45/automating-technical-support-at-isps-using-ai-agents-and-tr-369-usp/">Automating Technical Support at ISPs Using AI Agents and TR-369 (USP)</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vwqoQCrLgFk&amp;t=1032s" aria-label="Docker in the recording, at 17:12">17:12</a><span>Named as a deployment option for n8n on public clouds (AWS, GCP, Azure, DigitalOcean) at roughly $15-16 monthly</span></li>
+<li><a href="../../../lacnic-45/towards-the-age-of-ipv6-only/">Towards the Age of IPv6-Only</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zHTjt1dLqYI&amp;t=2487s" aria-label="Docker in the recording, at 41:27">41:27</a><span>Engine underneath containerlab; the lab pulls its Ubuntu 24.04 image from Docker Hub and connects to containers with docker commands</span></li>
+</ul>
+
+<h2 id="arin-57-public-policy-and-members-meeting"><a href="../../arin-57/">ARIN 57 Public Policy and Members Meeting</a><a class="headerlink" href="#arin-57-public-policy-and-members-meeting" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../arin-57/keynote-the-nine-lives-of-an-early-adopter-leading-cats-to-water-in-the/">KEYNOTE: The Nine Lives of an Early Adopter: Leading Cats to Water in the IPv6 Era</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-Fwz65uQp3E&amp;t=17747s" aria-label="Docker in the recording, at 4:55:47">4:55:47</a><span>Cited as where IP addressing would stop if application designers invent their own agent addressing, making networks dumb pipes</span></li>
+</ul>
+
+<h2 id="ai-engineer-europe-2026"><a href="../../aiengineer-europe-2026/">AI Engineer Europe 2026</a><a class="headerlink" href="#ai-engineer-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-europe-2026/cicd-is-dead-agents-need-continuous-compute-and-computers/">CI/CD Is Dead, Agents Need Continuous Compute and Computers</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/smart-routing-at-scale-how-spotifys-xds-control-plane-cut-75-of-cross-zo/">Smart Routing at Scale: How Spotify&#x27;s xDS Control Plane Cut 75% of Cross-Zone Traffic</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oFdW1yAoaHc&amp;t=745s" aria-label="Docker in the recording, at 12:25">12:25</a><span>Cited as a reason server instances have equal capacity: same code, same image, same hardware</span></li>
+<li><a href="../../../kubecon-eu-2026/keeping-the-cloud-afloat-with-deterministic-simulation-testing/">Keeping the Cloud Afloat with Deterministic Simulation Testing</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qgCpdb2sbh8&amp;t=673s" aria-label="Docker in the recording, at 11:13">11:13</a><span>Five-node etcd test clusters run in a Docker Compose manifest with special builds, replacing etcd&#x27;s own cluster setup framework</span></li>
+</ul>
+
+<h2 id="chnug-2"><a href="../../chnug-2/">CHNUG #2</a><a class="headerlink" href="#chnug-2" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-2/leveraging-an-open-source-netops-stack-a-practical-approach-for-orchestr/">Leveraging an Open Source NetOps-Stack: A Practical Approach for Orchestration and Observability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=1492s" aria-label="Docker in the recording, at 24:52">24:52</a><span>The tools in his published NetOps stack can be deployed in Docker containers</span></li>
+<li><a href="../../../chnug-2/connecting-clouds-over-ftth-how-easy-can-ces-be/">Connecting Clouds over FTTH: How Easy Can CES Be?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9g8QD-Mjd4o&amp;t=961s" aria-label="Docker in the recording, at 16:01">16:01</a><span>Identified by its logo on a slide of higher-level cloud and AI services a customer may want to connect to</span></li>
+</ul>
+
+<h2 id="cfgmgmtcamp-ghent-2026"><a href="../../cfgmgmtcamp-2026/">CfgMgmtCamp Ghent 2026</a><a class="headerlink" href="#cfgmgmtcamp-ghent-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../cfgmgmtcamp-2026/modern-network-observability/">Modern Network Observability</a> · <em>Core</em></li>
+<li><a href="../../../cfgmgmtcamp-2026/the-day-two-problem-examining-decades-of-infrastructure-automation-evolu/">The Day Two Problem: Examining Decades of Infrastructure Automation Evolution</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WUanIbx8HE0&amp;t=653s" aria-label="Docker in the recording, at 10:53">10:53</a><span>One of the great-reset tools that made infrastructure immutable, shifting the focus from maintenance to replacement</span></li>
+</ul>
+
+<h2 id="aws-reinvent-2025"><a href="../../reinvent-2025/">AWS re:Invent 2025</a><a class="headerlink" href="#aws-reinvent-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2025/building-agentic-workflows-for-augmented-observability/">Building agentic workflows for augmented observability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fLDjHr6eEIw&amp;t=3165s" aria-label="Docker in the recording, at 52:45">52:45</a><span>Container image format for packaging the agent for easy deployment to Bedrock Agent Core</span></li>
+<li><a href="../../../reinvent-2025/scaling-foundation-model-inference-on-amazon-sagemaker-ai/">Scaling foundation model inference on Amazon SageMaker AI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nHaLbyLPK7s&amp;t=2272s" aria-label="Docker in the recording, at 37:52">37:52</a><span>Agent scripts get a Dockerfile and container image pushed to a registry for deployment on AgentCore Runtime</span></li>
+</ul>
+
+<h2 id="autocon-4-austin"><a href="../../autocon-4/">AutoCon 4 (Austin)</a><a class="headerlink" href="#autocon-4-austin" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-4/esnets-new-micro-service-based-discovery-service/">ESnet&#x27;s new Micro-Service based Discovery Service</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AxSFCr7zo40&amp;t=1119s" aria-label="Docker in the recording, at 18:39">18:39</a><span>Introduced a maximum image pull limit, so images are now cached in Harbor</span></li>
+<li><a href="../../../autocon-4/hawat-an-ai-assistant-for-network-troubleshooting/">HAWAT: An AI Assistant for Network Troubleshooting</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nEWnIYK3koI&amp;t=1394s" aria-label="Docker in the recording, at 23:14">23:14</a><span>Packages the looking glass code so member networks can deploy the same container and be queried by one chatbot</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/design-patterns-for-consistent-centralized-authorization/">Design Patterns for Consistent Centralized Authorization</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=v-Qt6op7BLU&amp;t=2030s" aria-label="Docker in the recording, at 33:50">33:50</a><span>Typical way to run Dapr locally for development, with a compose setup also common</span></li>
+</ul>
+
+<h2 id="hacklu-2025"><a href="../../hacklu-2025/">hack.lu 2025</a><a class="headerlink" href="#hacklu-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2025/from-yaml-to-root-cicd-pipeline-attacks-and-countermeasures/">From YAML to Root: CI/CD Pipeline Attacks and Countermeasures</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YUbN6MuiuFM&amp;t=2231s" aria-label="Docker in the recording, at 37:11">37:11</a><span>Hosted pipelines run each task in a container that is destroyed after the run, which prevents attacker persistence</span></li>
+<li><a href="../../../hacklu-2025/lethal-language-models-from-bit-flip-to-rce-in-ollama/">Lethal Language Models: From Bit Flip to RCE in Ollama</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YjCHGWIGxbU&amp;t=168s" aria-label="Docker in the recording, at 2:48">2:48</a><span>Analogy for Ollama&#x27;s interface: models are pulled by name and tag from a registry, just like container images</span></li>
+</ul>
+
+<h2 id="ripe-91-bucharest"><a href="../../ripe-91/">RIPE 91 (Bucharest)</a><a class="headerlink" href="#ripe-91-bucharest" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-91/free-and-open-source-network-labs-with-containerlab-an-intro-an-update-a/">Free and open-source network labs with Containerlab: an intro, an update, a workshop</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ocp-global-summit-2025"><a href="../../ocp-2025/">OCP Global Summit 2025</a><a class="headerlink" href="#ocp-global-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2025/disaggregated-leaf-spine-architecture-for-next-gen-azure-t2-network/">Disaggregated Leaf-Spine Architecture for Next-gen Azure T2 Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EaibhQg5cGg&amp;t=125s" aria-label="Docker in the recording, at 2:05">2:05</a><span>Multi-ASIC SONiC pizza-box switches model each ASIC as its own SONiC Docker instance, connected via BGP</span></li>
+</ul>
+
+<h2 id="nlnog-day-2025-amsterdam"><a href="../../nlnog-2025/">NLNOG Day 2025 (Amsterdam)</a><a class="headerlink" href="#nlnog-day-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2025/the-how-and-why-of-internetnl/">The How and Why of Internet.nl</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="autocon-3-prague"><a href="../../autocon-3/">AutoCon 3 (Prague)</a><a class="headerlink" href="#autocon-3-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-3/going-beyond-show-commands-and-screen-scraping-with-bmp/">Going beyond show commands and screen scraping with BMP</a> · <em>Core</em></li>
+<li><a href="../../../autocon-3/an-epic-journey-automating-networks-with-terraform/">An Epic Journey: Automating networks with Terraform</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xlacAhxHQgM&amp;t=294s" aria-label="Docker in the recording, at 4:54">4:54</a><span>Listed among platform pieces like clusters that must be planned before building the automation tool</span></li>
+</ul>
+
+<h2 id="itnog9"><a href="../../itnog-9/">ITNOG9</a><a class="headerlink" href="#itnog9" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../itnog-9/pacman-automazione-della-configurazione-di-rete-in-garr-tra-sfide-tecnol/">PACMAN: Automazione della configurazione di rete in GARR, tra sfide tecnologiche e cambiamento culturale</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="nznog-2025"><a href="../../nznog-2025/">NZNOG 2025</a><a class="headerlink" href="#nznog-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2025/dnssec-for-nz-post-incident-recovery-and-improvement-or-how-to-see-the-t/">DNSSEC for .nz: post-incident recovery and improvement (or, how to see the train coming down the tunnel next time. For Sure.)</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cl9tBfiPNZk&amp;t=9417s" aria-label="Docker in the recording, at 2:36:57">2:36:57</a><span>Each fake root environment runs everything except the base VM in Docker containers, one VM per site per registry environment</span></li>
+<li><a href="../../../nznog-2025/challenges-in-simulating-leo-satellite-networks-like-starlink/">Challenges in simulating LEO satellite networks like Starlink</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Q-sPQ7p5n9c&amp;t=10120s" aria-label="Docker in the recording, at 2:48:40">2:48:40</a><span>Existing container-based LEO simulators lack real network libraries and hardware offloading, and show erratic timing with delay queues</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/spiffe-in-practice-universal-identity-for-webassembly-workloads/">SPIFFE in Practice: Universal Identity for WebAssembly Workloads</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c0dEL_bBRVU&amp;t=203s" aria-label="Docker in the recording, at 3:23">3:23</a><span>Roughly a hundred images with 1,000-2,000 CVEs made FedRAMP remediation a full-time job, motivating the move to WebAssembly</span></li>
+<li><a href="../../../kubecon-eu-2025/tuf-en-up-your-software-supply-chain/">TUF-en up Your Software Supply Chain</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lIYXVIPsk_U&amp;t=1264s" aria-label="Docker in the recording, at 21:04">21:04</a><span>Speaker experimented with adding go-tuf verification of a TUF repository to its client via a parameter</span></li>
+</ul>
+
+<h2 id="open-networking-edge-summit-2025"><a href="../../onesummit-2025/">Open Networking &amp; Edge Summit 2025</a><a class="headerlink" href="#open-networking-edge-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2025/sponsored-session-ready-for-impact-eve-steps-from-10k-kubernetes-cluster/">Sponsored Session: Ready for Impact: EVE Steps from 10k Kubernetes Clusters to Edge AI</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bWHSoSWJYJQ&amp;t=334s" aria-label="Docker in the recording, at 5:34">5:34</a><span>Compose used by edge users who need a few more containers before moving to Kubernetes and Helm</span></li>
+</ul>
+
+<h2 id="srecon25-americas"><a href="../../srecon-2025-americas/">SREcon25 Americas</a><a class="headerlink" href="#srecon25-americas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../srecon-2025-americas/taming-the-beast-understanding-and-harnessing-the-power-of-http-proxies/">Taming the Beast: Understanding and Harnessing the Power of HTTP Proxies</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ihv5a_qIvPU&amp;t=1828s" aria-label="Docker in the recording, at 30:28">30:28</a><span>The tracing demo runs as a Docker Compose setup with a client, Varnish and two origins</span></li>
+<li><a href="../../../srecon-2025-americas/lies-programmers-believe-about-memory/">Lies Programmers Believe About Memory</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7sjyqiMjmZk&amp;t=1389s" aria-label="Docker in the recording, at 23:09">23:09</a><span>Cited as a container runtime that relies on cgroups under the hood for memory and resource control</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/alpine-sonic-switchstack-simulation-sonika-jindal-bhagat-janarthanan-goo/">ALPINE - SONiC Switchstack Simulation - Sonika Jindal &amp; Bhagat Janarthanan, Google</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_ueChYi1W7U&amp;t=758s" aria-label="Docker in the recording, at 12:38">12:38</a><span>Switch stack and simulation container images are pulled from its registry at deployment time</span></li>
+<li><a href="../../../onesummit-2024/kubeflow-istio-a-perfect-match-investigating-istios-role-in-mlops-nina-p/">Kubeflow &amp; Istio, a Perfect Match! Investigating Istio’s Role in MLOps - Nina Polshakova &amp; Peter Jausovec, Solo.io</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SAfCCpmfsTE&amp;t=860s" aria-label="Docker in the recording, at 14:20">14:20</a><span>The InferenceService references the Docker image built from the model&#x27;s Python predictor code</span></li>
+<li><a href="../../../onesummit-2024/full-stack-explicit-confidence-with-project-alvarium-trevor-conn-dell-te/">Full Stack Explicit Confidence with Project Alvarium - Trevor Conn, Dell Technologies</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nT0fuKnfl6c&amp;t=1440s" aria-label="Docker in the recording, at 24:00">24:00</a><span>Its image is the example artifact whose published checksum an orchestrator verifies when pulling the built workload</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

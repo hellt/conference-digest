@@ -1,0 +1,1176 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions gRPC.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/grpc/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>gRPC - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="gRPC · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions gRPC." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/grpc.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/grpc/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="gRPC · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions gRPC." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/grpc.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gRPC
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #42
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opi-summit-on-dpusipus-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OPI Summit on DPUs/IPUs 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-networking-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        @Scale: Networking 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tnc26-geant-research-networking-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TNC26 (GÉANT research networking conference)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zanogiweek-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ZANOG@iWeek 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-96" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 96
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fosdem-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FOSDEM 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-91-bucharest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 91 (Bucharest)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="grpc">gRPC<a class="headerlink" href="#grpc" title="Permanent link">#</a></h1>
+<p>Remote procedure call framework · <a href="https://github.com/grpc/grpc">github.com/grpc/grpc</a></p>
+<p>Mentioned in 40 picked talks across 26 digests, newest first.</p>
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/i-yang-said-no-python-developer-ever/">I 💖 YANG. Said No Python Developer Ever</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EJnhBOjT2ag&amp;t=401s" aria-label="gRPC in the recording, at 6:41">6:41</a><span>Cited as an API style with far more users and tooling than network APIs, since software engineers use it daily</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/vpp-evpn-control-plane/">VPP: eVPN Control Plane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=1455s" aria-label="gRPC in the recording, at 24:15">24:15</a><span>The web UI integrates with the registry&#x27;s gRPC endpoint to configure and show stats for the EVPN groups</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2026"><a href="../../kubecon-na-2026/">KubeCon + CloudNativeCon North America 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2026/from-pod-creation-to-first-packet/">From Pod Creation to First Packet</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rQY8--37GYk&amp;t=422s" aria-label="gRPC in the recording, at 7:02">7:02</a><span>Kubelet&#x27;s calls to the container runtime go over the CRI, which is a gRPC API</span></li>
+<li><a href="../../../kubecon-na-2026/no-network-no-problem-how-we-designed-for-kubernetes-nodes-running-in-ai/">No Network? No Problem: How We Designed for Kubernetes nodes Running in Air-Gapped VPCs</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vnYfzOENEDQ&amp;t=613s" aria-label="gRPC in the recording, at 10:13">10:13</a><span>Carries Konnectivity&#x27;s normal tunnel from node agent to server, which the bucket replaces on these isolated nodes</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/how-we-are-scaling-crusoe-cloud-using-ovn-interconnect-approach/">How we are scaling Crusoe cloud using OVN interconnect approach</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4Z41Y8iLPgk&amp;t=239s" aria-label="gRPC in the recording, at 3:59">3:59</a><span>The POC agent fetched each VM&#x27;s VPC details from the central controller over gRPC, a design later abandoned</span></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/a-blueprint-for-securing-networks-for-ai-from-architecture-to-operations/">A Blueprint for Securing Networks for AI : From Architecture to Operations</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MqnHA9hBX5M&amp;t=1321s" aria-label="gRPC in the recording, at 22:01">22:01</a><span>Encrypt with TLS, use ACLs, non-default ports and separate servers per purpose, and deny unneeded RPCs like gNMI Set</span></li>
+</ul>
+
+<h2 id="swinog-42"><a href="../../swinog-42/">SwiNOG #42</a><a class="headerlink" href="#swinog-42" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-42/automating-target-discovery-in-the-gnmic-operator/">Automating Target Discovery in the gNMIc Operator</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uklb2SgRzf8&amp;t=227s" aria-label="gRPC in the recording, at 3:47">3:47</a><span>Framework gNMI is based on, described as the implementation of the streaming telemetry approach</span></li>
+</ul>
+
+<h2 id="ocp-global-summit-2026"><a href="../../ocp-2026/">OCP Global Summit 2026</a><a class="headerlink" href="#ocp-global-summit-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2026/co-designing-ai-fabrics-inside-googles-virgo-network-and-the-campus-as-a/">Co-Designing AI Fabrics: Inside Google&#x27;s Virgo Network and the Campus-as-a-Computer</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wHoHzjxC04s&amp;t=130s" aria-label="gRPC in the recording, at 2:10">2:10</a><span>Cited as a Google cloud-era innovation that provided microservices capabilities alongside the Andromeda virtualization platform</span></li>
+</ul>
+
+<h2 id="opi-summit-on-dpusipus-2026"><a href="../../opi-2026/">OPI Summit on DPUs/IPUs 2026</a><a class="headerlink" href="#opi-summit-on-dpusipus-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../opi-2026/one-control-plane-many-dpuipus-sonic-dash-and-open-dse-powered-by-opi-se/">One Control Plane, Many DPU/IPUs: SONiC DASH and Open DSE Powered by OPI - Serey Kong, Intel Corporation &amp; Mounire El Houmaidi, BE-NET</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lekF_DDMKNA&amp;t=804s" aria-label="gRPC in the recording, at 13:24">13:24</a><span>Carries the northbound API between the host-side adapter and the vendor bridges running on the DPU</span></li>
+<li><a href="../../../opi-2026/feeding-the-ai-factory-the-role-of-dpuipus-in-ai-infrastructure-tina-tso/">Feeding the AI Factory: The Role of DPU/IPUs in AI Infrastructure - Tina Tsou, Board Chair, LF Edge; Rajalaxmi Angadi, Senior Engineering Manager, Intel &amp; Moderated by Paul Pindell, F5 Networks</a> · <em>Adjacent</em></li>
+<li><a href="../../../opi-2026/how-open-hardware-access-builds-the-next-generation-of-infrastructure-en/">How Open Hardware Access Builds the Next Generation of Infrastructure Engineers - Sam Dasilva, Red Hat</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FCtZUv8rmcg&amp;t=779s" aria-label="gRPC in the recording, at 12:59">12:59</a><span>How vendor plugins written in Go or other languages communicate with the DPU Operator</span></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/vpp-evpn-controlplane/">VPP eVPN Controlplane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1228s" aria-label="gRPC in the recording, at 20:28">20:28</a><span>Bidirectional channel over which each DPU daemon streams events upward and receives commands from the registry</span></li>
+</ul>
+
+<h2 id="chnug-4"><a href="../../chnug-4/">CHNUG #4</a><a class="headerlink" href="#chnug-4" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-4/network-monitoring-with-the-gnmic-operator/">Network Monitoring with the gNMIc Operator</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tq85WB6UK7c&amp;t=179s" aria-label="gRPC in the recording, at 2:59">2:59</a><span>Open-source RPC framework that gNMI is based on; the speakers note its G no longer stands for Google</span></li>
+</ul>
+
+<h2 id="scale-networking-2026"><a href="../../atscale-networking-2026/">@Scale: Networking 2026</a><a class="headerlink" href="#scale-networking-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../atscale-networking-2026/virgo-scale-out-data-center-network-for-ai/">Virgo: scale-out data center network for AI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=00Gcgk9FJf4&amp;t=128s" aria-label="gRPC in the recording, at 2:08">2:08</a><span>Cited as a Google cloud-era development for microservices, answering demands for extreme multi-tenancy, reliability and security</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/rakaia-scalable-in-kernel-scheduling-for-tcp-based-rpcs/">Rakaia: Scalable In-Kernel Scheduling for TCP-Based RPCs</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1104s" aria-label="gRPC in the recording, at 18:24">18:24</a><span>Its I/O-plus-worker thread pools are the overhead Rakaia removes; adapted, it gains 1.4–1.6x throughput (Go) and 2.3–2.7x (C++)</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/lessons-learned-testing-network-automation-solutions/">Lessons Learned Testing Network Automation Solutions</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=1341s" aria-label="gRPC in the recording, at 22:21">22:21</a><span>Grouped with NETCONF and YANG as device APIs he won&#x27;t rely on because some vendors can&#x27;t even spell them</span></li>
+<li><a href="../../../autocon-5/from-data-to-decisions-real-time-network-context/">From Data to Decisions: Real-Time Network Context</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=GvZjayObzWQ&amp;t=740s" aria-label="gRPC in the recording, at 12:20">12:20</a><span>Cited as the real-time protocol devices can support to stream configuration and state data into the platform</span></li>
+</ul>
+
+<h2 id="tnc26-geant-research-networking-conference"><a href="../../tnc-2026/">TNC26 (GÉANT research networking conference)</a><a class="headerlink" href="#tnc26-geant-research-networking-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../tnc-2026/churn-geants-next-iteration-in-network-monitoring-and-reporting/">Churn: GÉANT&#x27;s Next Iteration in Network Monitoring and Reporting</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/monitoring-2800-bgp-sessions-using-bmp-protocol/">Monitoring 2,800 BGP Sessions using BMP Protocol</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="zanogiweek-2026"><a href="../../zanog-2026/">ZANOG@iWeek 2026</a><a class="headerlink" href="#zanogiweek-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../zanog-2026/gnmic-on-your-marks-get-set-subscribe-collect/">gNMIc — On Your Marks, GET / SET / Subscribe / Collect</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="nznog-2026"><a href="../../nznog-2026/">NZNOG 2026</a><a class="headerlink" href="#nznog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2026/the-evolution-of-network-configuration-management/">The Evolution of Network Configuration Management</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qzUslAh9M8&amp;t=18072s" aria-label="gRPC in the recording, at 5:01:12">5:01:12</a><span>Open-sourced by Google in 2015; does RPCs with protocol buffers over HTTP and underpins standardized network device interfaces</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/kubernetes-network-driver-unpacked-modularity-trade-offs-and-the-road-ah/">Kubernetes Network Driver Unpacked: Modularity, Trade-offs and the Road Ahead</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xJ9R7NNZMyQ&amp;t=1594s" aria-label="gRPC in the recording, at 26:34">26:34</a><span>Suggested as the connection mechanism between a DRA driver and a separate global IPAM driver</span></li>
+<li><a href="../../../kubecon-eu-2026/smart-routing-at-scale-how-spotifys-xds-control-plane-cut-75-of-cross-zo/">Smart Routing at Scale: How Spotify&#x27;s xDS Control Plane Cut 75% of Cross-Zone Traffic</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oFdW1yAoaHc&amp;t=1098s" aria-label="gRPC in the recording, at 18:18">18:18</a><span>Bidirectional streaming chosen over Pub/Sub for the aggregator; proxyless gRPC clients also support load reports</span></li>
+<li><a href="../../../kubecon-eu-2026/from-nlb-sprawl-to-mesh-efficiency-how-skyscanner-handles-60m-requests-p/">From NLB Sprawl to Mesh Efficiency: How Skyscanner Handles 60M Requests Per Minute With Istio</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2ZvvGdHfknM&amp;t=1017s" aria-label="gRPC in the recording, at 16:57">16:57</a><span>Named with HTTP as a duration metric family that sidecar spans are converted into, including status and response codes</span></li>
+<li><a href="../../../kubecon-eu-2026/wit-happens-exploring-the-latest-evolution-of-the-spiffe-and-wimse-workl/">WIT Happens: Exploring the Latest Evolution of the SPIFFE and WIMSE Workload Identity Standards</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bwCYG6NWh44&amp;t=828s" aria-label="gRPC in the recording, at 13:48">13:48</a><span>Named alongside HTTP as a protocol where request headers carry the JWT SVID bearer token</span></li>
+</ul>
+
+<h2 id="nanog-96"><a href="../../nanog-96/">NANOG 96</a><a class="headerlink" href="#nanog-96" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-96/multipath-traffic-engineering-for-wan-aidc/">Multipath Traffic Engineering for WAN &amp; AIDC</a> · <em>Core</em></li>
+<li><a href="../../../nanog-96/decentralizing-software-defined-networking-the-hidden-complexities-of-sd/">Decentralizing Software Defined Networking: The Hidden Complexities of SDN &amp; What We Can Do About Them</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=X1n-xOrCa-k&amp;t=728s" aria-label="gRPC in the recording, at 12:08">12:08</a><span>Node-state updates between adjacent dSDN controllers are built over gRPC connections that don&#x27;t rely on existing network connectivity</span></li>
+</ul>
+
+<h2 id="fosdem-2026"><a href="../../fosdem-2026/">FOSDEM 2026</a><a class="headerlink" href="#fosdem-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../fosdem-2026/scaling-gobgp-lessons-from-building-a-dynamic-apidriven-bgp-control-plan/">Scaling GoBGP: Lessons from Building a Dynamic, API‑Driven BGP Control Plane</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/end-to-end-security-with-grpc-in-kubernetes/">End-to-End Security With gRPC in Kubernetes</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fhjiLyntYBg&amp;t=67s" aria-label="gRPC in the recording, at 1:07">1:07</a><span>Secures its service-to-service traffic with TLS, mTLS and JWT, then drops the sidecar via proxyless mode built on xDS</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/uncovering-blackholes-advanced-detection-techniques-for-complex-networks/">Uncovering Blackholes: Advanced Detection Techniques for Complex Networks</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ubFSJZzWtM8&amp;t=465s" aria-label="gRPC in the recording, at 7:45">7:45</a><span>Recommended streaming-telemetry transport for router counters, more time-granular than SNMP polling</span></li>
+</ul>
+
+<h2 id="ripe-91-bucharest"><a href="../../ripe-91/">RIPE 91 (Bucharest)</a><a class="headerlink" href="#ripe-91-bucharest" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-91/gnmi-and-you-the-death-of-snmp-was-greatly-exagerated/">gNMI and you: The death of SNMP was greatly exagerated</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ocp-global-summit-2025"><a href="../../ocp-2025/">OCP Global Summit 2025</a><a class="headerlink" href="#ocp-global-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2025/enabling-technologies-for-next-generation-large-scale-ai-backend-network/">Enabling Technologies for Next Generation Large Scale AI Backend Networking</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WzBI4sW2tzg&amp;t=1535s" aria-label="gRPC in the recording, at 25:35">25:35</a><span>Carries the streaming telemetry data out from the switch platform</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/spiffe-in-practice-universal-identity-for-webassembly-workloads/">SPIFFE in Practice: Universal Identity for WebAssembly Workloads</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=c0dEL_bBRVU&amp;t=1324s" aria-label="gRPC in the recording, at 22:04">22:04</a><span>SPIRE&#x27;s plugin and customizability surface is gRPC-based, which made custom integrations easy to implement</span></li>
+<li><a href="../../../kubecon-eu-2025/the-great-sidecar-debate/">The Great Sidecar Debate</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=559s" aria-label="gRPC in the recording, at 9:19">9:19</a><span>Used hypothetically as a rich client library whose resource usage would be hidden inside the application</span></li>
+<li><a href="../../../kubecon-eu-2025/cncf-tag-network-and-cloud-native-network-landscape/">CNCF TAG Network and Cloud Native Network Landscape</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gMDC1zzHabk&amp;t=446s" aria-label="gRPC in the recording, at 7:26">7:26</a><span>Incubating project the speakers expect to graduate, described as very mature though not a classic networking project</span></li>
+<li><a href="../../../kubecon-eu-2025/using-ebpf-for-non-invasive-performant-instant-network-monitoring/">Using eBPF for Non-invasive, Performant, Instant Network Monitoring</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HV3Nb_wUro4&amp;t=307s" aria-label="gRPC in the recording, at 5:07">5:07</a><span>Named with HTTP and Kafka among the services for which application-level metrics are provided automatically</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/alpine-sonic-switchstack-simulation-sonika-jindal-bhagat-janarthanan-goo/">ALPINE - SONiC Switchstack Simulation - Sonika Jindal &amp; Bhagat Janarthanan, Google</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_ueChYi1W7U&amp;t=424s" aria-label="gRPC in the recording, at 7:04">7:04</a><span>Syncd in the switch stack container uses it to communicate with the separate SAI simulation container</span></li>
+<li><a href="../../../onesummit-2024/applying-aiml-methods-to-diagnose-network-issues-using-telemetry-data-fr/">Applying AI/ML Methods to Diagnose Network Issues Using Telemetry Data - Frank Brockners, Cisco</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rF03xTqYW6Y&amp;t=672s" aria-label="gRPC in the recording, at 11:12">11:12</a><span>Transports the 24 subscribed model-driven telemetry models from the router to the collector</span></li>
+<li><a href="../../../onesummit-2024/kubeflow-istio-a-perfect-match-investigating-istios-role-in-mlops-nina-p/">Kubeflow &amp; Istio, a Perfect Match! Investigating Istio’s Role in MLOps - Nina Polshakova &amp; Peter Jausovec, Solo.io</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SAfCCpmfsTE&amp;t=1292s" aria-label="gRPC in the recording, at 21:32">21:32</a><span>Transport the ingress gateway uses to call the rate limit service, per the Envoy filter config</span></li>
+<li><a href="../../../onesummit-2024/sdn-journey-in-verizon-experiences-challenges-and-path-forward-yueping-z/">SDN Journey in Verizon: Experiences, Challenges and Path Forward - Yueping Zhang &amp; Sanjay Nayak, Verizon</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=BSav94evejQ&amp;t=402s" aria-label="gRPC in the recording, at 6:42">6:42</a><span>Underpins BNC&#x27;s southbound gNMI/gNOI protocol support and the gRPC dialout telemetry collection into the UCS</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

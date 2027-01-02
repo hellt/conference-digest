@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,12 +652,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/sgl-project/sglang">SGLang</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=1052s" aria-label="SGLang in the recording, at 17:32">17:32</a><span>Kept as the go-to baseline runtime; wrapping it with their socket and batching sidecar beats its bare, tuned performance</span></li>
-<li><a href="https://github.com/vllm-project/vllm">vLLM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=506s" aria-label="vLLM in the recording, at 8:26">8:26</a><span>Needs per-model, per-hardware tuning; its top-down router held GPUs at 20-30% utilization under small-model traffic</span></li>
-<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=990s" aria-label="PyTorch in the recording, at 16:30">16:30</a><span>Primary runtime; they hand-write and autoresearch-optimize serving code for encoder-only models, though its worker image is 12 GB</span></li>
-<li><a href="https://github.com/nats-io/nats-server">NATS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=868s" aria-label="NATS in the recording, at 14:28">14:28</a><span>JetStream is the centralized queue GPU workers pull from; it can do a million requests per second</span></li>
-<li><b>candle</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=999s" aria-label="candle in the recording, at 16:39">16:39</a><span>Experimental runtime whose ~1 GB statically linked binary eases cold starts versus the 12 GB PyTorch image, but performs worse</span></li>
-<li><a href="https://github.com/moby/moby">Docker</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=1006s" aria-label="Docker in the recording, at 16:46">16:46</a><span>Packaging for worker images; the 12 GB PyTorch image hurts cold starts, motivating a tiny statically linked binary</span></li>
+<li><a href="../../../projects/sglang/">SGLang</a><a class="talk-projects__out" href="https://github.com/sgl-project/sglang" aria-label="SGLang project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=1052s" aria-label="SGLang in the recording, at 17:32">17:32</a><span>Kept as the go-to baseline runtime; wrapping it with their socket and batching sidecar beats its bare, tuned performance</span></li>
+<li><a href="../../../projects/vllm/">vLLM</a><a class="talk-projects__out" href="https://github.com/vllm-project/vllm" aria-label="vLLM project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=506s" aria-label="vLLM in the recording, at 8:26">8:26</a><span>Needs per-model, per-hardware tuning; its top-down router held GPUs at 20-30% utilization under small-model traffic</span></li>
+<li><a href="../../../projects/pytorch/">PyTorch</a><a class="talk-projects__out" href="https://github.com/pytorch/pytorch" aria-label="PyTorch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=990s" aria-label="PyTorch in the recording, at 16:30">16:30</a><span>Primary runtime; they hand-write and autoresearch-optimize serving code for encoder-only models, though its worker image is 12 GB</span></li>
+<li><a href="../../../projects/nats/">NATS</a><a class="talk-projects__out" href="https://github.com/nats-io/nats-server" aria-label="NATS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=868s" aria-label="NATS in the recording, at 14:28">14:28</a><span>JetStream is the centralized queue GPU workers pull from; it can do a million requests per second</span></li>
+<li><a href="../../../projects/candle/">candle</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=999s" aria-label="candle in the recording, at 16:39">16:39</a><span>Experimental runtime whose ~1 GB statically linked binary eases cold starts versus the 12 GB PyTorch image, but performs worse</span></li>
+<li><a href="../../../projects/docker/">Docker</a><a class="talk-projects__out" href="https://github.com/moby/moby" aria-label="Docker project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=g4SsanB0gMc&amp;t=1006s" aria-label="Docker in the recording, at 16:46">16:46</a><span>Packaging for worker images; the 12 GB PyTorch image hurts cold starts, motivating a tiny statically linked binary</span></li>
 </ul>
 </section>
 

@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,19 +652,19 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://www.kernel.org/pub/software/network/ethtool/">ethtool</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=611s" aria-label="ethtool in the recording, at 10:11">10:11</a><span>Reads the allowance-exceeded counters from the ENA driver, and can raise TX ring size to smooth bursts</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=628s" aria-label="Prometheus in the recording, at 10:28">10:28</a><span>Its node exporter&#x27;s ethtool collector is disabled by default and must be enabled to expose the ENA counters</span></li>
-<li><b>ENA driver</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=603s" aria-label="ENA driver in the recording, at 10:03">10:03</a><span>Exposes the allowance metrics that CloudWatch lacks; Ubuntu 24.04&#x27;s version is too old, so they compile their own</span></li>
-<li><b>CloudWatch agent</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=619s" aria-label="CloudWatch agent in the recording, at 10:19">10:19</a><span>Must be rolled out on instances with a configuration that reads ethtool output to centralize these metrics</span></li>
-<li><a href="https://ubuntu.com">Ubuntu</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1649s" aria-label="Ubuntu in the recording, at 27:29">27:29</a><span>Its 24.04 LTS, shipped 15 months after the required ENA driver release, still lacks that driver version</span></li>
-<li><a href="https://github.com/the-tcpdump-group/tcpdump">tcpdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1203s" aria-label="tcpdump in the recording, at 20:03">20:03</a><span>Match on the IP header to find the fragmented packets behind a rising packets-per-second allowance counter</span></li>
-<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1390s" aria-label="iptables in the recording, at 23:10">23:10</a><span>The usual way people interact with Linux connection tracking, which keeps state so returning flows pass the firewall</span></li>
-<li><a href="https://github.com/DPDK/dpdk">DPDK</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1871s" aria-label="DPDK in the recording, at 31:11">31:11</a><span>Takes the interfaces completely away from the Linux kernel, so fully open security groups posed no exposure risk</span></li>
-<li><a href="https://github.com/OpenVPN/openvpn">OpenVPN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1495s" aria-label="OpenVPN in the recording, at 24:55">24:55</a><span>One of the VPN services offered to customers, over which fleet-wide port scans created the connection-tracking load</span></li>
-<li><b>AWS CLI</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=996s" aria-label="AWS CLI in the recording, at 16:36">16:36</a><span>Has a parameter that restricts S3 upload bandwidth, smoothing the microbursts that raised the allowance-exceeded counter</span></li>
-<li><a href="https://github.com/iproute2/iproute2">iproute2</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1012s" aria-label="iproute2 in the recording, at 16:52">16:52</a><span>Its tc tool is one option for smoothing an application&#x27;s traffic spikes to avoid microbursts</span></li>
-<li><b>Prowler</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1863s" aria-label="Prowler in the recording, at 31:03">31:03</a><span>Auditors requested its report after security groups were opened to all addresses to disable connection tracking</span></li>
-<li><a href="https://github.com/xdp-project/xdp-tools">XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1688s" aria-label="XDP in the recording, at 28:08">28:08</a><span>Cited as a driver bug that only surfaced under high load, a caution when compiling your own network driver</span></li>
+<li><a href="../../../projects/ethtool/">ethtool</a><a class="talk-projects__out" href="https://www.kernel.org/pub/software/network/ethtool/" aria-label="ethtool project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=611s" aria-label="ethtool in the recording, at 10:11">10:11</a><span>Reads the allowance-exceeded counters from the ENA driver, and can raise TX ring size to smooth bursts</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=628s" aria-label="Prometheus in the recording, at 10:28">10:28</a><span>Its node exporter&#x27;s ethtool collector is disabled by default and must be enabled to expose the ENA counters</span></li>
+<li><a href="../../../projects/ena-driver/">ENA driver</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=603s" aria-label="ENA driver in the recording, at 10:03">10:03</a><span>Exposes the allowance metrics that CloudWatch lacks; Ubuntu 24.04&#x27;s version is too old, so they compile their own</span></li>
+<li><a href="../../../projects/cloudwatch-agent/">CloudWatch agent</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=619s" aria-label="CloudWatch agent in the recording, at 10:19">10:19</a><span>Must be rolled out on instances with a configuration that reads ethtool output to centralize these metrics</span></li>
+<li><a href="../../../projects/ubuntu/">Ubuntu</a><a class="talk-projects__out" href="https://ubuntu.com" aria-label="Ubuntu project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1649s" aria-label="Ubuntu in the recording, at 27:29">27:29</a><span>Its 24.04 LTS, shipped 15 months after the required ENA driver release, still lacks that driver version</span></li>
+<li><a href="../../../projects/tcpdump/">tcpdump</a><a class="talk-projects__out" href="https://github.com/the-tcpdump-group/tcpdump" aria-label="tcpdump project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1203s" aria-label="tcpdump in the recording, at 20:03">20:03</a><span>Match on the IP header to find the fragmented packets behind a rising packets-per-second allowance counter</span></li>
+<li><a href="../../../projects/iptables/">iptables</a><a class="talk-projects__out" href="https://www.netfilter.org/projects/iptables/" aria-label="iptables project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1390s" aria-label="iptables in the recording, at 23:10">23:10</a><span>The usual way people interact with Linux connection tracking, which keeps state so returning flows pass the firewall</span></li>
+<li><a href="../../../projects/dpdk/">DPDK</a><a class="talk-projects__out" href="https://github.com/DPDK/dpdk" aria-label="DPDK project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1871s" aria-label="DPDK in the recording, at 31:11">31:11</a><span>Takes the interfaces completely away from the Linux kernel, so fully open security groups posed no exposure risk</span></li>
+<li><a href="../../../projects/openvpn/">OpenVPN</a><a class="talk-projects__out" href="https://github.com/OpenVPN/openvpn" aria-label="OpenVPN project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1495s" aria-label="OpenVPN in the recording, at 24:55">24:55</a><span>One of the VPN services offered to customers, over which fleet-wide port scans created the connection-tracking load</span></li>
+<li><a href="../../../projects/aws-cli/">AWS CLI</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=996s" aria-label="AWS CLI in the recording, at 16:36">16:36</a><span>Has a parameter that restricts S3 upload bandwidth, smoothing the microbursts that raised the allowance-exceeded counter</span></li>
+<li><a href="../../../projects/iproute2/">iproute2</a><a class="talk-projects__out" href="https://github.com/iproute2/iproute2" aria-label="iproute2 project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1012s" aria-label="iproute2 in the recording, at 16:52">16:52</a><span>Its tc tool is one option for smoothing an application&#x27;s traffic spikes to avoid microbursts</span></li>
+<li><a href="../../../projects/prowler/">Prowler</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1863s" aria-label="Prowler in the recording, at 31:03">31:03</a><span>Auditors requested its report after security groups were opened to all addresses to disable connection tracking</span></li>
+<li><a href="../../../projects/xdp/">XDP</a><a class="talk-projects__out" href="https://github.com/xdp-project/xdp-tools" aria-label="XDP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1688s" aria-label="XDP in the recording, at 28:08">28:08</a><span>Cited as a driver bug that only surfaced under high load, a caution when compiling your own network driver</span></li>
 </ul>
 </section>
 

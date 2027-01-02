@@ -1,0 +1,1144 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions DPDK.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/dpdk/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>DPDK - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="DPDK · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions DPDK." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/dpdk.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/dpdk/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="DPDK · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions DPDK." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/dpdk.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DPDK
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opi-summit-on-dpusipus-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OPI Summit on DPUs/IPUs 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-92-edinburgh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 92 (Edinburgh)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '26
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apricot-2026-jakarta" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        APRICOT 2026 (Jakarta)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fosdem-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FOSDEM 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acm-conext-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ACM CoNEXT 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripe-91-bucharest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RIPE 91 (Bucharest)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sigcomm-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SIGCOMM 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#srecon25-americas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SREcon25 Americas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2024-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2024 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="dpdk">DPDK<a class="headerlink" href="#dpdk" title="Permanent link">#</a></h1>
+<p>User-space packet processing libraries · <a href="https://github.com/DPDK/dpdk">github.com/DPDK/dpdk</a></p>
+<p>Mentioned in 53 picked talks across 23 digests, newest first.</p>
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/carrier-scale-twamp-monitoring-with-dpdk-and-commodity-x86-servers/">Carrier-Scale TWAMP Monitoring with DPDK and Commodity x86 Servers</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jauO1IjThAc&amp;t=603s" aria-label="DPDK in the recording, at 10:03">10:03</a><span>Moves TWAMP packet handling and timestamping outside the kernel, reaching 1 Mpps across 20,000 destinations with under 50 µs offset</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/vpp-evpn-control-plane/">VPP: eVPN Control Plane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=417s" aria-label="DPDK in the recording, at 6:57">6:57</a><span>One of the input drivers VPP uses to marshal traffic through NICs at hundreds of millions of packets per second</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/two-ovn-kubernetes-one-dpu/">Two OVN-Kubernetes, One DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LHXE4lkpM6s&amp;t=521s" aria-label="DPDK in the recording, at 8:41">8:41</a><span>The two instances can mix datapaths: one on DPDK, the other on the software system datapath, or DPDK on both</span></li>
+<li><a href="../../../ovscon-2026/targeted-megaflow-revalidation-in-open-vswitch/">Targeted Megaflow Revalidation in Open vSwitch</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2hU9Em-c0pc&amp;t=335s" aria-label="DPDK in the recording, at 5:35">5:35</a><span>Named as the OVS variant whose PMD threads, instead of handlers, translate misses and install datapath flows</span></li>
+<li><a href="../../../ovscon-2026/death-by-kernel-locks-hyperscalers-road-to-dpdk/">Death by Kernel locks: Hyperscalers road to DPDK</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cB6hQSuaiVc&amp;t=350s" aria-label="DPDK in the recording, at 5:50">5:50</a><span>Became the target datapath for all gateway chassis; benchmarks reached 50 Gbit/s versus 6 Gbit/s on kernel</span></li>
+<li><a href="../../../ovscon-2026/one-api-to-rule-them-all-reworking-the-ovs-hardware-offload-layers/">One API to Rule Them All: Reworking the OVS Hardware Offload Layers</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ksGpM-7Pnyo&amp;t=328s" aria-label="DPDK in the recording, at 5:28">5:28</a><span>Its rte_flow offload, thread handling and flow-mark management moved out of the userspace datapath into a DPDK-specific offload provider</span></li>
+<li><a href="../../../ovscon-2026/conntrack-semantics-and-scale/">Conntrack: Semantics and Scale</a> · <em>Adjacent</em></li>
+<li><a href="../../../ovscon-2026/99-patches-but-reviews-aint-one/">99 Patches, but Reviews Ain&#x27;t One</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Wbw5L6nE95o&amp;t=463s" aria-label="DPDK in the recording, at 7:43">7:43</a><span>Cited as an example of CI resource waste, where someone submitted a 227-patch series that the robot had to process</span></li>
+</ul>
+
+<h2 id="opi-summit-on-dpusipus-2026"><a href="../../opi-2026/">OPI Summit on DPUs/IPUs 2026</a><a class="headerlink" href="#opi-summit-on-dpusipus-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../opi-2026/network-engines-hardware-matrix-problem-and-why-dpus-solve-what-nics-can/">Network Engine&#x27;s Hardware Matrix Problem, and Why DPUs Solve What NICs Can&#x27;t - Josh Brooks, WorldTech IT/Network Engine</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=132s" aria-label="DPDK in the recording, at 2:12">2:12</a><span>Appliances like F5 BIG-IP already run a DPDK fast path, so host OVS-DPDK burns CPU cores twice</span></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/vpp-evpn-controlplane/">VPP eVPN Controlplane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=22s" aria-label="DPDK in the recording, at 0:22">0:22</a><span>Open source project the speaker develops that, together with VPP, forms a very fast router anyone can download</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/afxdp-copy-mode-needs-more-love/">AFXDP copy mode needs more love</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nmyuxyIxddU&amp;t=31s" aria-label="DPDK in the recording, at 0:31">0:31</a><span>Cited as the kernel-bypass technology that AF_XDP resembles</span></li>
+<li><a href="../../../netdev-0x1a/line-rate-cybersecurity-modern-dpi-and-encrypted-traffic-fingerprinting/">Line-Rate Cybersecurity: Modern DPI and Encrypted Traffic Fingerprinting at 100 Gbps</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OrL_jLspYUc&amp;t=1237s" aria-label="DPDK in the recording, at 20:37">20:37</a><span>Named as a kernel-bypass capture technology, with PF_RING zero copy, needed to process 100 Gbps traffic</span></li>
+</ul>
+
+<h2 id="ripe-92-edinburgh"><a href="../../ripe-92/">RIPE 92 (Edinburgh)</a><a class="headerlink" href="#ripe-92-edinburgh" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-92/openpenny-identifying-legitimate-traffic-to-reduce-monitoring-noise/">OpenPenny: Identifying Legitimate Traﬃc to Reduce Monitoring Noise</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nsdi-26"><a href="../../nsdi-2026/">NSDI '26</a><a class="headerlink" href="#nsdi-26" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2026/burst-seeking-high-performance-interoperability-and-scalability-in-soft/">BURST: Seeking High-performance, Interoperability and Scalability in Soft-RDMA</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=tPrNjcC67QE&amp;t=478s" aria-label="DPDK in the recording, at 7:58">7:58</a><span>Powers BURST&#x27;s user-space data plane for line-rate packet processing and for sending connection-manager packets</span></li>
+<li><a href="../../../nsdi-2026/ccc-re-architecting-delay-based-congestion-control-in-datacenter-network/">CCC: Re-architecting Delay-based Congestion Control in Datacenter Networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9NWJ8MiRq30&amp;t=813s" aria-label="DPDK in the recording, at 13:33">13:33</a><span>Used to implement the CCC prototype with lightweight equation computation and minimal per-connection state, easing porting to real hardware</span></li>
+<li><a href="../../../nsdi-2026/oscar-o1-step-convergence-and-readily-deployable-congestion-control/">OSCAR: O(1)-Step Convergence and Readily-deployable Congestion Control</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8voPBT2xIRY&amp;t=986s" aria-label="DPDK in the recording, at 16:26">16:26</a><span>Framework used to implement OSCAR and competing congestion controls for the CPU overhead comparison</span></li>
+<li><a href="../../../nsdi-2026/hybridmesh-a-hardware-software-hybrid-approach-for-accelerating-service/">HybridMesh: A Hardware-software Hybrid Approach for Accelerating Service Mesh Ingress</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yri05pdgdMw&amp;t=671s" aria-label="DPDK in the recording, at 11:11">11:11</a><span>The SmartNIC stack runs as a DPDK application on ARM cores with regex and crypto offloaded to hardware</span></li>
+<li><a href="../../../nsdi-2026/iris-expressive-traffic-analysis-for-the-modern-internet/">Iris: Expressive Traffic Analysis for the Modern Internet</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=NqssEbw7N50&amp;t=79s" aria-label="DPDK in the recording, at 1:19">1:19</a><span>Packet processing framework researchers could build an experiment-specific system over, though the talk says you would not want to</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/let-your-network-speak/">Let Your Network Speak!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PHLfqvgaYq4&amp;t=1801s" aria-label="DPDK in the recording, at 30:01">30:01</a><span>Asked whether the OVS DPDK datapath works; it is untested but they will probably move in that direction</span></li>
+<li><a href="../../../kubecon-eu-2026/why-is-it-so-hard-to-run-a-5g-core-on-kubernetes-and-what-needs-to-chang/">Why Is It So Hard to Run a 5G Core on Kubernetes — And What Needs to Change for 6G</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=duYk-FjcKAg&amp;t=1690s" aria-label="DPDK in the recording, at 28:10">28:10</a><span>Used with SR-IOV so UPF pods consume the network card directly, bypassing Kubernetes networking entirely</span></li>
+</ul>
+
+<h2 id="apricot-2026-jakarta"><a href="../../apricot-2026/">APRICOT 2026 (Jakarta)</a><a class="headerlink" href="#apricot-2026-jakarta" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../apricot-2026/getting-1-tbps-from-an-x86-server/">Getting 1+ Tbps from an x86 server</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="fosdem-2026"><a href="../../fosdem-2026/">FOSDEM 2026</a><a class="headerlink" href="#fosdem-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../fosdem-2026/extending-afxdp-for-fast-co-located-packet-transfer/">Extending AFXDP for fast co-located packet transfer</a> · <em>Core</em></li>
+<li><a href="../../../fosdem-2026/openperouter-turning-your-kubernetes-nodes-into-a-provide-edge-router/">OpenPERouter: Turning Your Kubernetes Nodes into a Provide Edge Router</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="aws-reinvent-2025"><a href="../../reinvent-2025/">AWS re:Invent 2025</a><a class="headerlink" href="#aws-reinvent-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2025/its-about-time-improving-distributed-systems-with-amazon-time-sync/">It&#x27;s About Time! Improving Distributed Systems with Amazon Time Sync</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PecK_inxe5Y&amp;t=1047s" aria-label="DPDK in the recording, at 17:27">17:27</a><span>Toolkit that bypasses the kernel so applications can read the ENA driver&#x27;s nanosecond hardware timestamps on received packets</span></li>
+</ul>
+
+<h2 id="acm-conext-2025"><a href="../../conext-2025/">ACM CoNEXT 2025</a><a class="headerlink" href="#acm-conext-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../conext-2025/asni-redefining-the-interface-between-smartnics-and-applications/">ASNI: Redefining the interface between SmartNICs and applications</a> · <em>Core</em></li>
+<li><a href="../../../conext-2025/moonem-high-precision-path-property-emulation-using-dpdk/">MoonEm — High-Precision Path Property Emulation using DPDK</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/a-native-way-of-integrating-ovn-into-the-fabric-through-bgp-evpn/">A native way of integrating OVN into the fabric through BGP-EVPN.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=1138s" aria-label="DPDK in the recording, at 18:58">18:58</a><span>Datapath option under OVS where encapsulated traffic completely bypasses the kernel</span></li>
+<li><a href="../../../ovscon-2025/multiple-nics-as-encapsulation-endpoints-for-large-scale-gpu-cloud/">Multiple NICs as Encapsulation Endpoints for Large Scale GPU Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fis9WHQ6IiY&amp;t=42s" aria-label="DPDK in the recording, at 0:42">0:42</a><span>Userspace datapath mode that needed ovs-appctl route injections at startup until multi-table routing support lands</span></li>
+<li><a href="../../../ovscon-2025/revisiting-checksum-offloads-in-ovs/">Revisiting checksum offloads in OVS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=q5Q8v4wY3Vw&amp;t=130s" aria-label="DPDK in the recording, at 2:10">2:10</a><span>The old OVS API mirrored its mbuf Tx flags throughout packet processing; now only netdev-dpdk translates statuses into them</span></li>
+<li><a href="../../../ovscon-2025/beam-me-through-the-datapath-vduse-for-openshift-virtualization/">Beam Me Through the Datapath: VDUSE for OpenShift Virtualization</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=534s" aria-label="DPDK in the recording, at 8:54">8:54</a><span>Its virtio library implements the VDUSE device; a prototyped vhost IRQ-coalescing feature cuts guest interrupts without PMD sleeps</span></li>
+<li><a href="../../../ovscon-2025/observing-open-vswitch-with-native-prometheus-metrics/">Observing Open vSwitch with native prometheus metrics</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=awHSbUbCNoo&amp;t=20s" aria-label="DPDK in the recording, at 0:20">0:20</a><span>The userspace datapath the speaker worked on; exporters assuming the kernel datapath lose information when OVS moves to userspace</span></li>
+<li><a href="../../../ovscon-2025/ovs-doca-live-upgrade/">OVS-DOCA live-upgrade</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=k-4A8YF7aU0&amp;t=1271s" aria-label="DPDK in the recording, at 21:11">21:11</a><span>Its multiprocess mode was suggested for remapping memory between OVS instances, but secondary processes cannot outlive the primary</span></li>
+<li><a href="../../../ovscon-2025/ovs-doca-upstream-roadmap/">OVS-DOCA upstream roadmap</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3QGWH54xdfE&amp;t=280s" aria-label="DPDK in the recording, at 4:40">4:40</a><span>DOCA will run in dpif-netdev in parallel to it, and the new design will also support mixed DOCA-plus-DPDK configurations</span></li>
+<li><a href="../../../ovscon-2025/when-ci-shouts-back-llms-in-the-ovs-ci-pipeline/">When CI Shouts Back: LLMs in the OVS CI Pipeline</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JCmHuCVmOVs&amp;t=685s" aria-label="DPDK in the recording, at 11:25">11:25</a><span>CodeRabbit started gating reviews when tested on it, and it also uses the same PW-CI infrastructure</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/qemu-in-the-fast-lane-accelerating-kubevirt-networking-with-ebpf/">QEMU in the Fast Lane: Accelerating KubeVirt Networking With eBPF</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3X0X4az_E_4&amp;t=1148s" aria-label="DPDK in the recording, at 19:08">19:08</a><span>Cited as the style of app AF_XDP enables, bypassing the kernel stack without out-of-tree drivers or vendor lock-in</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/forwarding-packets-at-scale-building-a-cloud-data-plane-using-ebpfxdp/">Forwarding packets at scale - Building a Cloud Data Plane using eBPF/XDP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=263s" aria-label="DPDK in the recording, at 4:23">4:23</a><span>Evaluated in 2022 as an alternative and later experimented with; those experiments caused node lockouts more often</span></li>
+<li><a href="../../../denog-17/forwarding-packets-at-scale-building-a-cloud-data-plane-using-ebpfxdp-2/">Forwarding packets at scale - Building a Cloud Data Plane using eBPF/XDP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=263s" aria-label="DPDK in the recording, at 4:23">4:23</a><span>Evaluated in 2022 as an alternative and later experimented with; those experiments caused node lockouts more often</span></li>
+<li><a href="../../../denog-17/what-can-possibly-go-wrong-stories-of-peculiarities-of-modern-server-har-2/">&quot;What can possibly go wrong?&quot; Stories of peculiarities of modern server hardware</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="ripe-91-bucharest"><a href="../../ripe-91/">RIPE 91 (Bucharest)</a><a class="headerlink" href="#ripe-91-bucharest" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ripe-91/getting-1-tbps-from-an-x86-server/">Getting 1+ Tbps from an x86 server</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="ocp-global-summit-2025"><a href="../../ocp-2025/">OCP Global Summit 2025</a><a class="headerlink" href="#ocp-global-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2025/unifying-p4-with-ebpf-and-dpdk-via-xdp2/">Unifying P4 with eBPF and DPDK via XDP2</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FF4MoinLnDM&amp;t=145s" aria-label="DPDK in the recording, at 2:25">2:25</a><span>One of three datapath contenders, cited as very popular for ease of use and supported as an XDP2 backend target</span></li>
+</ul>
+
+<h2 id="nlnog-day-2025-amsterdam"><a href="../../nlnog-2025/">NLNOG Day 2025 (Amsterdam)</a><a class="headerlink" href="#nlnog-day-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2025/sntpings-abusing-ipv6-for-art/">SNTPings: Abusing IPv6 for Art</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bGg6g9W2CTE&amp;t=217s" aria-label="DPDK in the recording, at 3:37">3:37</a><span>Processes packets in userspace without kernel involvement, talking straight to the NIC for fast pixel-ping handling</span></li>
+</ul>
+
+<h2 id="sigcomm-2025"><a href="../../sigcomm-2025/">SIGCOMM 2025</a><a class="headerlink" href="#sigcomm-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../sigcomm-2025/unlocking-superior-performance-in-reconfigurable-dcns-with-credit-based/">Unlocking Superior Performance in Reconfigurable DCNs with Credit-Based Transport (Flare)</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="srecon25-americas"><a href="../../srecon-2025-americas/">SREcon25 Americas</a><a class="headerlink" href="#srecon25-americas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../srecon-2025-americas/please-give-me-back-my-network-cables-on-networking-limits-in-aws/">Please Give Me Back My Network Cables! On Networking Limits in AWS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2AehFxKlUgQ&amp;t=1871s" aria-label="DPDK in the recording, at 31:11">31:11</a><span>Takes the interfaces completely away from the Linux kernel, so fully open security groups posed no exposure risk</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2024-fall-conference-prague"><a href="../../ovscon-2024/">Open vSwitch and OVN 2024 Fall Conference (Prague)</a><a class="headerlink" href="#open-vswitch-and-ovn-2024-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2024/pluggable-dpif-unlocking-accelerated-ovs-full-potential/">Pluggable DPIF - Unlocking accelerated OVS full potential</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=LukzSDekjx4&amp;t=1720s" aria-label="DPDK in the recording, at 28:40">28:40</a><span>OVS is statically compiled against it, so a vendor DPIF plugin also linked against it errors on load</span></li>
+<li><a href="../../../ovscon-2024/openshift-networking-transformed-fully-embracing-dpdk-datapaths-in-ovn-k/">OpenShift Networking Transformed: Fully Embracing DPDK Datapaths in OVN-K8s!</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KwznQq8f7LM&amp;t=662s" aria-label="DPDK in the recording, at 11:02">11:02</a><span>Its vhost library hosts the VDUSE device implementation; release 24.11 added reconnection support so devices survive OVS restarts</span></li>
+<li><a href="../../../ovscon-2024/open-vswitch-ovs-performance-case-study-from-software-to-hardware-offloa/">Open vSwitch (OVS) performance case study - From software to hardware offloading, from kernel to userspace</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_7YEmJrqJJE&amp;t=666s" aria-label="DPDK in the recording, at 11:06">11:06</a><span>Its rte_flow API powered the first CT offload, whose async deletion caused a Last-ACK race; OVS-DPDK is the benchmark baseline</span></li>
+<li><a href="../../../ovscon-2024/ovs-doca-the-evolution-of-hardware-acceleration/">OVS DOCA - The Evolution of hardware acceleration</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=302s" aria-label="DPDK in the recording, at 5:02">5:02</a><span>Its rte_flow API gives OVS-DPDK kernel bypass, but is too low-level for connection tracking and needs cross-vendor consensus</span></li>
+<li><a href="../../../ovscon-2024/harnessing-marvell-accelerators-with-ovs-hardware-offload-for-accelerate/">Harnessing Marvell Accelerators with OVS Hardware Offload for Accelerated Network Performance</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=80biE5L7jqw&amp;t=470s" aria-label="DPDK in the recording, at 7:50">7:50</a><span>Every CN10K hardware block maps to a DPDK framework: rte_flow, rte_eventdev, rte_tm, rte_meter, rte_mldev, rte_cryptodev</span></li>
+<li><a href="../../../ovscon-2024/introducing-exact-match-hardware-offload-for-ovs/">Introducing exact-match hardware offload for OVS</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=233s" aria-label="DPDK in the recording, at 3:53">3:53</a><span>Its rte_flow offload path is explicitly excluded; the talk covers only TC flower offload of OVS flows</span></li>
+<li><a href="../../../ovscon-2024/improving-megaflow-cache-performance-in-open-vswitch-with-branch-predict/">Improving megaflow cache performance in Open vSwitch with branch prediction</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hCVegvOWrqk&amp;t=445s" aria-label="DPDK in the recording, at 7:25">7:25</a><span>Powers the FastClick traffic generator that drives synthetic coflow traffic at 12 Gbit/s against OVS</span></li>
+<li><a href="../../../ovscon-2024/automating-root-cause-analysis-in-ovsovn-based-deployments-using-aiml/">Automating Root Cause Analysis in OVS/OVN-Based Deployments Using AI/ML</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2OB29dygaH0&amp;t=164s" aria-label="DPDK in the recording, at 2:44">2:44</a><span>Named as a fast data path; OVS-DPDK deployments add poll-mode driver statistics and vCPU/queue tuning to monitor</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/lessons-learned-from-using-nephio-to-manage-a-real-world-5g-core-istvan/">Lessons Learned from Using Nephio to Manage a Real-World 5G Core - István Kispál, Nokia</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rjWZQv8DkZ0&amp;t=1067s" aria-label="DPDK in the recording, at 17:47">17:47</a><span>Example node requirement a nodeset claim can express, alongside specific kernel modules</span></li>
+<li><a href="../../../onesummit-2024/real-world-network-function-chaining-lessons-learned-benjamin-goldstone/">Real-World Network Function Chaining - Lessons Learned - Benjamin Goldstone, Dell Technologies</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3XJB8P81Uxw&amp;t=1565s" aria-label="DPDK in the recording, at 26:05">26:05</a><span>Alternative to SR-IOV; takes vNICs out of kernel visibility, needing ring buffers and custom packet-processing code</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

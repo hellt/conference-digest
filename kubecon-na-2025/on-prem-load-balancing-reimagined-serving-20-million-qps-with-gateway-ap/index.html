@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,19 +652,19 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/envoyproxy/gateway">Envoy Gateway</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=471s" aria-label="Envoy Gateway in the recording, at 7:51">7:51</a><span>Chosen as their controller since most already use Envoy; they contributed features to it and value Envoy patch policy</span></li>
-<li><a href="https://github.com/kubernetes-sigs/gateway-api">Gateway API</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=349s" aria-label="Gateway API in the recording, at 5:49">5:49</a><span>Successor to Ingress with advanced controls in the API and role-oriented separation between cluster operators and app teams</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=979s" aria-label="Envoy in the recording, at 16:19">16:19</a><span>Its zone aware routing sends traffic across racks in proportion to backend capacity, evening out QPS across bidder backends</span></li>
-<li><a href="https://github.com/haproxy/haproxy">HAProxy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=212s" aria-label="HAProxy in the recording, at 3:32">3:32</a><span>Legacy bare-metal load balancer limited to same-rack backends and 64 threads, slowing rollouts and wasting over half the CPU</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=121s" aria-label="Kubernetes in the recording, at 2:01">2:01</a><span>Platform for roughly 40-50 clusters across clouds and metal data centers, where the most critical workloads run</span></li>
-<li><a href="https://github.com/hashicorp/consul">Consul</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=1602s" aria-label="Consul in the recording, at 26:42">26:42</a><span>Service discovery that fed HAProxy endpoints from outside the cluster; Envoy removed the dependency by reading Kubernetes upstreams directly</span></li>
-<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=493s" aria-label="Istio in the recording, at 8:13">8:13</a><span>Evaluated as an alternative controller; a one-stop shop for traffic to Kubernetes services but more complexity than they wanted</span></li>
-<li><a href="https://github.com/cilium/cilium">Cilium</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=448s" aria-label="Cilium in the recording, at 7:28">7:28</a><span>Their CNI, whose Gateway API implementation was considered but might not expose all the tuning knobs they need</span></li>
-<li><b>consul-template</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=191s" aria-label="consul-template in the recording, at 3:11">3:11</a><span>Tool that sourced HAProxy endpoint configuration from the Consul server running outside the cluster</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=290s" aria-label="Ansible in the recording, at 4:50">4:50</a><span>Part of the layered templating around HAProxy config that made even small changes take weeks and multiple teams</span></li>
-<li><a href="https://github.com/kubernetes/ingress-nginx">Ingress NGINX</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=357s" aria-label="Ingress NGINX in the recording, at 5:57">5:57</a><span>Cited as an Ingress controller whose hundreds of annotations don&#x27;t port between controllers, which Gateway API fixes</span></li>
-<li><a href="https://github.com/projectcalico/calico">Calico</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=1285s" aria-label="Calico in the recording, at 21:25">21:25</a><span>Named by an audience member as a CNI whose Gateway API implementation also uses Envoy</span></li>
-<li><a href="https://github.com/pallets/jinja">Jinja</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=290s" aria-label="Jinja in the recording, at 4:50">4:50</a><span>Template layer inside Ansible in the old HAProxy config pipeline that had become a rat&#x27;s nest</span></li>
+<li><a href="../../../projects/envoy-gateway/">Envoy Gateway</a><a class="talk-projects__out" href="https://github.com/envoyproxy/gateway" aria-label="Envoy Gateway project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=471s" aria-label="Envoy Gateway in the recording, at 7:51">7:51</a><span>Chosen as their controller since most already use Envoy; they contributed features to it and value Envoy patch policy</span></li>
+<li><a href="../../../projects/gateway-api/">Gateway API</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/gateway-api" aria-label="Gateway API project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=349s" aria-label="Gateway API in the recording, at 5:49">5:49</a><span>Successor to Ingress with advanced controls in the API and role-oriented separation between cluster operators and app teams</span></li>
+<li><a href="../../../projects/envoy/">Envoy</a><a class="talk-projects__out" href="https://github.com/envoyproxy/envoy" aria-label="Envoy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=979s" aria-label="Envoy in the recording, at 16:19">16:19</a><span>Its zone aware routing sends traffic across racks in proportion to backend capacity, evening out QPS across bidder backends</span></li>
+<li><a href="../../../projects/haproxy/">HAProxy</a><a class="talk-projects__out" href="https://github.com/haproxy/haproxy" aria-label="HAProxy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=212s" aria-label="HAProxy in the recording, at 3:32">3:32</a><span>Legacy bare-metal load balancer limited to same-rack backends and 64 threads, slowing rollouts and wasting over half the CPU</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=121s" aria-label="Kubernetes in the recording, at 2:01">2:01</a><span>Platform for roughly 40-50 clusters across clouds and metal data centers, where the most critical workloads run</span></li>
+<li><a href="../../../projects/consul/">Consul</a><a class="talk-projects__out" href="https://github.com/hashicorp/consul" aria-label="Consul project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=1602s" aria-label="Consul in the recording, at 26:42">26:42</a><span>Service discovery that fed HAProxy endpoints from outside the cluster; Envoy removed the dependency by reading Kubernetes upstreams directly</span></li>
+<li><a href="../../../projects/istio/">Istio</a><a class="talk-projects__out" href="https://github.com/istio/istio" aria-label="Istio project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=493s" aria-label="Istio in the recording, at 8:13">8:13</a><span>Evaluated as an alternative controller; a one-stop shop for traffic to Kubernetes services but more complexity than they wanted</span></li>
+<li><a href="../../../projects/cilium/">Cilium</a><a class="talk-projects__out" href="https://github.com/cilium/cilium" aria-label="Cilium project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=448s" aria-label="Cilium in the recording, at 7:28">7:28</a><span>Their CNI, whose Gateway API implementation was considered but might not expose all the tuning knobs they need</span></li>
+<li><a href="../../../projects/consul-template/">consul-template</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=191s" aria-label="consul-template in the recording, at 3:11">3:11</a><span>Tool that sourced HAProxy endpoint configuration from the Consul server running outside the cluster</span></li>
+<li><a href="../../../projects/ansible/">Ansible</a><a class="talk-projects__out" href="https://github.com/ansible/ansible" aria-label="Ansible project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=290s" aria-label="Ansible in the recording, at 4:50">4:50</a><span>Part of the layered templating around HAProxy config that made even small changes take weeks and multiple teams</span></li>
+<li><a href="../../../projects/ingress-nginx/">Ingress NGINX</a><a class="talk-projects__out" href="https://github.com/kubernetes/ingress-nginx" aria-label="Ingress NGINX project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=357s" aria-label="Ingress NGINX in the recording, at 5:57">5:57</a><span>Cited as an Ingress controller whose hundreds of annotations don&#x27;t port between controllers, which Gateway API fixes</span></li>
+<li><a href="../../../projects/calico/">Calico</a><a class="talk-projects__out" href="https://github.com/projectcalico/calico" aria-label="Calico project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=1285s" aria-label="Calico in the recording, at 21:25">21:25</a><span>Named by an audience member as a CNI whose Gateway API implementation also uses Envoy</span></li>
+<li><a href="../../../projects/jinja/">Jinja</a><a class="talk-projects__out" href="https://github.com/pallets/jinja" aria-label="Jinja project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=290s" aria-label="Jinja in the recording, at 4:50">4:50</a><span>Template layer inside Ansible in the old HAProxy config pipeline that had become a rat&#x27;s nest</span></li>
 </ul>
 </section>
 

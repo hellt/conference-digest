@@ -1,0 +1,1305 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions Ansible.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/ansible/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Ansible - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="Ansible · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions Ansible." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/ansible.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/ansible/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Ansible · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions Ansible." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/ansible.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ansible
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#grnog-21-serafio-city-of-athens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GRNOG 21 (Serafio City of Athens)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #42
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netnod-tech-meeting-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netnod Tech Meeting 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausnog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AusNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-systems-reliability-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        @Scale: Systems &amp; Reliability 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-5-munich" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 5 (Munich)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tnc26-geant-research-networking-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TNC26 (GÉANT research networking conference)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swinog-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SwiNOG #41
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cfgmgmtcamp-ghent-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CfgMgmtCamp Ghent 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-4-austin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 4 (Austin)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netnod-tech-meeting-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netnod Tech Meeting 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2025-amsterdam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2025 (Amsterdam)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk2-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK2 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-3-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 3 (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#itnog9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ITNOG9
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-networking-edge-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Networking &amp; Edge Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#srecon25-americas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SREcon25 Americas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="ansible">Ansible<a class="headerlink" href="#ansible" title="Permanent link">#</a></h1>
+<p>Agentless automation · <a href="https://github.com/ansible/ansible">github.com/ansible/ansible</a></p>
+<p>Mentioned in 79 picked talks across 32 digests, newest first.</p>
+<h2 id="grnog-21-serafio-city-of-athens"><a href="../../grnog-21/">GRNOG 21 (Serafio City of Athens)</a><a class="headerlink" href="#grnog-21-serafio-city-of-athens" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../grnog-21/next-gen-data-management-platform-for-design-driven-automation/">Next-gen data management platform for Design-Driven Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mMmSErFYNsY&amp;t=13220s" aria-label="Ansible in the recording, at 3:40:20">3:40:20</a><span>Cited as the typical starting point where teams generate device configs without storing the input data</span></li>
+</ul>
+
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/network-automation-agentified-self-serving-network-deployments-using-ai/">Network Automation Agentified: Self-serving Network Deployments using AI Agents Soup to Nuts</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=B2uTK1w6LtM&amp;t=727s" aria-label="Ansible in the recording, at 12:07">12:07</a><span>Pipeline built for Arista because none existed and corporate had already paid Red Hat for Ansible Automation Platform support</span></li>
+<li><a href="../../../autocon-6/human-driven-ai-whos-actually-driving-your-networks-ai/">Human Driven AI: Who&#x27;s Actually Driving Your Network&#x27;s AI?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QrCqQR8rSv0&amp;t=1698s" aria-label="Ansible in the recording, at 28:18">28:18</a><span>Cited with Python scripts as automation crammed into ecosystems without fitting, the mistake to avoid repeating with AI</span></li>
+<li><a href="../../../autocon-6/digital-twinning-at-scale/">Digital Twinning at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=2331s" aria-label="Ansible in the recording, at 38:51">38:51</a><span>Management framework that can configure the underlay once the topology is up, though he prefers writing his own SSH scripts</span></li>
+<li><a href="../../../autocon-6/2026-state-of-network-automation-survey-results/">2026 State of Network Automation Survey Results</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=IrIJ2725F5M&amp;t=389s" aria-label="Ansible in the recording, at 6:29">6:29</a><span>Most-named automation tool in the survey, reported by about half of respondents who named tools</span></li>
+<li><a href="../../../autocon-6/every-automation-demo-lies-what-building-a-disposable-network-lab-platfo/">Every Automation Demo Lies: What Building a Disposable Network Lab Platform Taught Me</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2QBxtQETEfI&amp;t=1403s" aria-label="Ansible in the recording, at 23:23">23:23</a><span>Can imperatively inject configs into labs, an approach avoided because it breaks repeatability</span></li>
+<li><a href="../../../autocon-6/from-failure-to-recovery-designing-resumable-network-upgrade-automation/">From Failure to Recovery: Designing Resumable Network Upgrade Automation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=I-SMihB28e0&amp;t=309s" aria-label="Ansible in the recording, at 5:09">5:09</a><span>Upgrade playbooks compare each phase&#x27;s number against a saved checkpoint, so relaunching resumes at the first unfinished phase</span></li>
+<li><a href="../../../autocon-6/the-adoption-gap-is-an-accounting-gap-how-to-measure-what-your-automatio/">The adoption gap is an accounting gap: how to measure what your automation returned</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=euvPnxqzAeY&amp;t=1085s" aria-label="Ansible in the recording, at 18:05">18:05</a><span>Named alongside AWX as an automation platform that can send a webhook notification for runs</span></li>
+</ul>
+
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/network-automation-for-the-modern-age/">Network Automation for the Modern Age</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=l9rDJdRNTR8&amp;t=1091s" aria-label="Ansible in the recording, at 18:11">18:11</a><span>Named as a system teams glue to their source of truth with integration scripts, and one of alembic&#x27;s backends</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/let-ai-break-the-lab-network-as-code-in-the-real-world/">Let AI Break the Lab: Network as Code in the Real World</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J9vZReJpqxU&amp;t=423s" aria-label="Ansible in the recording, at 7:03">7:03</a><span>Used inside some modules; a dry-run is offered as an alternative to terraform plan in the pipeline</span></li>
+<li><a href="../../../chnug-5/from-configuration-tasks-to-declarative-intent-with-ansible/">From Configuration Tasks to Declarative Intent with Ansible</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=isj4vHPUswM&amp;t=662s" aria-label="Ansible in the recording, at 11:02">11:02</a><span>Holds declared intent in inventory; a Python filter transforms it into native device configuration, replacing Jinja templates</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/ovens-freezers-and-radiofrequency-cavities-the-ongoing-migration-of-the/">Ovens, freezers, and radiofrequency cavities: The ongoing migration of the CERN Cloud to OVN</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=QpxEnAsjBlo&amp;t=1464s" aria-label="Ansible in the recording, at 24:24">24:24</a><span>Audience question notes its script migrates ML2/OVS to OVN in place; CERN considered that path but hit trouble</span></li>
+</ul>
+
+<h2 id="swinog-42"><a href="../../swinog-42/">SwiNOG #42</a><a class="headerlink" href="#swinog-42" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-42/the-cloud-native-advantage-intent-based-network-automation/">The Cloud-Native Advantage: Intent-based Network Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WmebR1Lf5lE&amp;t=854s" aria-label="Ansible in the recording, at 14:14">14:14</a><span>Cited as a way engineers change device config out of band, which SDC then surfaces as a deviation</span></li>
+<li><a href="../../../swinog-42/managing-ip-allocation-with-an-open-source-ddi/">Managing IP Allocation with an Open-Source DDI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=70M_GdX4QBA&amp;t=544s" aria-label="Ansible in the recording, at 9:04">9:04</a><span>Its event-driven variant parses Infrahub webhooks with rulebooks and runs playbooks against Kea and PowerDNS, plus periodic reconciliation</span></li>
+<li><a href="../../../swinog-42/the-accidental-platform-team-kubernetes-operators-at-swisscom/">The Accidental Platform Team: Kubernetes Operators at Swisscom</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7kWNTz5mPek&amp;t=215s" aria-label="Ansible in the recording, at 3:35">3:35</a><span>Inventory variables fed simple playbook pipelines that generated configs before the operators; playbook skills also eased later template work</span></li>
+</ul>
+
+<h2 id="netnod-tech-meeting-2026"><a href="../../netnod-2026/">Netnod Tech Meeting 2026</a><a class="headerlink" href="#netnod-tech-meeting-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netnod-2026/stratoweave-a-new-architecture-for-network-automation/">StratoWeave: A New Architecture for Network Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HXuK0YCMDGc&amp;t=329s" aria-label="Ansible in the recording, at 5:29">5:29</a><span>Cited as another form the example iBGP create script could take instead of a Python script</span></li>
+</ul>
+
+<h2 id="ausnog-2026"><a href="../../ausnog-2026/">AusNOG 2026</a><a class="headerlink" href="#ausnog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ausnog-2026/because-copypaste-isnt-a-network-configuration-strategy-automation-for-a/">...because copy+paste isn&#x27;t a network configuration strategy - automation for amateurs</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PFcfyAzgeic&amp;t=812s" aria-label="Ansible in the recording, at 13:32">13:32</a><span>Playbooks deliver full config overwrites to devices, then run sanity tests alongside Juniper commit-confirm</span></li>
+</ul>
+
+<h2 id="chnug-4"><a href="../../chnug-4/">CHNUG #4</a><a class="headerlink" href="#chnug-4" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-4/ddi-managing-ip-allocation-with-an-open-source-ddi/">DDI: Managing IP Allocation with an Open-Source DDI</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=i8VJbY-0uO4&amp;t=825s" aria-label="Ansible in the recording, at 13:45">13:45</a><span>Its new EDA rulebooks turn Infrahub webhooks into playbook runs configuring Kea and PowerDNS, deployed as Ansible Automation Platform</span></li>
+<li><a href="../../../chnug-4/whats-next-for-nornir-project-update-and-roadmap/">What&#x27;s Next for Nornir: Project Update and Roadmap</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=U_eGZHYqObg&amp;t=67s" aria-label="Ansible in the recording, at 1:07">1:07</a><span>Nornir is pitched as a pure-Python alternative to its YAML DSL; one attendee chose it for centralized Galaxy docs</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/toward-host-pluggable-congestion-control-for-rdmaip-datacenter-transport/">Toward Host-Pluggable Congestion Control for RDMA/IP Datacenter Transports</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cCkRoczzgrM&amp;t=903s" aria-label="Ansible in the recording, at 15:03">15:03</a><span>Launches the test flows for the three-server incast benchmark, explaining the small rate variation between servers</span></li>
+</ul>
+
+<h2 id="scale-systems-reliability-2026"><a href="../../atscale-systems-reliability-2026/">@Scale: Systems &amp; Reliability 2026</a><a class="headerlink" href="#scale-systems-reliability-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../atscale-systems-reliability-2026/the-agentic-infrastructure-gap-in-distribution-languages-make-it-a-codin/">The Agentic Infrastructure Gap: In-Distribution Languages Make It a Coding Problem</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=P4PpoTH9ADc&amp;t=189s" aria-label="Ansible in the recording, at 3:09">3:09</a><span>Named among the early config-era infrastructure-as-code tools that the talk calls more text than code</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/a-deep-dive-into-nlnogs-tools/">A deep-dive into NLNOGs tools</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ZBZwsInVI3E&amp;t=549s" aria-label="Ansible in the recording, at 9:09">9:09</a><span>Used by RING admins to manage all member-contributed nodes, with the configuration published for transparency</span></li>
+<li><a href="../../../nogfi-2026-06/knowledge-is-the-power-network-automation-beyond-the-vendor/">Knowledge is the power - Network Automation beyond the vendor</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nclciVIrwsU&amp;t=1079s" aria-label="Ansible in the recording, at 17:59">17:59</a><span>Named as tooling that is secondary to protocol knowledge; the demo deliberately skips it for plain Python</span></li>
+</ul>
+
+<h2 id="autocon-5-munich"><a href="../../autocon-5/">AutoCon 5 (Munich)</a><a class="headerlink" href="#autocon-5-munich" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-5/automation-at-scale-across-domains-dc-campus-and-wan/">Automation at Scale Across Domains: DC, Campus, and WAN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=seiputEwZVg&amp;t=973s" aria-label="Ansible in the recording, at 16:13">16:13</a><span>Execution platform with one inventory and playbook per domain, rendering idempotent configs pushed identically to QA and production</span></li>
+<li><a href="../../../autocon-5/ten-years-of-network-automation-at-linx/">Ten Years of Network Automation at LINX</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MRyNX4gDSfI&amp;t=276s" aria-label="Ansible in the recording, at 4:36">4:36</a><span>Core engine of the first NCA platform, running playbooks that generated config diffs and pushed deployments to switches</span></li>
+<li><a href="../../../autocon-5/automating-firewall-rule-deployment-in-a-highly-regulated-environment/">Automating firewall rule deployment in a highly regulated environment</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PZUpC_SVAsk&amp;t=271s" aria-label="Ansible in the recording, at 4:31">4:31</a><span>Chosen with Terraform for deployment because of its strong community; commits the validated rules to the firewalls</span></li>
+<li><a href="../../../autocon-5/migrating-the-geant-network-to-a-new-vendor/">Migrating the GÉANT Network to a new vendor</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UlbrvLODuNg&amp;t=352s" aria-label="Ansible in the recording, at 5:52">5:52</a><span>Generates and pushes router configs, with one Ansible role per network construct such as BGP peers or interfaces</span></li>
+<li><a href="../../../autocon-5/lessons-learned-testing-network-automation-solutions/">Lessons Learned Testing Network Automation Solutions</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JuLozEjA45U&amp;t=590s" aria-label="Ansible in the recording, at 9:50">9:50</a><span>Pushes already-rendered configs to devices; skips error checking on some devices, and is slow enough to avoid race conditions</span></li>
+<li><a href="../../../autocon-5/how-workflow-driven-automation-becomes-operable-under-air-gap-compliance/">How Workflow-Driven Automation Becomes Operable Under Air Gap &amp; Compliance Constraints</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zBvGy34XRUI&amp;t=1221s" aria-label="Ansible in the recording, at 20:21">20:21</a><span>Server team&#x27;s CI/CD calls the automation APIs through a self-built SDK; easy for engineers, tricky for level-one support</span></li>
+<li><a href="../../../autocon-5/practical-network-reliability-engineering/">Practical Network Reliability Engineering</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=I2thHjtCXzM&amp;t=2108s" aria-label="Ansible in the recording, at 35:08">35:08</a><span>Where network automation typically starts before teams outgrow it and need a software engineer</span></li>
+<li><a href="../../../autocon-5/naf-framework-deep-dive-parts-1-2/">NAF Framework — Deep Dive (Parts 1 &amp; 2)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=d-kjSJxJVKk&amp;t=3556s" aria-label="Ansible in the recording, at 59:16">59:16</a><span>Cited as a simple static form of orchestration, running one task after another in a playbook, and as executor in the example</span></li>
+<li><a href="../../../autocon-5/how-netops-can-embrace-ai-to-lead-enterprise-innovation/">How NetOps Can Embrace AI to Lead Enterprise Innovation</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KmXwu7354os&amp;t=1030s" aria-label="Ansible in the recording, at 17:10">17:10</a><span>Example of deterministic automation whose guardrails, secrets management and infrastructure access concerns grow larger when agents run in the environment</span></li>
+</ul>
+
+<h2 id="tnc26-geant-research-networking-conference"><a href="../../tnc-2026/">TNC26 (GÉANT research networking conference)</a><a class="headerlink" href="#tnc26-geant-research-networking-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../tnc-2026/this-is-the-end-of-the-network-as-we-know-it-and-we-feel-fine/">This is the end of the network as we know it, and we feel fine</a> · <em>Core</em></li>
+<li><a href="../../../tnc-2026/time-travels-in-the-l-band-deploying-a-national-white-rabbit-infrastruct/">Time Travels in the L-Band: Deploying a National White Rabbit Infrastructure over Active DWDM Networks</a> · <em>Core</em></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/the-hidden-costs-of-ssh-at-scale-remote-presentation/">The Hidden Costs of SSH at Scale (Remote Presentation)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0-SJYlzcMjI&amp;t=234s" aria-label="Ansible in the recording, at 3:54">3:54</a><span>Cited as a tool that automates over SSH PTYs with extra per-session prep, multiplying round trips across many devices</span></li>
+<li><a href="../../../nanog-97/from-metrics-to-investigation-how-agentic-sre-could-change-network-opera/">From Metrics to Investigation: How Agentic SRE Could Change Network Operations</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JdQOLTqPIy8&amp;t=611s" aria-label="Ansible in the recording, at 10:11">10:11</a><span>Cited as the automation tool enterprises already use to push config to hundreds of devices; the agent fits alongside it</span></li>
+</ul>
+
+<h2 id="swinog-41"><a href="../../swinog-41/">SwiNOG #41</a><a class="headerlink" href="#swinog-41" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../swinog-41/the-network-automation-map-navigate-your-journey-with-the-naf-automation/">The Network Automation Map: Navigate Your Journey with the NAF Automation Framework</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=WpTHsS_HWbY&amp;t=673s" aria-label="Ansible in the recording, at 11:13">11:13</a><span>Acts as the Executor in the worked example, deploying the subnet change out to the network</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/evolving-baremetal-as-a-service-secure-multi-cluster-networking-and-serv/">Evolving Baremetal-as-a-Service: Secure Multi-Cluster Networking and Service Identity Automation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MgerB2Tl0MQ&amp;t=851s" aria-label="Ansible in the recording, at 14:11">14:11</a><span>Previously deployed 6,000-plus compute managers sequentially, taking over two hours and 55 worker nodes before controllers replaced it</span></li>
+</ul>
+
+<h2 id="chnug-2"><a href="../../chnug-2/">CHNUG #2</a><a class="headerlink" href="#chnug-2" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-2/network-configuration-in-the-real-world-standards-surprises-and-creative/">Network Configuration in the Real World: Standards, Surprises and &#x27;Creative&#x27; Implementations</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uQ3UDeY73OE&amp;t=756s" aria-label="Ansible in the recording, at 12:36">12:36</a><span>Fallback for pushing CLI configs; well understood and familiar to engineers, but applies are non-atomic and section replacement is unreliable</span></li>
+<li><a href="../../../chnug-2/leveraging-an-open-source-netops-stack-a-practical-approach-for-orchestr/">Leveraging an Open Source NetOps-Stack: A Practical Approach for Orchestration and Observability</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rCe-FaalATE&amp;t=240s" aria-label="Ansible in the recording, at 4:00">4:00</a><span>Deterministic automation engine applying configurations from the GitLab repo to devices, with a dry run before the real deployment</span></li>
+</ul>
+
+<h2 id="cfgmgmtcamp-ghent-2026"><a href="../../cfgmgmtcamp-2026/">CfgMgmtCamp Ghent 2026</a><a class="headerlink" href="#cfgmgmtcamp-ghent-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../cfgmgmtcamp-2026/automating-config-deployment-with-netbox/">Automating Config Deployment with NetBox</a> · <em>Core</em></li>
+<li><a href="../../../cfgmgmtcamp-2026/reliable-network-backups-restore-with-ansible-idempotent-vendor-neutral/">Reliable Network Backups &amp; Restore with Ansible: Idempotent, Vendor-Neutral, — with AI/ML Diff Severity</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0ke0l6_FFGo&amp;t=23s" aria-label="Ansible in the recording, at 0:23">0:23</a><span>Builds idempotent, vendor-neutral backup and restore workflows for Cisco IOS, IOS-XR and NX-OS from a single playbook</span></li>
+<li><a href="../../../cfgmgmtcamp-2026/the-day-two-problem-examining-decades-of-infrastructure-automation-evolu/">The Day Two Problem: Examining Decades of Infrastructure Automation Evolution</a> · <em>Adjacent</em></li>
+<li><a href="../../../cfgmgmtcamp-2026/we-built-for-predictability-the-workloads-didnt-care/">We Built for Predictability; the Workloads Didn&#x27;t Care</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=pq3Qxb26Nwo&amp;t=67s" aria-label="Ansible in the recording, at 1:07">1:07</a><span>Named in the list of configuration management tools that defined and enforced desired system state</span></li>
+</ul>
+
+<h2 id="autocon-4-austin"><a href="../../autocon-4/">AutoCon 4 (Austin)</a><a class="headerlink" href="#autocon-4-austin" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-4/overhauling-data-center-network-automation-intels-data-centric-journey/">Overhauling Data Center Network Automation: Intel&#x27;s Data-Centric Journey</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wl1STXalmEQ&amp;t=1207s" aria-label="Ansible in the recording, at 20:07">20:07</a><span>Their MLAG auditor is an Ansible playbook that now gets its device inventory from a ten-line GraphQL query</span></li>
+<li><a href="../../../autocon-4/scaling-network-operations-with-modular-ansible-a-multi-environment-auto/">Scaling Network Operations with Modular Ansible: A Multi-Environment Automation Framework</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mVq5bdkiskg&amp;t=1617s" aria-label="Ansible in the recording, at 26:57">26:57</a><span>Runs router upgrades, snapshots, traffic updates and circuit tests through shared task files, with include versus import chosen deliberately</span></li>
+<li><a href="../../../autocon-4/from-band-aids-to-best-practices-usaas-network-automation-journey/">From Band-Aids to Best Practices: USAA&#x27;s Network Automation Journey</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MEDwtGy99jQ&amp;t=433s" aria-label="Ansible in the recording, at 7:13">7:13</a><span>Standalone playbooks pushed straight to switches, causing drift from CloudVision&#x27;s designed config and demanding heavy per-playbook testing</span></li>
+<li><a href="../../../autocon-4/the-secret-to-network-config-security-compliance-at-scale/">The Secret to Network Config &amp; Security Compliance at Scale</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nSlSDb8B2Ks&amp;t=1142s" aria-label="Ansible in the recording, at 19:02">19:02</a><span>One of the tools that gathers device data feeding the TextFSM-parsed digital twin of the network</span></li>
+<li><a href="../../../autocon-4/is-mcp-just-an-api-abstraction/">Is MCP just an API Abstraction?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-SKWJhKseEE&amp;t=1589s" aria-label="Ansible in the recording, at 26:29">26:29</a><span>Counterpart in the same analogy: not better or worse than Terraform, just the stateless one without big state files</span></li>
+<li><a href="../../../autocon-4/from-manual-to-marathon-my-automation-journey-at-heb/">From Manual to Marathon: My Automation Journey at HEB</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jhxgJNrWeY0&amp;t=380s" aria-label="Ansible in the recording, at 6:20">6:20</a><span>Foundation for AVD; speaker went from installing it once to deploying full switch configs from blank EOS in minutes</span></li>
+<li><a href="../../../autocon-4/2025-state-of-network-automation-survey-results/">2025 State of Network Automation Survey Results</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=DihuRAAXA0A&amp;t=905s" aria-label="Ansible in the recording, at 15:05">15:05</a><span>Most-used open-source tool, named by over half of respondents, and also the number one paid tool</span></li>
+<li><a href="../../../autocon-4/the-netdevops-journey-manual-firefighting-to-agentic-autonomy/">The NetDevOps Journey: Manual Firefighting to Agentic Autonomy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=woGsjPS7cro&amp;t=1654s" aria-label="Ansible in the recording, at 27:34">27:34</a><span>Standardized as the southbound way to reach all four networks, with forward-deployed VMs covering roughly 100,000 nodes</span></li>
+<li><a href="../../../autocon-4/from-cli-to-model-building-a-foundational-source-of-truth-for-brownfield/">From CLI to Model: Building a Foundational Source of Truth for Brownfield Networks</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5iIx-PYqbBI&amp;t=146s" aria-label="Ansible in the recording, at 2:26">2:26</a><span>Named as one possible first automation tool, alongside Python scripts, for engineers starting from scratch</span></li>
+<li><a href="../../../autocon-4/bridging-infrastructure-and-data/">Bridging Infrastructure and Data</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eU6-fYqch8Y&amp;t=1662s" aria-label="Ansible in the recording, at 27:42">27:42</a><span>Mentioned as an alternative that remains usable; engineers should pick whichever tool fits the task best</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/on-prem-load-balancing-reimagined-serving-20-million-qps-with-gateway-ap/">On-Prem Load Balancing Reimagined: Serving 20 Million QPS With Gateway API and EnvoyGateway</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kHChbblwVwk&amp;t=290s" aria-label="Ansible in the recording, at 4:50">4:50</a><span>Part of the layered templating around HAProxy config that made even small changes take weeks and multiple teams</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/sorry-we-messed-up/">Sorry we messed up</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zCqJDD7_aic&amp;t=468s" aria-label="Ansible in the recording, at 7:48">7:48</a><span>Generates the router configs that are copied to the device, diffed, checkpointed and committed with a commit timer</span></li>
+<li><a href="../../../denog-17/sorry-we-messed-up-2/">Sorry we messed up</a> · <em>Core</em><span>Generates the router configs that are copied to the device, diffed, checkpointed and committed with a commit timer</span></li>
+</ul>
+
+<h2 id="hacklu-2025"><a href="../../hacklu-2025/">hack.lu 2025</a><a class="headerlink" href="#hacklu-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2025/from-yaml-to-root-cicd-pipeline-attacks-and-countermeasures/">From YAML to Root: CI/CD Pipeline Attacks and Countermeasures</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YUbN6MuiuFM&amp;t=1642s" aria-label="Ansible in the recording, at 27:22">27:22</a><span>Mentioned as another attack vector, beyond YAML and Terraform files, for compromising pipelines</span></li>
+</ul>
+
+<h2 id="netnod-tech-meeting-2025"><a href="../../netnod-2025/">Netnod Tech Meeting 2025</a><a class="headerlink" href="#netnod-tech-meeting-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netnod-2025/mastering-network-operations-the-power-of-abstraction-in-automation/">Mastering Network Operations: The Power of Abstraction in Automation</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=yK7xxkBPnew&amp;t=193s" aria-label="Ansible in the recording, at 3:13">3:13</a><span>The original configuration pipeline was a playbook that grew extremely complex, expecting arbitrary tags in NetBox to trigger data</span></li>
+</ul>
+
+<h2 id="nlnog-day-2025-amsterdam"><a href="../../nlnog-2025/">NLNOG Day 2025 (Amsterdam)</a><a class="headerlink" href="#nlnog-day-2025-amsterdam" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2025/the-living-source-of-truth-network-automation-with-infrahub-and-terrafor/">The Living Source of Truth: Network Automation with Infrahub and Terraform</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8bVhExTWtYY&amp;t=395s" aria-label="Ansible in the recording, at 6:35">6:35</a><span>Named as an alternative to Terraform for writing into the source of truth and as a tool that fits some workflows</span></li>
+<li><a href="../../../nlnog-2025/from-isc-dhcp-to-kea-dhcp/">From ISC DHCP to KEA DHCP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AieM0YUFHIM&amp;t=864s" aria-label="Ansible in the recording, at 14:24">14:24</a><span>Playbooks roll out new DHCP slave servers and update existing ones</span></li>
+<li><a href="../../../nlnog-2025/why-would-anyone-want-to-run-a-personal-asn/">Why would anyone want to run a personal ASN?!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=4DFNQ5vacF8&amp;t=1442s" aria-label="Ansible in the recording, at 24:02">24:02</a><span>Pushes configurations to devices, driven toward full desired state via NetBox webhooks</span></li>
+</ul>
+
+<h2 id="netuk2-the-brewery"><a href="../../netuk-2/">NetUK2 (The Brewery)</a><a class="headerlink" href="#netuk2-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-2/sorry-we-messed-up/">Sorry we messed up</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0YPelOFDlo0&amp;t=331s" aria-label="Ansible in the recording, at 5:31">5:31</a><span>Generates the device configuration that is copied to the switch, diffed, checkpointed and committed with a timer during rollouts</span></li>
+</ul>
+
+<h2 id="autocon-3-prague"><a href="../../autocon-3/">AutoCon 3 (Prague)</a><a class="headerlink" href="#autocon-3-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-3/from-clicks-to-code-optical-network-automation-journey-at-garr/">From Clicks to Code: Optical Network Automation Journey at GARR</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=5ZhNN28xgmo&amp;t=64s" aria-label="Ansible in the recording, at 1:04">1:04</a><span>Upgraded all transponders of one type, but complex logic like restarting cards one by one needed three nested YAML files</span></li>
+<li><a href="../../../autocon-3/coding-for-infrastructure-is-just-coding-on-how-we-moved-from-a-script-b/">Coding for infrastructure is just coding, on how we moved from a script based model to an object oriented architecture</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=rtzYbAPlkAs&amp;t=280s" aria-label="Ansible in the recording, at 4:40">4:40</a><span>Built backups, compliance checks and OS upgrades with it, but performance and debugging problems forced a move to Python</span></li>
+<li><a href="../../../autocon-3/an-epic-journey-automating-networks-with-terraform/">An Epic Journey: Automating networks with Terraform</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xlacAhxHQgM&amp;t=128s" aria-label="Ansible in the recording, at 2:08">2:08</a><span>Compared as the top-to-bottom tool without state; its collections are the analogy used for Terraform providers</span></li>
+<li><a href="../../../autocon-3/building-trustworthy-network-automation-from-principles-to-practice/">Building Trustworthy Network Automation, From Principles to Practice</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=G3XqT-UhQ6Q&amp;t=936s" aria-label="Ansible in the recording, at 15:36">15:36</a><span>Credited with making idempotency a built-in must while dry-run stayed optional; critics hate it because they use it imperatively</span></li>
+<li><a href="../../../autocon-3/mastering-network-operations-the-power-of-abstraction/">Mastering Network Operations: The Power of Abstraction</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gDBvYY6pBng&amp;t=206s" aria-label="Ansible in the recording, at 3:26">3:26</a><span>Ran the earlier configuration pipeline, whose playbook grew extremely complex reacting to arbitrary tags from NetBox</span></li>
+<li><a href="../../../autocon-3/the-why-what-and-how-about-design-driven-automation/">The Why, What, and How about Design-Driven Automation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sQPqpohEuo&amp;t=1032s" aria-label="Ansible in the recording, at 17:12">17:12</a><span>Named as one engine orchestration can trigger to change infrastructure, using data drawn from the service</span></li>
+<li><a href="../../../autocon-3/taking-automation-to-next-level-drive-your-network-with-microservices/">Taking Automation to next level: Drive your network with Microservices</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ab0QTB7xTOk&amp;t=90s" aria-label="Ansible in the recording, at 1:30">1:30</a><span>Service provisioning and CPE install playbooks were centralized into it, but the approach quickly hit a scaling wall</span></li>
+</ul>
+
+<h2 id="itnog9"><a href="../../itnog-9/">ITNOG9</a><a class="headerlink" href="#itnog9" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../itnog-9/pacman-automazione-della-configurazione-di-rete-in-garr-tra-sfide-tecnol/">PACMAN: Automazione della configurazione di rete in GARR, tra sfide tecnologiche e cambiamento culturale</a> · <em>Adjacent</em></li>
+<li><a href="../../../itnog-9/automating-a-service-provider-network-a-practical-introduction/">Automating a Service Provider Network: A Practical Introduction</a> · <em>Adjacent</em></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/istio-the-past-present-and-future-of-the-project-and-community/">Istio: The Past, Present and Future of the Project and Community</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=795s" aria-label="Ansible in the recording, at 13:15">13:15</a><span>Forbes&#x27;s earlier install method, a playbook running kubectl, before switching to Helm for ambient</span></li>
+</ul>
+
+<h2 id="open-networking-edge-summit-2025"><a href="../../onesummit-2025/">Open Networking &amp; Edge Summit 2025</a><a class="headerlink" href="#open-networking-edge-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2025/an-industry-analysts-perspective-on-telco-cloud/">An Industry Analyst&#x27;s Perspective on Telco Cloud</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=eP8TX-aLkKk&amp;t=1102s" aria-label="Ansible in the recording, at 18:22">18:22</a><span>Cited as an infrastructure-as-code tool CSP engineers must master, illustrating the automation skill gap</span></li>
+</ul>
+
+<h2 id="srecon25-americas"><a href="../../srecon-2025-americas/">SREcon25 Americas</a><a class="headerlink" href="#srecon25-americas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../srecon-2025-americas/improving-the-sre-experience-for-10-years-as-a-free-open-and-automated-c/">Improving the SRE Experience for 10 Years as a Free, Open, and Automated Certificate Authority</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9jfpUHwLQsU&amp;t=1388s" aria-label="Ansible in the recording, at 23:08">23:08</a><span>Used for provisioning hardware</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/how-open-programmable-infrastructure-opi-improves-portability-of-cloud-d/">How Open Programmable Infrastructure (OPI) Improves Portability of Cloud &amp; Data Center Applications - Paul Pindell, F5</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TtMsnVS_L4U&amp;t=643s" aria-label="Ansible in the recording, at 10:43">10:43</a><span>Playbooks built on Redfish API calls provision operating systems and applications onto cards; OPI wants more contributors with Ansible skills</span></li>
+<li><a href="../../../onesummit-2024/embracing-a-data-driven-approach-to-network-automation-jason-edelman-net/">Embracing a Data-Driven Approach to Network Automation - Jason Edelman, Network to Code</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SzMCe6HamHI&amp;t=379s" aria-label="Ansible in the recording, at 6:19">6:19</a><span>De facto team-based automation tool with versioned YAML, Jinja templates, playbooks and custom networking modules</span></li>
+<li><a href="../../../onesummit-2024/code-vs-data-optimizing-nfv-orchestration-with-nephio-tal-liron-google/">Code Vs. Data: Optimizing NFV Orchestration with Nephio - Tal Liron, Google</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CoUDp8LbfjY&amp;t=239s" aria-label="Ansible in the recording, at 3:59">3:59</a><span>Described as an imperative engine running scripts one by one; its playbooks are excluded in favor of declarative data</span></li>
+<li><a href="../../../onesummit-2024/harnessing-observability-with-ai-for-edge-applications-innovations-in-ap/">Harnessing Observability with AI for Edge Applications: Innovations in APM/T - Fatih E. Nar, Red Hat</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O7EsZriRTXo&amp;t=1049s" aria-label="Ansible in the recording, at 17:29">17:29</a><span>Hosted on the central management cluster to deliver automation for the edge deployment pipeline</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

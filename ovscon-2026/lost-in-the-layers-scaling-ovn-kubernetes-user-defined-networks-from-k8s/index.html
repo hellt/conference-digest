@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,20 +652,20 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/ovn-kubernetes/ovn-kubernetes">OVN-Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=10s" aria-label="OVN-Kubernetes in the recording, at 0:10">0:10</a><span>Replaced per-network controllers and short-lived exec calls with a shared node controller and a persistent OVSDB client</span></li>
-<li><a href="https://github.com/ovn-org/ovn">OVN</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=928s" aria-label="OVN in the recording, at 15:28">15:28</a><span>Fixed northd and ovn-controller incremental-processing bugs, cutting northbound change processing from 5.8 seconds to about 100 milliseconds</span></li>
-<li><a href="https://github.com/openvswitch/ovs">Open vSwitch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1727s" aria-label="Open vSwitch in the recording, at 28:47">28:47</a><span>Slow to drain the controller&#x27;s Unix socket buffer, causing silent backpressure; a 100x larger buffer fixed latency in tests</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=346s" aria-label="Kubernetes in the recording, at 5:46">5:46</a><span>Has just one node and pod object shared across networks, so every per-network controller reacted to the same events</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=640s" aria-label="Linux kernel in the recording, at 10:40">10:40</a><span>Crashed when VRFs were churned rapidly, rebooting nodes that Kubernetes self-healing then hid from test results</span></li>
-<li><a href="https://github.com/kube-burner/kube-burner">kube-burner</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=188s" aria-label="kube-burner in the recording, at 3:08">3:08</a><span>Automated object creation and metrics scraping, timing from apply until a client pod reached its service</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=849s" aria-label="Prometheus in the recording, at 14:09">14:09</a><span>Scrapes of OVN metrics hit 10-second timeouts when CLI queries lagged, so scraping was made asynchronous</span></li>
-<li><a href="https://networkmanager.dev/">NetworkManager</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=709s" aria-label="NetworkManager in the recording, at 11:49">11:49</a><span>Its OVS plugin crashed under churn, forcing port recreation and reconfiguration that added hard-to-see latency</span></li>
-<li><a href="https://github.com/openshift/origin">OpenShift</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1137s" aria-label="OpenShift in the recording, at 18:57">18:57</a><span>Its PerfScale team reported a 6-7% CPU regression caused by OVN tracing code, which became opt-in at runtime</span></li>
-<li><b>perf</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1337s" aria-label="perf in the recording, at 22:17">22:17</a><span>Ten-second record runs across the 25-node cluster produced data too voluminous to locate the bottleneck</span></li>
-<li><b>replay</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1378s" aria-label="replay in the recording, at 22:58">22:58</a><span>Reads database transaction logs and replays them in order, even at 100x speed, to reproduce a node&#x27;s delays locally</span></li>
-<li><a href="https://github.com/retis-org/retis">Retis</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1884s" aria-label="Retis in the recording, at 31:24">31:24</a><span>Traces the datapath today; the speakers want comparable coordinated tracing across all layers to attribute latency</span></li>
-<li><a href="https://github.com/ovn-org/ovn-heater">ovn-heater</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=2028s" aria-label="ovn-heater in the recording, at 33:48">33:48</a><span>Still active; Red Hat runs it weekly against upstream code and reports regressions, though not results publicly</span></li>
-<li><b>kdump</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=694s" aria-label="kdump in the recording, at 11:34">11:34</a><span>Not being set up left the kernel panic hidden behind self-healed node reboots during hour-long tests</span></li>
+<li><a href="../../../projects/ovn-kubernetes/">OVN-Kubernetes</a><a class="talk-projects__out" href="https://github.com/ovn-kubernetes/ovn-kubernetes" aria-label="OVN-Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=10s" aria-label="OVN-Kubernetes in the recording, at 0:10">0:10</a><span>Replaced per-network controllers and short-lived exec calls with a shared node controller and a persistent OVSDB client</span></li>
+<li><a href="../../../projects/ovn/">OVN</a><a class="talk-projects__out" href="https://github.com/ovn-org/ovn" aria-label="OVN project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=928s" aria-label="OVN in the recording, at 15:28">15:28</a><span>Fixed northd and ovn-controller incremental-processing bugs, cutting northbound change processing from 5.8 seconds to about 100 milliseconds</span></li>
+<li><a href="../../../projects/open-vswitch/">Open vSwitch</a><a class="talk-projects__out" href="https://github.com/openvswitch/ovs" aria-label="Open vSwitch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1727s" aria-label="Open vSwitch in the recording, at 28:47">28:47</a><span>Slow to drain the controller&#x27;s Unix socket buffer, causing silent backpressure; a 100x larger buffer fixed latency in tests</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=346s" aria-label="Kubernetes in the recording, at 5:46">5:46</a><span>Has just one node and pod object shared across networks, so every per-network controller reacted to the same events</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=640s" aria-label="Linux kernel in the recording, at 10:40">10:40</a><span>Crashed when VRFs were churned rapidly, rebooting nodes that Kubernetes self-healing then hid from test results</span></li>
+<li><a href="../../../projects/kube-burner/">kube-burner</a><a class="talk-projects__out" href="https://github.com/kube-burner/kube-burner" aria-label="kube-burner project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=188s" aria-label="kube-burner in the recording, at 3:08">3:08</a><span>Automated object creation and metrics scraping, timing from apply until a client pod reached its service</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=849s" aria-label="Prometheus in the recording, at 14:09">14:09</a><span>Scrapes of OVN metrics hit 10-second timeouts when CLI queries lagged, so scraping was made asynchronous</span></li>
+<li><a href="../../../projects/networkmanager/">NetworkManager</a><a class="talk-projects__out" href="https://networkmanager.dev/" aria-label="NetworkManager project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=709s" aria-label="NetworkManager in the recording, at 11:49">11:49</a><span>Its OVS plugin crashed under churn, forcing port recreation and reconfiguration that added hard-to-see latency</span></li>
+<li><a href="../../../projects/openshift/">OpenShift</a><a class="talk-projects__out" href="https://github.com/openshift/origin" aria-label="OpenShift project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1137s" aria-label="OpenShift in the recording, at 18:57">18:57</a><span>Its PerfScale team reported a 6-7% CPU regression caused by OVN tracing code, which became opt-in at runtime</span></li>
+<li><a href="../../../projects/perf/">perf</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1337s" aria-label="perf in the recording, at 22:17">22:17</a><span>Ten-second record runs across the 25-node cluster produced data too voluminous to locate the bottleneck</span></li>
+<li><a href="../../../projects/replay/">replay</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1378s" aria-label="replay in the recording, at 22:58">22:58</a><span>Reads database transaction logs and replays them in order, even at 100x speed, to reproduce a node&#x27;s delays locally</span></li>
+<li><a href="../../../projects/retis/">Retis</a><a class="talk-projects__out" href="https://github.com/retis-org/retis" aria-label="Retis project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=1884s" aria-label="Retis in the recording, at 31:24">31:24</a><span>Traces the datapath today; the speakers want comparable coordinated tracing across all layers to attribute latency</span></li>
+<li><a href="../../../projects/ovn-heater/">ovn-heater</a><a class="talk-projects__out" href="https://github.com/ovn-org/ovn-heater" aria-label="ovn-heater project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=2028s" aria-label="ovn-heater in the recording, at 33:48">33:48</a><span>Still active; Red Hat runs it weekly against upstream code and reports regressions, though not results publicly</span></li>
+<li><a href="../../../projects/kdump/">kdump</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=694s" aria-label="kdump in the recording, at 11:34">11:34</a><span>Not being set up left the kernel panic hidden behind self-healed node reboots during hour-long tests</span></li>
 </ul>
 </section>
 

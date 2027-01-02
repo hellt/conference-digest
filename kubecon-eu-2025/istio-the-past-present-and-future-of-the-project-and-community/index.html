@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,26 +652,26 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><a href="https://github.com/istio/istio">Istio</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=163s" aria-label="Istio in the recording, at 2:43">2:43</a><span>Joined CNCF in 2022 after Google copyright concerns; ambient mode is GA, with waypoint controls and inference routing coming</span></li>
-<li><a href="https://github.com/kubernetes-sigs/gateway-api">Gateway API</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=492s" aria-label="Gateway API in the recording, at 8:12">8:12</a><span>Called the future standard for ingress; Forbes migrated to it first, hitting CRD conflicts with GKE and a 64-listener limit</span></li>
-<li><a href="https://github.com/envoyproxy/envoy">Envoy</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=253s" aria-label="Envoy in the recording, at 4:13">4:13</a><span>The same proxy used for ingress becomes Istio&#x27;s waypoint for L7 mesh traffic, and is positioned as an egress proxy</span></li>
-<li><a href="https://github.com/linkerd/linkerd2">Linkerd</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=323s" aria-label="Linkerd in the recording, at 5:23">5:23</a><span>With Istio, the only meshes shown securing same-node traffic with mutual TLS in the TCP throughput comparison</span></li>
-<li><a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension">Gateway API Inference Extension</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1395s" aria-label="Gateway API Inference Extension in the recording, at 23:15">23:15</a><span>Spec already published; Google contributed an implementation to Istio that routes each chat session to the GPU holding its state</span></li>
-<li><a href="https://github.com/kgateway-dev/kgateway">kgateway</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1797s" aria-label="kgateway in the recording, at 29:57">29:57</a><span>Announced and donated in the keynote; an alternate waypoint implementation and a gateway choice for needs Istio&#x27;s gateway doesn&#x27;t meet</span></li>
-<li><a href="https://github.com/kubernetes/kubernetes">Kubernetes</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1571s" aria-label="Kubernetes in the recording, at 26:11">26:11</a><span>Istio&#x27;s stated job is &#x27;Kubernetes first but definitely not Kubernetes only&#x27;, also supporting VMs and Windows</span></li>
-<li><b>Kiali</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1037s" aria-label="Kiali in the recording, at 17:17">17:17</a><span>Optional monitoring tool that shows all mesh traffic; Forbes deploys its operator as an Argo CD subchart</span></li>
-<li><a href="https://github.com/argoproj/argo-cd">Argo CD</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1069s" aria-label="Argo CD in the recording, at 17:49">17:49</a><span>Forbes uses it and hit a sync loop when manually installed Gateway API CRDs conflicted with GKE&#x27;s</span></li>
-<li><a href="https://github.com/argoproj/argo-workflows">Argo Workflows</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=526s" aria-label="Argo Workflows in the recording, at 8:46">8:46</a><span>Cited as a pipeline tool whose older versions had issues running with a sidecar injected</span></li>
-<li><a href="https://github.com/helm/helm">Helm</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=809s" aria-label="Helm in the recording, at 13:29">13:29</a><span>Recommended install method for Istio ambient, using the ambient wrapper chart with GKE-specific values</span></li>
-<li><a href="https://github.com/cert-manager/cert-manager">cert-manager</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=396s" aria-label="cert-manager in the recording, at 6:36">6:36</a><span>Automates Forbes&#x27;s certificates; Istio hooks into its secrets, avoiding manual rotation every 30 days</span></li>
-<li><a href="https://github.com/kubernetes-sigs/external-dns">ExternalDNS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=740s" aria-label="ExternalDNS in the recording, at 12:20">12:20</a><span>Now automates DNS for Forbes&#x27;s gateways, replacing a gcloud pipeline step; a registry setting can wipe out your entire DNS</span></li>
-<li><a href="https://github.com/hashicorp/vault">HashiCorp Vault</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1240s" aria-label="HashiCorp Vault in the recording, at 20:40">20:40</a><span>Its injection process was among Forbes&#x27;s conflicting webhooks; connection problems ended after the cluster rebuild</span></li>
-<li><a href="https://github.com/ansible/ansible">Ansible</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=795s" aria-label="Ansible in the recording, at 13:15">13:15</a><span>Forbes&#x27;s earlier install method, a playbook running kubectl, before switching to Helm for ambient</span></li>
-<li><a href="https://github.com/kubernetes-sigs/kustomize">Kustomize</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=603s" aria-label="Kustomize in the recording, at 10:03">10:03</a><span>A small snippet shown on the slide for the first migration step to Kubernetes Gateway API</span></li>
-<li><b>ytt</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=912s" aria-label="ytt in the recording, at 15:12">15:12</a><span>Templates Forbes&#x27;s namespace labels with conditional logic so ambient enrollment could roll out in phases</span></li>
-<li><a href="https://github.com/prometheus/prometheus">Prometheus</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=441s" aria-label="Prometheus in the recording, at 7:21">7:21</a><span>Metrics that come out of the box with Istio for troubleshooting issues</span></li>
-<li><a href="https://github.com/esnet/iperf">iperf3</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=315s" aria-label="iperf3 in the recording, at 5:15">5:15</a><span>Used for the TCP throughput test in which ambient showed the highest throughput</span></li>
-<li><a href="https://github.com/kmesh-net/kmesh">Kmesh</a><span>Sidecarless service mesh data plane in eBPF</span></li>
+<li><a href="../../../projects/istio/">Istio</a><a class="talk-projects__out" href="https://github.com/istio/istio" aria-label="Istio project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=163s" aria-label="Istio in the recording, at 2:43">2:43</a><span>Joined CNCF in 2022 after Google copyright concerns; ambient mode is GA, with waypoint controls and inference routing coming</span></li>
+<li><a href="../../../projects/gateway-api/">Gateway API</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/gateway-api" aria-label="Gateway API project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=492s" aria-label="Gateway API in the recording, at 8:12">8:12</a><span>Called the future standard for ingress; Forbes migrated to it first, hitting CRD conflicts with GKE and a 64-listener limit</span></li>
+<li><a href="../../../projects/envoy/">Envoy</a><a class="talk-projects__out" href="https://github.com/envoyproxy/envoy" aria-label="Envoy project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=253s" aria-label="Envoy in the recording, at 4:13">4:13</a><span>The same proxy used for ingress becomes Istio&#x27;s waypoint for L7 mesh traffic, and is positioned as an egress proxy</span></li>
+<li><a href="../../../projects/linkerd/">Linkerd</a><a class="talk-projects__out" href="https://github.com/linkerd/linkerd2" aria-label="Linkerd project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=323s" aria-label="Linkerd in the recording, at 5:23">5:23</a><span>With Istio, the only meshes shown securing same-node traffic with mutual TLS in the TCP throughput comparison</span></li>
+<li><a href="../../../projects/gateway-api-inference-extension/">Gateway API Inference Extension</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/gateway-api-inference-extension" aria-label="Gateway API Inference Extension project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1395s" aria-label="Gateway API Inference Extension in the recording, at 23:15">23:15</a><span>Spec already published; Google contributed an implementation to Istio that routes each chat session to the GPU holding its state</span></li>
+<li><a href="../../../projects/kgateway/">kgateway</a><a class="talk-projects__out" href="https://github.com/kgateway-dev/kgateway" aria-label="kgateway project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1797s" aria-label="kgateway in the recording, at 29:57">29:57</a><span>Announced and donated in the keynote; an alternate waypoint implementation and a gateway choice for needs Istio&#x27;s gateway doesn&#x27;t meet</span></li>
+<li><a href="../../../projects/kubernetes/">Kubernetes</a><a class="talk-projects__out" href="https://github.com/kubernetes/kubernetes" aria-label="Kubernetes project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1571s" aria-label="Kubernetes in the recording, at 26:11">26:11</a><span>Istio&#x27;s stated job is &#x27;Kubernetes first but definitely not Kubernetes only&#x27;, also supporting VMs and Windows</span></li>
+<li><a href="../../../projects/kiali/">Kiali</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1037s" aria-label="Kiali in the recording, at 17:17">17:17</a><span>Optional monitoring tool that shows all mesh traffic; Forbes deploys its operator as an Argo CD subchart</span></li>
+<li><a href="../../../projects/argo-cd/">Argo CD</a><a class="talk-projects__out" href="https://github.com/argoproj/argo-cd" aria-label="Argo CD project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1069s" aria-label="Argo CD in the recording, at 17:49">17:49</a><span>Forbes uses it and hit a sync loop when manually installed Gateway API CRDs conflicted with GKE&#x27;s</span></li>
+<li><a href="../../../projects/argo-workflows/">Argo Workflows</a><a class="talk-projects__out" href="https://github.com/argoproj/argo-workflows" aria-label="Argo Workflows project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=526s" aria-label="Argo Workflows in the recording, at 8:46">8:46</a><span>Cited as a pipeline tool whose older versions had issues running with a sidecar injected</span></li>
+<li><a href="../../../projects/helm/">Helm</a><a class="talk-projects__out" href="https://github.com/helm/helm" aria-label="Helm project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=809s" aria-label="Helm in the recording, at 13:29">13:29</a><span>Recommended install method for Istio ambient, using the ambient wrapper chart with GKE-specific values</span></li>
+<li><a href="../../../projects/cert-manager/">cert-manager</a><a class="talk-projects__out" href="https://github.com/cert-manager/cert-manager" aria-label="cert-manager project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=396s" aria-label="cert-manager in the recording, at 6:36">6:36</a><span>Automates Forbes&#x27;s certificates; Istio hooks into its secrets, avoiding manual rotation every 30 days</span></li>
+<li><a href="../../../projects/externaldns/">ExternalDNS</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/external-dns" aria-label="ExternalDNS project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=740s" aria-label="ExternalDNS in the recording, at 12:20">12:20</a><span>Now automates DNS for Forbes&#x27;s gateways, replacing a gcloud pipeline step; a registry setting can wipe out your entire DNS</span></li>
+<li><a href="../../../projects/hashicorp-vault/">HashiCorp Vault</a><a class="talk-projects__out" href="https://github.com/hashicorp/vault" aria-label="HashiCorp Vault project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=1240s" aria-label="HashiCorp Vault in the recording, at 20:40">20:40</a><span>Its injection process was among Forbes&#x27;s conflicting webhooks; connection problems ended after the cluster rebuild</span></li>
+<li><a href="../../../projects/ansible/">Ansible</a><a class="talk-projects__out" href="https://github.com/ansible/ansible" aria-label="Ansible project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=795s" aria-label="Ansible in the recording, at 13:15">13:15</a><span>Forbes&#x27;s earlier install method, a playbook running kubectl, before switching to Helm for ambient</span></li>
+<li><a href="../../../projects/kustomize/">Kustomize</a><a class="talk-projects__out" href="https://github.com/kubernetes-sigs/kustomize" aria-label="Kustomize project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=603s" aria-label="Kustomize in the recording, at 10:03">10:03</a><span>A small snippet shown on the slide for the first migration step to Kubernetes Gateway API</span></li>
+<li><a href="../../../projects/ytt/">ytt</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=912s" aria-label="ytt in the recording, at 15:12">15:12</a><span>Templates Forbes&#x27;s namespace labels with conditional logic so ambient enrollment could roll out in phases</span></li>
+<li><a href="../../../projects/prometheus/">Prometheus</a><a class="talk-projects__out" href="https://github.com/prometheus/prometheus" aria-label="Prometheus project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=441s" aria-label="Prometheus in the recording, at 7:21">7:21</a><span>Metrics that come out of the box with Istio for troubleshooting issues</span></li>
+<li><a href="../../../projects/iperf3/">iperf3</a><a class="talk-projects__out" href="https://github.com/esnet/iperf" aria-label="iperf3 project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=poBOYc_EkpA&amp;t=315s" aria-label="iperf3 in the recording, at 5:15">5:15</a><span>Used for the TCP throughput test in which ambient showed the highest throughput</span></li>
+<li><a href="../../../projects/kmesh/">Kmesh</a><a class="talk-projects__out" href="https://github.com/kmesh-net/kmesh" aria-label="Kmesh project site"></a><span>Sidecarless service mesh data plane in eBPF</span></li>
 </ul>
 </section>
 

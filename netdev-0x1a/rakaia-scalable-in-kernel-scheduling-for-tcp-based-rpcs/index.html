@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -569,16 +653,16 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>Rakaia</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=42s" aria-label="Rakaia in the recording, at 0:42">0:42</a><span>Open-source ~3,000-line Linux 6.8 module that parses and schedules RPC messages in the TCP receive path, hiding TCP from userspace</span></li>
-<li><a href="https://github.com/grpc/grpc">gRPC</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1104s" aria-label="gRPC in the recording, at 18:24">18:24</a><span>Its I/O-plus-worker thread pools are the overhead Rakaia removes; adapted, it gains 1.4–1.6x throughput (Go) and 2.3–2.7x (C++)</span></li>
-<li><b>KCM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=408s" aria-label="KCM in the recording, at 6:48">6:48</a><span>Rakaia&#x27;s inspiration: in-kernel message parsing since 2015, but quadratic socket growth and non-work-conserving scheduling; Rakaia reaches 5x its throughput-under-SLO</span></li>
-<li><b>kTLS</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=942s" aria-label="kTLS in the recording, at 15:42">15:42</a><span>Rakaia uses it for TLS decryption via a workqueue as proof of concept; a second-pass design is work in progress</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1009s" aria-label="Linux kernel in the recording, at 16:49">16:49</a><span>Target platform: Rakaia runs on 6.8 and stays compatible with the default TCP/IP stack and kTLS</span></li>
-<li><b>strparser</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=684s" aria-label="strparser in the recording, at 11:24">11:24</a><span>In-kernel component used by KCM and kTLS, extended with a hashmap to reassemble interleaved HTTP/2 frames into RPC messages</span></li>
-<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1298s" aria-label="eBPF in the recording, at 21:38">21:38</a><span>Message parsing runs as an eBPF hook as in KCM; a listener suggests porting the rest to eBPF for acceptance</span></li>
-<li><a href="https://github.com/memcached/memcached">Memcached</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1047s" aria-label="Memcached in the recording, at 17:27">17:27</a><span>Its protocol is the model for the plain-TCP RPC benchmark, run with synthetic 100-microsecond service times</span></li>
-<li><a href="https://github.com/PlatformLab/HomaModule">Homa</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1772s" aria-label="Homa in the recording, at 29:32">29:32</a><span>Asked why not use it; answer: Rakaia targets TCP compatibility, which gRPC and other widely used protocols still require</span></li>
-<li><a href="https://github.com/protocolbuffers/protobuf">Protocol Buffers</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=98s" aria-label="Protocol Buffers in the recording, at 1:38">1:38</a><span>Its stubs give gRPC many language bindings, cited as a reason for gRPC&#x27;s success in heterogeneous systems</span></li>
+<li><a href="../../../projects/rakaia/">Rakaia</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=42s" aria-label="Rakaia in the recording, at 0:42">0:42</a><span>Open-source ~3,000-line Linux 6.8 module that parses and schedules RPC messages in the TCP receive path, hiding TCP from userspace</span></li>
+<li><a href="../../../projects/grpc/">gRPC</a><a class="talk-projects__out" href="https://github.com/grpc/grpc" aria-label="gRPC project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1104s" aria-label="gRPC in the recording, at 18:24">18:24</a><span>Its I/O-plus-worker thread pools are the overhead Rakaia removes; adapted, it gains 1.4–1.6x throughput (Go) and 2.3–2.7x (C++)</span></li>
+<li><a href="../../../projects/kcm/">KCM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=408s" aria-label="KCM in the recording, at 6:48">6:48</a><span>Rakaia&#x27;s inspiration: in-kernel message parsing since 2015, but quadratic socket growth and non-work-conserving scheduling; Rakaia reaches 5x its throughput-under-SLO</span></li>
+<li><a href="../../../projects/ktls/">kTLS</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=942s" aria-label="kTLS in the recording, at 15:42">15:42</a><span>Rakaia uses it for TLS decryption via a workqueue as proof of concept; a second-pass design is work in progress</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1009s" aria-label="Linux kernel in the recording, at 16:49">16:49</a><span>Target platform: Rakaia runs on 6.8 and stays compatible with the default TCP/IP stack and kTLS</span></li>
+<li><a href="../../../projects/strparser/">strparser</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=684s" aria-label="strparser in the recording, at 11:24">11:24</a><span>In-kernel component used by KCM and kTLS, extended with a hashmap to reassemble interleaved HTTP/2 frames into RPC messages</span></li>
+<li><a href="../../../projects/ebpf/">eBPF</a><a class="talk-projects__out" href="https://ebpf.io" aria-label="eBPF project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1298s" aria-label="eBPF in the recording, at 21:38">21:38</a><span>Message parsing runs as an eBPF hook as in KCM; a listener suggests porting the rest to eBPF for acceptance</span></li>
+<li><a href="../../../projects/memcached/">Memcached</a><a class="talk-projects__out" href="https://github.com/memcached/memcached" aria-label="Memcached project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1047s" aria-label="Memcached in the recording, at 17:27">17:27</a><span>Its protocol is the model for the plain-TCP RPC benchmark, run with synthetic 100-microsecond service times</span></li>
+<li><a href="../../../projects/homa/">Homa</a><a class="talk-projects__out" href="https://github.com/PlatformLab/HomaModule" aria-label="Homa project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1772s" aria-label="Homa in the recording, at 29:32">29:32</a><span>Asked why not use it; answer: Rakaia targets TCP compatibility, which gRPC and other widely used protocols still require</span></li>
+<li><a href="../../../projects/protocol-buffers/">Protocol Buffers</a><a class="talk-projects__out" href="https://github.com/protocolbuffers/protobuf" aria-label="Protocol Buffers project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=98s" aria-label="Protocol Buffers in the recording, at 1:38">1:38</a><span>Its stubs give gRPC many language bindings, cited as a reason for gRPC&#x27;s success in heterogeneous systems</span></li>
 </ul>
 </section>
 

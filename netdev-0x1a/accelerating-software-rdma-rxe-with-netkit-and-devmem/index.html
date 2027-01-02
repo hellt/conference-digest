@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -569,20 +653,20 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>netkit</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=253s" aria-label="netkit in the recording, at 4:13">4:13</a><span>Provides native TX/RX hooks so RXE bypasses the IP layer, cutting same-host namespace latency by 10-20%</span></li>
-<li><b>Soft-RoCE (RXE)</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1869s" aria-label="Soft-RoCE (RXE) in the recording, at 31:09">31:09</a><span>Software RDMA driver whose same-host RoCEv2 traffic is rerouted through netkit to skip routing lookups, Netfilter and copies</span></li>
-<li><b>devmem TCP</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=67s" aria-label="devmem TCP in the recording, at 1:07">1:07</a><span>Integrated through netkit with NIC header split so payloads are DMA-written directly into bound device memory, bypassing host RAM</span></li>
-<li><a href="https://ebpf.io">eBPF</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=140s" aria-label="eBPF in the recording, at 2:20">2:20</a><span>Attached on netkit&#x27;s tcx hook to parse RDMA headers into a ring buffer streamed to user space for PCAP dumping</span></li>
-<li><b>dma-buf</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=6s" aria-label="dma-buf in the recording, at 0:06">0:06</a><span>Combined with devmem TCP so RDMA payloads land directly in bound device memory such as a GPU without host copies</span></li>
-<li><a href="https://github.com/linux-rdma/perftest">perftest</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=290s" aria-label="perftest in the recording, at 4:50">4:50</a><span>Its ib_send_lat benchmark measured the 10-20% latency reduction, varying with the complexity of bypassed routing and firewall rules</span></li>
-<li><b>ncdevmem</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1475s" aria-label="ncdevmem in the recording, at 24:35">24:35</a><span>Used as the end-to-end functional test tool to verify the zero-copy receive path with TCP header split</span></li>
-<li><b>AF_XDP</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1546s" aria-label="AF_XDP in the recording, at 25:46">25:46</a><span>Cited as an existing packet-dump approach whose application requires changes to the underlying physical NIC driver</span></li>
-<li><a href="https://github.com/xdp-project/xdp-tools">XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1615s" aria-label="XDP in the recording, at 26:55">26:55</a><span>Future work explores whether it can use hardware queue leasing, like netkit with devmem, to reach physical NIC TX queues</span></li>
-<li><b>ftrace</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=808s" aria-label="ftrace in the recording, at 13:28">13:28</a><span>Receives the demo&#x27;s exported packet information as a trace file for verifying the packet-parsing results</span></li>
-<li><a href="https://github.com/torvalds/linux">Linux kernel</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1733s" aria-label="Linux kernel in the recording, at 28:53">28:53</a><span>Speaker plans to post the changes to the linux-rdma mailing list, saying the queue-leasing features used are already merged</span></li>
-<li><a href="https://www.netfilter.org/projects/iptables/">iptables</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=269s" aria-label="iptables in the recording, at 4:29">4:29</a><span>Its rule processing is part of the host overhead that the netkit fast path bypasses for same-host traffic</span></li>
-<li><a href="https://github.com/cilium/cilium">Cilium</a><span>eBPF networking, security and observability for Kubernetes</span></li>
-<li><a href="https://www.netfilter.org">netfilter</a><span>Packet filtering framework in the Linux kernel</span></li>
+<li><a href="../../../projects/netkit/">netkit</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=253s" aria-label="netkit in the recording, at 4:13">4:13</a><span>Provides native TX/RX hooks so RXE bypasses the IP layer, cutting same-host namespace latency by 10-20%</span></li>
+<li><a href="../../../projects/soft-roce-rxe/">Soft-RoCE (RXE)</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1869s" aria-label="Soft-RoCE (RXE) in the recording, at 31:09">31:09</a><span>Software RDMA driver whose same-host RoCEv2 traffic is rerouted through netkit to skip routing lookups, Netfilter and copies</span></li>
+<li><a href="../../../projects/devmem-tcp/">devmem TCP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=67s" aria-label="devmem TCP in the recording, at 1:07">1:07</a><span>Integrated through netkit with NIC header split so payloads are DMA-written directly into bound device memory, bypassing host RAM</span></li>
+<li><a href="../../../projects/ebpf/">eBPF</a><a class="talk-projects__out" href="https://ebpf.io" aria-label="eBPF project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=140s" aria-label="eBPF in the recording, at 2:20">2:20</a><span>Attached on netkit&#x27;s tcx hook to parse RDMA headers into a ring buffer streamed to user space for PCAP dumping</span></li>
+<li><a href="../../../projects/dma-buf/">dma-buf</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=6s" aria-label="dma-buf in the recording, at 0:06">0:06</a><span>Combined with devmem TCP so RDMA payloads land directly in bound device memory such as a GPU without host copies</span></li>
+<li><a href="../../../projects/perftest/">perftest</a><a class="talk-projects__out" href="https://github.com/linux-rdma/perftest" aria-label="perftest project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=290s" aria-label="perftest in the recording, at 4:50">4:50</a><span>Its ib_send_lat benchmark measured the 10-20% latency reduction, varying with the complexity of bypassed routing and firewall rules</span></li>
+<li><a href="../../../projects/ncdevmem/">ncdevmem</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1475s" aria-label="ncdevmem in the recording, at 24:35">24:35</a><span>Used as the end-to-end functional test tool to verify the zero-copy receive path with TCP header split</span></li>
+<li><a href="../../../projects/af-xdp/">AF_XDP</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1546s" aria-label="AF_XDP in the recording, at 25:46">25:46</a><span>Cited as an existing packet-dump approach whose application requires changes to the underlying physical NIC driver</span></li>
+<li><a href="../../../projects/xdp/">XDP</a><a class="talk-projects__out" href="https://github.com/xdp-project/xdp-tools" aria-label="XDP project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1615s" aria-label="XDP in the recording, at 26:55">26:55</a><span>Future work explores whether it can use hardware queue leasing, like netkit with devmem, to reach physical NIC TX queues</span></li>
+<li><a href="../../../projects/ftrace/">ftrace</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=808s" aria-label="ftrace in the recording, at 13:28">13:28</a><span>Receives the demo&#x27;s exported packet information as a trace file for verifying the packet-parsing results</span></li>
+<li><a href="../../../projects/linux-kernel/">Linux kernel</a><a class="talk-projects__out" href="https://github.com/torvalds/linux" aria-label="Linux kernel project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1733s" aria-label="Linux kernel in the recording, at 28:53">28:53</a><span>Speaker plans to post the changes to the linux-rdma mailing list, saying the queue-leasing features used are already merged</span></li>
+<li><a href="../../../projects/iptables/">iptables</a><a class="talk-projects__out" href="https://www.netfilter.org/projects/iptables/" aria-label="iptables project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=269s" aria-label="iptables in the recording, at 4:29">4:29</a><span>Its rule processing is part of the host overhead that the netkit fast path bypasses for same-host traffic</span></li>
+<li><a href="../../../projects/cilium/">Cilium</a><a class="talk-projects__out" href="https://github.com/cilium/cilium" aria-label="Cilium project site"></a><span>eBPF networking, security and observability for Kubernetes</span></li>
+<li><a href="../../../projects/netfilter/">netfilter</a><a class="talk-projects__out" href="https://www.netfilter.org" aria-label="netfilter project site"></a><span>Packet filtering framework in the Linux kernel</span></li>
 </ul>
 </section>
 

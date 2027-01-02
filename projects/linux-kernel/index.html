@@ -1,0 +1,1484 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every picked talk across the conference digests that mentions Linux kernel.">
+      
+      
+      
+        <link rel="canonical" href="https://tldr.netdevops.me/projects/linux-kernel/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.svg">
+      <meta name="generator" content="zensical-0.0.74">
+    
+    
+      
+        <title>Linux kernel - Conference Digest</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Conference Digest" />
+<meta property="og:title" content="Linux kernel · Conference Digest" />
+<meta property="og:description" content="Every picked talk across the conference digests that mentions Linux kernel." />
+<meta property="og:image" content="https://tldr.netdevops.me/assets/images/social/projects/linux-kernel.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://tldr.netdevops.me/projects/linux-kernel/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Linux kernel · Conference Digest" />
+<meta property="twitter:description" content="Every picked talk across the conference digests that mentions Linux kernel." />
+<meta property="twitter:image" content="https://tldr.netdevops.me/assets/images/social/projects/linux-kernel.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Conference Digest" class="md-header__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Conference Digest
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Linux kernel
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option md-switch" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-switch__target" title="Switch to dark mode" for="__palette_1" hidden></label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-switch__target" title="Switch to light mode" for="__palette_0" hidden></label>
+    
+  
+  <span class="md-switch__track">
+    <svg class="sun-and-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle cx="24" cy="10" r="6" fill="black"/>
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </span>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Digests
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../conferences/" class="md-tabs__link">
+        
+  
+  Conferences
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../companies/" class="md-tabs__link">
+        
+  
+  Companies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../archive/" class="md-tabs__link">
+        
+  
+  Archive
+
+      </a>
+    </li>
+  
+
+      
+      <li class="md-tabs__item md-tabs__item--powered">
+        <a href="https://tokenfactory.nebius.com/" class="md-tabs__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+          <span class="md-powered-text">Powered by</span>
+          <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+          <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Conference Digest" class="md-nav__button md-logo" aria-label="Conference Digest" data-md-component="logo">
+      <svg class="cd-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path class="cd-mark__line" d="M3.5 4.5h12M3.5 14.5h9M3.5 19.5h13.5" stroke="currentColor"/><path class="cd-mark__pick" d="M3.5 9.5h17" stroke="currentColor"/></svg>
+    </a>
+    Conference Digest
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hellt/conference-digest" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hellt/conference-digest
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Digests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../companies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+    <li class="md-nav__item md-nav__item--powered">
+      <a href="https://tokenfactory.nebius.com/" class="md-nav__link md-powered" target="_blank" rel="noopener" title="Nebius Token Factory">
+        <span class="md-powered-text">Powered by</span>
+        <img class="md-powered-logo md-powered-logo--light" src="../../images/nebius-token-factory-light.svg" alt="Nebius Token Factory" width="206" height="28">
+        <img class="md-powered-logo md-powered-logo--dark" src="../../images/nebius-token-factory-dark.svg" alt="Nebius Token Factory" width="206" height="28">
+      </a>
+    </li>
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-18-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 18 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chnug-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CHNUG #5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2026-fall-conference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2026 Fall Conference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 46
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-98" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 98
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opi-summit-on-dpusipus-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OPI Summit on DPUs/IPUs 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netnod-tech-meeting-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netnod Tech Meeting 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausnog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AusNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlnog-day-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NLNOG Day 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netdev-0x1a-rome-13-16-july-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netdev 0x1A (Rome, 13-16 July 2026)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-engineer-worlds-fair-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI Engineer World's Fair 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scale-systems-reliability-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        @Scale: Systems &amp; Reliability 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nogfi-meeting-202606" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        nog.fi meeting 2026.06
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 97
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lacnic-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LACNIC 45
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '26
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arin-57-public-policy-and-members-meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ARIN 57 Public Policy and Members Meeting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nanog-96" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NANOG 96
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aws-reinvent-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AWS re:Invent 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-4-austin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 4 (Austin)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ovs-ovn-2025-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OVS + OVN 2025 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-north-america-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon North America 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#denog-17-essen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DENOG 17 (Essen)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hacklu-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hack.lu 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ocp-global-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCP Global Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netnod-tech-meeting-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Netnod Tech Meeting 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sigcomm-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SIGCOMM 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ausnog-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AusNOG 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netuk2-the-brewery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NetUK2 (The Brewery)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocon-3-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AutoCon 3 (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nsdi-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NSDI '25
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nznog-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NZNOG 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kubecon-cloudnativecon-europe-2025-london" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        KubeCon + CloudNativeCon Europe 2025 (London)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-networking-edge-summit-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Networking &amp; Edge Summit 2025
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#srecon25-americas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SREcon25 Americas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-vswitch-and-ovn-2024-fall-conference-prague" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open vSwitch and OVN 2024 Fall Conference (Prague)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-summit-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONE Summit 2024
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="linux-kernel">Linux kernel<a class="headerlink" href="#linux-kernel" title="Permanent link">#</a></h1>
+<p>The Linux kernel · <a href="https://github.com/torvalds/linux">github.com/torvalds/linux</a></p>
+<p>Mentioned in 123 picked talks across 41 digests, newest first.</p>
+<h2 id="autocon-6"><a href="../../autocon-6/">AutoCon 6</a><a class="headerlink" href="#autocon-6" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-6/digital-twinning-at-scale/">Digital Twinning at Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3p_an_7-rJA&amp;t=3009s" aria-label="Linux kernel in the recording, at 50:09">50:09</a><span>Caps scale-out: connecting per-pod containerlab topologies needs ~1000 Linux bridges and the kernel eventually refuses</span></li>
+</ul>
+
+<h2 id="denog-18-essen"><a href="../../denog-18/">DENOG 18 (Essen)</a><a class="headerlink" href="#denog-18-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-18/evpn-for-humans/">EVPN for humans</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=53cM7X9LAe4&amp;t=1495s" aria-label="Linux kernel in the recording, at 24:55">24:55</a><span>Its VXLAN data plane fails randomly; RP filter drops traffic because downstream VNI makes the next hop the VXLAN interface</span></li>
+<li><a href="../../../denog-18/you-cant-make-everybody-equally-happy-measuring-anycast-with-ai-as-the-t/">You can&#x27;t make everybody equally happy - Measuring Anycast with AI as the Third Member of a Two-Person Team</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=32MDdrgAgKQ&amp;t=1336s" aria-label="Linux kernel in the recording, at 22:16">22:16</a><span>A netlink bug in versions 6.9 and newer is still broken, so their prober keeps a workaround patch</span></li>
+<li><a href="../../../denog-18/ipv4-as-a-service-on-an-ipv6-only-network/">IPv4 as a service on an IPv6-only network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bJka_8xe89Q&amp;t=1044s" aria-label="Linux kernel in the recording, at 17:24">17:24</a><span>Supports v4 routes with IPv6 link-local or global next hops via a simple ip route add</span></li>
+<li><a href="../../../denog-18/icmp-trickery-in-reduced-ipv4-networks/">ICMP trickery in &quot;reduced-IPv4&quot; networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=EbkX_kLxczg&amp;t=276s" aria-label="Linux kernel in the recording, at 4:36">4:36</a><span>Does not yet implement the draft node-identification extension, so its routers can only add interface information to ICMP errors</span></li>
+<li><a href="../../../denog-18/carrier-scale-twamp-monitoring-with-dpdk-and-commodity-x86-servers/">Carrier-Scale TWAMP Monitoring with DPDK and Commodity x86 Servers</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jauO1IjThAc&amp;t=450s" aria-label="Linux kernel in the recording, at 7:30">7:30</a><span>Kernel forwarding kept packets moving but UDP timing precision suffered, with offsets over 2 ms, so the probe bypasses it</span></li>
+<li><a href="../../../denog-18/maybe-it-is-time-to-consider-layer-3-internet-exchanges/">Maybe it is time to consider layer 3 internet exchanges</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=R6Y8XBjJMnQ&amp;t=316s" aria-label="Linux kernel in the recording, at 5:16">5:16</a><span>Has skipped neighbour-entry refreshes when TCP/UDP forward progress confirms reachability since the late 1990s, letting stale entries persist</span></li>
+</ul>
+
+<h2 id="chnug-5"><a href="../../chnug-5/">CHNUG #5</a><a class="headerlink" href="#chnug-5" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../chnug-5/vpp-evpn-control-plane/">VPP: eVPN Control Plane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ay8ms5fUPbg&amp;t=2028s" aria-label="Linux kernel in the recording, at 33:48">33:48</a><span>Host kernel keeps a full RIB/FIB for BGP sessions and traceroute; VPP already reads its netlink via the LCP plugin</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2026"><a href="../../kubecon-na-2026/">KubeCon + CloudNativeCon North America 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2026/here-be-dragons-bringing-native-zero-copy-networking-to-pods-with-cilium/">Here be DRAgons: Bringing native zero-copy networking to Pods with Cilium and netkit</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0Jt75OfvFBw&amp;t=1187s" aria-label="Linux kernel in the recording, at 19:47">19:47</a><span>Version 7.1 is the first mainline release with queue leasing, which binds physical NIC queues to a netkit device</span></li>
+<li><a href="../../../kubecon-na-2026/from-zero-to-gpu-cloud-12-months-building-mistral-compute-on-top-of-open/">From Zero to GPU Cloud: 12 months building Mistral Compute on top of Open Source</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-5gmLoBnfWw&amp;t=1792s" aria-label="Linux kernel in the recording, at 29:52">29:52</a><span>Read random bytes on crypto-erased SSDs as a valid Atari partition, raising fears that drives were not wiped</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2026-fall-conference"><a href="../../ovscon-2026/">Open vSwitch and OVN 2026 Fall Conference</a><a class="headerlink" href="#open-vswitch-and-ovn-2026-fall-conference" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2026/lost-in-the-layers-scaling-ovn-kubernetes-user-defined-networks-from-k8s/">Lost in the Layers - Scaling OVN-Kubernetes User-Defined Networks from K8S API to the kernel</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Avhqxn2C0vY&amp;t=640s" aria-label="Linux kernel in the recording, at 10:40">10:40</a><span>Crashed when VRFs were churned rapidly, rebooting nodes that Kubernetes self-healing then hid from test results</span></li>
+<li><a href="../../../ovscon-2026/upgrading-network-control-plane-and-ovs-vswitchd-with-kernel-datapath-wi/">Upgrading network control plane and ovs-vswitchd with kernel datapath without impacting users</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=1jyohj6dfvE&amp;t=231s" aria-label="Linux kernel in the recording, at 3:51">3:51</a><span>Keeps conntrack state and OVS flows processing traffic while userspace restarts; the OVS kernel module is deliberately not hot-upgraded</span></li>
+<li><a href="../../../ovscon-2026/death-by-kernel-locks-hyperscalers-road-to-dpdk/">Death by Kernel locks: Hyperscalers road to DPDK</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cB6hQSuaiVc&amp;t=150s" aria-label="Linux kernel in the recording, at 2:30">2:30</a><span>Lock contention in its OVS datapath caused 1.7-second stalls and random flow kills, motivating the DPDK migration</span></li>
+<li><a href="../../../ovscon-2026/one-api-to-rule-them-all-reworking-the-ovs-hardware-offload-layers/">One API to Rule Them All: Reworking the OVS Hardware Offload Layers</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ksGpM-7Pnyo&amp;t=264s" aria-label="Linux kernel in the recording, at 4:24">4:24</a><span>Kernel-datapath offloaded flows live in its TC subsystem, alongside the OVS kernel module, in a three-tier software/hardware model</span></li>
+<li><a href="../../../ovscon-2026/conntrack-semantics-and-scale/">Conntrack: Semantics and Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=8EOa7boBU9w&amp;t=783s" aria-label="Linux kernel in the recording, at 13:03">13:03</a><span>Its conntrack refragments along the smallest received fragment and guarantees path-MTU support, behaviors the userspace implementation omits</span></li>
+<li><a href="../../../ovscon-2026/rebuilding-an-openflow-controller-in-rust/">Rebuilding an OpenFlow Controller in Rust</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=H-4662nG2oM&amp;t=691s" aria-label="Linux kernel in the recording, at 11:31">11:31</a><span>Cited as a major kernel considering moving some parts into Rust, driving Rust&#x27;s community momentum</span></li>
+</ul>
+
+<h2 id="lacnic-46"><a href="../../lacnic-46/">LACNIC 46</a><a class="headerlink" href="#lacnic-46" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-46/rpki-in-action-updates-and-routing-security/">RPKI in Action: Updates and Routing Security</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YTTa9F-YIRo&amp;t=140s" aria-label="Linux kernel in the recording, at 2:20">2:20</a><span>Named with BSD as a platform the FORT validator supports</span></li>
+<li><a href="../../../lacnic-46/ntpv5-and-updated-time-security-what-changes-for-network-operators/">NTPv5 and Updated Time Security: What Changes for Network Operators</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=O2yRiTr73oE&amp;t=1286s" aria-label="Linux kernel in the recording, at 21:26">21:26</a><span>Already uses 64-bit time counters even on 32-bit builds, so the 2038 overflow risk sits with legacy embedded devices</span></li>
+<li><a href="../../../lacnic-46/going-ipv6-only-from-myths-to-modern-network-realities/">Going IPv6-Only: From Myths to Modern Network Realities</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=tXvvk5DnYaY&amp;t=1833s" aria-label="Linux kernel in the recording, at 30:33">30:33</a><span>Speaker had not verified whether IPv6-only operation is enabled by default on Linux laptops</span></li>
+</ul>
+
+<h2 id="nanog-98"><a href="../../nanog-98/">NANOG 98</a><a class="headerlink" href="#nanog-98" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-98/a-journey-of-accelerating-and-offloading-ovs-with-a-dpu/">A Journey of Accelerating and Offloading OVS with a DPU</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3Pg7atxbx6U&amp;t=2084s" aria-label="Linux kernel in the recording, at 34:44">34:44</a><span>Its context switches, serialized TC rule programming and global conntrack locks bottleneck the kernel OVS slow path</span></li>
+<li><a href="../../../nanog-98/salvaged-silicon-building-an-open-network-os-for-a-switch-the-industry-l/">Salvaged Silicon: Building an Open Network OS for a Switch the Industry Left for Dead</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=NN5yK6MDkQo&amp;t=546s" aria-label="Linux kernel in the recording, at 9:06">9:06</a><span>Serves as the FIB source of truth; a userspace agent mirrors its routes into the switch ASIC&#x27;s tables</span></li>
+<li><a href="../../../nanog-98/interplanetary-internet-architecture-addressing-and-routing/">Interplanetary Internet Architecture, Addressing, and Routing</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=DW_7xwPLIT8&amp;t=909s" aria-label="Linux kernel in the recording, at 15:09">15:09</a><span>Unmodified off-the-shelf hosts serve as normal IP nodes in the deep space path without any changes</span></li>
+</ul>
+
+<h2 id="opi-summit-on-dpusipus-2026"><a href="../../opi-2026/">OPI Summit on DPUs/IPUs 2026</a><a class="headerlink" href="#opi-summit-on-dpusipus-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../opi-2026/network-engines-hardware-matrix-problem-and-why-dpus-solve-what-nics-can/">Network Engine&#x27;s Hardware Matrix Problem, and Why DPUs Solve What NICs Can&#x27;t - Josh Brooks, WorldTech IT/Network Engine</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=s2UsuWlTCWg&amp;t=463s" aria-label="Linux kernel in the recording, at 7:43">7:43</a><span>Provides the Linux bridges with NIC hardware offload that Network Engine uses instead of OVS, plus KVM as the hypervisor</span></li>
+</ul>
+
+<h2 id="netnod-tech-meeting-2026"><a href="../../netnod-2026/">Netnod Tech Meeting 2026</a><a class="headerlink" href="#netnod-tech-meeting-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netnod-2026/keynote-speech-high-volume-ai-vulnerability-reports/">Keynote speech: High volume AI vulnerability reports</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mmYFHkkCAV8&amp;t=1738s" aria-label="Linux kernel in the recording, at 28:58">28:58</a><span>Release data from Greg Kroah-Hartman shows the same vulnerability takeoff; 2,000 new CVEs bring pain to all distros</span></li>
+</ul>
+
+<h2 id="ausnog-2026"><a href="../../ausnog-2026/">AusNOG 2026</a><a class="headerlink" href="#ausnog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ausnog-2026/rethinking-address-reality-ipv4-utilisation-and-proxy-network-exposure-i/">Rethinking Address Reality: IPv4 Utilisation and Proxy Network Exposure in Australia</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=72gu9nlu384&amp;t=1584s" aria-label="Linux kernel in the recording, at 26:24">26:24</a><span>Credited, with Android, as the likely operating system behind the dominant 1000 Hz TCP timestamp clock family among proxy exits</span></li>
+</ul>
+
+<h2 id="nlnog-day-2026"><a href="../../nlnog-2026/">NLNOG Day 2026</a><a class="headerlink" href="#nlnog-day-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nlnog-2026/vpp-evpn-controlplane/">VPP eVPN Controlplane</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oZUfbciI2Ww&amp;t=1138s" aria-label="Linux kernel in the recording, at 18:58">18:58</a><span>The DPU routers run Linux and reuse the kernel&#x27;s software to drive the on-board Mellanox network chip</span></li>
+</ul>
+
+<h2 id="netdev-0x1a-rome-13-16-july-2026"><a href="../../netdev-0x1a/">Netdev 0x1A (Rome, 13-16 July 2026)</a><a class="headerlink" href="#netdev-0x1a-rome-13-16-july-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netdev-0x1a/srv6-workshop/">SRv6 Workshop</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=VWlH9D7FSCU&amp;t=7028s" aria-label="Linux kernel in the recording, at 1:57:08">1:57:08</a><span>Recent patches add per-tunnel outer source addresses and lookup-table selection; L2 has only the End.DX2 cross-connect and no netdevice</span></li>
+<li><a href="../../../netdev-0x1a/whats-next-for-the-psp-security-protocol-workshop/">What&#x27;s next for the PSP Security Protocol (workshop)</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7rA3roMcrDg&amp;t=71s" aria-label="Linux kernel in the recording, at 1:11">1:11</a><span>Merged PSP support with a netlink-based UAPI and a psp.py selftest; TSO/GRO offload test coverage for PSP comes next</span></li>
+<li><a href="../../../netdev-0x1a/macsec-protected-rdma-on-dpus-from-linux-netdev-state-to-workload-schedu/">MACsec-Protected RDMA on DPUs: From Linux Netdev State to Workload Scheduling</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=uetdaP9m11s&amp;t=1547s" aria-label="Linux kernel in the recording, at 25:47">25:47</a><span>Unmodified upstream rxe (SoftRoCE) runs on the DPU&#x27;s ARM cores as the RDMA engine; the host adopts its identifiers</span></li>
+<li><a href="../../../netdev-0x1a/can-homa-and-tcp-get-along/">Can Homa and TCP Get Along?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=K9NZL_2qm4g&amp;t=960s" aria-label="Linux kernel in the recording, at 16:00">16:00</a><span>Its DQL module&#x27;s per-NIC-channel byte statistics cap data outstanding at the NIC as a fail-safe when it lags line rate</span></li>
+<li><a href="../../../netdev-0x1a/linux-quic-bringing-a-modern-secure-transport-into-the-kernel/">Linux QUIC: Bringing a Modern Secure Transport into the Kernel</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0opE9rssasw&amp;t=1186s" aria-label="Linux kernel in the recording, at 19:46">19:46</a><span>QUIC patchset split into three parts targeting the net-next tree, with core infrastructure already posted for upstream review</span></li>
+<li><a href="../../../netdev-0x1a/accelerating-software-rdma-rxe-with-netkit-and-devmem/">Accelerating Software RDMA (RXE) with Netkit and Devmem</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=kYTYzvWC-wc&amp;t=1733s" aria-label="Linux kernel in the recording, at 28:53">28:53</a><span>Speaker plans to post the changes to the linux-rdma mailing list, saying the queue-leasing features used are already merged</span></li>
+<li><a href="../../../netdev-0x1a/thrice-the-charm-an-skb-extension-for-bpf-metadata/">Thrice the charm: an skb extension for BPF metadata</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ot2K4-PFQDc&amp;t=996s" aria-label="Linux kernel in the recording, at 16:36">16:36</a><span>Proposes an skb extension with an inline, build-time-sized buffer for BPF metadata; the prototype cut BPF CPU time about 2%</span></li>
+<li><a href="../../../netdev-0x1a/one-layer-deeper-the-10-layer-cake-under-a-linux-network-interface/">One Layer Deeper: The 10-Layer Cake Under a Linux Network Interface</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Bd7ct9pPWTg&amp;t=1730s" aria-label="Linux kernel in the recording, at 28:50">28:50</a><span>Tours its networking layers chasing invisible drops; his accepted patch split RX checksum errors out of the ice driver&#x27;s rx_errors</span></li>
+<li><a href="../../../netdev-0x1a/tempesta-xfw-open-source-ebpf-based-volumetric-ddos-protection/">Tempesta xFW: open-source eBPF-based volumetric DDoS protection</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aTq9v_9CYVM&amp;t=600s" aria-label="Linux kernel in the recording, at 10:00">10:00</a><span>Supplies the gateway SYN-proxy implementation xFW plans to port; its syncookie socket lookups cost 8-9% CPU in benchmarks</span></li>
+<li><a href="../../../netdev-0x1a/iouring-zcrx-progress-and-next-steps/">iouring ZCRX: Progress and Next Steps</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oXyAF_xfdUw&amp;t=122s" aria-label="Linux kernel in the recording, at 2:02">2:02</a><span>Zero-copy receive landed in 6.15; remaining overhead is SKB handling and fragment refcounting, plus large-page and direct data placement work</span></li>
+<li><a href="../../../netdev-0x1a/tcp-state-of-the-union-2026/">TCP State of the union (2026)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OJnu6Pts-eo&amp;t=1185s" aria-label="Linux kernel in the recording, at 19:45">19:45</a><span>Roundup of its TCP stack: TCP-AO and PSP crypto, cache-line grouping, TSO deferral fixes, and prototype zero-copy NIC data placement</span></li>
+<li><a href="../../../netdev-0x1a/rakaia-scalable-in-kernel-scheduling-for-tcp-based-rpcs/">Rakaia: Scalable In-Kernel Scheduling for TCP-Based RPCs</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=buZifwSNREM&amp;t=1009s" aria-label="Linux kernel in the recording, at 16:49">16:49</a><span>Target platform: Rakaia runs on 6.8 and stays compatible with the default TCP/IP stack and kTLS</span></li>
+<li><a href="../../../netdev-0x1a/the-cxl-fabric-end-game-bandwidth-realities-and-networked-memory-for-ai/">The CXL Fabric End-Game: Bandwidth Realities and Networked Memory for AI Scale</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=idStzK7MPTc&amp;t=1667s" aria-label="Linux kernel in the recording, at 27:47">27:47</a><span>CXL drivers load for type 3 devices; memory subsystem needs a multi-host coherency model and faster page promotion</span></li>
+<li><a href="../../../netdev-0x1a/securing-ioam-in-the-linux-kernel-toward-trustworthy-in-situ-network-tel/">Securing IOAM in the Linux Kernel: Toward Trustworthy In Situ Network Telemetry</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=TEM1JAgpYbg&amp;t=14s" aria-label="Linux kernel in the recording, at 0:14">0:14</a><span>Receives a ~700-line patch adding AEAD encryption and authentication of IOAM telemetry, building on IOAM mainlined since 5.15</span></li>
+<li><a href="../../../netdev-0x1a/line-rate-cybersecurity-modern-dpi-and-encrypted-traffic-fingerprinting/">Line-Rate Cybersecurity: Modern DPI and Encrypted Traffic Fingerprinting at 100 Gbps</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OrL_jLspYUc&amp;t=919s" aria-label="Linux kernel in the recording, at 15:19">15:19</a><span>Running DPI inside it is discouraged: dissectors can crash or add overhead, and protocols change faster than kernel modules update</span></li>
+<li><a href="../../../netdev-0x1a/performance-comparison-of-transport-mechanisms-for-llm-inference-kvcache/">Performance Comparison of Transport Mechanisms for LLM Inference KVCache Transfers</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0_ZREgPkJbY&amp;t=470s" aria-label="Linux kernel in the recording, at 7:50">7:50</a><span>Its zero-copy devmem TCP is the recommended transport; receiver-side protocol processing was the bottleneck and ice driver bugs surfaced</span></li>
+<li><a href="../../../netdev-0x1a/llms-and-the-kernel-security-process-keynote/">LLMs and the kernel security process (keynote)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w71JusTenBw&amp;t=488s" aria-label="Linux kernel in the recording, at 8:08">8:08</a><span>Flooded by LLM security reports; its team documented a threat model, requires patches with reports, and publishes CVEs as JSON</span></li>
+<li><a href="../../../netdev-0x1a/promise-networks-why-a-bilateral-link-layer-solves-congestion-control-at/">Promise Networks: Why a Bilateral Link Layer Solves Congestion Control at the Source</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=AzSCfNtXfJE&amp;t=2945s" aria-label="Linux kernel in the recording, at 49:05">49:05</a><span>Would need token accounting in the TX path, qdisc cooperation, and socket visibility exposing credit and return events</span></li>
+<li><a href="../../../netdev-0x1a/networking-headless-cxl-devices-for-ai-memory-services/">Networking Headless CXL Devices for AI Memory Services</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JaqEdCahElA&amp;t=546s" aria-label="Linux kernel in the recording, at 9:06">9:06</a><span>A stock tunnel interface on host and device carries IP over the CXL memory window, with no new kernel module</span></li>
+<li><a href="../../../netdev-0x1a/new-age-tooling-bof/">New Age Tooling BoF</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=w-fGQuNK3pU&amp;t=2325s" aria-label="Linux kernel in the recording, at 38:45">38:45</a><span>Flooded by AI-generated bug reports and patches; the BoF debates verification gates, desk rejection and keeping humans in the merge loop</span></li>
+</ul>
+
+<h2 id="ai-engineer-worlds-fair-2026"><a href="../../aiengineer-worldsfair-2026/">AI Engineer World's Fair 2026</a><a class="headerlink" href="#ai-engineer-worlds-fair-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../aiengineer-worldsfair-2026/from-fork-to-fleet-designing-an-agent-sandbox-cloud-pt-1/">From fork() to Fleet: Designing an Agent Sandbox Cloud Pt 1</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OqM67QG_Ikk&amp;t=553s" aria-label="Linux kernel in the recording, at 9:13">9:13</a><span>Explained from first principles: rings, syscalls, namespaces, cgroups, seccomp and KVM underpin every isolation option compared</span></li>
+</ul>
+
+<h2 id="scale-systems-reliability-2026"><a href="../../atscale-systems-reliability-2026/">@Scale: Systems &amp; Reliability 2026</a><a class="headerlink" href="#scale-systems-reliability-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../atscale-systems-reliability-2026/ai-storage-blueprint/">AI Storage Blueprint</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=xc_BxLsijWA&amp;t=912s" aria-label="Linux kernel in the recording, at 15:12">15:12</a><span>Its transparent page-cache hydration of disk data inspired the tiered dataset caching design (host memory, NVMe, regional blob)</span></li>
+</ul>
+
+<h2 id="nogfi-meeting-202606"><a href="../../nogfi-2026-06/">nog.fi meeting 2026.06</a><a class="headerlink" href="#nogfi-meeting-202606" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nogfi-2026-06/why-gpus-are-awful-to-virtualize/">(Why) GPUs are awful (to virtualize)</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=oWQ01D2VZz0&amp;t=416s" aria-label="Linux kernel in the recording, at 6:56">6:56</a><span>Version 6.10 sped up VFIO initialization and around 6.15 cut Blackwell VM boot from three minutes to under one</span></li>
+</ul>
+
+<h2 id="nanog-97"><a href="../../nanog-97/">NANOG 97</a><a class="headerlink" href="#nanog-97" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-97/lessons-from-scaling-bpf-to-detect-rdma-device-drivers-bugs-in-real-time/">Lessons From Scaling BPF To Detect RDMA Device Drivers Bugs In Real Time</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MbPCKIDUhmo&amp;t=864s" aria-label="Linux kernel in the recording, at 14:24">14:24</a><span>Heuristics cut the RDMA functions probed from about 40 to seven, choosing fexit probes at roughly 72% of kretprobe cost</span></li>
+<li><a href="../../../nanog-97/gray-failures-in-ai-fabric/">Gray failures in AI Fabric</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qR_Bvs3AXX0&amp;t=1127s" aria-label="Linux kernel in the recording, at 18:47">18:47</a><span>Its RDMA counters are collected from hosts as a telemetry layer alongside GPU and fabric counters</span></li>
+<li><a href="../../../nanog-97/show-me-your-prs/">Show Me Your PRs</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YS2Jga6HO04&amp;t=764s" aria-label="Linux kernel in the recording, at 12:44">12:44</a><span>Its long-term support model is the analogy for patching out-of-support switches yourself, via a support vendor, or via the community</span></li>
+<li><a href="../../../nanog-97/designing-cloud-workloads-for-leo-satellite-internet-users/">Designing Cloud Workloads For LEO Satellite Internet Users</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=003DkohsosM&amp;t=1185s" aria-label="Linux kernel in the recording, at 19:45">19:45</a><span>Named as the familiar example for the loopback and eth0 interfaces preconfigured on the satellite dish terminal</span></li>
+<li><a href="../../../nanog-97/50-years-of-networking/">50 Years of Networking</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Umtxxz7GyFc&amp;t=1542s" aria-label="Linux kernel in the recording, at 25:42">25:42</a><span>Cited as the open software everyone claims to use, though proprietary protocols hide behind it in AI data centers</span></li>
+</ul>
+
+<h2 id="lacnic-45"><a href="../../lacnic-45/">LACNIC 45</a><a class="headerlink" href="#lacnic-45" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../lacnic-45/evpn-vxlan-the-new-language-of-modern-peering/">EVPN &amp; VXLAN: The New Language of Modern Peering</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mrgn6HbzmmY&amp;t=1239s" aria-label="Linux kernel in the recording, at 20:39">20:39</a><span>The lab is fully Linux-based, so anything doable on Linux works there, and vendors rely on it too</span></li>
+</ul>
+
+<h2 id="nsdi-26"><a href="../../nsdi-2026/">NSDI '26</a><a class="headerlink" href="#nsdi-26" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2026/burst-seeking-high-performance-interoperability-and-scalability-in-soft/">BURST: Seeking High-performance, Interoperability and Scalability in Soft-RDMA</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=tPrNjcC67QE&amp;t=414s" aria-label="Linux kernel in the recording, at 6:54">6:54</a><span>Its TCP/IP stack is the inefficient fallback for non-RNIC-to-RNIC traffic and serves as a comparison baseline</span></li>
+<li><a href="../../../nsdi-2026/a-composable-emulation-framework-for-whitebox-switches/">A Composable Emulation Framework for Whitebox Switches</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cJYeK_msai8&amp;t=179s" aria-label="Linux kernel in the recording, at 2:59">2:59</a><span>SONiC-VS relies on its protocol stack, causing iptables rule conflicts such as DHCP relay entries clashing with ACLs</span></li>
+</ul>
+
+<h2 id="arin-57-public-policy-and-members-meeting"><a href="../../arin-57/">ARIN 57 Public Policy and Members Meeting</a><a class="headerlink" href="#arin-57-public-policy-and-members-meeting" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../arin-57/keynote-the-nine-lives-of-an-early-adopter-leading-cats-to-water-in-the/">KEYNOTE: The Nine Lives of an Early Adopter: Leading Cats to Water in the IPv6 Era</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-Fwz65uQp3E&amp;t=19859s" aria-label="Linux kernel in the recording, at 5:30:59">5:30:59</a><span>Named with Apple and Microsoft as a platform that now provides a client address translator, supporting IPv6-only operation</span></li>
+</ul>
+
+<h2 id="nznog-2026"><a href="../../nznog-2026/">NZNOG 2026</a><a class="headerlink" href="#nznog-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2026/the-evolution-of-tcp-transport-protocols/">The Evolution of TCP Transport Protocols</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_qzUslAh9M8&amp;t=7152s" aria-label="Linux kernel in the recording, at 1:59:12">1:59:12</a><span>Ships cubic as its default TCP congestion control, which is why most servers run cubic</span></li>
+<li><a href="../../../nznog-2026/routeviews-update/">Routeviews Update</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zHCJov9WM-c&amp;t=13661s" aria-label="Linux kernel in the recording, at 3:47:41">3:47:41</a><span>Default buffer settings were too small for 1G/10G links, so ESnet&#x27;s tuning guidance greatly sped up BGP session loads</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2026"><a href="../../kubecon-eu-2026/">KubeCon + CloudNativeCon Europe 2026</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2026" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2026/when-dns-blinks-scaling-and-hardening-coredns-in-critical-cloud-infrastr/">When DNS Blinks: Scaling and Hardening CoreDNS in Critical Cloud Infrastructure</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9UIPskZ07dY&amp;t=891s" aria-label="Linux kernel in the recording, at 14:51">14:51</a><span>Early Kubernetes DNS failures came from its conntrack table filling with UDP entries that only time out after five seconds</span></li>
+<li><a href="../../../kubecon-eu-2026/let-your-network-speak/">Let Your Network Speak!</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PHLfqvgaYq4&amp;t=908s" aria-label="Linux kernel in the recording, at 15:08">15:08</a><span>The eBPF agent aggregates sample data into kernel hashmaps to minimize copies to user space; kernel drop reasons enrich flows</span></li>
+<li><a href="../../../kubecon-eu-2026/why-is-it-so-hard-to-run-a-5g-core-on-kubernetes-and-what-needs-to-chang/">Why Is It So Hard to Run a 5G Core on Kubernetes — And What Needs to Change for 6G</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=duYk-FjcKAg&amp;t=811s" aria-label="Linux kernel in the recording, at 13:31">13:31</a><span>Its networking efficiency was too weak for UPF throughput, so network cards got attached directly into pods</span></li>
+<li><a href="../../../kubecon-eu-2026/keeping-the-cloud-afloat-with-deterministic-simulation-testing/">Keeping the Cloud Afloat with Deterministic Simulation Testing</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=qgCpdb2sbh8&amp;t=754s" aria-label="Linux kernel in the recording, at 12:34">12:34</a><span>etcd&#x27;s earlier failure injection was hand-written code using Linux process signals before Antithesis enabled more fault types</span></li>
+</ul>
+
+<h2 id="nanog-96"><a href="../../nanog-96/">NANOG 96</a><a class="headerlink" href="#nanog-96" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nanog-96/lightning-talk-seeing-through-the-rdma-fog-monitoring-rocev2-with-sflow/">Lightning Talk: Seeing Through the RDMA Fog: Monitoring RoCEv2 with sFlow</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vM-M0vtvxLI&amp;t=212s" aria-label="Linux kernel in the recording, at 3:32">3:32</a><span>RDMA adapters bypass it to copy data directly into memory, so normal kernel-based monitoring tools see nothing</span></li>
+</ul>
+
+<h2 id="aws-reinvent-2025"><a href="../../reinvent-2025/">AWS re:Invent 2025</a><a class="headerlink" href="#aws-reinvent-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../reinvent-2025/deep-dive-the-evolution-of-aws-load-balancing-and-new-capabilities/">Deep dive: The evolution of AWS load balancing and new capabilities</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=0sg7KtCuhh0&amp;t=200s" aria-label="Linux kernel in the recording, at 3:20">3:20</a><span>The typical operating system on the commodity servers that on-prem load balancers spread traffic across</span></li>
+<li><a href="../../../reinvent-2025/deep-dive-into-the-aws-nitro-system/">Deep Dive into the AWS Nitro System</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=cD1mNQ9YbeA&amp;t=373s" aria-label="Linux kernel in the recording, at 6:13">6:13</a><span>Xen&#x27;s privileged Dom0 ran a full-blown Linux user space, part of the host-CPU overhead Nitro removed</span></li>
+<li><a href="../../../reinvent-2025/its-about-time-improving-distributed-systems-with-amazon-time-sync/">It&#x27;s About Time! Improving Distributed Systems with Amazon Time Sync</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=PecK_inxe5Y&amp;t=3508s" aria-label="Linux kernel in the recording, at 58:28">58:28</a><span>AWS contributed the VMClock feature, passing time directly from the Nitro clock into instances so workloads roll smoothly through maintenance</span></li>
+<li><a href="../../../reinvent-2025/networking-and-observability-strategies-for-kubernetes/">Networking and observability strategies for Kubernetes</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=9HTSa_JsoAQ&amp;t=1550s" aria-label="Linux kernel in the recording, at 25:50">25:50</a><span>Its eBPF engine inspects syscalls and packets in kernel, powering both network policy enforcement and the flow-capturing agent</span></li>
+<li><a href="../../../reinvent-2025/generative-and-agentic-ai-on-amazon-eks/">Generative and Agentic AI on Amazon EKS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=2T4aYAoDOkk&amp;t=2251s" aria-label="Linux kernel in the recording, at 37:31">37:31</a><span>EKS AMIs updated this year to the latest kernel version, 6.12</span></li>
+<li><a href="../../../reinvent-2025/introducing-nitro-isolation-engine-transparency-through-mathematics/">Introducing Nitro Isolation Engine: Transparency through Mathematics</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=hqqKi3E-oG8&amp;t=985s" aria-label="Linux kernel in the recording, at 16:25">16:25</a><span>Given as a familiar example of user applications requesting services from the kernel via system calls</span></li>
+</ul>
+
+<h2 id="autocon-4-austin"><a href="../../autocon-4/">AutoCon 4 (Austin)</a><a class="headerlink" href="#autocon-4-austin" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-4/toward-autonomy/">Toward Autonomy</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=esVkHChgSg8&amp;t=2200s" aria-label="Linux kernel in the recording, at 36:40">36:40</a><span>Questioner builds an autonomous self-healing perimeter natively on it because firewall and switch vendors resisted</span></li>
+</ul>
+
+<h2 id="ovs-ovn-2025-fall-conference-prague"><a href="../../ovscon-2025/">OVS + OVN 2025 Fall Conference (Prague)</a><a class="headerlink" href="#ovs-ovn-2025-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2025/a-native-way-of-integrating-ovn-into-the-fabric-through-bgp-evpn/">A native way of integrating OVN into the fabric through BGP-EVPN.</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=KE-CF8bD1CU&amp;t=706s" aria-label="Linux kernel in the recording, at 11:46">11:46</a><span>Holds the per-VNI VXLAN interface whose source port must differ from OVS tunnels, plus FRR&#x27;s control-plane state</span></li>
+<li><a href="../../../ovscon-2025/multiple-nics-as-encapsulation-endpoints-for-large-scale-gpu-cloud/">Multiple NICs as Encapsulation Endpoints for Large Scale GPU Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=fis9WHQ6IiY&amp;t=530s" aria-label="Linux kernel in the recording, at 8:50">8:50</a><span>Source-based policy routing rules are required so Geneve packets exit the right NIC when encap IPs share a subnet</span></li>
+<li><a href="../../../ovscon-2025/revisiting-checksum-offloads-in-ovs/">Revisiting checksum offloads in OVS</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=q5Q8v4wY3Vw&amp;t=1220s" aria-label="Linux kernel in the recording, at 20:20">20:20</a><span>Its datapath was studied for outer UDP checksum behavior; TSO requests should be segment-size multiples but leftover packets appeared</span></li>
+<li><a href="../../../ovscon-2025/beam-me-through-the-datapath-vduse-for-openshift-virtualization/">Beam Me Through the Datapath: VDUSE for OpenShift Virtualization</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Tuqz3m4oH4Q&amp;t=62s" aria-label="Linux kernel in the recording, at 1:02">1:02</a><span>Its networking stack is what the talk replaces; the kernel datapath still wins large-buffer inter-node TCP tests</span></li>
+<li><a href="../../../ovscon-2025/ovs-doca-live-upgrade/">OVS-DOCA live-upgrade</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=k-4A8YF7aU0&amp;t=569s" aria-label="Linux kernel in the recording, at 9:29">9:29</a><span>SCM_RIGHTS messages pass tap file descriptors from server to client; the kernel reopens them inside the new process</span></li>
+<li><a href="../../../ovscon-2025/ovs-doca-upstream-roadmap/">OVS-DOCA upstream roadmap</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3QGWH54xdfE&amp;t=488s" aria-label="Linux kernel in the recording, at 8:08">8:08</a><span>OVS&#x27;s kernel datapath fully relies on its connection-tracking modules and does not care whether connections are offloaded</span></li>
+<li><a href="../../../ovscon-2025/ovs-and-socket-maps-beyond-ports-as-endpoints/">OvS and Socket Maps - Beyond ports as endpoints</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=ONVxHA9chJU&amp;t=1246s" aria-label="Linux kernel in the recording, at 20:46">20:46</a><span>Receives preliminary RFC patches implementing the socket table and sock-try forwarding; Cong Wang replied suggesting just doing BPF</span></li>
+<li><a href="../../../ovscon-2025/when-ci-shouts-back-llms-in-the-ovs-ci-pipeline/">When CI Shouts Back: LLMs in the OVS CI Pipeline</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=JCmHuCVmOVs&amp;t=546s" aria-label="Linux kernel in the recording, at 9:06">9:06</a><span>Its community&#x27;s LLM review effort uses Sonnet 4, which the speaker adopted after local models evaluated worse</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-north-america-2025"><a href="../../kubecon-na-2025/">KubeCon + CloudNativeCon North America 2025</a><a class="headerlink" href="#kubecon-cloudnativecon-north-america-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-na-2025/qemu-in-the-fast-lane-accelerating-kubevirt-networking-with-ebpf/">QEMU in the Fast Lane: Accelerating KubeVirt Networking With eBPF</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3X0X4az_E_4&amp;t=280s" aria-label="Linux kernel in the recording, at 4:40">4:40</a><span>Merged netkit and io_uring TCP zero-copy; XDP API rework and an AF_XDP TX hook for policy are planned next</span></li>
+<li><a href="../../../kubecon-na-2025/fix-first-investigate-later-when-an-ebpf-rollout-brought-down-our-networ/">Fix First, Investigate Later: When an eBPF Rollout Brought Down Our Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=J-Zx64mJzVk&amp;t=1214s" aria-label="Linux kernel in the recording, at 20:14">20:14</a><span>Re-implemented BPF&#x27;s per-CPU perf buffers as shared ring buffers to fix the known multi-core scalability problem</span></li>
+<li><a href="../../../kubecon-na-2025/fast-and-the-furious-cicd-pipeline-for-ebpf-programs-at-meta-scale/">Fast and the Furious: CICD Pipeline for eBPF Programs at Meta Scale</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wXuykaYSFCQ&amp;t=744s" aria-label="Linux kernel in the recording, at 12:24">12:24</a><span>Meta runs only upstream kernel versions, 16 at P50 and 100+ at P90, and kernel regressions can change eBPF behavior</span></li>
+<li><a href="../../../kubecon-na-2025/debugging-your-cluster-when-its-on-fire/">Debugging Your Cluster When It&#x27;s on Fire</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Jy0d9QXZXrQ&amp;t=1411s" aria-label="Linux kernel in the recording, at 23:31">23:31</a><span>OBI requires version 5.8 or newer, though RHEL/CentOS 8&#x27;s 4.18 kernel works because Red Hat backports the eBPF patches</span></li>
+</ul>
+
+<h2 id="denog-17-essen"><a href="../../denog-17/">DENOG 17 (Essen)</a><a class="headerlink" href="#denog-17-essen" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../denog-17/forwarding-packets-at-scale-building-a-cloud-data-plane-using-ebpfxdp/">Forwarding packets at scale - Building a Cloud Data Plane using eBPF/XDP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1282s" aria-label="Linux kernel in the recording, at 21:22">21:22</a><span>Extended with eBPF/XDP programs; the team upstreams tun XDP metadata patches for offloads and files driver bugs like ixgbe</span></li>
+<li><a href="../../../denog-17/evpn-for-the-rest-of-us-what-happens-when-software-people-try-to-use-evp/">EVPN for the rest of us – what happens when software people try to use EVPN</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=prhgpr7hcz4&amp;t=945s" aria-label="Linux kernel in the recording, at 15:45">15:45</a><span>VXLANs terminate on its bridges; a suspected netlink race in neighbor handling corrupts gateway ARP entries after router failover</span></li>
+<li><a href="../../../denog-17/ipv6-multihoming-without-bgp-quo-vadis/">IPv6 multihoming without BGP, quo vadis?</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=aLwVM0TT3os&amp;t=550s" aria-label="Linux kernel in the recording, at 9:10">9:10</a><span>Supports source-specific routing in a single table but lacks RFC 6724 rule 5.5, making it best router and worst host</span></li>
+<li><a href="../../../denog-17/you-cant-just-model-a-train-in-netbox-about-architecting-and-running-mod/">You can’t just model a train in Netbox: About Architecting and running modern IT Infrastructure in Trains</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FLa0NYDc6TA&amp;t=671s" aria-label="Linux kernel in the recording, at 11:11">11:11</a><span>Runs on EN 50155-certified x86 industrial hardware to provide local compute, infrastructure operation and cached services when connectivity drops</span></li>
+<li><a href="../../../denog-17/forwarding-packets-at-scale-building-a-cloud-data-plane-using-ebpfxdp-2/">Forwarding packets at scale - Building a Cloud Data Plane using eBPF/XDP</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=3G_gL7nvwVE&amp;t=1282s" aria-label="Linux kernel in the recording, at 21:22">21:22</a><span>Extended with eBPF/XDP programs; the team upstreams tun XDP metadata patches for offloads and files driver bugs like ixgbe</span></li>
+<li><a href="../../../denog-17/evpn-for-the-rest-of-us-what-happens-when-software-people-try-to-use-evp-2/">EVPN for the rest of us – what happens when software people try to use EVPN</a> · <em>Core</em><span>VXLANs terminate on its bridges; a suspected netlink race in neighbor handling corrupts gateway ARP entries after router failover</span></li>
+<li><a href="../../../denog-17/ipv6-multihoming-without-bgp-quo-vadis-2/">IPv6 multihoming without BGP, quo vadis?</a> · <em>Core</em><span>Supports source-specific routing in a single table but lacks RFC 6724 rule 5.5, making it best router and worst host</span></li>
+<li><a href="../../../denog-17/you-cant-just-model-a-train-in-netbox-about-architecting-and-running-mod-2/">You can’t just model a train in Netbox: About Architecting and running modern IT Infrastructure in Trains</a> · <em>Wildcard</em><span>Runs on EN 50155-certified x86 industrial hardware to provide local compute, infrastructure operation and cached services when connectivity drops</span></li>
+</ul>
+
+<h2 id="hacklu-2025"><a href="../../hacklu-2025/">hack.lu 2025</a><a class="headerlink" href="#hacklu-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../hacklu-2025/2038-is-gonna-be-epoch/">2038 is gonna be epoch!</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Vv4y4rrYDSM&amp;t=1001s" aria-label="Linux kernel in the recording, at 16:41">16:41</a><span>SNMP leaks exact kernel version and architecture; of 20,000 systems checked this way, 14,000 were vulnerable to 2038 rollover</span></li>
+</ul>
+
+<h2 id="ocp-global-summit-2025"><a href="../../ocp-2025/">OCP Global Summit 2025</a><a class="headerlink" href="#ocp-global-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ocp-2025/driving-innovation-in-network-infrastructure-key-advances-from-the-sonic/">Driving Innovation in Network Infrastructure: Key Advances from the Sonic Routing Workgroup</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=I1eKLX-Qy6E&amp;t=730s" aria-label="Linux kernel in the recording, at 12:10">12:10</a><span>Kernel changes for VxLAN multi-homing were the easiest part, with strong upstream support, unlike the SONiC side</span></li>
+<li><a href="../../../ocp-2025/unifying-p4-with-ebpf-and-dpdk-via-xdp2/">Unifying P4 with eBPF and DPDK via XDP2</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=FF4MoinLnDM&amp;t=758s" aria-label="Linux kernel in the recording, at 12:38">12:38</a><span>Offloads beyond checksum, RSS and TSO never became ubiquitous because the kernel cannot trust what a NIC runs</span></li>
+</ul>
+
+<h2 id="netnod-tech-meeting-2025"><a href="../../netnod-2025/">Netnod Tech Meeting 2025</a><a class="headerlink" href="#netnod-tech-meeting-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netnod-2025/srv6-usid-fundamental-transformation-of-the-ip-stack/">SRv6 uSID: fundamental transformation of the IP stack</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=-Q9JYxKOp4U&amp;t=485s" aria-label="Linux kernel in the recording, at 8:05">8:05</a><span>Named as open source with rich SRv6 uSID support, alongside VPP and SONiC</span></li>
+<li><a href="../../../netnod-2025/the-illusion-of-control-trusting-software-in-the-age-of-compromise/">The Illusion of Control: Trusting Software in the Age of Compromise</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=mWIxKHxxTG0&amp;t=146s" aria-label="Linux kernel in the recording, at 2:26">2:26</a><span>Released by Linus in 1991, but a kernel alone isn&#x27;t an operating system without userland and package management</span></li>
+</ul>
+
+<h2 id="sigcomm-2025"><a href="../../sigcomm-2025/">SIGCOMM 2025</a><a class="headerlink" href="#sigcomm-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../sigcomm-2025/software-based-live-migration-for-rdma-migrrdma/">Software-based Live Migration for RDMA (MigrRDMA)</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=_JTZhc6wYxo&amp;t=131s" aria-label="Linux kernel in the recording, at 2:11">2:11</a><span>Its TCP repair mechanism lets live-migration tools fetch and inject socket states, making TCP migration transparent to applications</span></li>
+</ul>
+
+<h2 id="ausnog-2025"><a href="../../ausnog-2025/">AusNOG 2025</a><a class="headerlink" href="#ausnog-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ausnog-2025/evolution-of-transport-protocols/">Evolution of Transport Protocols</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=nc6Qb-LvPos&amp;t=860s" aria-label="Linux kernel in the recording, at 14:20">14:20</a><span>Adopted CUBIC as its default TCP congestion control, which is why CUBIC dominates Internet traffic</span></li>
+</ul>
+
+<h2 id="netuk2-the-brewery"><a href="../../netuk-2/">NetUK2 (The Brewery)</a><a class="headerlink" href="#netuk2-the-brewery" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../netuk-2/slash-your-cloud-network-costs-with-ebpf-network-monitoring/">Slash your cloud network costs with eBPF network monitoring</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h6jysoUwyFE&amp;t=155s" aria-label="Linux kernel in the recording, at 2:35">2:35</a><span>Ships eBPF; verified programs are injected into it to instrument the network stack, syscalls and runtimes</span></li>
+</ul>
+
+<h2 id="autocon-3-prague"><a href="../../autocon-3/">AutoCon 3 (Prague)</a><a class="headerlink" href="#autocon-3-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../autocon-3/automation-transforms-70-aps-into-enterprise-grade-networks/">Automation Transforms $70 APs into Enterprise-Grade Networks</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=vVrjvB6QTYQ&amp;t=72s" aria-label="Linux kernel in the recording, at 1:12">1:12</a><span>Access points are described as just Linux computers with three radios attached, like the phones in our pockets</span></li>
+</ul>
+
+<h2 id="nsdi-25"><a href="../../nsdi-2025/">NSDI '25</a><a class="headerlink" href="#nsdi-25" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nsdi-2025/oncache-a-cache-based-low-overhead-container-overlay-network/">ONCache: A Cache-Based Low-Overhead Container Overlay Network</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=E4mltBgMPjI&amp;t=505s" aria-label="Linux kernel in the recording, at 8:25">8:25</a><span>Runs the container overlay network stack; ONCache avoids modifying its code by hooking eBPF programs at runtime</span></li>
+<li><a href="../../../nsdi-2025/etran-extensible-kernel-transport-with-ebpf/">eTran: Extensible Kernel Transport with eBPF</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=zb1lNTPxlrc&amp;t=749s" aria-label="Linux kernel in the recording, at 12:29">12:29</a><span>Transport proposals take years to merge into it; eTran extends its eBPF subsystem and runs on a customized kernel</span></li>
+<li><a href="../../../nsdi-2025/mutant-learning-congestion-control-from-existing-protocols-via-online-re/">Mutant: Learning Congestion Control from Existing Protocols via Online Reinforcement Learning</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HFTkgrQ4wfk&amp;t=247s" aria-label="Linux kernel in the recording, at 4:07">4:07</a><span>Runs Mutant&#x27;s protocol manager as a pluggable congestion-control module that swaps existing in-kernel algorithms and preserves their state variables</span></li>
+<li><a href="../../../nsdi-2025/towards-energy-efficient-5g-vran-servers-renc/">Towards Energy Efficient 5G vRAN Servers (RENC)</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=YLVl1wo3Ifw&amp;t=832s" aria-label="Linux kernel in the recording, at 13:52">13:52</a><span>Runs with real-time patches as the base OS on the telco-grade servers used for the vRAN evaluation</span></li>
+<li><a href="../../../nsdi-2025/the-benefits-and-limitations-of-user-interrupts-for-preemptive-userspace/">The Benefits and Limitations of User Interrupts for Preemptive Userspace Scheduling</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Pqn272oHDII&amp;t=525s" aria-label="Linux kernel in the recording, at 8:45">8:45</a><span>Its scheduler preempts every few milliseconds, too coarse for microsecond-scale head-of-line blocking</span></li>
+</ul>
+
+<h2 id="nznog-2025"><a href="../../nznog-2025/">NZNOG 2025</a><a class="headerlink" href="#nznog-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../nznog-2025/challenges-in-simulating-leo-satellite-networks-like-starlink/">Challenges in simulating LEO satellite networks like Starlink</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=Q-sPQ7p5n9c&amp;t=10686s" aria-label="Linux kernel in the recording, at 2:58:06">2:58:06</a><span>Qdiscs can also be modified and updated directly through netlink sockets in the kernel, which works the same as tc</span></li>
+</ul>
+
+<h2 id="kubecon-cloudnativecon-europe-2025-london"><a href="../../kubecon-eu-2025/">KubeCon + CloudNativeCon Europe 2025 (London)</a><a class="headerlink" href="#kubecon-cloudnativecon-europe-2025-london" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../kubecon-eu-2025/the-great-sidecar-debate/">The Great Sidecar Debate</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=lVWUCUt6ZM8&amp;t=1319s" aria-label="Linux kernel in the recording, at 21:59">21:59</a><span>Held up as the fairness model: queueing disciplines and rate limiting for L4, preemption and MMUs for CPU and memory</span></li>
+<li><a href="../../../kubecon-eu-2025/using-ebpf-for-non-invasive-performant-instant-network-monitoring/">Using eBPF for Non-invasive, Performant, Instant Network Monitoring</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HV3Nb_wUro4&amp;t=64s" aria-label="Linux kernel in the recording, at 1:04">1:04</a><span>Hosts the eBPF implementation that verifies, JIT-compiles and safely runs the probes attached across the stack</span></li>
+<li><a href="../../../kubecon-eu-2025/stateful-connections-in-kubernetes-the-scaling-secrets-nobody-talks-abou/">Stateful Connections in Kubernetes: The Scaling Secrets Nobody Talks About</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=h1AyaAIf3HA&amp;t=715s" aria-label="Linux kernel in the recording, at 11:55">11:55</a><span>Ephemeral port range (~28k default per pod, tunable via security context) and conntrack table size cap connection scaling</span></li>
+</ul>
+
+<h2 id="open-networking-edge-summit-2025"><a href="../../onesummit-2025/">Open Networking &amp; Edge Summit 2025</a><a class="headerlink" href="#open-networking-edge-summit-2025" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2025/state-of-open-source-networking-arpit-joshipura-hilary-carter-the-linux/">State of Open Source Networking - Arpit Joshipura &amp; Hilary Carter, The Linux Foundation</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=wRlx2lD-VSk&amp;t=1072s" aria-label="Linux kernel in the recording, at 17:52">17:52</a><span>Cited as an example of open source consumed as a project, with downstream usage unknown to the foundation</span></li>
+</ul>
+
+<h2 id="srecon25-americas"><a href="../../srecon-2025-americas/">SREcon25 Americas</a><a class="headerlink" href="#srecon25-americas" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../srecon-2025-americas/lies-programmers-believe-about-memory/">Lies Programmers Believe About Memory</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=7sjyqiMjmZk&amp;t=139s" aria-label="Linux kernel in the recording, at 2:19">2:19</a><span>Tour of its memory management: malloc only reserves virtual space, pages arrive via page faults, swap enables anonymous reclaim</span></li>
+<li><a href="../../../srecon-2025-americas/fully-automated-hw-sku-selection-system-to-optimize-apache-pinots-cost-t/">Fully Automated HW SKU Selection System to Optimize Apache Pinot&#x27;s Cost-to-Serve at LinkedIn</a> · <em>Wildcard</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=emKh1bV2IyI&amp;t=779s" aria-label="Linux kernel in the recording, at 12:59">12:59</a><span>Its page cache backs mmap&#x27;d data shards; lazy eviction hides real usage, so memory sizing adds a headroom factor</span></li>
+</ul>
+
+<h2 id="open-vswitch-and-ovn-2024-fall-conference-prague"><a href="../../ovscon-2024/">Open vSwitch and OVN 2024 Fall Conference (Prague)</a><a class="headerlink" href="#open-vswitch-and-ovn-2024-fall-conference-prague" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../ovscon-2024/running-open-vswitch-on-a-large-cpu-system/">Running Open vSwitch on a large CPU System</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=jX5dVJVSUoc&amp;t=62s" aria-label="Linux kernel in the recording, at 1:02">1:02</a><span>Interface-statistics sweeps rose from 63 ms at 64 CPUs to 104 ms at 128 as per-CPU driver statistics multiply</span></li>
+<li><a href="../../../ovscon-2024/psampling-kubernetes-network-policies/">(P)sampling kubernetes network policies</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=gLwDsaiUuN4&amp;t=942s" aria-label="Linux kernel in the recording, at 15:42">15:42</a><span>Version 6.11 is required, and OVS selftests now run for every patch submitted to the net tree, including psample</span></li>
+<li><a href="../../../ovscon-2024/low-on-stack-flexible-protocols-vs-limited-memory/">Low on Stack: Flexible protocols vs. Limited Memory</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=MpXC7CuTKMQ&amp;t=599s" aria-label="Linux kernel in the recording, at 9:59">9:59</a><span>Has ~16 kB of stack, so OVS limits netlink action nesting to 16 and defers clone execution to a FIFO</span></li>
+<li><a href="../../../ovscon-2024/p4ovn-offloading-ovn-to-intel-ipu-for-intel-developer-cloud/">P4OVN: Offloading OVN to Intel IPU for Intel Developer Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=CgecMK9EhPU&amp;t=216s" aria-label="Linux kernel in the recording, at 3:36">3:36</a><span>IPU compute complex ships a Linux distribution, so control plane or monitoring applications can run on it</span></li>
+<li><a href="../../../ovscon-2024/ovs-doca-the-evolution-of-hardware-acceleration/">OVS DOCA - The Evolution of hardware acceleration</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=SpJClGod0uE&amp;t=183s" aria-label="Linux kernel in the recording, at 3:03">3:03</a><span>Release cycles and distro dependence delay OVS offload features reaching customers; kernel bugs can crash the whole system</span></li>
+<li><a href="../../../ovscon-2024/ofprotodetrace-the-missing-link/">ofproto/detrace - The missing link.</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=OP3F1o3ozjM&amp;t=200s" aria-label="Linux kernel in the recording, at 3:20">3:20</a><span>Implements the OVS datapath as a flow table whose flows carry UFIDs mapping back to userspace</span></li>
+<li><a href="../../../ovscon-2024/tracing-packets-in-ovs-an-update-on-retis/">Tracing packets in OVS: an update on Retis</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=K0ldVsWkLJw&amp;t=72s" aria-label="Linux kernel in the recording, at 1:12">1:12</a><span>Retis attaches eBPF programs to kernel tracepoints and kprobes to collect packet events across the stack</span></li>
+<li><a href="../../../ovscon-2024/introducing-exact-match-hardware-offload-for-ovs/">Introducing exact-match hardware offload for OVS</a> · <em>Adjacent</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=bAIrGaNbBWk&amp;t=211s" aria-label="Linux kernel in the recording, at 3:31">3:31</a><span>Its TC subsystem receives offloaded rules from OVS and passes them to the DPU hardware via TC flower</span></li>
+</ul>
+
+<h2 id="one-summit-2024"><a href="../../onesummit-2024/">ONE Summit 2024</a><a class="headerlink" href="#one-summit-2024" title="Permanent link">#</a></h2>
+<ul class="project-talks">
+<li><a href="../../../onesummit-2024/sonic-bgp-loading-optimization-joy-qin-eddie-ruan-alibaba-cloud/">SONiC BGP Loading Optimization - Joy Qin &amp; Eddie Ruan, Alibaba Cloud</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=umt2XTQQx80&amp;t=24s" aria-label="Linux kernel in the recording, at 0:24">0:24</a><span>Routes reach the kernel first, then flow from zebra through FPMSyncD toward the switch ASIC</span></li>
+<li><a href="../../../onesummit-2024/p4-based-automated-reasoning-steffen-smolka-google/">P4-Based Automated Reasoning - Steffen Smolka, Google</a> · <em>Core</em><a class="talk-projects__at" href="https://www.youtube.com/watch?v=HqsxWUt8hhY&amp;t=370s" aria-label="Linux kernel in the recording, at 6:10">6:10</a><span>Runs on the switch CPU as the base of the layered stack that the automated tools validate</span></li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">Digests are summaries of public conference programs. Titles, authors and abstracts belong to their authors.</div>
+  
+  Created by <a href="https://linkedin.com/in/rdodin" target="_blank" rel="noopener">Roman Dodin</a> ·
+  Powered by <a href="https://tokenfactory.nebius.com" target="_blank" rel="noopener">Nebius Token Factory</a> · Published with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hellt/conference-digest" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://tldr.netdevops.me/feed_rss_created.xml" target="_blank" rel="noopener" title="tldr.netdevops.me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["header.autohide","navigation.top","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.footer","navigation.indexes","search.suggest","search.highlight","content.code.copy","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../../javascripts/video.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/conf-filter.js"></script>
+      
+    
+  </body>
+</html>

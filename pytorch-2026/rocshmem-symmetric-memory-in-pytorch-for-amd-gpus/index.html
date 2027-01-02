@@ -262,6 +262,38 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../projects/" class="md-tabs__link">
+        
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../how-it-works/" class="md-tabs__link">
         
   
@@ -428,6 +460,58 @@
   
   
     <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-it-works/" class="md-nav__link">
         
   
@@ -568,12 +652,12 @@
 <section class="talk-projects" aria-labelledby="projects-mentioned">
 <p class="talk-projects__label" id="projects-mentioned">Projects mentioned</p>
 <ul>
-<li><b>rocSHMEM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=93s" aria-label="rocSHMEM in the recording, at 1:33">1:33</a><span>AMD&#x27;s OpenSHMEM implementation, now an upstream PyTorch symmetric-memory backend letting Triton kernels issue one-sided puts, gets and signals</span></li>
-<li><a href="https://github.com/pytorch/pytorch">PyTorch</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=60s" aria-label="PyTorch in the recording, at 1:00">1:00</a><span>Its symmetric-memory feature gains a rocSHMEM backend on AMD GPUs, selected transparently via the same NVSHMEM backend setting</span></li>
-<li><a href="https://github.com/triton-lang/triton">Triton</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=158s" aria-label="Triton in the recording, at 2:38">2:38</a><span>Kernels decorated with a require-shmem decorator get per-architecture device bitcode injected so SHMEM calls execute directly on the GPU</span></li>
-<li><b>NVSHMEM</b><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=136s" aria-label="NVSHMEM in the recording, at 2:16">2:16</a><span>NVIDIA&#x27;s SHMEM implementation that the same backend setting selects on NVIDIA GPUs, keeping one user-facing API across both vendors</span></li>
-<li><a href="https://github.com/ROCm/rocm-systems">RCCL</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=400s" aria-label="RCCL in the recording, at 6:40">6:40</a><span>Host-driven all-to-all baseline whose device-to-host size copies leave GPU idle bubbles, about 56% utilization versus nearly 100% for rocSHMEM</span></li>
-<li><a href="https://github.com/ROCm/rocm-systems">ROCm</a><span>AMD GPU computing stack</span></li>
+<li><a href="../../../projects/rocshmem/">rocSHMEM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=93s" aria-label="rocSHMEM in the recording, at 1:33">1:33</a><span>AMD&#x27;s OpenSHMEM implementation, now an upstream PyTorch symmetric-memory backend letting Triton kernels issue one-sided puts, gets and signals</span></li>
+<li><a href="../../../projects/pytorch/">PyTorch</a><a class="talk-projects__out" href="https://github.com/pytorch/pytorch" aria-label="PyTorch project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=60s" aria-label="PyTorch in the recording, at 1:00">1:00</a><span>Its symmetric-memory feature gains a rocSHMEM backend on AMD GPUs, selected transparently via the same NVSHMEM backend setting</span></li>
+<li><a href="../../../projects/triton/">Triton</a><a class="talk-projects__out" href="https://github.com/triton-lang/triton" aria-label="Triton project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=158s" aria-label="Triton in the recording, at 2:38">2:38</a><span>Kernels decorated with a require-shmem decorator get per-architecture device bitcode injected so SHMEM calls execute directly on the GPU</span></li>
+<li><a href="../../../projects/nvshmem/">NVSHMEM</a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=136s" aria-label="NVSHMEM in the recording, at 2:16">2:16</a><span>NVIDIA&#x27;s SHMEM implementation that the same backend setting selects on NVIDIA GPUs, keeping one user-facing API across both vendors</span></li>
+<li><a href="../../../projects/rccl/">RCCL</a><a class="talk-projects__out" href="https://github.com/ROCm/rocm-systems" aria-label="RCCL project site"></a><a class="talk-projects__at" href="https://www.youtube.com/watch?v=UhcoZs_vHn4&amp;t=400s" aria-label="RCCL in the recording, at 6:40">6:40</a><span>Host-driven all-to-all baseline whose device-to-host size copies leave GPU idle bubbles, about 56% utilization versus nearly 100% for rocSHMEM</span></li>
+<li><a href="../../../projects/rocm/">ROCm</a><a class="talk-projects__out" href="https://github.com/ROCm/rocm-systems" aria-label="ROCm project site"></a><span>AMD GPU computing stack</span></li>
 </ul>
 </section>
 
